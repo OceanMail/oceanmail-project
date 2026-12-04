@@ -32,6 +32,8 @@ Grid addresses are never published in public DNS and are not reachable from the 
 
 A Station's Grid name is the vessel's radio call sign. It is unique, public, already licensed for maritime operation, and survives renaming the boat. The same string is used as the UUCP node name and any internal DNS label, so it must satisfy both: stored lowercase, `[a-z0-9-]`, 1–32 characters; displayed uppercase. The name stays with the vessel when Station hardware is replaced. Gateway/coast Stations use their own station call signs.
 
+Interim rule for a vessel with no call sign (owner decision 2026-12-04): Grid name = boat name plus 4 random characters, for example `seawitch-7k2q`. Normalize the boat name to `[a-z0-9]`, truncate it so the whole name fits 32 characters, add a hyphen and 4 characters drawn from lowercase letters and digits without look-alikes (no `0`/`o`, `1`/`l`/`i`), so the suffix can be spelled over voice radio. The hyphen keeps it from looking like a call sign. A permanent assignment scheme comes later.
+
 ### 3. Vessel accounts
 
 - A vessel's public address is its call sign: `WKRP@<maildomain>`. A human-friendly boat-name alias (for example `seawitch@<maildomain>`) may be registered on a first-come basis; the call sign is canonical.
@@ -70,7 +72,7 @@ Offshore, a Station may have no Server to ask where `bob@<maildomain>` currently
 ## Open items
 
 - Owner: whether and when to move mail to a separate domain before public launch; trademark/collision clearance of "OceanMail"/"OMail".
-- Vessels without a call sign (for example Canadian vessels that are licence-exempt when operating solely in Canadian waters): fallback Grid name, possibly MMSI or an OceanMail-assigned ID.
+- Vessels without a call sign (for example Canadian vessels that are licence-exempt when operating solely in Canadian waters): permanent assignment scheme to replace the interim boat-name-plus-4 rule.
 - Exact internal Postfix/UUCP form of Grid addresses (bare `user@node` vs a non-public internal suffix); must not invent a public TLD.
 - Directory format, signing, size and refresh policy (GRID/CONTROL).
 - Personal `+tag` and vessel role tags on the same syntax: confirm no collision with reserved local-parts (`ship`, `postmaster`, `abuse`).
