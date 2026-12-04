@@ -1,6 +1,6 @@
 # ADR-011 — Mail addressing and Station naming
 
-Status: PROPOSED (owner decisions 2026-12-04 in the "Decide domains and naming" discussion; working domain oceanmail.fyi)
+Status: ACCEPTED (owner decisions 2026-12-04 in the "Decide domains and naming" discussion). Working domain oceanmail.fyi; open items below are deferred, not blocking.
 Date: 2026-12-04
 Authority: owner's 2026-12-04 addressing decisions.
 Refines: [`accounts-identities-and-mailboxes.md`](https://github.com/OceanMail/oceanmail-desktop/blob/main/docs/design/accounts-identities-and-mailboxes.md) (personal identity moves with the person; vessel account is separate). Consistent with ADR-003 (boundaries), ADR-004 (STORE/TRANSPORT vs GRID/CONTROL) and ADR-006 (Server is the only public SMTP/MX boundary).
