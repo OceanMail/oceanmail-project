@@ -1,5 +1,15 @@
 # OceanMail Decisions
 
+## 2026-12-04 — Station deployment model: mounted ARM Station, standalone alternative, no companion Station
+
+**Decision:** The primary deployment (roughly 90% of boats) is a permanently mounted ARM64 Station attached to the radio, with the Client/Desktop on the crew's own laptops, phones, and tablets. Owners who cannot or will not mount hardware install the same Station software as a standalone package on a dedicated Linux, Windows, or macOS machine or a spare x86-64 box. There is no companion laptop Station beside a mounted one; a boat has one Station.
+
+**Clarification:** The current mail path (Postfix, Taylor UUCP, HERMES glue) is Linux-only, so Linux standalone is committed now. Windows/macOS standalone depends on the transport decision (VM wrapper vs native transport) and its timing is a separate owner decision.
+
+**Affected components:** Station, Desktop, Infrastructure (packaging), hardware qualification.
+
+**Status:** ACCEPTED. See [ADR-010](docs/decisions/ADR-010-station-deployment-model.md).
+
 ## 2026-10-27 — Station clippy and dependency advisories gate at zero
 
 **Decision:** Station CI fails on any `cargo clippy` warning (all targets, locked dependencies, pinned toolchain) and on any `cargo audit` advisory against `Cargo.lock`. Existing findings are fixed first, so the gate starts at zero. This replaces the S3b baseline and S4 ratchet phases of the CI retrofit for these two tools only.
