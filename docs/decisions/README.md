@@ -15,5 +15,6 @@ Current ADRs:
 
 - [`ADR-009-personal-traffic-and-encryption.md`](ADR-009-personal-traffic-and-encryption.md) — ordinary mail metadata/control in Band 2, public Bands 0/1/3, and Station-to-Server encryption boundaries with one pending deployment choice and no plaintext path if encryption is adopted.
 - [`ADR-010-station-deployment-model.md`](ADR-010-station-deployment-model.md) — permanently mounted ARM64 Station as the primary deployment, Clients on user devices, a standalone Station package as the alternative, no companion laptop Station.
+- [`ADR-011-addressing-and-naming.md`](ADR-011-addressing-and-naming.md) — flat public addresses, call-sign Grid addresses, vessel accounts with Gmail-style `+tag` role filters, no source routing, separate mail and web domains.
 
 Historical accepted decisions currently preserved under `oceanmail-desktop/docs/decisions/` remain rationale sources until individually migrated or indexed here. Where they conflict with ADR-001 on documentation authority, ADR-001 supersedes that authority claim while preserving the underlying product decision unless separately superseded.
