@@ -29,14 +29,21 @@ A Station declares one radio profile. The profile is hardware fact, separate fro
 
 Default relay mode by profile, subject to ADR-004 and owner override:
 
-- R1 and R2 default to **Reluctant**. Choosing **Eager** on R1/R2 advertises only window-limited availability (open item).
+- R1 and R2 default to **Reluctant**. The owner may choose **Eager** on R1/R2 (owner direction 2026-12-04: R1 must be able to be an Eager relay). An Eager R1/R2 Station commits to attending every network rendezvous window (section 5) and advertises that; its missed windows (crew override, radio off) are reflected in the freshness/reliability of its advertisement so the Grid can route around it.
 - R3 may default to **Eager**; shore gateways normally run R3 with their chosen gateway mode.
 
 ### 3. Hosts
 
-The host (mounted ARM64 Station, x86-64 gateway, or standalone package on a dedicated machine) is independent of the radio profile. A shore gateway on a dedicated laptop or x86 box at a club or marina is the ADR-010 standalone/gateway case, not a companion laptop Station: ADR-010's "no companion Station" rule is about a second Station on the same boat.
+The host is independent of the radio profile:
 
-Consequence for sequencing: gateways are part of the usable product, so a dedicated-host Linux x86-64 gateway build is needed in the first product phase. ADR-010 already treats x86-64 Linux as a supported build target for the permanent-gateway profile; this ADR does not pull Windows/macOS standalone forward.
+- **Mounted ARM64 Station** (ADR-010 primary): always on.
+- **x86-64 gateway** (existing permanent-gateway profile): always on.
+- **Laptop Station** (owner direction 2026-12-04): a boat with no mounted Station plugs a laptop into its SSB and launches the app; the Station runs only while the app runs. Expected to be common. It is a boat's only Station, never a second one beside a mounted Station (ADR-010 "no companion Station" stands). Whether the Station ships bundled inside the Desktop app or as a separate application is open; either way Client and Station stay logically separate (ADR-003).
+- A shore gateway on a dedicated laptop or x86 box at a club or marina is the gateway case, not a companion Station.
+
+A laptop Station is usually R1, and is intermittent: the Grid treats it as present only while it is running. It may choose Eager, but its advertisement must expire when it shuts down.
+
+This amends ADR-010 in two places, pending owner confirmation: the standalone host "must stay on" expectation does not hold for the laptop Station, and the laptop Station's place in the build sequence (ADR-010 defers standalone until the usable product works) needs an owner decision. Most laptops run Windows or macOS, where today's Linux-only mail path depends on the transport decision (ADR-010 "Platform reality").
 
 ### 4. Borrowing a shared radio (R1, R2)
 
@@ -51,11 +58,19 @@ The Station may borrow the shared SSB only under these rules. Each must be enfor
 
 Distress watch: the IC-M802 instruction manual states that its "independent built-in DSC receiver circuit ... scans all distress/safety frequencies", so retuning the main receiver for a window does not stop distress/urgency/safety DSC watch. Routine and ship-to-ship DSC calls use the main receiver and can be missed during a window. Behaviour during transmit, and whether the IC-M803's "Scanning Receiver" is likewise independent, are unverified bench items.
 
-### 5. Check-in windows and Grid timing
+### 5. Network rendezvous windows
 
-On R1, the owner sets the check-in interval (for example every 20 minutes) within limits set by Grid policy. Windows are aligned to fleet-wide rendezvous times on the ADR-008 rendezvous channel; otherwise relays on shared radios rarely hear each other. Interval defaults, limits and window length remain tuning values to be set from measurement. The cost of R1 is that its Grid picture refreshes once per window rather than continuously.
+Window times are **not** chosen per boat. A boat out of gateway range may need many pairwise hops to reach a gateway, and each hop needs both Stations listening at the same time. If each boat picked its own check-in times, neighbouring shared-radio Stations would rarely overlap and multi-hop paths would not form.
 
-Relay broadcast of Grid updates is bounded by the ADR-008 Band 1 cap and Station airtime budgets, so eager relays cannot crowd out check-ins.
+So rendezvous windows are a network-wide deterministic schedule: window start times derived from UTC, and the channel for each window drawn from the signed legal channel catalog (the safer direction named in the patent register, PR-4). Every Station computes the same schedule offline; no live coordination is needed to know when to listen.
+
+- The owner chooses **how many** network windows the Station attends (every window, or a regular subset), not **when** they happen. Eager Stations attend every window.
+- Inside a window, the ADR-008 pattern applies: rendezvous announcements, then pairwise directed exchanges with explicit custody (patent register PR-2). A Station that receives custody may forward in the same window if time and channel allow; otherwise at the next window.
+- Rough latency arithmetic, not a measurement: if each hop takes one window and windows are every 20 minutes, 14 hops take up to about 4 h 40 min. Same-window forwarding shortens this.
+- Time source: GNSS (the radio's or the boat's NMEA feed) or NTP when connected. The window must include guard time for clock error. Without a valid time source a Station listens continuously where it can, and otherwise waits rather than transmitting into a window it may have mistimed.
+- Patent guardrail (PR-5): windows are rendezvous timing only. They are not TDMA slots, do not carry required location or neighbour lists, and are not on every frequency of a pick list. Relaying stays pairwise custody, never synchronized cooperative retransmission.
+
+Interval, window length, guard time and the channel rotation remain tuning values to set from measurement. Relay broadcast of Grid updates is already bounded by the ADR-008 Band 1 cap, Station airtime budgets and the relay resource controls in `grid-accounting-metering-and-service-policy.md`.
 
 ### 6. Secondary receiver (R2)
 
@@ -85,7 +100,8 @@ Relay broadcast of Grid updates is bounded by the ADR-008 Band 1 cap and Station
 
 ## Open items
 
-- Eager relay on R1/R2: allow window-limited advertisement, or require R3?
+- Conflict to resolve: `PROJECT.md` principle 9 and the delivery-evidence spec keep multi-hop forwarding evidence-gated ("prove direct gateway operation first"). The owner describes boats up to about 14 hops from a gateway as a core function. Section 5 designs for multi-hop timing, but the documents need an owner decision on whether multi-hop stays evidence-gated or becomes a core requirement.
+- Laptop Station: bundled in Desktop or separate app; where it sits in the build sequence; Windows/macOS dependence on the transport decision.
 - Bench: IC-M802/M803 current draw with the main receiver quiet and DSC watch on; watt-hours per completed exchange; DSC behaviour during a window and during transmit; RF noise from the Station and its DC converter on the operating bands.
 - Bench: compare decode rates of the shared antenna through a relay against a small receive whip; SDR receiver-protection survival; Mercury listeners per CM5 core.
 - Default check-in interval, interval limits and window length, set from measurement.
