@@ -17,6 +17,10 @@ The software must not require one hardware SKU. Two reference profiles are inten
 
 Storage capacity is secondary to durability. Permanent Internet-connected gateways are primarily transit nodes, not long-term mailbox archives; local queue/log/cache storage should be bounded and cleared after authoritative synchronization/acknowledgement. 32–64 GB durable SSD-class storage is expected to be ample for normal gateway operation, subject to measured queue/outage requirements.
 
+### Deployment model (ADR-010)
+
+The mounted Marine/owner profile is the primary deployment. Owners who will not mount hardware may run the same Station software as a standalone package on a dedicated host (spare x86-64 machine, small server, or Linux/Windows/macOS computer). There is no companion laptop Station. The standalone package is deferred until the usable product (hardware Station, Desktop, gateway, Server) works; Windows/macOS standalone then depends on the transport decision; see [ADR-010](../decisions/ADR-010-station-deployment-model.md).
+
 ## Local service network
 
 A Station may provide its own Wi-Fi access point for local OceanMail clients when the vessel LAN or Internet AP is unavailable.
