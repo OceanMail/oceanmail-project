@@ -60,13 +60,14 @@ Distress watch: the IC-M802 instruction manual states that its "independent buil
 
 ### 5. Network rendezvous windows
 
-Window times are **not** chosen per boat. A boat out of gateway range may need many pairwise hops to reach a gateway, and each hop needs both Stations listening at the same time. If each boat picked its own check-in times, neighbouring shared-radio Stations would rarely overlap and multi-hop paths would not form.
+Window times are **not** chosen per boat. The Grid must be able to carry traffic over as many pairwise hops as it takes to reach the right Station (owner decision 2026-12-04, below), and each hop needs both Stations listening at the same time. If each boat picked its own check-in times, neighbouring shared-radio Stations would rarely overlap and multi-hop paths would not form.
 
 So rendezvous windows are a network-wide deterministic schedule: window start times derived from UTC, and the channel for each window drawn from the signed legal channel catalog (the safer direction named in the patent register, PR-4). Every Station computes the same schedule offline; no live coordination is needed to know when to listen.
 
 - The owner chooses **how many** network windows the Station attends (every window, or a regular subset), not **when** they happen. Eager Stations attend every window.
 - Inside a window, the ADR-008 pattern applies: rendezvous announcements, then pairwise directed exchanges with explicit custody (patent register PR-2). A Station that receives custody may forward in the same window if time and channel allow; otherwise at the next window.
-- Rough latency arithmetic, not a measurement: if each hop takes one window and windows are every 20 minutes, 14 hops take up to about 4 h 40 min. Same-window forwarding shortens this.
+- Route choice prefers the shortest usable route (ADR-008 Band 1 route establishment; patent register PR-3 scalar route metric). Long paths are a capability, not a goal.
+- Rough latency arithmetic, not a measurement: if each hop takes one window, worst-case delivery time is hops × window interval (for example 14 hops at 20-minute windows is about 4 h 40 min). Same-window forwarding shortens this.
 - Time source: GNSS (the radio's or the boat's NMEA feed) or NTP when connected. The window must include guard time for clock error. Without a valid time source a Station listens continuously where it can, and otherwise waits rather than transmitting into a window it may have mistimed.
 - Patent guardrail (PR-5): windows are rendezvous timing only. They are not TDMA slots, do not carry required location or neighbour lists, and are not on every frequency of a pick list. Relaying stays pairwise custody, never synchronized cooperative retransmission.
 
@@ -98,10 +99,15 @@ Interval, window length, guard time and the channel rotation remain tuning value
 - The x86-64 Linux gateway build moves into the first product phase.
 - Nothing here authorizes on-air operation, selects frequencies, or settles licensing for unattended relays or shore gateways. Those stay with the regulatory research and Phase 5 authorization.
 
+## Owner decisions recorded here (2026-12-04)
+
+1. **Multi-hop is a required capability.** The Grid must be able to reach the right Station over as many hops as needed (with a single gateway in the world, that could be tens of hops). The shortest usable route is always preferred. This amends `PROJECT.md` principle 9: multi-hop *capability* is no longer evidence-gated; implementation is still proven stepwise (direct first, then relayed).
+2. **The Station transport cannot stay Linux-only.** Laptop Stations on Windows and macOS need a native path, so native cross-platform support becomes a requirement for the transport decision rather than only a scored input (amends ADR-010 Consequences). Today's Postfix + Taylor UUCP + HERMES glue path stays the working baseline until a replacement is measured and accepted.
+
 ## Open items
 
-- Conflict to resolve: `PROJECT.md` principle 9 and the delivery-evidence spec keep multi-hop forwarding evidence-gated ("prove direct gateway operation first"). The owner describes boats up to about 14 hops from a gateway as a core function. Section 5 designs for multi-hop timing, but the documents need an owner decision on whether multi-hop stays evidence-gated or becomes a core requirement.
-- Laptop Station: bundled in Desktop or separate app; where it sits in the build sequence; Windows/macOS dependence on the transport decision.
+- Laptop Station: bundled in Desktop or separate app; where it sits in the build sequence.
+- Native Windows/macOS transport: which candidate, decided through the transport measurement plan (see owner decisions below).
 - Bench: IC-M802/M803 current draw with the main receiver quiet and DSC watch on; watt-hours per completed exchange; DSC behaviour during a window and during transmit; RF noise from the Station and its DC converter on the operating bands.
 - Bench: compare decode rates of the shared antenna through a relay against a small receive whip; SDR receiver-protection survival; Mercury listeners per CM5 core.
 - Default check-in interval, interval limits and window length, set from measurement.
