@@ -2,9 +2,9 @@
 
 ## 2026-12-04 — Mail addressing and Station naming (proposed)
 
-**Decision:** Users get flat public addresses `<name>@<maildomain>`. Stations are named by the ship's call sign, which doubles as UUCP node name; the internal Grid address is `<mailbox>@<callsign>` and is never in public DNS. Vessel public address is the call sign (boat-name alias optional); its Grid mailbox is `ship@<callsign>`. `+tag` works as at Gmail; crew roles (`WKRP+bosun@`) are filters/forwards the captain assigns on the vessel mailbox. No source routes in addresses; paths are dynamic routing-table hints. Mail and web use different domains.
+**Decision:** Users get flat public addresses `<name>@<maildomain>`. Stations are named by the ship's call sign, which doubles as UUCP node name; the internal Grid address is `<mailbox>@<callsign>` and is never in public DNS. Vessel public address is the call sign (boat-name alias optional); its Grid mailbox is `ship@<callsign>`. `+tag` works as at Gmail; crew roles (`WKRP+bosun@`) are filters/forwards the captain assigns on the vessel mailbox. No source routes in addresses; paths are dynamic routing-table hints. Working domain is `oceanmail.fyi` for web and, provisionally, mail; the domain is configuration, and a separate mail domain is recommended before public launch.
 
-**Status:** PROPOSED. Mail domain not yet chosen. See [ADR-011](docs/decisions/ADR-011-addressing-and-naming.md).
+**Status:** PROPOSED. See [ADR-011](docs/decisions/ADR-011-addressing-and-naming.md).
 
 ## 2026-12-04 — Station deployment model: mounted ARM Station, standalone alternative, no companion Station
 

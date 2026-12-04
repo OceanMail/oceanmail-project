@@ -1,6 +1,6 @@
 # ADR-011 — Mail addressing and Station naming
 
-Status: PROPOSED (owner decisions 2026-12-04 in the "Decide domains and naming" discussion; mail domain not yet chosen)
+Status: PROPOSED (owner decisions 2026-12-04 in the "Decide domains and naming" discussion; working domain oceanmail.fyi)
 Date: 2026-12-04
 Authority: owner's 2026-12-04 addressing decisions.
 Refines: [`accounts-identities-and-mailboxes.md`](https://github.com/OceanMail/oceanmail-desktop/blob/main/docs/design/accounts-identities-and-mailboxes.md) (personal identity moves with the person; vessel account is separate). Consistent with ADR-003 (boundaries), ADR-004 (STORE/TRANSPORT vs GRID/CONTROL) and ADR-006 (Server is the only public SMTP/MX boundary).
@@ -54,8 +54,9 @@ Offshore, a Station may have no Server to ask where `bob@<maildomain>` currently
 
 ### 7. Domains
 
-- Mail and web/project use **different domains**, so a spam-complaint hit to mail reputation does not take the website down with it.
-- Candidate mail domain: `omail.fyi` (short, easy to spell over voice radio). Candidate web domain: `oceanmail.fyi` (owner already holds it). `bempic.org` stays with the protocol research.
+- Working domain (owner decision 2026-12-04): **`oceanmail.fyi`** for the website and, provisionally, mail. Examples in this ADR using `<maildomain>` read as `oceanmail.fyi` for now. Code and config must take the domain as a setting, never hard-code it, so other domains can be added later.
+- Recommended before public mail launch: move mail to a separate domain so a spam-complaint hit to mail reputation does not take the website down with it. `omail.fyi` is the leading candidate (short, easy to spell over voice radio). Not decided.
+- `bempic.org` stays with the protocol research.
 - Avoid cheap generic TLDs with poor abuse reputation (for example `.link`) for mail.
 
 ## Consequences
@@ -68,7 +69,7 @@ Offshore, a Station may have no Server to ask where `bob@<maildomain>` currently
 
 ## Open items
 
-- Owner: choose and register the mail domain and web domain; trademark/collision clearance of "OceanMail"/"OMail".
+- Owner: whether and when to move mail to a separate domain before public launch; trademark/collision clearance of "OceanMail"/"OMail".
 - Vessels without a call sign (for example Canadian vessels that are licence-exempt when operating solely in Canadian waters): fallback Grid name, possibly MMSI or an OceanMail-assigned ID.
 - Exact internal Postfix/UUCP form of Grid addresses (bare `user@node` vs a non-public internal suffix); must not invent a public TLD.
 - Directory format, signing, size and refresh policy (GRID/CONTROL).
