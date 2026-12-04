@@ -1,6 +1,6 @@
 # ADR-010 — Station deployment model: mounted ARM Station first, standalone Station as the alternative
 
-Status: ACCEPTED (owner decision 2026-12-04). Hardware qualification, packaging, and non-Linux portability remain outstanding.
+Status: ACCEPTED (owner decision 2026-12-04). Hardware qualification outstanding; the standalone package is deferred until the usable product works.
 Date: 2026-12-04
 Authority: owner's 2026-12-04 deployment-model decision.
 Refines: the 2026-09-11 Station deployment decision in `DECISIONS.md` and
@@ -43,7 +43,11 @@ So the standalone package lands in two steps of different difficulty:
   1. *Wrapper:* ship the Linux Station inside a managed Linux VM/container on the host. Works with the current stack; costs RAM, USB/audio passthrough to the radio, and an extra layer to support.
   2. *Native:* only realistic if the Linux-only pieces (UUCP and the HERMES mail glue) are replaced by a transport that runs natively. Candidates under measurement include NNCP (Go) and a revived BEMPIC (its reference code is Rust); neither is selected.
 
-This ADR does not decide whether Windows/macOS standalone ships with the first release or waits for the transport decision. That is a separate owner decision. Until it is made, Linux standalone is the only committed alternative-package target.
+## Sequencing (owner decision 2026-12-04)
+
+The standalone package, on any OS, waits. A usable product comes first: the mounted hardware Station, the Desktop, the gateway, and the Server must work end to end before the standalone package is designed or built. Analogy: build one working boat before offering a kit version of it.
+
+The standalone package stays the accepted alternative, so Station work should not make it harder (no needless hardware lock-in), but no standalone-specific work is scheduled now. When it is picked up, Linux comes first; Windows/macOS follows the transport decision.
 
 ## Consequences
 
@@ -56,5 +60,4 @@ This ADR does not decide whether Windows/macOS standalone ships with the first r
 ## Open items
 
 - Qualify one ARM64 reference board (existing open work).
-- Define the standalone package format for Linux (e.g. Debian package plus systemd service) and its host requirements.
-- Owner decision: Windows/macOS standalone timing (wait for the transport decision vs ship a VM wrapper earlier).
+- Deferred until the usable product exists: standalone package format and host requirements (Linux first, then Windows/macOS per the transport decision).

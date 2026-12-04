@@ -4,7 +4,7 @@
 
 **Decision:** The primary deployment (roughly 90% of boats) is a permanently mounted ARM64 Station attached to the radio, with the Client/Desktop on the crew's own laptops, phones, and tablets. Owners who cannot or will not mount hardware install the same Station software as a standalone package on a dedicated Linux, Windows, or macOS machine or a spare x86-64 box. There is no companion laptop Station beside a mounted one; a boat has one Station.
 
-**Clarification:** The current mail path (Postfix, Taylor UUCP, HERMES glue) is Linux-only, so Linux standalone is committed now. Windows/macOS standalone depends on the transport decision (VM wrapper vs native transport) and its timing is a separate owner decision.
+**Clarification:** The standalone package waits until the hardware Station, Desktop, gateway, and Server work end to end as a usable product. When it is picked up, Linux comes first; the current mail path (Postfix, Taylor UUCP, HERMES glue) is Linux-only, so Windows/macOS depends on the transport decision (VM wrapper vs native transport).
 
 **Affected components:** Station, Desktop, Infrastructure (packaging), hardware qualification.
 

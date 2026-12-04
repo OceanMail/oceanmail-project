@@ -19,7 +19,7 @@ Storage capacity is secondary to durability. Permanent Internet-connected gatewa
 
 ### Deployment model (ADR-010)
 
-The mounted Marine/owner profile is the primary deployment. Owners who will not mount hardware may run the same Station software as a standalone package on a dedicated host (spare x86-64 machine, small server, or Linux/Windows/macOS computer). There is no companion laptop Station. Windows/macOS standalone depends on the transport decision; see [ADR-010](../decisions/ADR-010-station-deployment-model.md).
+The mounted Marine/owner profile is the primary deployment. Owners who will not mount hardware may run the same Station software as a standalone package on a dedicated host (spare x86-64 machine, small server, or Linux/Windows/macOS computer). There is no companion laptop Station. The standalone package is deferred until the usable product (hardware Station, Desktop, gateway, Server) works; Windows/macOS standalone then depends on the transport decision; see [ADR-010](../decisions/ADR-010-station-deployment-model.md).
 
 ## Local service network
 
