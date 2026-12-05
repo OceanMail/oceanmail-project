@@ -1,0 +1,61 @@
+# ADR-014 — Thin OceanMail framing and custody layer on Mercury's ARQ (evaluation candidate)
+
+- Status: PROPOSED (draft for owner review). Authorizes nothing beyond what "Decision" lists.
+- Date: 2026-12-05
+- Author: Claude (primary programmer)
+- Amends if accepted: ADR-002 baseline diagram (adds a candidate path beside HERMES UUCP); does not supersede ADR-002, ADR-005 or ADR-009.
+- Related: `oceanmail-research` `transport-measurement-2026-12-04/MEASUREMENT-PLAN.md` (arms C4/E5), ADR-004, ADR-005, ADR-008, ADR-009, ADR-010, ADR-012 (proposed).
+
+## Context
+
+Today's 0.2 path is Postfix → HERMES uuxcomp → Taylor UUCP → HERMES uucpd/uuport → Mercury. It works, and it stays the yardstick and the working product path. It has three structural problems that the measurement plan turned into pass/fail gates:
+
+1. **Native Windows/macOS.** Mercury builds natively on Linux, Windows and macOS. The glue above it (Postfix, Taylor UUCP, uucpd's System V shared memory and `fork`/`execv` of `uucico`) is Linux/Unix-only. A Station on a laptop launched as an app (ADR-010 alternative, owner 2026-12-04) cannot ship that glue natively.
+2. **Two reliability layers.** Mercury already runs a full ARQ (acknowledged frames, retries, mode ladder). UUCP's `y` protocol then runs its own packets, checksums and timeouts on top. ADR-002 forbids OceanMail adding *another* such layer; it does not require keeping UUCP's.
+3. **Evidence.** UUCP removes a job when the neighbour confirms the file. It does not tell the sender that the mail reached a mailbox, and HERMES's uux/crmail path reports nothing back. OceanMail's custody and receipt model (ADR-005) has to be built beside UUCP rather than with it.
+
+NNCP was considered as the off-the-shelf replacement. It is ruled out as the single transport: it has no plaintext mode, so it cannot carry Bands 0, 1 and 3 (ADR-009), and S0 found its online protocol pads the first message of each side of every session to roughly 64 KiB (NNCP source `sp.go`, "to hide actual number of existing files"), which is minutes of HF airtime per session before any mail moves. Details are in the S0 results report.
+
+BEMPIC is a requirements plan, not code, and is the most expensive option to build (owner, 2026-12-05). The measurement plan therefore tests a minimal layer first and builds BEMPIC only if that minimal layer leaves a measured gap.
+
+Analogy: Mercury is a reliable courier van that already signs for every box it carries. UUCP is a second courier riding inside the van, re-signing for every box. The thin layer drops the second courier and keeps only a packing list and a custody receipt.
+
+## Decision
+
+If accepted, this ADR authorizes **an evaluation prototype only**, built for the S0 simulator and later bench stages of the measurement plan, under these constraints:
+
+1. **Placement.** The layer talks to Mercury's existing TCP TNC interface (control port + data port, the same interface HERMES uucpd and VARA/Pat clients use). No Mercury fork, no Mercury change. It sits in the Station's STORE/TRANSPORT side (ADR-004); GRID/CONTROL decides when to call whom.
+2. **No second reliability protocol.** Inside a Mercury session the layer sends bytes and trusts Mercury's ARQ for in-session delivery and ordering. It has no packet retransmission, no fragmentation, no windowing and no timers of its own beyond session-level guard timeouts. This keeps ADR-002's "no second fragment/retransmission system" rule.
+3. **What it adds, and only this:**
+   - **Session hello** (one exchange): protocol version, Station identities, the band this session serves (ADR-008), and the deployment's fixed Band 2 sealing setting. No negotiation of sealing: a mismatch ends the session (ADR-009, no downgrade).
+   - **Offer/want** (one turnaround): the sender lists objects as (object id, size, content hash); the receiver answers which it wants and, for each partial object it already holds, the byte offset it has verified. This is the resume mechanism: resume by object and offset across sessions, not by retransmitting frames.
+   - **Object stream:** wanted objects back to back, each with a small header (object id, offset, length, band, sealed flag).
+   - **Custody records:** after each object (or batch) the receiver returns (object id, hash verified, durably stored). The sender records custody per ADR-005. Custody is "the next hop holds a verified durable copy", never "delivered".
+   - **Destination receipts** are ordinary OceanMail objects (ADR-005) carried by the same layer; the layer itself never infers final delivery.
+4. **Bands.** Bands 0, 1 and 3 travel in clear framing. Band 2 objects are sealed before framing if and only if the deployment selected Band 2 encryption; the framing refuses to send an unsealed Band 2 object in such a deployment. One transport covers all four bands.
+5. **Multi-hop.** One Mercury session per hop. The layer has no routing and no hop limit; GRID/CONTROL supplies the next hop. Per-hop custody records plus end-to-end receipts are the whole multi-hop story. Object headers carry no growing per-hop wrapper.
+6. **Platforms.** The production form, if ever accepted, is Rust in the Station using plain TCP sockets, so it is native on Linux, Windows, macOS and aarch64 with no Unix-only IPC. The S0 prototype may be Python, because airtime depends on protocol behaviour (bytes and turnarounds), not on implementation language; any production claim needs the Rust implementation measured again.
+7. **Gate.** The prototype replaces nothing. It must clear the same owner-confirmed bars as BEMPIC (measurement plan §5.3) against C1 before any replacement ADR: ≥ 25% less airtime per delivered KB (median, mixed workload), no worse completion or evidence truthfulness, and ≥ 50% less resume waste or a needed capability C1 lacks. S0 results inform; the decision needs S2 (real links), as for BEMPIC.
+
+## Consequences
+
+- C1 (UUCP) remains the working path and the yardstick until a replacement ADR is accepted.
+- A small protocol becomes OceanMail-owned code: hello, offer/want, object header, custody record. Its wire format gets a versioned specification under `docs/specifications/` before the prototype is written.
+- Postfix and uuxcomp are not part of this path. Compression moves into the Station before sealing (ADR-009 already allows preparing content before encryption).
+- Comparing C4 with C3 later shows whether BEMPIC's extra machinery (difference discovery beneath the manifest, its own resume) earns its keep over a minimal layer.
+- If S0 shows that most of C1's airtime is Mercury's own (session setup, mode ladder) rather than UUCP's, the thin layer cannot clear the 25% bar and this ADR should be withdrawn rather than the bar moved.
+
+## Alternatives considered
+
+| Option | Why not chosen as the next step |
+|---|---|
+| Keep C1 unchanged | Fails the native Windows/macOS gate as shipped; stays the yardstick. |
+| NNCP | No plaintext mode (cannot carry Bands 0/1/3); per-session ~64 KiB padding per side; onion wrapper adds a fixed overhead per hop that the first hop carries in full. Band 2 only, plus a second transport. |
+| BEMPIC | Requirements plan, not code; most expensive arm. Built only if the thin layer leaves a measured gap. |
+| Port Taylor UUCP + uucpd to Windows/macOS | Keeps the double reliability layer and the evidence gap; large porting surface in C with Unix IPC. |
+
+## Open questions for the owner
+
+1. Accept this ADR as the authorization for an S0/S1 evaluation prototype (yes/no)?
+2. Object identity: reuse the OMail logical identity (ADR-005) as the object id, or a content hash with the logical id inside the sealed object (the latter leaks less in Band 2)? Recommendation: content hash outside, logical id inside.
+3. Should the prototype carry the session's band in the clear hello? Band membership is visible on air anyway from timing (ADR-008 windows); recommendation: yes.
