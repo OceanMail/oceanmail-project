@@ -30,8 +30,8 @@ If accepted, this ADR authorizes **an evaluation prototype only**, built for the
 1. **Placement.** The layer talks to Mercury's existing TCP TNC interface (control port + data port, the same interface HERMES uucpd and VARA/Pat clients use). No Mercury fork, no Mercury change. It sits in the Station's STORE/TRANSPORT side (ADR-004); GRID/CONTROL decides when to call whom.
 2. **No second reliability protocol.** Inside a Mercury session the layer sends bytes and trusts Mercury's ARQ for in-session delivery and ordering. It has no packet retransmission, no fragmentation, no windowing and no timers of its own beyond session-level guard timeouts. This keeps ADR-002's "no second fragment/retransmission system" rule.
 3. **What it adds, and only this:**
-   - **Session hello** (one exchange): protocol version and a list of optional capabilities (see "Relation to BEMPIC"), Station identities, the band this session serves (ADR-008), and the deployment's fixed Band 2 sealing setting. No negotiation of sealing: a mismatch ends the session (ADR-009, no downgrade).
-   - **Offer/want** (one turnaround): the sender lists objects as (object id, size, content hash); the receiver answers which it wants and, for each partial object it already holds, the byte offset it has verified. This is the resume mechanism: resume by object and offset across sessions, not by retransmitting frames.
+   - **Session hello** (one exchange): each side lists the protocol versions it supports and both use the **highest common version**; optional capabilities within a version are listed the same way (see "Relation to BEMPIC"). Then Station identities, the band this session serves (ADR-008), and the deployment's fixed Band 2 sealing setting. No negotiation of sealing: a mismatch ends the session (ADR-009, no downgrade).
+   - **Offer/want** (one turnaround): the sender lists items by **content fingerprint** (a hash of the item as sent) with their size; the receiver answers which it wants and, for each partial item it already holds, the byte offset it has verified. This is the resume mechanism: resume by item and offset across sessions, not by retransmitting frames. The want message is a list of **byte ranges** per item; v1 only ever uses "from offset to end", so later versions can ask for arbitrary ranges without changing the message shape.
    - **Object stream:** wanted objects back to back, each with a small header (object id, offset, length, band, sealed flag).
    - **Custody records:** after each object (or batch) the receiver returns (object id, hash verified, durably stored). The sender records custody per ADR-005. Custody is "the next hop holds a verified durable copy", never "delivered".
    - **Destination receipts** are ordinary OceanMail objects (ADR-005) carried by the same layer; the layer itself never infers final delivery.
@@ -48,11 +48,20 @@ If accepted, this ADR authorizes **an evaluation prototype only**, built for the
 - Comparing C4 with C3 later shows whether BEMPIC's extra machinery (difference discovery beneath the manifest, its own resume) earns its keep over a minimal layer.
 - If the measured layer cannot clear the 25% bar, this ADR is withdrawn rather than the bar moved. S0 already shows the bar is out of reach on the poor profile (floor only 16% below C1) and in reach on good/moderate, so which channel mix the bar's median is taken over must be fixed before S2.
 
+## Owner-agreed design constraints (2026-12-05)
+
+Agreed by the owner for OCP v1, so later BEMPIC-style work extends v1 instead of replacing it:
+
+1. **Version negotiation in the hello:** both sides list supported versions; the session runs at the highest common one. No version or capability can change Band 2 sealing (ADR-009).
+2. **Items identified by content fingerprint** on the wire. The OMail logical identity (ADR-005) travels inside the item, sealed where Band 2 sealing applies.
+3. **Offer/want shaped for byte ranges from the start.** v1 asks for whole items or "from offset to end"; difference discovery in a v2/v3 can ask for any ranges in the same message shape.
+4. **Difference discovery only where measurement justifies it**, as a later version, against the same §5.3 bars.
+
 ## Relation to BEMPIC
 
 OCP is meant as the base layer that a BEMPIC revival would build on, not a competitor to it. The owner may use OCP as a full revamp of BEMPIC (2026-12-05).
 
-- **Versioned through the hello.** The hello carries the protocol version and a list of optional capabilities. BEMPIC-style machinery (difference discovery beneath the manifest, catalog exchange, richer receipts) would arrive as later capabilities or a later protocol version. A peer that lacks a capability simply doesn't get it offered; the base offer/want, object stream and custody records keep working.
+- **Versioned through the hello.** Both sides settle on the highest common version. BEMPIC-style machinery (difference discovery beneath the manifest, catalog exchange, richer receipts) would arrive as v2/v3 or as optional capabilities. A peer that only speaks v1 still gets the base offer/want, item stream and custody records; byte-range wants already fit the v1 message shape.
 - **What a capability may never change:** sealing. Band 2 sealing stays a fixed deployment choice (ADR-009). The hello can report it and end the session on a mismatch, but no capability or version can switch it off, and no fallback to clear exists.
 - **Build order unchanged.** The base layer is built and measured first. A difference-discovery capability is designed and built only if measurement shows a gap that it would close, against the same §5.3 bars. That keeps BEMPIC's requirements plan as the source for what such capabilities should do, without building it up front.
 - **Naming.** If accepted, BEMPIC's frozen requirements are carried forward as OCP capability candidates. The archived BEMPIC repositories stay read-only.
@@ -71,7 +80,7 @@ Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras woul
 ## Open questions for the owner
 
 1. Accept this ADR as the authorization for an S0/S1 evaluation prototype (yes/no)?
-2. Object identity: reuse the OMail logical identity (ADR-005) as the object id, or a content hash with the logical id inside the sealed object (the latter leaks less in Band 2)? Recommendation: content hash outside, logical id inside.
+2. ~~Object identity~~ — settled 2026-12-05: content fingerprint on the wire, logical id inside the item.
 3. Should the prototype carry the session's band in the clear hello? Band membership is visible on air anyway from timing (ADR-008 windows); recommendation: yes.
 4. Confirm the name: OCP = "OceanMail Custody Protocol"?
 5. Confirm OCP as BEMPIC's successor: BEMPIC's requirements become OCP capability candidates, and C3/E4 in the measurement plan become "OCP + difference discovery" rather than a separate protocol?
