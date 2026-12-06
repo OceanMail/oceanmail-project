@@ -29,6 +29,8 @@ External-fork acceptance remains unverified.
 
 OceanMail 0.2 is HERMES/Mercury upstream-first. BEMPIC is frozen and M4P integration is tabled; neither is on the active 0.2 critical path.
 
+2026-12-06: the owner chose OCP (OceanMail Custody Protocol, ADR-014) as the transport layer on Mercury, replacing UUCP+HERMES as the long-term path; BEMPIC's requirements become later OCP versions. The HERMES/UUCP path below stays the running path until the Station's OCP implementation is built and switched on. OCP exists today only as a lab prototype (OCP 0.1) measured in the simulator.
+
 Station has proven the no-radio store/transport path through Phase 4I, including SMTP/Postfix, HERMES `uuxcomp`, Taylor UUCP, Mercury simulated constrained transport, remote mailbox evidence, and a returned receipt correlated back to the original message/job. Accepted trust remains laboratory-only (`lab_peer_transport_unverified`), not production cryptographic peer authentication or human-read proof.
 
 Phase 4I also identified a reciprocal-session stale-data defect in the pinned HERMES VARA/Mercury bridge. OceanMail carries a tracked laboratory retirement patch; [Station PR #3](https://github.com/OceanMail/oceanmail-station/pull/3) merged updated HERMES/Mercury inputs and regression coverage on 2026-09-26. Unmodified HERMES at the selected SHA still fails the retained lifecycle/TCP probes. Upstream resolution remains outstanding; the local patch/lifecycle gates must remain until an upstream replacement is accepted and the reciprocal acceptance is rerun.
@@ -137,7 +139,7 @@ preserving durable decisions; new summaries do not make older evidence current.
 
 - physical-radio Phase 5 until explicitly authorized;
 - mobile implementation until Desktop matures;
-- speculative multi-hop routing/mesh implementation pending measured need;
+- multi-hop forwarding implementation (a required capability since 2026-12-04, ADR-012; sequenced after direct gateway operation);
 - BEMPIC resumption absent comparative evidence;
 - M4P integration absent demonstrated need;
 - production-scale infrastructure/clustering before measured requirements justify it;
