@@ -31,7 +31,7 @@ If accepted, this ADR authorizes **an evaluation prototype only**, built for the
 2. **No second reliability protocol.** Inside a Mercury session the layer sends bytes and trusts Mercury's ARQ for in-session delivery and ordering. It has no packet retransmission, no fragmentation, no windowing and no timers of its own beyond session-level guard timeouts. This keeps ADR-002's "no second fragment/retransmission system" rule.
 3. **What it adds, and only this:**
    - **Session hello** (one exchange): each side lists the protocol versions it supports and both use the **highest common version**; optional capabilities within a version are listed the same way (see "Relation to BEMPIC"). Then Station identities, the band this session serves (ADR-008), and the deployment's fixed Band 2 sealing setting. No negotiation of sealing: a mismatch ends the session (ADR-009, no downgrade).
-   - **Offer/want** (one turnaround): the sender lists items by **content fingerprint** (a hash of the item as sent) with their size; the receiver answers which it wants and, for each partial item it already holds, the byte offset it has verified. This is the resume mechanism: resume by item and offset across sessions, not by retransmitting frames. The want message is a list of **byte ranges** per item; the draft only ever uses "from offset to end", so later versions can ask for arbitrary ranges without changing the message shape.
+   - **Offer/want** (one turnaround): the sender lists items by **content fingerprint** (a hash of the item as sent) with their size; the receiver answers which it wants and, for each partial item it already holds, the byte offset it has verified. This is the resume mechanism: resume by item and offset across sessions, not by retransmitting frames. The want message is a list of **byte ranges** per item; 0.1 only ever uses "from offset to end", so later versions can ask for arbitrary ranges without changing the message shape.
    - **Object stream:** wanted objects back to back, each with a small header (object id, offset, length, band, sealed flag).
    - **Custody records:** after each object (or batch) the receiver returns (object id, hash verified, durably stored). The sender records custody per ADR-005. Custody is "the next hop holds a verified durable copy", never "delivered".
    - **Destination receipts** are ordinary OceanMail objects (ADR-005) carried by the same layer; the layer itself never infers final delivery.
@@ -50,7 +50,7 @@ If accepted, this ADR authorizes **an evaluation prototype only**, built for the
 
 ## Owner-agreed design constraints (2026-12-05)
 
-Agreed by the owner for OCP from the first version, so later BEMPIC-style work extends it instead of replacing it. Naming (owner 2026-12-05): the prototype is a draft, not "v1"; it announces experimental wire version 0, and version 1 is reserved for the first version the owner declares finished.
+Agreed by the owner for OCP from the first version, so later BEMPIC-style work extends it instead of replacing it. Naming (owner 2026-12-05): the prototype is **OCP 0.1**, not "v1"; 0.x versions are prototypes and 1.0 is reserved for the first version the owner declares finished.
 
 1. **Version negotiation in the hello:** both sides list supported versions; the session runs at the highest common one. No version or capability can change Band 2 sealing (ADR-009).
 2. **Items identified by content fingerprint** on the wire. The OMail logical identity (ADR-005) travels inside the item, sealed where Band 2 sealing applies.
