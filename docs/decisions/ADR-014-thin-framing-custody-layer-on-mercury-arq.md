@@ -1,6 +1,6 @@
 # ADR-014 — OCP: thin OceanMail framing and custody layer on Mercury's ARQ (evaluation candidate)
 
-- Status: PROPOSED (draft for owner review). Authorizes nothing beyond what "Decision" lists.
+- Status: PROPOSED; prototype authorized by the owner 2026-12-05 (Decision items 1–7 only). Replacement of C1 still needs its own ADR after measurement.
 - Working title: **OCP** (owner, 2026-12-05). Expansion "OceanMail Custody Protocol" (owner: "for now", 2026-12-05). The owner may use OCP as a full revamp of BEMPIC; see "Relation to BEMPIC".
 - Date: 2026-12-05
 - Author: Claude (primary programmer)
@@ -43,7 +43,7 @@ If accepted, this ADR authorizes **an evaluation prototype only**, built for the
 ## Consequences
 
 - C1 (UUCP) remains the working path and the yardstick until a replacement ADR is accepted.
-- A small protocol becomes OceanMail-owned code: hello, offer/want, object header, custody record. Its wire format gets a versioned specification under `docs/specifications/` before the prototype is written.
+- A small protocol becomes OceanMail-owned code: hello, offer/want, object header, custody record. Its wire format is specified in `docs/specifications/ocp-v1.md` (draft, versioned).
 - Postfix and uuxcomp are not part of this path. Compression moves into the Station before sealing (ADR-009 already allows preparing content before encryption).
 - Comparing C4 with C3 later shows whether BEMPIC's extra machinery (difference discovery beneath the manifest, its own resume) earns its keep over a minimal layer.
 - If the measured layer cannot clear the 25% bar, this ADR is withdrawn rather than the bar moved. S0 already shows the bar is out of reach on the poor profile (floor only 16% below C1) and in reach on good/moderate, so which channel mix the bar's median is taken over must be fixed before S2.
@@ -79,7 +79,7 @@ Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras woul
 
 ## Open questions for the owner
 
-1. Accept this ADR as the authorization for an S0/S1 evaluation prototype (yes/no)?
+1. ~~Authorization for an evaluation prototype~~ — owner 2026-12-05: "you are authorized to author OCP prototype." Wire format draft: `docs/specifications/ocp-v1.md`.
 2. ~~Object identity~~ — settled 2026-12-05: content fingerprint on the wire, logical id inside the item.
 3. Should the prototype carry the session's band in the clear hello? Band membership is visible on air anyway from timing (ADR-008 windows); recommendation: yes.
 4. ~~Name~~ — owner 2026-12-05: OCP = "OceanMail Custody Protocol", for now.
