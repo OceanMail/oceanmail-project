@@ -22,6 +22,7 @@ Evidence level throughout: **STATIC** (manuals, vendor pages, upstream source). 
 | 2026-12-04 | Multi-hop is a required capability, with as many hops as needed. The shortest route is always preferred. |
 | 2026-12-04 | The Station transport must not stay Linux-only. |
 | 2026-12-06 | Wi-Fi and Ethernet are required on the Station. |
+| 2026-12-06 | Boat Station and shore gateway Station are most likely the same product. A boat Station with intermittent Starlink or Wi-Fi internet should be able to switch into gateway mode. |
 
 Detailed consequences are in ADR-012 and `DECISIONS.md`.
 
@@ -77,6 +78,15 @@ Peripheral load:
 - **Time source:** network-wide rendezvous windows need accurate UTC. Options: GNSS from the IC-M803's REMOTE port, the boat's NMEA feed, a USB GNSS puck, or NTP when connected. Use a battery-backed RTC.
 - **Wi-Fi antenna:** Wi-Fi inside a metal enclosure below deck needs an external antenna.
 - **Network role:** unchanged from `station-deployment-power-networking.md`. Wi-Fi provides AP and client (STA) modes. The Station's network is an OceanMail service network, not an internet router.
+
+### Gateway mode on a boat Station
+
+Consequences of the 2026-12-06 direction (one product for boat and shore):
+
+- **Same hardware.** The ARM product must handle gateway duty. The x86-64 gateway profile becomes optional for large shore sites, not required.
+- **Detecting the internet link.** The Station detects internet over Ethernet or Wi-Fi client mode, and offers gateway service only while that link is up. The gateway's advertised availability must expire when the link drops.
+- **Metered links.** Gateway use of metered or satellite internet needs the owner's permission. This is already a relay resource control in `grid-accounting-metering-and-service-policy.md`.
+- **Power.** A gatewaying boat transmits more on HF, because it serves other Stations. That shows up in watt-hours per exchange times exchanges per day, not in idle draw. Starlink's own draw is the boat's and is not counted here.
 
 ## 5. Secondary receiver (R2) and antennas
 

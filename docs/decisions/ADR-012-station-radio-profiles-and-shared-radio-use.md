@@ -40,6 +40,7 @@ The host is independent of the radio profile:
 - **x86-64 gateway** (existing permanent-gateway profile): always on.
 - **Laptop Station** (owner direction 2026-12-04): a boat with no mounted Station plugs a laptop into its SSB and launches the app; the Station runs only while the app runs. Expected to be common. It is a boat's only Station, never a second one beside a mounted Station (ADR-010 "no companion Station" stands). Whether the Station ships bundled inside the Desktop app or as a separate application is open; either way Client and Station stay logically separate (ADR-003).
 - A shore gateway on a dedicated laptop or x86 box at a club or marina is the gateway case, not a companion Station.
+- **Boat and shore gateway are the same product** (owner direction 2026-12-06). Any Station with a working internet link (Starlink, marina Wi-Fi, Ethernet) may switch into gateway mode, using the existing Full/Minimal/Off gateway policy. It advertises gateway service only while the link is up, and the advertisement expires when the link drops. Use of a metered or satellite link needs the owner's permission (relay resource controls).
 
 A laptop Station is usually R1, and is intermittent: the Grid treats it as present only while it is running. It may choose Eager, but its advertisement must expire when it shuts down.
 
