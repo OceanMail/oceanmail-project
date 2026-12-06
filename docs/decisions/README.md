@@ -15,6 +15,7 @@ Current ADRs:
 
 - [`ADR-009-personal-traffic-and-encryption.md`](ADR-009-personal-traffic-and-encryption.md) — ordinary mail metadata/control in Band 2, public Bands 0/1/3, and Station-to-Server encryption boundaries with one pending deployment choice and no plaintext path if encryption is adopted.
 - [`ADR-010-station-deployment-model.md`](ADR-010-station-deployment-model.md) — permanently mounted ARM64 Station as the primary deployment, Clients on user devices, a standalone Station package as the alternative, no companion laptop Station.
+- [`ADR-012-station-radio-profiles-and-shared-radio-use.md`](ADR-012-station-radio-profiles-and-shared-radio-use.md) — radio profiles (shared SSB, secondary receiver, dedicated transceiver, split transmit/receive), hosts including an intermittent laptop Station, network-wide deterministic rendezvous windows, rules for borrowing a shared radio, testing by platform profiles and hardware-edge fakes.
 - [`ADR-013-station-lan-api-authentication.md`](ADR-013-station-lan-api-authentication.md) — PROPOSED: Station LAN API authentication for crew devices (Station-local CA, pairing code, device-key tokens, account-bound Sent evidence).
 - [`ADR-014-thin-framing-custody-layer-on-mercury-arq.md`](ADR-014-thin-framing-custody-layer-on-mercury-arq.md) — PROPOSED: OCP (working title), a thin OceanMail framing and custody layer on Mercury's ARQ, as an evaluation candidate (C4/E5) and possible base for a BEMPIC revamp; authorizes a measurement prototype only.
 
