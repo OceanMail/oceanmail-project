@@ -115,6 +115,9 @@ Interval, window length, guard time and the channel rotation remain tuning value
 
 ## Sources (STATIC evidence only; nothing measured on hardware)
 
+Full discussion record, power estimates, bench kit and measurement list: [`station-hardware-and-power-2026-12.md`](../research/station-hardware-and-power-2026-12.md).
+
+
 - IC-M802 instruction manual, DSC receive section: <https://www.manualslib.com/manual/1190852/Icom-Ic-M802.html?page=47>
 - IC-M803 instruction manual, Scanning Receiver: <https://www.manualslib.com/manual/2039369/Icom-Ic-M803.html?page=64>
 - SailMail M803 setup (REMOTE port RS-232 at 4800 baud, separate audio cable from the M802): <https://sailmail.com/?p=490>
