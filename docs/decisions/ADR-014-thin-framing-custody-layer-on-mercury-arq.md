@@ -43,28 +43,28 @@ If accepted, this ADR authorizes **an evaluation prototype only**, built for the
 ## Consequences
 
 - C1 (UUCP) remains the working path and the yardstick until a replacement ADR is accepted.
-- A small protocol becomes OceanMail-owned code: hello, offer/want, object header, custody record. Its wire format is specified in `docs/specifications/ocp-v1.md` (draft, versioned).
+- A small protocol becomes OceanMail-owned code: hello, offer/want, object header, custody record. Its wire format is specified in `docs/specifications/ocp-draft.md` (draft, versioned).
 - Postfix and uuxcomp are not part of this path. Compression moves into the Station before sealing (ADR-009 already allows preparing content before encryption).
 - Comparing C4 with C3 later shows whether BEMPIC's extra machinery (difference discovery beneath the manifest, its own resume) earns its keep over a minimal layer.
 - If the measured layer cannot clear the 25% bar, this ADR is withdrawn rather than the bar moved. S0 already shows the bar is out of reach on the poor profile (floor only 16% below C1) and in reach on good/moderate, so which channel mix the bar's median is taken over must be fixed before S2.
 
 ## Owner-agreed design constraints (2026-12-05)
 
-Agreed by the owner for OCP v1, so later BEMPIC-style work extends v1 instead of replacing it:
+Agreed by the owner for OCP from the first version, so later BEMPIC-style work extends it instead of replacing it. Naming (owner 2026-12-05): the prototype is a draft, not "v1"; it announces experimental wire version 0, and version 1 is reserved for the first version the owner declares finished.
 
 1. **Version negotiation in the hello:** both sides list supported versions; the session runs at the highest common one. No version or capability can change Band 2 sealing (ADR-009).
 2. **Items identified by content fingerprint** on the wire. The OMail logical identity (ADR-005) travels inside the item, sealed where Band 2 sealing applies.
-3. **Offer/want shaped for byte ranges from the start.** v1 asks for whole items or "from offset to end"; difference discovery in a v2/v3 can ask for any ranges in the same message shape.
+3. **Offer/want shaped for byte ranges from the start.** The first version asks for whole items or "from offset to end"; difference discovery in a later versions can ask for any ranges in the same message shape.
 4. **Difference discovery only where measurement justifies it**, as a later version, against the same §5.3 bars.
 
 ## Relation to BEMPIC
 
-OCP is meant as the base layer that a BEMPIC revival would build on, not a competitor to it. **Owner decision 2026-12-05:** BEMPIC is no longer a separate protocol track. Its requirements become candidate OCP features (v2/v3), and measurement arms C3/E4 become "OCP + difference discovery". As it matures, OCP may be renamed BEMPIC, or become an integral layer inside a later BEMPIC; the owner leaves that open (2026-12-05).
+OCP is meant as the base layer that a BEMPIC revival would build on, not a competitor to it. **Owner decision 2026-12-05:** BEMPIC is no longer a separate protocol track. Its requirements become candidate OCP features (later versions), and measurement arms C3/E4 become "OCP + difference discovery". As it matures, OCP may be renamed BEMPIC, or become an integral layer inside a later BEMPIC; the owner leaves that open (2026-12-05).
 
-- **Versioned through the hello.** Both sides settle on the highest common version. BEMPIC-style machinery (difference discovery beneath the manifest, catalog exchange, richer receipts) would arrive as v2/v3 or as optional capabilities. A peer that only speaks v1 still gets the base offer/want, item stream and custody records; byte-range wants already fit the v1 message shape.
+- **Versioned through the hello.** Both sides settle on the highest common version. BEMPIC-style machinery (difference discovery beneath the manifest, catalog exchange, richer receipts) would arrive as later versions or as optional capabilities. A peer that only speaks the first version still gets the base offer/want, item stream and custody records; byte-range wants already fit the first version's message shape.
 - **What a capability may never change:** sealing. Band 2 sealing stays a fixed deployment choice (ADR-009). The hello can report it and end the session on a mismatch, but no capability or version can switch it off, and no fallback to clear exists.
 - **Build order unchanged.** The base layer is built and measured first. A difference-discovery capability is designed and built only if measurement shows a gap that it would close, against the same §5.3 bars. That keeps BEMPIC's requirements plan as the source for what such capabilities should do, without building it up front.
-- **Naming.** BEMPIC's frozen requirements are carried forward as OCP capability candidates. The archived BEMPIC repositories stay read-only. The OCP name is a working title. Either way the v1 rules above hold: a BEMPIC built on top would run OCP as its custody layer rather than replace it.
+- **Naming.** BEMPIC's frozen requirements are carried forward as OCP capability candidates. The archived BEMPIC repositories stay read-only. The OCP name is a working title. Either way the rules above hold: a BEMPIC built on top would run OCP as its custody layer rather than replace it.
 
 Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras would be an optional checklist page for spotting what the receiver already has, added later to the same sheet, never a second van.
 
@@ -79,7 +79,7 @@ Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras woul
 
 ## Open questions for the owner
 
-1. ~~Authorization for an evaluation prototype~~ — owner 2026-12-05: "you are authorized to author OCP prototype." Wire format draft: `docs/specifications/ocp-v1.md`.
+1. ~~Authorization for an evaluation prototype~~ — owner 2026-12-05: "you are authorized to author OCP prototype." Wire format draft: `docs/specifications/ocp-draft.md`.
 2. ~~Object identity~~ — settled 2026-12-05: content fingerprint on the wire, logical id inside the item.
 3. Should the prototype carry the session's band in the clear hello? Band membership is visible on air anyway from timing (ADR-008 windows); recommendation: yes.
 4. ~~Name~~ — owner 2026-12-05: OCP = "OceanMail Custody Protocol", for now.
