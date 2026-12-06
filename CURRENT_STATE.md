@@ -27,7 +27,7 @@ External-fork acceptance remains unverified.
 
 ## Communications architecture
 
-OceanMail 0.2 is HERMES/Mercury upstream-first. BEMPIC is frozen and M4P integration is tabled; neither is on the active 0.2 critical path.
+OceanMail 0.2 is HERMES/Mercury upstream-first. M4P integration is tabled. BEMPIC stays frozen as a separate protocol (see the OCP paragraph below).
 
 2026-12-06: the owner chose OCP (OceanMail Custody Protocol, ADR-014) as the transport layer on Mercury, replacing UUCP+HERMES as the long-term path; BEMPIC's requirements become later OCP versions. The HERMES/UUCP path below stays the running path until the Station's OCP implementation is built and switched on. OCP exists today only as a lab prototype (OCP 0.1) measured in the simulator.
 
@@ -140,7 +140,7 @@ preserving durable decisions; new summaries do not make older evidence current.
 - physical-radio Phase 5 until explicitly authorized;
 - mobile implementation until Desktop matures;
 - multi-hop forwarding implementation (a required capability since 2026-12-04, ADR-012; sequenced after direct gateway operation);
-- BEMPIC resumption absent comparative evidence;
+- BEMPIC-derived OCP capabilities (difference discovery and similar) absent measured justification;
 - M4P integration absent demonstrated need;
 - production-scale infrastructure/clustering before measured requirements justify it;
 - broad News/feed crawling or redistribution before source-rights/object/cache policy is settled.

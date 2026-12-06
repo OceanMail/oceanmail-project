@@ -106,4 +106,4 @@ Revalidate all upstream state, licenses, releases, and implementation availabili
 - measure other transports where justified;
 - design GRID / CONTROL identity, federation, service/gateway discovery, and relay policy only in bounded evidence-gated phases;
 - resolve end-to-end permitted-transport and silent-link attempt semantics before implementation;
-- revisit BEMPIC, M4P, or multi-hop layers only if measured baseline limitations justify added complexity and the ADR-002 evaluation gate is satisfied.
+- revisit M4P or other multi-hop layers only if measured baseline limitations justify added complexity and the ADR-002 evaluation gate is satisfied. BEMPIC no longer resumes as its own protocol: since 2026-12-06 (ADR-014) its requirements are candidate later OCP versions.
