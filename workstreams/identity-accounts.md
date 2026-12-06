@@ -45,6 +45,6 @@ The historical Server prototype contains MFA/authentication work that may be use
 - production credential/key storage model;
 - device-bound credential provisioning/revocation and constrained-link non-replayable proof format;
 - offline/disconnected authorization lifetime and Server/Station reconciliation;
-- recoverable/idempotent semantics for destructive mailbox operations and final purge;
+- recoverable/idempotent semantics for destructive mailbox operations and final purge (account home, crew join/leave and Station purge proposed in [ADR-015](../docs/decisions/ADR-015-account-home-crew-join-leave-and-purge.md));
 - exact cryptographic trust for holder disclosure and receipts;
 - reconciliation of disconnected Station state with Server-authoritative global state.
