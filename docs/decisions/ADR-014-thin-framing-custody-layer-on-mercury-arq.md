@@ -1,11 +1,21 @@
-# ADR-014 — OCP: thin OceanMail framing and custody layer on Mercury's ARQ (evaluation candidate)
+# ADR-014 — OCP: thin OceanMail framing and custody layer on Mercury's ARQ
 
-- Status: PROPOSED; prototype authorized by the owner 2026-12-05 (Decision items 1–7 only). Replacement of C1 still needs its own ADR after measurement.
+- Status: **ACCEPTED** 2026-12-06 by the owner: "we are going with OCP, we can re-evaluate options later if OCP doesn't work." Prototype authorized 2026-12-05. See "Acceptance (2026-12-06)".
 - Working title: **OCP** (owner, 2026-12-05). Expansion "OceanMail Custody Protocol" (owner: "for now", 2026-12-05). The owner may use OCP as a full revamp of BEMPIC; see "Relation to BEMPIC".
 - Date: 2026-12-05
 - Author: Claude (primary programmer)
 - Amends if accepted: ADR-002 baseline diagram (adds a candidate path beside HERMES UUCP); does not supersede ADR-002, ADR-005 or ADR-009.
 - Related: `oceanmail-research` `transport-measurement-2026-12-04/MEASUREMENT-PLAN.md` (arms C4/E5), ADR-004, ADR-005, ADR-008, ADR-009, ADR-010, ADR-012 (proposed).
+
+## Acceptance (2026-12-06)
+
+The owner chose OCP as OceanMail's transport layer on Mercury's ARQ. What this changes and what it does not:
+
+- **Direction is set.** OCP is the transport OceanMail builds toward. UUCP+HERMES (C1), NNCP and BEMPIC are no longer competing candidates; alternatives are re-evaluated only if OCP does not work in practice.
+- **The 25% bar no longer gates adoption.** It stays a measurement target and a "does OCP work" signal. The open question of which channel mix its median is taken over is now a measurement note, not a blocker.
+- **C1 stays the running path** until an OCP implementation in the Station is built, tested and switched on. Nothing in today's mail path changes by this acceptance.
+- **Still separate decisions:** the production Rust implementation and its repository (own ADR when it starts), (Open question 3, band in the clear hello, was settled yes the same day.)
+- **Evidence rule unchanged.** S0 numbers are simulator results only. On-air claims need S1/S2 measurements.
 
 ## Context
 
@@ -25,7 +35,7 @@ Analogy: Mercury is a reliable courier van that already signs for every box it c
 
 ## Decision
 
-If accepted, this ADR authorizes **an evaluation prototype only**, built for the S0 simulator and later bench stages of the measurement plan, under these constraints:
+OCP is built under these constraints. Items 1–6 bind the protocol. Item 7 was the evaluation gate when the ADR was proposed; since acceptance it is a measurement target, not an adoption gate:
 
 1. **Placement.** The layer talks to Mercury's existing TCP TNC interface (control port + data port, the same interface HERMES uucpd and VARA/Pat clients use). No Mercury fork, no Mercury change. It sits in the Station's STORE/TRANSPORT side (ADR-004); GRID/CONTROL decides when to call whom.
 2. **No second reliability protocol.** Inside a Mercury session the layer sends bytes and trusts Mercury's ARQ for in-session delivery and ordering. It has no packet retransmission, no fragmentation, no windowing and no timers of its own beyond session-level guard timeouts. This keeps ADR-002's "no second fragment/retransmission system" rule.
@@ -42,12 +52,12 @@ If accepted, this ADR authorizes **an evaluation prototype only**, built for the
 
 ## Consequences
 
-- C1 (UUCP) remains the working path and the yardstick until a replacement ADR is accepted.
+- C1 (UUCP) remains the working path and the comparison yardstick until the Station's OCP implementation is switched on.
 - **One Station product, gateway mode (owner 2026-12-05):** boat and shore gateway Stations are likely the same product, and a boat Station with intermittent Starlink or Wi-Fi should be able to switch into gateway mode. OCP needs only an ordered, reliable byte stream, so the same protocol can run over Mercury on HF and over plain TCP on an Internet link, with the same custody records on both. Today's C1 path would instead need two UUCP sessions at once, and HERMES `uucpd` ends every `uucico` on the host when an HF session breaks (found in S0), which would also cut the Internet session.
 - A small protocol becomes OceanMail-owned code: hello, offer/want, object header, custody record. Its wire format is specified in `docs/specifications/ocp-draft.md` (draft, versioned).
 - Postfix and uuxcomp are not part of this path. Compression moves into the Station before sealing (ADR-009 already allows preparing content before encryption).
 - Comparing C4 with C3 later shows whether BEMPIC's extra machinery (difference discovery beneath the manifest, its own resume) earns its keep over a minimal layer.
-- If the measured layer cannot clear the 25% bar, this ADR is withdrawn rather than the bar moved. S0 already shows the bar is out of reach on the poor profile (floor only 16% below C1) and in reach on good/moderate, so which channel mix the bar's median is taken over must be fixed before S2.
+- Before acceptance this line read: if the layer cannot clear the 25% bar, the ADR is withdrawn rather than the bar moved. Since acceptance (2026-12-06) the bar is a measurement target. S0 shows it out of reach on the poor profile (floor only 16% below C1) and in reach on good/moderate; which channel mix the median uses is recorded as a measurement note. Alternatives are reopened only if OCP does not work.
 
 ## Owner-agreed design constraints (2026-12-05)
 
@@ -82,6 +92,6 @@ Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras woul
 
 1. ~~Authorization for an evaluation prototype~~ — owner 2026-12-05: "you are authorized to author OCP prototype." Wire format draft: `docs/specifications/ocp-draft.md`.
 2. ~~Object identity~~ — settled 2026-12-05: content fingerprint on the wire, logical id inside the item.
-3. Should the prototype carry the session's band in the clear hello? Band membership is visible on air anyway from timing (ADR-008 windows); recommendation: yes.
+3. ~~Band in the clear hello~~ — owner 2026-12-06: yes. The hello carries the session's band in the clear (band membership is visible on air anyway from ADR-008 window timing). OCP 0.1 already does this (`ocp-draft.md`, HELLO `band`).
 4. ~~Name~~ — owner 2026-12-05: OCP = "OceanMail Custody Protocol", for now.
 5. ~~OCP as BEMPIC's successor~~ — owner 2026-12-05: yes. See "Relation to BEMPIC".
