@@ -353,4 +353,6 @@ Gateway policy is independent of relay willingness and uses **Full**, **Minimal*
 
 **Affected components:** BEMPIC, historical 0.1 stack, Station STORE / TRANSPORT, future GRID / CONTROL.
 
-**Status:** ACTIVE program decision; BEMPIC itself is FROZEN.
+**Superseded in part (2026-12-06):** BEMPIC no longer resumes as an independent protocol. The owner chose OCP (ADR-014, entry "OCP chosen as the transport layer on Mercury" above); BEMPIC's requirements are carried forward as candidate later OCP versions, built only where measurement justifies them. The authorized OCP 0.1 prototype is lab code in the S0 simulator; the production OCP implementation and its repository remain a separate decision (ADR-014). The M4P part of this entry is unchanged.
+
+**Status:** SUPERSEDED IN PART by the 2026-12-06 OCP decision (BEMPIC as an independent track). M4P tabling remains ACTIVE; the archived BEMPIC repositories stay frozen and read-only.
