@@ -83,6 +83,15 @@ Analogy: the Station is the boat's post office. Today it only serves people stan
 - A recovery path is still needed for a lost admin device, for example a QR code on the Station that allows a configuration reset from an app or phone that authenticates against the Server. To be designed later.
 - Web mail versus a native Desktop client is open for later reconsideration; native apps remain the current direction. Mailbox storage size on the Station is a factor to measure, not a blocker.
 
+### Owner decisions (2026-12-06)
+
+- **Station TLS CA key at rest: accepted exception.** The Context constraint says the Station should not hold reusable secrets at rest while the storage/key-separation gate is open. The Station CA private key (`ca.key`) is such a secret. Any TLS server needs its private key at rest unless every restart forces every device to re-pair. The owner accepted it as an exception (decision card, 2026-12-05 22:32 AKST) under these conditions:
+  - the file is owner-only (mode 0600), and the Station checks this on every start and refuses a loosened file;
+  - the server certificate and key are regenerated in memory at each start and never written to disk;
+  - host-volume encryption remains a separate deployment requirement (Station `PHASE4_STORAGE_SECURITY.md`).
+  No other reusable secret is covered by this exception.
+- **Webmail during Station development.** This amends answer 3 for the development period. A Station webmail interface may exist while the Station is being developed; the owner (2026-12-05 22:41 AKST): "webmail needs to exist at least during development of the station". Once the native clients are good, webmail is removed or turned off by default. Native apps and OceanMail Desktop remain the product direction. Any webmail is served only through the authenticated TLS listener of this ADR, never in plain HTTP on the vessel network.
+
 ## Not decided here
 
 Server/hosted account identity, account recovery, Available holder trust, encryption at rest, and any HF/constrained-link authentication. Those remain in the identity workstream and the implementation-gates document.
