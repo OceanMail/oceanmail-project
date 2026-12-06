@@ -1,5 +1,15 @@
 # OceanMail Decisions
 
+## 2026-12-05 — Crew devices log in to the Station over the boat network (ADR-013)
+
+**Decision:** The Station API may serve crew devices on the vessel network only over TLS with a Station-local certificate authority, after one-time pairing. An admin starts pairing; the device generates its own key; the Station stores public material only. Requests use 1-hour access tokens obtained by device-key challenge; removal of a device or grant is effective on the next request. New devices get no permissions until an admin grants them. Account grants need the account holder's own mail credential, never Captain authority. The Station records the authenticated SMTP submission account per message so Sent evidence can be account-scoped.
+
+**Clarification:** Pairing works over the Station's own Wi-Fi or the vessel Wi-Fi/LAN when the Station is joined to it. Phones and tablets get native apps (Station manager and mail client); no web mail client.
+
+**Affected components:** Station, Desktop, future mobile apps, Station packaging (Postfix submission must require SMTP AUTH).
+
+**Status:** ACCEPTED. See [ADR-013](docs/decisions/ADR-013-station-lan-api-authentication.md).
+
 ## 2026-12-04 — Station deployment model: mounted ARM Station, standalone alternative, no companion Station
 
 **Decision:** The primary deployment (roughly 90% of boats) is a permanently mounted ARM64 Station attached to the radio, with the Client/Desktop on the crew's own laptops, phones, and tablets. Owners who cannot or will not mount hardware install the same Station software as a standalone package on a dedicated Linux, Windows, or macOS machine or a spare x86-64 box. There is no companion laptop Station beside a mounted one; a boat has one Station.
