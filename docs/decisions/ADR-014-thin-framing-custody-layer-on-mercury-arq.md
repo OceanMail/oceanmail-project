@@ -43,6 +43,7 @@ If accepted, this ADR authorizes **an evaluation prototype only**, built for the
 ## Consequences
 
 - C1 (UUCP) remains the working path and the yardstick until a replacement ADR is accepted.
+- **One Station product, gateway mode (owner 2026-12-05):** boat and shore gateway Stations are likely the same product, and a boat Station with intermittent Starlink or Wi-Fi should be able to switch into gateway mode. OCP needs only an ordered, reliable byte stream, so the same protocol can run over Mercury on HF and over plain TCP on an Internet link, with the same custody records on both. Today's C1 path would instead need two UUCP sessions at once, and HERMES `uucpd` ends every `uucico` on the host when an HF session breaks (found in S0), which would also cut the Internet session.
 - A small protocol becomes OceanMail-owned code: hello, offer/want, object header, custody record. Its wire format is specified in `docs/specifications/ocp-draft.md` (draft, versioned).
 - Postfix and uuxcomp are not part of this path. Compression moves into the Station before sealing (ADR-009 already allows preparing content before encryption).
 - Comparing C4 with C3 later shows whether BEMPIC's extra machinery (difference discovery beneath the manifest, its own resume) earns its keep over a minimal layer.
