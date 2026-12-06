@@ -12,7 +12,7 @@ The initial permanent Station is an owner-operated pilot; its specific location 
 
 The software must not require one hardware SKU. Two reference profiles are intended:
 
-- **Marine / owner Station:** low-power, passively cooled ARM64 SBC class, with Ethernet, USB, Wi-Fi, and sufficient durable storage. Current candidates (2026-12): Raspberry Pi 5 for the bench, Compulab IOT-GATE-RPI5 (CM5) as a sealed product; not a frozen vendor requirement. See the [hardware and power record](../research/station-hardware-and-power-2026-12.md).
+- **Marine / owner Station:** low-power, passively cooled ARM64 SBC class, with Ethernet, USB, Wi-Fi, and sufficient durable storage. No product is selected; the platform is chosen only once requirements settle (owner, 2026-12-06). Examples that meet today's requirements are listed in the hardware record, not as selections. See the [hardware and power record](../research/station-hardware-and-power-2026-12.md).
 - **Permanent / institutional gateway:** fanless x86-64 thin client or N100-class system with Ethernet, multiple USB ports, replaceable SSD storage, and simple Debian-class support. Used enterprise thin clients are acceptable where reliable.
 
 Storage capacity is secondary to durability. Permanent Internet-connected gateways are primarily transit nodes, not long-term mailbox archives; local queue/log/cache storage should be bounded and cleared after authoritative synchronization/acknowledgement. 32–64 GB durable SSD-class storage is expected to be ample for normal gateway operation, subject to measured queue/outage requirements.
@@ -77,5 +77,5 @@ The Station is fundamentally an always/frequently-on communications appliance. D
 - test repeated hard power removal/recovery under active queue/database writes;
 - establish measured idle and active power budgets;
 - validate RF/USB isolation and reliability with actual ICOM-class radio hardware;
-- full bench list and proposed kit: [hardware and power record](../research/station-hardware-and-power-2026-12.md).
+- current hardware requirements, example parts and needed measurements: [hardware and power record](../research/station-hardware-and-power-2026-12.md).
 

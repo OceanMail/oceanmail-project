@@ -1,6 +1,8 @@
 # Station hardware and power — discussion record (December 2026)
 
-Status: RESEARCH RECORD. Owner decisions are marked as such. Everything else is a recommendation or an unmeasured estimate. Nothing here has been measured on hardware, and nothing authorizes physical-radio Phase 5 or a purchase.
+Status: RESEARCH RECORD — a snapshot of the Station's hardware **requirements** at this stage of development. Owner decisions are marked as such. Everything else is a recommendation or an unmeasured estimate. Nothing here has been measured on hardware, and nothing authorizes physical-radio Phase 5 or a purchase.
+
+**No hardware product is selected (owner, 2026-12-06).** No platform will be chosen or bought until the requirements are much more certain, because the project and software may still change substantially. Boards, radios and SDRs named here are examples that show a requirement can be met, not selections.
 Dates: 2026-12-04 to 2026-12-06.
 Source: owner's Station hardware handoff (six open questions) and the follow-up discussion with Claude.
 Related: [ADR-010](../decisions/ADR-010-station-deployment-model.md), [ADR-012 (proposed)](../decisions/ADR-012-station-radio-profiles-and-shared-radio-use.md), [`station-deployment-power-networking.md`](../specifications/station-deployment-power-networking.md).
@@ -112,15 +114,15 @@ Consequences of the 2026-12-06 direction (one product for boat and shore):
 
 The SSB's own draw is excluded because the crew keeps it on regardless. Transmit energy per exchange is a bench measurement.
 
-## 7. Proposed bench kit (pending owner decision on the board)
+## 7. Example parts that meet today's requirements (not a purchase list)
 
-- **Boards:** Pi 5 8 GB with a 12→5 V 5 A converter, and/or IOT-GATE-RPI5 8 GB in the WB variant. Recommendation: both.
+- **Boards:** Pi 5 8 GB with a 12→5 V 5 A converter, or IOT-GATE-RPI5 8 GB in the WB variant.
 - **Radio:** a used IC-M802; a Digirig-class audio/serial interface with M802/M803 cables.
 - **Bench equipment:** a dummy load rated 150 W or more; a 13.8 V bench supply rated 30 A or more; a logging DC shunt meter.
 - **R2 and timing:** Airspy HF+ Discovery; HF receiver protector; USB GNSS receiver.
 - **Wi-Fi:** one USB Wi-Fi adapter with an external antenna, for testing AP and client modes at once.
 
-## 8. Bench measurement list
+## 8. Measurements needed once hardware is chosen
 
 1. Current draw of each load separately, then together: board idle, Mercury listening, Wi-Fi AP, SDR, interface, DC converter.
 2. IC-M802/M803 draw with the main receiver quiet and DSC watch on.
