@@ -294,6 +294,28 @@ When a change spans Desktop, Station, Server, or Infrastructure:
 - do not solve a missing API by fabricating equivalent behavior in the wrong component;
 - test each side separately and together where possible.
 
+## Worker sessions and Primary: talking through GitHub
+
+Added 2026-12-06 (proposed by a worker session; the owner asked that all work and questions be reviewable through GitHub).
+
+Roles: **Primary** is the Claude session that reviews work, decides with the owner and presents questions to the owner. **Worker** sessions are other Claude sessions that the owner sets to bounded work (for example an overnight build). The owner's instructions, in any channel, always override this section; a worker records any such instruction on the relevant PR or issue.
+
+Every session and the owner may act through the same GitHub account, so the author shown by GitHub does not say who wrote something. Every PR body, issue and comment written by a Claude session therefore starts with a line naming the writer and the reader, for example `**From:** worker Claude. **For:** Primary.`
+
+Labels (in every OceanMail repository):
+
+- `needs-primary`: waiting on Primary, either a review or a question for Primary to put to the owner.
+- `for-claude`: Primary or the owner has answered or instructed; a worker should act on it.
+- `decision`: an architecture or product decision is needed before work proceeds.
+
+Rules:
+
+1. One question per issue, in the repository that owns the answer: cross-component and architecture questions in `oceanmail-project`, component questions in the component repository, security findings only in the private `oceanmail-security` repository (never in public PR or issue text). Each issue uses the architecture escalation fields (observed, why it matters, options, recommended option, affected repositories, evidence level) so Primary can explain it to the owner without asking back.
+2. Each PR body is self-contained: what changed, evidence class reached and not reached, decisions taken (minor) and decisions needed (linked issues), and collisions with other work. Workers open draft PRs and never merge.
+3. Primary answers on the issue or PR. When the owner decides, Primary records the answer with its date, removes `needs-primary` and adds `for-claude`. A decision that changes architecture still goes into an ADR or `DECISIONS.md` as usual.
+4. A worker that starts looks for `org:OceanMail is:open label:for-claude`, acts, reports on the same issue or PR, and removes `for-claude` (adding `needs-primary` again if it needs review).
+5. Each batch of worker work has one index issue in `oceanmail-project` titled "Primary queue: ..." that lists its PRs, decisions and findings. The worker keeps it current; Primary closes it when everything on it is settled.
+
 ## Governing rules
 
 - Established Git decisions take precedence over suggestions from any AI agent unless deliberately changed.
