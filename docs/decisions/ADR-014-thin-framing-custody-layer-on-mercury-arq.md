@@ -59,12 +59,12 @@ Agreed by the owner for OCP v1, so later BEMPIC-style work extends v1 instead of
 
 ## Relation to BEMPIC
 
-OCP is meant as the base layer that a BEMPIC revival would build on, not a competitor to it. The owner may use OCP as a full revamp of BEMPIC (2026-12-05).
+OCP is meant as the base layer that a BEMPIC revival would build on, not a competitor to it. **Owner decision 2026-12-05:** BEMPIC is no longer a separate protocol track. Its requirements become candidate OCP features (v2/v3), and measurement arms C3/E4 become "OCP + difference discovery". OCP may be renamed BEMPIC as it matures.
 
 - **Versioned through the hello.** Both sides settle on the highest common version. BEMPIC-style machinery (difference discovery beneath the manifest, catalog exchange, richer receipts) would arrive as v2/v3 or as optional capabilities. A peer that only speaks v1 still gets the base offer/want, item stream and custody records; byte-range wants already fit the v1 message shape.
 - **What a capability may never change:** sealing. Band 2 sealing stays a fixed deployment choice (ADR-009). The hello can report it and end the session on a mismatch, but no capability or version can switch it off, and no fallback to clear exists.
 - **Build order unchanged.** The base layer is built and measured first. A difference-discovery capability is designed and built only if measurement shows a gap that it would close, against the same §5.3 bars. That keeps BEMPIC's requirements plan as the source for what such capabilities should do, without building it up front.
-- **Naming.** If accepted, BEMPIC's frozen requirements are carried forward as OCP capability candidates. The archived BEMPIC repositories stay read-only.
+- **Naming.** BEMPIC's frozen requirements are carried forward as OCP capability candidates. The archived BEMPIC repositories stay read-only. The OCP name is a working title; the owner may rename it BEMPIC once it matures.
 
 Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras would be an optional checklist page for spotting what the receiver already has, added later to the same sheet, never a second van.
 
@@ -74,7 +74,7 @@ Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras woul
 |---|---|
 | Keep C1 unchanged | Fails the native Windows/macOS gate as shipped; stays the yardstick. |
 | NNCP | No plaintext mode (cannot carry Bands 0/1/3); per-session ~64 KiB padding per side; onion wrapper adds a fixed overhead per hop that the first hop carries in full. Band 2 only, plus a second transport. |
-| BEMPIC as a separate protocol | Requirements plan, not code; most expensive arm. Its useful parts can become OCP capabilities instead (see above), built only if a measured gap needs them. |
+| BEMPIC as a separate protocol | Dropped by the owner 2026-12-05. Its useful parts become OCP features instead (see above), built only if a measured gap needs them. |
 | Port Taylor UUCP + uucpd to Windows/macOS | Keeps the double reliability layer and the evidence gap; large porting surface in C with Unix IPC. |
 
 ## Open questions for the owner
@@ -83,4 +83,4 @@ Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras woul
 2. ~~Object identity~~ — settled 2026-12-05: content fingerprint on the wire, logical id inside the item.
 3. Should the prototype carry the session's band in the clear hello? Band membership is visible on air anyway from timing (ADR-008 windows); recommendation: yes.
 4. ~~Name~~ — owner 2026-12-05: OCP = "OceanMail Custody Protocol", for now.
-5. Confirm OCP as BEMPIC's successor: BEMPIC's requirements become OCP capability candidates, and C3/E4 in the measurement plan become "OCP + difference discovery" rather than a separate protocol?
+5. ~~OCP as BEMPIC's successor~~ — owner 2026-12-05: yes. See "Relation to BEMPIC".
