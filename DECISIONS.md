@@ -1,5 +1,27 @@
 # OceanMail Decisions
 
+## 2026-12-06 — Station radio profiles, shared-radio rules and network rendezvous windows
+
+**Decision:** Accept ADR-012. The Station computer is always on. Stations declare a radio profile: R1 shared SSB, R2 shared SSB plus receive-only receiver, R3 dedicated transceiver, R4 split dedicated transmitter and receiver (optionally at separate sites linked by IP). Shared radios are borrowed only under the voice-busy, crew-override, quiet-calendar, listen-before-transmit and restore rules. Rendezvous windows follow one network-wide deterministic UTC schedule; owners choose how many windows to attend, not when. R1 may be Eager. A laptop Station, running only while its app runs, is allowed as a boat's only Station. Boat and shore gateway Stations are one product, and a boat with an internet link may switch into gateway mode.
+
+**Clarification:** Relay (Eager/Reluctant) and gateway (Full/Minimal/Off) semantics are unchanged. No hardware product is selected. Numeric values (intervals, window length, guard time) remain tuning.
+
+**Affected components:** Station, Desktop (laptop Station), Grid/scheduling, hardware qualification.
+
+**Status:** ACCEPTED. See [ADR-012](docs/decisions/ADR-012-station-radio-profiles-and-shared-radio-use.md).
+
+## 2026-12-04 — Multi-hop capability required; Station transport must not stay Linux-only
+
+**Decision:** The Grid must be able to carry traffic over as many pairwise hops as are needed to reach the right Station; the shortest usable route is always preferred. Station rendezvous windows follow one network-wide deterministic schedule so multi-hop paths can form (ADR-012). Separately, the Station transport must gain a native Windows/macOS path for laptop Stations; native cross-platform support is a requirement for the transport decision.
+
+**Clarification:** Multi-hop implementation is still proven stepwise, direct gateway operation first. The current Postfix + Taylor UUCP + HERMES path remains the working baseline until a replacement is measured and accepted. No hop limit is set; long paths are a capability, not a goal.
+
+**Rejected/Previous behavior:** `PROJECT.md` principle 9's evidence gate on multi-hop capability; ADR-010's treatment of native portability as a scored input only.
+
+**Affected components:** Station, Desktop (laptop Station packaging), transport measurement plan, Grid/route design.
+
+**Status:** ACTIVE (owner decision). Details in [ADR-012](docs/decisions/ADR-012-station-radio-profiles-and-shared-radio-use.md), ACCEPTED 2026-12-06.
+
 ## 2026-12-04 — Station deployment model: mounted ARM Station, standalone alternative, no companion Station
 
 **Decision:** The primary deployment (roughly 90% of boats) is a permanently mounted ARM64 Station attached to the radio, with the Client/Desktop on the crew's own laptops, phones, and tablets. Owners who cannot or will not mount hardware install the same Station software as a standalone package on a dedicated Linux, Windows, or macOS machine or a spare x86-64 box. There is no companion laptop Station beside a mounted one; a boat has one Station.

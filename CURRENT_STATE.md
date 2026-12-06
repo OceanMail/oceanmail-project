@@ -137,7 +137,7 @@ preserving durable decisions; new summaries do not make older evidence current.
 
 - physical-radio Phase 5 until explicitly authorized;
 - mobile implementation until Desktop matures;
-- speculative multi-hop routing/mesh implementation pending measured need;
+- multi-hop forwarding implementation (a required capability since 2026-12-04, ADR-012; sequenced after direct gateway operation);
 - BEMPIC resumption absent comparative evidence;
 - M4P integration absent demonstrated need;
 - production-scale infrastructure/clustering before measured requirements justify it;

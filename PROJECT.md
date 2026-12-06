@@ -23,7 +23,7 @@ The communications foundation uses HERMES-derived store/transport behavior and M
 6. **Standards where they fit; OceanMail APIs where they do not.** SMTP/IMAP may carry ordinary local mail behavior. OceanMail-specific state such as Available manifests, Grid state, account-scoped budgets, and Station controls belongs behind authenticated OceanMail APIs/contracts.
 7. **Native OMail preserves decentralized capability.** Boat-to-boat/store-carry-forward native OMail must not depend on Internet access or central Server availability.
 8. **Public Internet mail is centralized.** Only OceanMail-operated Server/infrastructure is the public SMTP/MX boundary; Internet-connected Stations/gateways do not become independent public MTAs or deliver directly to arbitrary Internet SMTP systems.
-9. **Complex networking is evidence-gated.** Prove direct gateway/service operation first; dynamic gateway selection and multi-hop forwarding require measured need.
+9. **Multi-hop is a required capability; the shortest route is preferred.** The Grid must be able to reach the right Station over as many hops as needed, preferring the shortest usable route. Implementation is proven stepwise: direct gateway/service operation first, then relayed hops (owner decision 2026-12-04; see ADR-012).
 10. **Emergency is exceptional.** Emergency is the only current user-originated mail class that changes transport precedence; ordinary `Important` is metadata only.
 11. **Present truth is separated from history.** Current documents describe what is true now; ADR/history documents preserve why and what was superseded.
 
