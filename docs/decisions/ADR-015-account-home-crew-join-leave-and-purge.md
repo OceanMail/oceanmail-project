@@ -1,6 +1,6 @@
 # ADR-015 — Account home, crew join/leave, and Station purge
 
-Status: PROPOSED. The core points (1–4 below) were agreed by the owner on 2026-12-05. The details and open questions still need an owner decision. Nothing here is implemented.
+Status: PROPOSED. Points 1–4 were agreed by the owner on 2026-12-05, and the five open questions were answered the same day (see "Owner answers"). Acceptance waits on the ADR-009 amendment for the owner's root-access requirement (section 6). Nothing here is implemented.
 Date: 2026-12-06
 Authority requested: owner.
 Builds on: ADR-003 (the Server owns hosted accounts and mailboxes; the Station owns onboard state), ADR-009 (encryption boundaries; the client, own ship Station and Server may process plaintext), ADR-013 (device pairing, account grants need the account holder's own mail credential).
@@ -64,15 +64,23 @@ Analogy: the Server is the person's home address. The Station is the post office
 
 - **Permissions.** No Station permission or role, including `station_admin` and Captain, grants reading another account's mail, folders or headers. This matches the identity workstream rule and ADR-013: roles grant nothing, and account grants need the account holder's own credential.
 - **At rest.** Each account's working copy is encrypted with a per-account content key. That key is wrapped so the Station can do unattended transport work, but no admin action unwraps it for reading. The exact key-availability design is the open storage/key-separation gate. This ADR adds the requirement that purge destroys the wrapped key first, so leftover ciphertext is unreadable even if deletion of the data is incomplete.
-- **Limit, stated honestly.** ADR-009 lets the own ship Station process plaintext while it transports mail. Someone with root access to the running Station hardware could in principle read mail during processing. "The admin can never read" is therefore a product and permission guarantee plus encryption at rest. It is not a guarantee against a person who takes over the hardware's operating system. Product text must not claim more.
+- **Limit under current ADR-009, stated honestly.** ADR-009 lets the own ship Station process plaintext while it transports mail. Someone with root access to the running Station hardware could in principle read mail during processing. "The admin can never read" is therefore a product and permission guarantee plus encryption at rest. It is not a guarantee against a person who takes over the hardware's operating system. Product text must not claim more.
 
-## Open questions for the owner
+## Owner answers (2026-12-05 17:39 AKST)
 
-1. **Grace length and floor.** 30 days default (agreed in principle). Recommendation: let the admin shorten grace, but not below 7 days without the user's own confirmation. That way an admin cannot wipe mail that exists only on the Station by setting the date to today.
-2. **Mail still unsynced at the end of grace.** Recommendation: purge anyway, because privacy and the departed user's rights win. Warn the user's devices and the admin from 7 days before purge, and record the unsynced count in the purge record. Alternative: hold the unsynced items, still encrypted, until they drain.
-3. **Vessel-wide transport evidence after purge.** Recommendation: keep vessel-level transport evidence for its normal retention, because it contains addresses and message identifiers, not content. Strip it of the account binding (ADR-013 submission account) at purge.
-4. **Inbound routing after departure.** The Server must stop routing the account's mail to the old Station once departure is known. That needs a Station-to-Server departure notice, and it ties into ADR-011 addressing. Recommendation: the departure notice rides the next Server contact, and the Server treats the newest granted Station as the delivery target.
-5. **Two Stations at once.** Can one person be granted on two Stations simultaneously, for example an owner with two boats, or a gateway plus a boat? Recommendation: yes. Each Station holds its own working copy and the Server routes to the most recently active one. Re-pairing elsewhere does not by itself trigger a departure.
+1. **Grace length and floor.** Agreed: 30 days default. The admin may shorten grace, but not below 7 days without the departing user's own confirmation.
+2. **Mail still unsynced at the end of grace.** Purge anyway. The user can still get the items from the Server. Warn the user's devices and the admin from 7 days before purge, and record the unsynced count in the purge record.
+3. **Transport evidence after purge.** Agreed: keep vessel-level transport evidence and strip the account binding at purge. The owner adds a wider requirement. Stations need long-retention logs that outlive the data they describe:
+   - a transport log;
+   - a transaction log;
+   - records of contacts;
+   - details on other Stations, including a history of where another Station was over time, so the record can help if a ship goes missing.
+
+   These logs are out of scope here and need their own decision on retention, privacy and who may read them.
+4. **Inbound routing after departure.** Agreed, and a priority: routing moves as soon as a user registers with a new Station. The Station sends the departure or registration notice on its next Server contact, and the Server delivers to the newest granted Station.
+5. **Two Stations at once.** Yes. A user's mail may exist on dozens of boats: on their own Stations, and on relays (including Reluctant relays holding packets as backups until they expire). Purge on the user's own Station does not reach relay-held copies. Relay copies expire under relay rules and never hold keys for traffic that does not terminate there (ADR-009).
+
+**Owner requirement on root access.** "We absolutely need a way to prevent root from accessing encrypted user files ... If Band 2 data is encrypted, it stays encrypted till the user opens it." This goes beyond ADR-009, which lets the own ship Station and the Server process plaintext. It needs an ADR-009 amendment before section 6 can be final. Section 6 states the current boundary until then.
 
 ## Consequences
 
