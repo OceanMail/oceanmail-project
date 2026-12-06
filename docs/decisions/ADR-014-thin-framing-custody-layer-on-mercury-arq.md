@@ -59,12 +59,12 @@ Agreed by the owner for OCP v1, so later BEMPIC-style work extends v1 instead of
 
 ## Relation to BEMPIC
 
-OCP is meant as the base layer that a BEMPIC revival would build on, not a competitor to it. **Owner decision 2026-12-05:** BEMPIC is no longer a separate protocol track. Its requirements become candidate OCP features (v2/v3), and measurement arms C3/E4 become "OCP + difference discovery". OCP may be renamed BEMPIC as it matures.
+OCP is meant as the base layer that a BEMPIC revival would build on, not a competitor to it. **Owner decision 2026-12-05:** BEMPIC is no longer a separate protocol track. Its requirements become candidate OCP features (v2/v3), and measurement arms C3/E4 become "OCP + difference discovery". As it matures, OCP may be renamed BEMPIC, or become an integral layer inside a later BEMPIC; the owner leaves that open (2026-12-05).
 
 - **Versioned through the hello.** Both sides settle on the highest common version. BEMPIC-style machinery (difference discovery beneath the manifest, catalog exchange, richer receipts) would arrive as v2/v3 or as optional capabilities. A peer that only speaks v1 still gets the base offer/want, item stream and custody records; byte-range wants already fit the v1 message shape.
 - **What a capability may never change:** sealing. Band 2 sealing stays a fixed deployment choice (ADR-009). The hello can report it and end the session on a mismatch, but no capability or version can switch it off, and no fallback to clear exists.
 - **Build order unchanged.** The base layer is built and measured first. A difference-discovery capability is designed and built only if measurement shows a gap that it would close, against the same §5.3 bars. That keeps BEMPIC's requirements plan as the source for what such capabilities should do, without building it up front.
-- **Naming.** BEMPIC's frozen requirements are carried forward as OCP capability candidates. The archived BEMPIC repositories stay read-only. The OCP name is a working title; the owner may rename it BEMPIC once it matures.
+- **Naming.** BEMPIC's frozen requirements are carried forward as OCP capability candidates. The archived BEMPIC repositories stay read-only. The OCP name is a working title. Either way the v1 rules above hold: a BEMPIC built on top would run OCP as its custody layer rather than replace it.
 
 Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras would be an optional checklist page for spotting what the receiver already has, added later to the same sheet, never a second van.
 
