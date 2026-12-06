@@ -1,7 +1,7 @@
 # ADR-014 — OCP: thin OceanMail framing and custody layer on Mercury's ARQ (evaluation candidate)
 
 - Status: PROPOSED (draft for owner review). Authorizes nothing beyond what "Decision" lists.
-- Working title: **OCP** (owner, 2026-12-05). Suggested expansion "OceanMail Custody Protocol" (not yet confirmed). The owner may use OCP as a full revamp of BEMPIC; see "Relation to BEMPIC".
+- Working title: **OCP** (owner, 2026-12-05). Expansion "OceanMail Custody Protocol" (owner: "for now", 2026-12-05). The owner may use OCP as a full revamp of BEMPIC; see "Relation to BEMPIC".
 - Date: 2026-12-05
 - Author: Claude (primary programmer)
 - Amends if accepted: ADR-002 baseline diagram (adds a candidate path beside HERMES UUCP); does not supersede ADR-002, ADR-005 or ADR-009.
@@ -82,5 +82,5 @@ Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras woul
 1. Accept this ADR as the authorization for an S0/S1 evaluation prototype (yes/no)?
 2. ~~Object identity~~ — settled 2026-12-05: content fingerprint on the wire, logical id inside the item.
 3. Should the prototype carry the session's band in the clear hello? Band membership is visible on air anyway from timing (ADR-008 windows); recommendation: yes.
-4. Confirm the name: OCP = "OceanMail Custody Protocol"?
+4. ~~Name~~ — owner 2026-12-05: OCP = "OceanMail Custody Protocol", for now.
 5. Confirm OCP as BEMPIC's successor: BEMPIC's requirements become OCP capability candidates, and C3/E4 in the measurement plan become "OCP + difference discovery" rather than a separate protocol?
