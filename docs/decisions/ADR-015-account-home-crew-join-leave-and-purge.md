@@ -1,6 +1,6 @@
 # ADR-015 — Account home, crew join/leave, and Station purge
 
-Status: PROPOSED. Points 1–4 were agreed by the owner on 2026-12-05, and the five open questions were answered the same day (see "Owner answers"). Acceptance waits on the ADR-009 amendment for the owner's root-access requirement (section 6). Nothing here is implemented.
+Status: PROPOSED. Points 1–4 were agreed by the owner on 2026-12-05, and the five open questions were answered the same day (see "Owner answers"). The ADR-009 encryption boundary stands unchanged (owner, 2026-12-05 20:46 AKST); see section 6. Nothing here is implemented.
 Date: 2026-12-06
 Authority requested: owner.
 Builds on: ADR-003 (the Server owns hosted accounts and mailboxes; the Station owns onboard state), ADR-009 (encryption boundaries; the client, own ship Station and Server may process plaintext), ADR-013 (device pairing, account grants need the account holder's own mail credential).
@@ -77,10 +77,10 @@ Analogy: the Server is the person's home address. The Station is the post office
    - details on other Stations, including a history of where another Station was over time, so the record can help if a ship goes missing.
 
    These logs are out of scope here and need their own decision on retention, privacy and who may read them.
-4. **Inbound routing after departure.** Agreed, and a priority: routing moves as soon as a user registers with a new Station. The Station sends the departure or registration notice on its next Server contact, and the Server delivers to the newest granted Station.
+4. **Inbound routing after departure.** Agreed, and a priority: routing changes as soon as a user registers with a new Station or departs one. The Station sends the registration or departure notice on its next Server contact. The Server delivers inbound mail to every Station where the user holds an active grant (not departed), consistent with answer 5. A new registration is added to that set immediately; it does not remove the others.
 5. **Two Stations at once.** Yes. A user's mail may exist on dozens of boats: on their own Stations, and on relays (including Reluctant relays holding packets as backups until they expire). Purge on the user's own Station does not reach relay-held copies. Relay copies expire under relay rules and never hold keys for traffic that does not terminate there (ADR-009).
 
-**Owner requirement on root access.** "We absolutely need a way to prevent root from accessing encrypted user files ... If Band 2 data is encrypted, it stays encrypted till the user opens it." This goes beyond ADR-009, which lets the own ship Station and the Server process plaintext. It needs an ADR-009 amendment before section 6 can be final. Section 6 states the current boundary until then.
+**Root access, considered and kept at ADR-009.** The owner asked whether root on a Station could be kept out of user mail entirely. Sealing content to the user's own devices was briefly chosen (2026-12-05 20:23 AKST), then withdrawn the same evening: "revert to the plan prior to adr-016". The ADR-009 boundary stands. The own ship Station and the Server may process plaintext; mail at rest is encrypted, and the admin holds no user content keys. Section 6 states the remaining limit.
 
 ## Consequences
 
