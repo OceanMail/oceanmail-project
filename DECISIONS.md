@@ -22,6 +22,16 @@
 
 **Status:** ACCEPTED. See [ADR-012](docs/decisions/ADR-012-station-radio-profiles-and-shared-radio-use.md).
 
+## 2026-12-05 — Crew devices log in to the Station over the boat network (ADR-013)
+
+**Decision:** The Station API may serve crew devices on the vessel network only over TLS with a Station-local certificate authority, after one-time pairing. An admin starts pairing; the device generates its own key; the Station stores public material only. Requests use 1-hour access tokens obtained by device-key challenge; removal of a device or grant is effective on the next request. New devices get no permissions until an admin grants them. Account grants need the account holder's own mail credential, never Captain authority. The Station records the authenticated SMTP submission account per message so Sent evidence can be account-scoped.
+
+**Clarification:** Pairing works over the Station's own Wi-Fi or the vessel Wi-Fi/LAN when the Station is joined to it. Phones and tablets get native apps (Station manager and mail client); no web mail client.
+
+**Affected components:** Station, Desktop, future mobile apps, Station packaging (Postfix submission must require SMTP AUTH).
+
+**Status:** ACCEPTED. See [ADR-013](docs/decisions/ADR-013-station-lan-api-authentication.md).
+
 ## 2026-12-04 — Multi-hop capability required; Station transport must not stay Linux-only
 
 **Decision:** The Grid must be able to carry traffic over as many pairwise hops as are needed to reach the right Station; the shortest usable route is always preferred. Station rendezvous windows follow one network-wide deterministic schedule so multi-hop paths can form (ADR-012). Separately, the Station transport must gain a native Windows/macOS path for laptop Stations; native cross-platform support is a requirement for the transport decision.
@@ -33,6 +43,12 @@
 **Affected components:** Station, Desktop (laptop Station packaging), transport measurement plan, Grid/route design.
 
 **Status:** ACTIVE (owner decision). Details in [ADR-012](docs/decisions/ADR-012-station-radio-profiles-and-shared-radio-use.md), ACCEPTED 2026-12-06.
+
+## 2026-12-04 — Mail addressing and Station naming
+
+**Decision:** Users get flat public addresses `<name>@<maildomain>`. Stations are named by the ship's call sign, which doubles as UUCP node name; the internal Grid address is `<mailbox>@<callsign>` and is never in public DNS. Vessel public address is the call sign (boat-name alias optional); its Grid mailbox is `ship@<callsign>`. `+tag` works as at Gmail; crew roles (`WKRP+bosun@`) are filters/forwards the captain assigns on the vessel mailbox. No source routes in addresses; paths are dynamic routing-table hints. Working domain is `oceanmail.fyi` for web and, provisionally, mail; the domain is configuration, and a separate mail domain is recommended before public launch.
+
+**Status:** ACCEPTED. See [ADR-011](docs/decisions/ADR-011-addressing-and-naming.md).
 
 ## 2026-12-04 — Station deployment model: mounted ARM Station, standalone alternative, no companion Station
 

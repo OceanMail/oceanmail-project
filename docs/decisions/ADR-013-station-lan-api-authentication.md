@@ -1,8 +1,8 @@
 # ADR-013 — Station LAN API authentication for crew devices
 
-Status: PROPOSED (draft for owner decision). Nothing here is implemented; the Station API stays loopback-only until this or a replacement is accepted.
+Status: ACCEPTED (owner decision 2026-12-05). Not yet implemented; the Station API stays loopback-only until the implementation lands.
 Date: 2026-12-05
-Authority requested: owner.
+Authority: owner decision 2026-12-05 (accepted with the defaults below).
 Builds on: ADR-003 (Client/Station/Server boundaries), ADR-009 (Client ↔ own ship Station is always application-connection encrypted and authenticated; local-network security alone is insufficient), ADR-010 (mounted Station, Clients on crew devices).
 Related: [identity workstream](../../workstreams/identity-accounts.md), [Station/client implementation gates](../specifications/station-client-implementation-gates.md), Station `docs/PHASE4J_AUTH_FOUNDATION.md` and `docs/STATION_STATUS_API.md`.
 
@@ -19,7 +19,7 @@ Constraints: boats are often offline, so no public certificate authority, no clo
 
 Analogy: the Station is the boat's post office. Today it only serves people standing inside the building (loopback). This ADR decides how crew get a key card for the front door (enrollment), how the door knows the card is real and not copied (device-bound proof), and which rooms each card opens (permissions and account grants).
 
-## Proposed decision
+## Decision
 
 ### 1. Transport: TLS with a Station-local certificate authority
 
@@ -70,12 +70,18 @@ Analogy: the Station is the boat's post office. Today it only serves people stan
 - The storage/key-separation gate is unaffected: this design stores public keys and grant records only.
 - Server/hosted (Station-less) operation needs an equivalent; it is out of scope here and must keep the same grant semantics.
 
-## Open questions for the owner
+## Owner answers (2026-12-05)
 
-1. Is a 1-hour access token and immediate revocation the right balance, or should tokens be shorter?
-2. Which permissions does a newly paired crew device get by default: none (admin ticks boxes), or `station_status_read` only?
-3. Phones and tablets: native app with pinning first, or a browser page that requires installing the Station CA on the phone?
-4. Pairing entry point on a headless mounted Station: Station Wi-Fi AP captive page, a physical button, or SSH console only.
+1. **Access token lifetime:** 1 hour, renewed automatically by re-proving the device key; removing a device or grant takes effect on the next request. May be tuned later without a new ADR.
+2. **Default permissions for a newly paired device:** none until an admin grants them. This applies the existing rule that role and device trust grant nothing by themselves (identity workstream, Station Phase 4J); it is not a new policy.
+3. **Phones and tablets:** proper native apps, both as Station manager and as mail/OMail client. No web interface as the OceanMail mail client. On computers that client is OceanMail Desktop (Thunderbird-based).
+4. **Pairing entry point:** pairing runs over whichever network reaches the Station: the Station's own Wi-Fi AP, or the vessel Wi-Fi/LAN when the Station is joined to it and crew devices are on the same network. An admin always starts pairing and the one-time code is shown on a surface the admin already controls (Station console/AP page or an already paired admin device), so another device on a shared vessel network cannot pair unnoticed.
+
+### Owner follow-up notes (2026-12-05, not decided here)
+
+- First-boot setup must force secure management: no default admin credential, no default SSID/Wi-Fi password, no weak passwords left in place.
+- A recovery path is still needed for a lost admin device, for example a QR code on the Station that allows a configuration reset from an app or phone that authenticates against the Server. To be designed later.
+- Web mail versus a native Desktop client is open for later reconsideration; native apps remain the current direction. Mailbox storage size on the Station is a factor to measure, not a blocker.
 
 ## Not decided here
 
