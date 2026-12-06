@@ -77,6 +77,12 @@ Analogy: the Station is the boat's post office. Today it only serves people stan
 3. **Phones and tablets:** proper native apps, both as Station manager and as mail/OMail client. No web interface as the OceanMail mail client. On computers that client is OceanMail Desktop (Thunderbird-based).
 4. **Pairing entry point:** pairing runs over whichever network reaches the Station: the Station's own Wi-Fi AP, or the vessel Wi-Fi/LAN when the Station is joined to it and crew devices are on the same network. An admin always starts pairing and the one-time code is shown on a surface the admin already controls (Station console/AP page or an already paired admin device), so another device on a shared vessel network cannot pair unnoticed.
 
+### Owner follow-up notes (2026-12-05, not decided here)
+
+- First-boot setup must force secure management: no default admin credential, no default SSID/Wi-Fi password, no weak passwords left in place.
+- A recovery path is still needed for a lost admin device, for example a QR code on the Station that allows a configuration reset from an app or phone that authenticates against the Server. To be designed later.
+- Web mail versus a native Desktop client is open for later reconsideration; native apps remain the current direction. Mailbox storage size on the Station is a factor to measure, not a blocker.
+
 ## Not decided here
 
 Server/hosted account identity, account recovery, Available holder trust, encryption at rest, and any HF/constrained-link authentication. Those remain in the identity workstream and the implementation-gates document.
