@@ -48,7 +48,7 @@ Crew roles are filters on the vessel mailbox. `WKRP+bosun@<maildomain>` arrives 
 
 ### 5. No source routing in addresses
 
-Addresses name only the destination. UUCP bang paths and their dotted equivalent (`ship@WKRP.DNKP.GHST`) are rejected: routes go stale before replies return, the sender would have to know the topology, dotted order reads as DNS hierarchy (WKRP inside GHST), and a sender could force relays to carry traffic their policy refuses. Path knowledge ("last heard via GHST, then DNKP") is dynamic GRID/CONTROL routing-table state held by Stations, used as a hint with fallback. Multi-hop execution stays evidence-gated.
+Addresses name only the destination. UUCP bang paths and their dotted equivalent (`ship@WKRP.DNKP.GHST`) are rejected: routes go stale before replies return, the sender would have to know the topology, dotted order reads as DNS hierarchy (WKRP inside GHST), and a sender could force relays to carry traffic their policy refuses. Path knowledge ("last heard via GHST, then DNKP") is dynamic GRID/CONTROL routing-table state held by Stations, used as a hint with fallback. Multi-hop capability itself is required (2026-12-04 decision, ADR-012); this ADR only says where path knowledge lives, not whether multi-hop is used.
 
 ### 6. Server-less routing to a public address
 
