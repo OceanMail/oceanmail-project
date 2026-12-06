@@ -1,5 +1,13 @@
 # OceanMail Decisions
 
+## 2026-12-06 — Station CA key at rest accepted; webmail allowed during Station development (ADR-013)
+
+**Decision:** The Station TLS CA private key may be stored at rest as an owner-only file checked on every start. This is the only exception to ADR-013's no-reusable-secrets-at-rest constraint. A Station webmail interface may exist during Station development, served only over the authenticated TLS listener, and is removed or off by default once the native clients are good.
+
+**Affected components:** Station (TLS listener, packaging), Desktop/native apps (unchanged direction).
+
+**Status:** ACTIVE (owner decisions). See [ADR-013](docs/decisions/ADR-013-station-lan-api-authentication.md), "Owner decisions (2026-12-06)".
+
 ## 2026-12-06 — OCP chosen as the transport layer on Mercury
 
 **Decision:** OceanMail goes with OCP (OceanMail Custody Protocol), the thin framing and custody layer on Mercury's ARQ, as its transport. Owner: "we are going with OCP, we can re-evaluate options later if OCP doesn't work."
