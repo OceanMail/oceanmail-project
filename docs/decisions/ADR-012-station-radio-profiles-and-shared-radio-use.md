@@ -117,7 +117,7 @@ Interval, window length, guard time and the channel rotation remain tuning value
 
 - R4: IP latency/jitter limits for Mercury's ARQ across sites; transport for audio and PTT between sites; per-site licensing (receive-only site vs transmitting site).
 - Laptop Station: bundled in Desktop or separate app; where it sits in the build sequence.
-- Native Windows/macOS transport: which candidate, decided through the transport measurement plan (see owner decisions below).
+- Native Windows/macOS transport: which candidate, decided through the transport measurement plan (see owner decisions above).
 - Bench: IC-M802/M803 current draw with the main receiver quiet and DSC watch on; watt-hours per completed exchange; DSC behaviour during a window and during transmit; RF noise from the Station and its DC converter on the operating bands.
 - Bench: compare decode rates of the shared antenna through a relay against a small receive whip; SDR receiver-protection survival; Mercury listeners per CM5 core.
 - Default check-in interval, interval limits and window length, set from measurement.
