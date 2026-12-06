@@ -1,6 +1,6 @@
 # ADR-016 — Station keys and boat-to-boat delivery
 
-Status: PROPOSED. It records owner requirements from 2026-12-05 (AKST), listed in Context. Nothing here is implemented, and no cryptographic library or format is selected.
+Status: ACCEPTED (owner approved the PR 2026-12-05 22:07 AKST; answers to its two questions below). It records owner requirements from 2026-12-05 (AKST), listed in Context. Nothing here is implemented, and no cryptographic library or format is selected.
 Date: 2026-12-06
 Authority requested: owner.
 Builds on:
@@ -88,10 +88,16 @@ Evidence stays truthful. Notice delivered, approved, transferred, and read are s
 - If a Station is replaced or lost, the Server signs a revocation record that travels in Band 1 like any key record. Mail still sealed to the old key is recovered from the Server copy.
 - If a Station key is compromised, revoke it at once. Mail already sealed to that key must be treated as exposed. Product text must not claim otherwise.
 
-## Owner questions
+## Owner answers (2026-12-05 22:11 AKST)
 
-1. **Auto-approve group:** is the group the same thing as the address book with a flag, or a separate list? Recommendation: a flag on address-book entries, so there is only one list to sync.
-2. **Notice before approval:** should a sender in the address book get only a notice, or skip the notice entirely and send the content straight away when that checkbox is on? Recommendation: always send the notice first. It costs one small round trip and keeps one delivery flow for every message.
+1. **Auto-approve group** is a per-user flag on address-book entries, not a separate list.
+2. **The notice is never skipped.** Auto-approve only means the user has already ticked the box that triggers the download. Approved items still obey the user's own quota and the Station's quota (ADR-009 accounting; Station `docs/GRID_ACCOUNTING_METERING.md`). When either quota is used up, the user still gets the notice and sees each item's state:
+   - **notice received**;
+   - **approved** (manually or by a rule) and **scheduled for download**, with the reason it waits, such as user quota, Station quota or no link;
+   - **download in progress**, with bytes received;
+   - **downloaded**.
+
+   These states are evidence. Each is shown only once its own recorder observed it, never inferred from a later state.
 
 ## Consequences
 

@@ -1,5 +1,15 @@
 # OceanMail Decisions
 
+## 2026-12-06 — Station keys and boat-to-boat delivery (ADR-016)
+
+**Decision:** Each Station has its own encryption key pair, published in Server-signed public key records that work offline. Each boat-to-boat message is sealed once and its content key wrapped to every destination Station and to the Server; there is no Server master key. Delivery is notice, then approval, then transit. Users have four auto-approve checkboxes (address book, auto-approve flag on address-book entries, message under a fixed size, attachments under a fixed size). Auto-approve only pre-selects the download: the notice is never skipped, quotas still apply, and the user sees scheduled and download status.
+
+**Rejected/Previous behavior:** a Server master key able to decrypt mail sent to any Station.
+
+**Affected components:** Station, Server, Desktop and native apps.
+
+**Status:** ACCEPTED. See [ADR-016](docs/decisions/ADR-016-station-keys-and-boat-to-boat-delivery.md).
+
 ## 2026-12-06 — Station CA key at rest accepted; webmail allowed during Station development (ADR-013)
 
 **Decision:** The Station TLS CA private key may be stored at rest as an owner-only file checked on every start. This is the only exception to ADR-013's no-reusable-secrets-at-rest constraint. A Station webmail interface may exist during Station development, served only over the authenticated TLS listener, and is removed or off by default once the native clients are good.
