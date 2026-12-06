@@ -1,5 +1,17 @@
 # OceanMail Decisions
 
+## 2026-12-06 — OCP chosen as the transport layer on Mercury
+
+**Decision:** OceanMail goes with OCP (OceanMail Custody Protocol), the thin framing and custody layer on Mercury's ARQ, as its transport. Owner: "we are going with OCP, we can re-evaluate options later if OCP doesn't work."
+
+**Reason:** OCP runs natively on every platform, carries all four bands, has no second reliability layer above Mercury, gives per-hop custody records, and runs over HF and plain TCP alike (gateway mode). S0 simulator interim results favour it over UUCP+HERMES on good and moderate channels.
+
+**Rejected/Previous behavior:** UUCP+HERMES as the long-term transport (stays the running path until OCP is switched on); NNCP (no plaintext mode, failed over simulated HF); BEMPIC as a separate protocol (its requirements become later OCP versions).
+
+**Affected components:** Station STORE/TRANSPORT, measurement plan, BEMPIC.
+
+**Status:** ACTIVE. See ADR-014. The 25% airtime bar is now a measurement target, not an adoption gate.
+
 ## 2026-12-06 — Station radio profiles, shared-radio rules and network rendezvous windows
 
 **Decision:** Accept ADR-012. The Station computer is always on. Stations declare a radio profile: R1 shared SSB, R2 shared SSB plus receive-only receiver, R3 dedicated transceiver, R4 split dedicated transmitter and receiver (optionally at separate sites linked by IP). Shared radios are borrowed only under the voice-busy, crew-override, quiet-calendar, listen-before-transmit and restore rules. Rendezvous windows follow one network-wide deterministic UTC schedule; owners choose how many windows to attend, not when. R1 may be Eager. A laptop Station, running only while its app runs, is allowed as a boat's only Station. Boat and shore gateway Stations are one product, and a boat with an internet link may switch into gateway mode.
