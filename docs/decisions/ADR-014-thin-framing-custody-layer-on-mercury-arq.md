@@ -14,7 +14,7 @@ The owner chose OCP as OceanMail's transport layer on Mercury's ARQ. What this c
 - **Direction is set.** OCP is the transport OceanMail builds toward. UUCP+HERMES (C1), NNCP and BEMPIC are no longer competing candidates; alternatives are re-evaluated only if OCP does not work in practice.
 - **The 25% bar no longer gates adoption.** It stays a measurement target and a "does OCP work" signal. The open question of which channel mix its median is taken over is now a measurement note, not a blocker.
 - **C1 stays the running path** until an OCP implementation in the Station is built, tested and switched on. Nothing in today's mail path changes by this acceptance.
-- **Still separate decisions:** the production Rust implementation and its repository (own ADR when it starts), and open question 3 below (band in the clear hello).
+- **Still separate decisions:** the production Rust implementation and its repository (own ADR when it starts), (Open question 3, band in the clear hello, was settled yes the same day.)
 - **Evidence rule unchanged.** S0 numbers are simulator results only. On-air claims need S1/S2 measurements.
 
 ## Context
@@ -92,6 +92,6 @@ Analogy: OCP is the van's packing list and signature sheet. BEMPIC's extras woul
 
 1. ~~Authorization for an evaluation prototype~~ — owner 2026-12-05: "you are authorized to author OCP prototype." Wire format draft: `docs/specifications/ocp-draft.md`.
 2. ~~Object identity~~ — settled 2026-12-05: content fingerprint on the wire, logical id inside the item.
-3. Should the prototype carry the session's band in the clear hello? Band membership is visible on air anyway from timing (ADR-008 windows); recommendation: yes.
+3. ~~Band in the clear hello~~ — owner 2026-12-06: yes. The hello carries the session's band in the clear (band membership is visible on air anyway from ADR-008 window timing). OCP 0.1 already does this (`ocp-draft.md`, HELLO `band`).
 4. ~~Name~~ — owner 2026-12-05: OCP = "OceanMail Custody Protocol", for now.
 5. ~~OCP as BEMPIC's successor~~ — owner 2026-12-05: yes. See "Relation to BEMPIC".
