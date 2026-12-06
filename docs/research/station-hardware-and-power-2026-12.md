@@ -24,6 +24,7 @@ Evidence level throughout: **STATIC** (manuals, vendor pages, upstream source). 
 | 2026-12-04 | Multi-hop is a required capability, with as many hops as needed. The shortest route is always preferred. |
 | 2026-12-04 | The Station transport must not stay Linux-only. |
 | 2026-12-06 | Wi-Fi and Ethernet are required on the Station. |
+| 2026-12-06 | ADR-012 accepted, with a fourth radio profile, R4: dedicated transmitter plus separate dedicated receiver, optionally at different sites linked by IP. |
 | 2026-12-06 | Boat Station and shore gateway Station are most likely the same product. A boat Station with intermittent Starlink or Wi-Fi internet should be able to switch into gateway mode. |
 
 Detailed consequences are in ADR-012 and `DECISIONS.md`.

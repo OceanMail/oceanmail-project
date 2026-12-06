@@ -1,8 +1,8 @@
 # ADR-012 — Station radio profiles and shared-radio use
 
-Status: PROPOSED (drafted 2026-12-04 from the owner's hardware discussion). Not accepted until the owner says so.
-Date: 2026-12-04
-Authority: owner direction in the 2026-12-04 Station hardware discussion; to be confirmed on acceptance.
+Status: ACCEPTED (owner decision 2026-12-06). Items under "Open items" remain open; numeric values remain tuning; nothing here authorizes physical-radio Phase 5 or selects hardware.
+Date: 2026-12-04 (accepted 2026-12-06)
+Authority: owner decisions in the 2026-12-04 to 2026-12-06 Station hardware discussion.
 Builds on: [ADR-004](ADR-004-station-store-transport-grid-control.md) (relay/gateway modes), [ADR-008](ADR-008-four-band-scheduling-and-channel-use.md) (rendezvous, single-radio channel behavior), [ADR-010](ADR-010-station-deployment-model.md) (deployment model), [`station-deployment-power-networking.md`](../specifications/station-deployment-power-networking.md) (hardware profiles).
 
 ## Context
@@ -26,11 +26,19 @@ A Station declares one radio profile. The profile is hardware fact, separate fro
 | **R1 Shared SSB** | The boat's one marine SSB | Hears and speaks only during borrowed windows (section 4). |
 | **R2 Shared SSB + secondary receiver** | R1 plus a receive-only receiver (for example a USB HF SDR) | Hears the data channels continuously; borrows the SSB only to transmit. |
 | **R3 Dedicated transceiver** | A transceiver used only by OceanMail (second radio on a boat, or a shore gateway's radio) | Hears and speaks without borrowing. |
+| **R4 Split transmit/receive** | A dedicated transmitter and a separate dedicated receiver, optionally at different sites linked by IP (owner addition 2026-12-06) | Keeps listening while it transmits, so it can monitor other channels during its own sessions; the receive site can sit away from the transmitter and local noise. |
 
 Default relay mode by profile, subject to ADR-004 and owner override:
 
 - R1 and R2 default to **Reluctant**. The owner may choose **Eager** on R1/R2 (owner direction 2026-12-04: R1 must be able to be an Eager relay). An Eager R1/R2 Station commits to attending every network rendezvous window (section 5) and advertises that; its missed windows (crew override, radio off) are reflected in the freshness/reliability of its advertisement so the Grid can route around it.
-- R3 may default to **Eager**; shore gateways normally run R3 with their chosen gateway mode.
+- R3 and R4 may default to **Eager**; shore gateways normally run R3 or R4 with their chosen gateway mode.
+
+R4 rules:
+
+- An R4 installation is **one Station** with one identity, one queue and one evidence record. Its transmit and receive ends are parts of that Station, not two Stations.
+- The ARQ timing budget includes the IP link. Mercury acknowledgements must arrive within its turnaround limits, so the latency and jitter between sites need measurement before a split installation is supported. Mercury's RTP audio mode (`-x rtp`, built for hermes-radio-daemon) is a candidate transport for audio between the two ends; it is multicast and designed for a local network, so use over a wide-area link is unverified.
+- If the IP link between sites drops, the Station falls back to whatever single end still works (receive-only, or R3-style operation if one site holds both functions). It must not advertise R4 capability while the link is down.
+- Receive and transmit ends need the same clock (section 5) and the same channel catalog.
 
 ### 3. Hosts
 
@@ -107,6 +115,7 @@ Interval, window length, guard time and the channel rotation remain tuning value
 
 ## Open items
 
+- R4: IP latency/jitter limits for Mercury's ARQ across sites; transport for audio and PTT between sites; per-site licensing (receive-only site vs transmitting site).
 - Laptop Station: bundled in Desktop or separate app; where it sits in the build sequence.
 - Native Windows/macOS transport: which candidate, decided through the transport measurement plan (see owner decisions below).
 - Bench: IC-M802/M803 current draw with the main receiver quiet and DSC watch on; watt-hours per completed exchange; DSC behaviour during a window and during transmit; RF noise from the Station and its DC converter on the operating bands.
