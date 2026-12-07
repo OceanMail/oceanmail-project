@@ -19,8 +19,8 @@ The owner has stopped OceanMail work for the week. This note records the state t
 | Station | OceanMail/oceanmail-station#79 (daemon loads scheduler/repair stores, stacked on #78) opened; CI on #78/#79 had not finished. Handoff on OceanMail/oceanmail-station#75. | Check CI once; fix only if red. |
 | Desktop | OceanMail/oceanmail-desktop#52 (disabled "View full dashboard" / "Open Map / Grid" buttons, stacked on #51). Assigning it to the owner failed. Smoke CI on #49 was still running and is unchecked. Handoff on OceanMail/oceanmail-desktop#50. | Check #49 smoke CI first (top of #50). Assign #52. |
 | Rust OCP | Small-message airtime gap closed to 2.4 s/KB (Rust 34.2 vs Python 31.8, both 10/10, 6 of 10 seeds identical); cause is Mercury simulator first-turn timing, same bytes on the wire. Recorded on OceanMail/oceanmail-station#76 (closed). Recommendation: stop spending runner time on it. | All remaining OCP work waits on #38, #39, #42, #43. |
-| Rust OCP S0 data | The 2026-12-06 Rust-vs-Python forced-drop and multi-hop report (run 47712354677) existed only outside git. | Added to oceanmail-research as a draft PR (see #46 index). |
-| Desktop images | Brand source images and preview screenshots existed only outside git. | Added to oceanmail-desktop as a draft PR under `docs/design/`. |
+| Rust OCP S0 data | The 2026-12-06 Rust-vs-Python forced-drop and multi-hop report (run 47712354677) existed only outside git. | Added in draft OceanMail/oceanmail-research#9. |
+| Desktop images | Brand source images and preview screenshots existed only outside git. | Added in draft OceanMail/oceanmail-desktop#53 under `docs/design/`. |
 | Server | Stacked drafts OceanMail/oceanmail-server#7 to #17, handoff on OceanMail/oceanmail-server#16. | Hold until #34 and #35 are decided. |
 
 Already recorded in git, checked on 2026-12-07: Rust OCP decisions (#34, #38, #39); Rust-vs-Python S0 summary (OceanMail/oceanmail-research#8); OCP 0.1 C4 report (OceanMail/oceanmail-research#7); Desktop overnight report (OceanMail/oceanmail-desktop#35); review of station PR 44 (private security issue 3 and OceanMail/oceanmail-station#58).
