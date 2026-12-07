@@ -1,15 +1,46 @@
-import json,subprocess,sys
-def gh(*a):
-    try: return json.loads(subprocess.check_output(["gh","api",*a],stderr=subprocess.DEVNULL))
-    except Exception: return None
-out=[]
-for r in ["station","desktop","research","project","server","security","infrastructure"]:
-    prs=gh(f"repos/OceanMail/oceanmail-{r}/pulls?state=open&per_page=100")
-    if prs is None: print(f"## {r}: no access"); continue
-    for p in sorted(prs,key=lambda x:x["number"]):
-        d=gh(f"repos/OceanMail/oceanmail-{r}/pulls/{p['number']}")
-        cr=gh(f"repos/OceanMail/oceanmail-{r}/commits/{p['head']['sha']}/check-runs?per_page=100") or {"check_runs":[]}
-        c={}
-        for x in cr["check_runs"]:
-            k=x["conclusion"] or x["status"]; c[k]=c.get(k,0)+1
-        print("\t".join(map(str,[r,p["number"],"draft" if p["draft"] else "ready",p["base"]["ref"],d["mergeable_state"],",".join(f"{k}:{v}" for k,v in sorted(c.items())) or "no-ci",p["created_at"][:16],p["title"]])))
+import json
+import subprocess
+from collections import Counter
+
+
+def gh(endpoint):
+    try:
+        output = subprocess.check_output(
+            ["gh", "api", endpoint], stderr=subprocess.DEVNULL
+        )
+        return json.loads(output)
+    except (subprocess.CalledProcessError, OSError, ValueError):
+        return None
+
+
+for repo in ["station", "desktop", "research", "project", "server", "security", "infrastructure"]:
+    path = f"repos/OceanMail/oceanmail-{repo}"
+    prs = gh(f"{path}/pulls?state=open&per_page=100")
+    if prs is None:
+        print(f"## {repo}: no access")
+        continue
+
+    for pr in sorted(prs, key=lambda pr: pr["number"]):
+        details = gh(f"{path}/pulls/{pr['number']}")
+        mergeable_state = (details or {}).get("mergeable_state") or "unknown"
+
+        checks = gh(f"{path}/commits/{pr['head']['sha']}/check-runs?per_page=100")
+        if checks is None:
+            ci_state = "ci-unknown"
+        else:
+            counts = Counter(
+                check["conclusion"] or check["status"] for check in checks["check_runs"]
+            )
+            ci_state = ",".join(f"{state}:{count}" for state, count in sorted(counts.items()))
+            ci_state = ci_state or "no-ci"
+
+        print("\t".join([
+            repo,
+            str(pr["number"]),
+            "draft" if pr["draft"] else "ready",
+            pr["base"]["ref"],
+            mergeable_state,
+            ci_state,
+            pr["created_at"][:16],
+            pr["title"],
+        ]))
