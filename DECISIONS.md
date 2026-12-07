@@ -1,5 +1,11 @@
 # OceanMail Decisions
 
+## 2026-12-07 — Versioning: SemVer per repository, build numbers, compatibility table
+
+**Decision:** Owner: "each repo has its own versioning and build a compatibility table. adopt compatible formats of SemVer for each repo." Format `MAJOR.MINOR.PATCH+BUILD` (SemVer 2.0.0; `-` only for real pre-releases), protocols and data formats versioned separately, compatibility table in `docs/compatibility/COMPATIBILITY.md`.
+
+**Status:** ACTIVE. See ADR-021.
+
 ## 2026-12-06 — Station keys and boat-to-boat delivery (ADR-016)
 
 **Decision:** Each Station has its own encryption key pair, published in Server-signed public key records that work offline. Each boat-to-boat message is sealed once and its content key wrapped to every destination Station and to the Server; there is no Server master key. Delivery is notice, then approval, then transit. Users have four auto-approve checkboxes (address book, auto-approve flag on address-book entries, message under a fixed size, attachments under a fixed size). Auto-approve only pre-selects the download: the notice is never skipped, quotas still apply, and the user sees scheduled and download status.
