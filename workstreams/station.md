@@ -80,6 +80,8 @@ Physical-radio Phase 5 remains held pending authorization/hardware scope.
 
 ## Test and hardware planning
 
+The [simulation environments proposal](../docs/specifications/simulation-environments-proposal.md) (2026-12-06, PROPOSED) extends the staged plan with layered functional, impaired-link, network-scale, appliance and physical validation; it requires inventory/reuse of existing S0 and Mercury harnesses, and distinguishes OCP prototype evidence from the legacy transport. It is not implementation or RF authorization.
+
 The component-local staged test/acquisition plan is [`OceanMail/oceanmail-station/docs/testing-hardware-acquisition-plan.md`](https://github.com/OceanMail/oceanmail-station/blob/main/docs/testing-hardware-acquisition-plan.md). It preserves the currently available development resources and intended validation progression:
 
 - virtual/container hosts with independently isolated nodes for no-radio and failure-domain testing;
