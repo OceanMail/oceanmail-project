@@ -9,7 +9,7 @@ Builds on:
 - ADR-014 (OCP; sealed items identified by content fingerprint);
 - ADR-015 (account home on the Server; a user may be active on several Stations).
 
-Related: owner direction that personal Band 2 traffic must be encrypted, and that direct Station-to-Station endpoints are still to be reconciled (project PR #28); the Available logical contract (Station `docs/AVAILABLE_MANIFEST_ACCOUNT_CONTRACT.md`).
+Related: ADR-009 requires encryption for personal Band 2 traffic. This ADR resolves the native Station-to-Station encryption endpoints; the Available logical contract (Station `docs/AVAILABLE_MANIFEST_ACCOUNT_CONTRACT.md`).
 
 ## Context
 

@@ -144,6 +144,8 @@ See [PUBLICATION.md](PUBLICATION.md) and [public collaboration](docs/specificati
 
 ## 2026-09-22 — Personal mail control in Band 2 and encryption boundaries
 
+**Superseded in part on 2026-12-05:** the pending confidentiality choice became mandatory encryption for personal Band 2 content and metadata, with public OCP framing and no plaintext fallback. [ADR-009](docs/decisions/ADR-009-personal-traffic-and-encryption.md) records that direction and signed public Station updates. [ADR-016](docs/decisions/ADR-016-station-keys-and-boat-to-boat-delivery.md) defines native delivery endpoints. The original decision is retained below.
+
 **Decision:** Band 1 is public discovery/route/access coordination plus authorized urgent public updates. Band 2 includes ordinary manifests, requests, receipts, custody/repair/stop-flow/tombstones, account reconciliation, and payload, with expedited mail control within its fairness shares. Bands 0/1/3 are public over HF. Client–own Station, direct Client–Server Internet, and gateway–Server connections are always authenticated and encrypted. Personal HF encryption, if adopted, terminates at Station and Server through untrusted relays/gateways; the deployed path has no plaintext capability or fallback. A single deployment choice remains pending feasibility, not a user or per-message option. External SMTP is a separate boundary without a universal encryption guarantee.
 
 **Status:** ACCEPTED DESIGN; implementation/security validation remains outstanding. Native direct-delivery key boundaries remain unresolved without changing decentralized availability or permitting a plaintext exception. See [ADR-009](docs/decisions/ADR-009-personal-traffic-and-encryption.md).
