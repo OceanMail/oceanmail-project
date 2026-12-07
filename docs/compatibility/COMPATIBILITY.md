@@ -6,7 +6,7 @@ Rules: ADR-020. One row per release of any component. A component release update
 
 | Date | Station | Desktop | Server | Notes |
 |---|---|---|---|---|
-| 2026-12-07 | 0.2.0 | 0.3.6 | – (no release) | Baseline when ADR-020 was adopted; no BUILD numbers yet. Desktop talks to Station LAN API on loopback/lab only. |
+| 2026-12-07 | 0.2.0 | 0.3.6 | 0.2.0 (unreleased code) | Baseline when ADR-020 was adopted; no BUILD numbers yet. Desktop talks to Station LAN API on loopback/lab only. |
 
 ## Protocols and formats
 

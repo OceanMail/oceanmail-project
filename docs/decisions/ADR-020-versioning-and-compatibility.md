@@ -33,8 +33,10 @@ The owner wants one version format across OceanMail, written `x.x.x-build`. In S
 
 5. **Compatibility table.** `docs/compatibility/COMPATIBILITY.md` (this repository) lists, per release, which component versions work together and which protocol/format versions each speaks. A release of any component updates the table in the same change set (a project PR linked from the release). Rule of thumb: components are compatible when they share a protocol MAJOR.MINOR (0.x: exact MINOR).
 
+6. **Version history (owner, 2026-12-07: "the repos should be tracking version histories ... or releases").** Each versioned repository keeps a `CHANGELOG.md` in Keep a Changelog format. Every behaviour-changing PR adds a line under *Unreleased*. A release moves those lines under the new version, tags `vX.Y.Z`, publishes a GitHub Release with that changelog section and the built artifacts, and updates the compatibility table. Releases are cut only on the owner's instruction.
+
 ## Consequences
 
-- Current versions are kept and continue from where they are (station 0.2.0, desktop 0.3.6); BUILD numbering starts at each repository's next release workflow run.
+- Current versions are kept and continue from where they are (station 0.2.0, desktop 0.3.6, server 0.2.0); `CHANGELOG.md` baselines added in station #81, desktop #56, server #18; BUILD numbering starts at each repository's next release workflow run.
 - Release workflows in station, desktop and server need a step that stamps `+BUILD` into artifacts and the platform fields above. Not done yet.
 - OCP spec text moves from "0.1" to "0.1.0" wording when next edited; the wire format is unchanged.
