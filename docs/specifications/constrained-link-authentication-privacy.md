@@ -57,7 +57,7 @@ A published or open protocol is not inherently non-private: confidentiality can 
 | --- | --- |
 | Client ↔ own ship Station | Always application-connection encrypted and authenticated over Wi-Fi, Ethernet, or another local network. Local-network security alone is insufficient. |
 | Client ↔ OceanMail Server directly over Internet | Always application-connection encrypted and authenticated, including hosted/Station-less operation. |
-| Ship Station ↔ OceanMail Server over an HF/relay/gateway path | If Band 2 encryption is adopted, personal content and metadata remain encrypted through intermediaries. Encryption terminates at the Station and Server, not at a forwarding gateway. |
+| Ship Station ↔ OceanMail Server over an HF/relay/gateway path | Personal Band 2 content and metadata remain encrypted through intermediaries. Encryption terminates at the Station and Server, not at a forwarding gateway. |
 | Gateway ↔ Server over Internet | Always an authenticated encrypted connection; it can carry the already-encrypted personal objects. |
 | Server ↔ external mail provider | A separate SMTP transport-security boundary. Encryption depends on destination support and delivery policy; universal encrypted external delivery is not claimed. |
 | External recipient ↔ their provider | Controlled by that provider and the recipient's client. |
@@ -66,11 +66,11 @@ The client, own ship Station, OceanMail Server, and relevant external mail provi
 
 The Station and Server can prepare/compress content before encryption on their respective outgoing protected paths. Forwarding nodes do not need plaintext for carriage. Packet framing, nonpersonal routing fields, and visible traffic patterns require a minimized outer envelope; detailed field classification remains protocol design work. No claim of anonymity or hidden RF activity is made.
 
-Direct native Station-to-Station delivery remains an existing architectural capability. Its exact encryption/key boundary must be reconciled before implementation; this decision does not silently force all native delivery through the Server or authorize plaintext native exceptions in an encrypted deployment.
+For direct native Station-to-Station delivery, [ADR-016](../decisions/ADR-016-station-keys-and-boat-to-boat-delivery.md) defines sealing to the authorized destination Station keys and to the Server copy. Relays carry the ciphertext, and delivery need not wait for the Server if a valid destination key record is available.
 
 ## Failure and independent security requirements
 
-If encryption is selected, missing/untrusted keys, unsafe nonce/random state, encryption errors, or incompatible security formats block personal transmission. Corrupt or unauthentic ciphertext is rejected. Recovery is queueing, retry, repair, or an explicit error—not plaintext transmission.
+Missing or untrusted keys, unsafe nonce/random state, encryption errors, or incompatible security formats block personal transmission. Corrupt or unauthentic ciphertext is rejected. Recovery is queueing, retry, repair, or an explicit error—not plaintext transmission.
 
 Radio disconnection is a transport failure. Already-sealed objects may be retained and retransmitted/resumed without plaintext exposure. Key recovery, authenticated key distribution, rotation, offline validity, replay protection, and safe storage remain security design requirements.
 
@@ -79,9 +79,9 @@ Authentication, integrity, authorization, and replay protection are required ind
 Public Emergency traffic retains existing technical, legal, and authentication/authorization gates. Public bands do not imply permission for arbitrary transmitters to issue trusted commands.
 
 
-## Deployment choice and band confidentiality
+## Band confidentiality
 
-[ADR-009](../decisions/ADR-009-personal-traffic-and-encryption.md) makes Bands 0, 1, and 3 public/unencrypted over HF. All ordinary personal content and metadata/control belong in Band 2. Encryption is a single product/deployment decision pending legal, technical, operational and cost feasibility, not a user toggle or per-message negotiation. Prefer Station-to-Server protection through intermediaries if practical and supportable; otherwise deliberately select a plaintext deployment. Neither outcome is yet selected. If encryption is adopted, the deployed personal-traffic path MUST have no plaintext transmission capability, fallback code path, or downgrade setting. Designing for either eventual outcome does not require shipping both modes.
+[ADR-009](../decisions/ADR-009-personal-traffic-and-encryption.md) makes Bands 0, 1, and 3 public/unencrypted over HF. All ordinary personal content and metadata/control belong in Band 2. Personal Band 2 traffic MUST be encrypted. OCP framing remains clear. The deployed personal-traffic path MUST have no plaintext transmission capability, fallback code path, or downgrade setting. Legal, technical, operational and cost feasibility gate deployment. If those gates cannot be met, return the issue to the owner for a separate decision.
 
 ## Radio/legal boundary
 

@@ -29,7 +29,7 @@ External-fork acceptance remains unverified.
 
 OceanMail 0.2 is HERMES/Mercury upstream-first. M4P integration is tabled. BEMPIC stays frozen as a separate protocol (see the OCP paragraph below).
 
-2026-12-06: the owner chose OCP (OceanMail Custody Protocol, ADR-014) as the transport layer on Mercury, replacing UUCP+HERMES as the long-term path; BEMPIC's requirements become later OCP versions. The HERMES/UUCP path below stays the running path until the Station's OCP implementation is built and switched on. OCP exists today only as a lab prototype (OCP 0.1) measured in the simulator.
+2026-12-06: the owner chose OCP (OceanMail Custody Protocol, ADR-014) as the transport layer on Mercury, replacing UUCP+HERMES as the long-term path; BEMPIC's requirements become later OCP versions. The HERMES/UUCP path below stays the running path until the Station's OCP implementation is built and switched on. OCP exists today only as a lab prototype (OCP 0.1) measured in the simulator. 2026-12-07: the owner dropped UUCP and NNCP; no further work on either, and the HERMES/UUCP path is removed once OCP replaces it.
 
 Station has proven the no-radio store/transport path through Phase 4I, including SMTP/Postfix, HERMES `uuxcomp`, Taylor UUCP, Mercury simulated constrained transport, remote mailbox evidence, and a returned receipt correlated back to the original message/job. Accepted trust remains laboratory-only (`lab_peer_transport_unverified`), not production cryptographic peer authentication or human-read proof.
 
@@ -177,7 +177,7 @@ ten/four minutes are examples, not defaults. See
 
 ## Personal traffic and encryption decision (2026-09-22)
 
-Band 1 is public discovery/route/access coordination plus authorized urgent public updates. Band 2 includes ordinary manifests, requests, receipts, custody/repair/stop-flow/tombstones, account reconciliation, and payload, with expedited mail control within its fairness shares. Bands 0/1/3 are public over HF. Client–own Station, direct Client–Server Internet, and gateway–Server connections are always authenticated and encrypted. Personal HF encryption, if adopted, terminates at Station and Server through untrusted relays/gateways; the deployed path has no plaintext capability or fallback. A single deployment choice remains pending feasibility, not a user or per-message option. External SMTP is a separate boundary without a universal encryption guarantee.
+Band 1 is public discovery/route/access coordination plus authorized urgent public updates. Band 2 includes ordinary manifests, requests, receipts, custody/repair/stop-flow/tombstones, account reconciliation, and payload, with expedited mail control within its fairness shares. Bands 0/1/3 are public over HF. Client–own Station, direct Client–Server Internet, and gateway–Server connections are always authenticated and encrypted. Personal Band 2 content and metadata require encryption through relays and gateways. ADR-009 rules out plaintext fallback, and ADR-016 defines the authorized destination Station and Server keys for native mail. Production use remains gated on legal, operational, technical and cost feasibility. External SMTP is a separate boundary without a universal encryption guarantee.
 
 See [ADR-009](docs/decisions/ADR-009-personal-traffic-and-encryption.md). This records accepted design, not deployed encryption or traffic-classification evidence. Existing runtime/RF and production-security gates remain in force.
 
