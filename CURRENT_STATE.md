@@ -29,7 +29,7 @@ External-fork acceptance remains unverified.
 
 OceanMail 0.2 is HERMES/Mercury upstream-first. M4P integration is tabled. BEMPIC stays frozen as a separate protocol (see the OCP paragraph below).
 
-2026-12-06: the owner chose OCP (OceanMail Custody Protocol, ADR-014) as the transport layer on Mercury, replacing UUCP+HERMES as the long-term path; BEMPIC's requirements become later OCP versions. The HERMES/UUCP path below stays the running path until the Station's OCP implementation is built and switched on. OCP exists today only as a lab prototype (OCP 0.1) measured in the simulator.
+2026-12-06: the owner chose OCP (OceanMail Custody Protocol, ADR-014) as the transport layer on Mercury, replacing UUCP+HERMES as the long-term path; BEMPIC's requirements become later OCP versions. The HERMES/UUCP path below stays the running path until the Station's OCP implementation is built and switched on. OCP exists today only as a lab prototype (OCP 0.1) measured in the simulator. 2026-12-07: the owner dropped UUCP and NNCP; no further work on either, and the HERMES/UUCP path is removed once OCP replaces it.
 
 Station has proven the no-radio store/transport path through Phase 4I, including SMTP/Postfix, HERMES `uuxcomp`, Taylor UUCP, Mercury simulated constrained transport, remote mailbox evidence, and a returned receipt correlated back to the original message/job. Accepted trust remains laboratory-only (`lab_peer_transport_unverified`), not production cryptographic peer authentication or human-read proof.
 
