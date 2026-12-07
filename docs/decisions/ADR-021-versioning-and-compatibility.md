@@ -6,7 +6,7 @@ Authority: owner.
 
 ## Context
 
-The owner wants one version format across OceanMail, written `x.x.x-build`. In Semantic Versioning 2.0.0 (semver.org) a hyphen marks a **pre-release**, which sorts *before* the release (`0.2.0-417` < `0.2.0`); build information goes after `+` and does not change ordering. Release targets also constrain the format: Windows installers take four numbers up to 65535, Apple platforms split version and build, Android needs an integer version code, Thunderbird extensions accept only dotted numbers.
+The owner wants one version format across OceanMail, written `x.x.x-build`. In Semantic Versioning 2.0.0 (semver.org) a hyphen marks a **pre-release**, which sorts *before* the release (`0.2.0-417` < `0.2.0`); build information goes after `+` and does not change ordering. Release targets also constrain the format: Windows executable versions and MSI upgrade versions use different fields, Apple platforms split version and build, Android needs an integer version code, Thunderbird extensions accept only dotted numbers.
 
 ## Decision
 
@@ -24,7 +24,8 @@ The owner wants one version format across OceanMail, written `x.x.x-build`. In S
    | Target | Field(s) | Value |
    |---|---|---|
    | Debian package | Version | `X.Y.Z+B` (`+` sorts after the plain release) |
-   | Windows installer | ProductVersion | `X.Y.Z.B` (each ≤ 65535) |
+   | Windows NSIS installer / executable | DisplayVersion and file version | `X.Y.Z.B` (each ≤ 65535) |
+   | Windows MSI (if introduced) | [ProductVersion](https://learn.microsoft.com/en-us/windows/win32/msi/productversion) | `X.Y.B` (`X` and `Y` ≤ 255, `B` ≤ 65535). Keep `X.Y.Z+B` in release metadata and reject overflow. |
    | macOS / iOS | CFBundleShortVersionString / CFBundleVersion | `X.Y.Z` / `B` |
    | Android | versionName / versionCode | `X.Y.Z` / `B` |
    | Thunderbird extension | manifest `version` | `X.Y.Z.B` (numbers only) |
