@@ -1,5 +1,39 @@
 # OceanMail Decisions
 
+## 2026-12-07 — Versioning: SemVer per repository, build numbers, compatibility table
+
+**Decision:** Owner: "each repo has its own versioning and build a compatibility table. adopt compatible formats of SemVer for each repo." Format `MAJOR.MINOR.PATCH+BUILD` (SemVer 2.0.0; `-` only for real pre-releases), protocols and data formats versioned separately, compatibility table in `docs/compatibility/COMPATIBILITY.md`.
+
+**Status:** ACTIVE. See ADR-021.
+
+## 2026-12-07 — UUCP and NNCP dropped; OCP is the transport
+
+**Decision:** Owner: "we are dropping UUCP and NNCP and we are going forward with OCP."
+
+**Meaning:** No further development, measurement or pin work on Taylor UUCP (with HERMES uucpd/uuxcomp) or NNCP as OceanMail transports. The existing HERMES/UUCP lab path stays in the code only until the Station's OCP implementation replaces it, then it is removed. Mercury remains the HF modem.
+
+**Affected components:** Station STORE/TRANSPORT, boat packaging, measurement plan (C1/NNCP arms become historical baselines only).
+
+**Status:** ACTIVE. See ADR-014.
+
+## 2026-12-06 — Station keys and boat-to-boat delivery (ADR-016)
+
+**Decision:** Each Station has its own encryption key pair, published in Server-signed public key records that work offline. Each boat-to-boat message is sealed once and its content key wrapped to every destination Station and to the Server; there is no Server master key. Delivery is notice, then approval, then transit. Users have four auto-approve checkboxes (address book, auto-approve flag on address-book entries, message under a fixed size, attachments under a fixed size). Auto-approve only pre-selects the download: the notice is never skipped, quotas still apply, and the user sees scheduled and download status.
+
+**Rejected/Previous behavior:** a Server master key able to decrypt mail sent to any Station.
+
+**Affected components:** Station, Server, Desktop and native apps.
+
+**Status:** ACCEPTED. See [ADR-016](docs/decisions/ADR-016-station-keys-and-boat-to-boat-delivery.md).
+
+## 2026-12-06 — Station CA key at rest accepted; webmail allowed during Station development (ADR-013)
+
+**Decision:** The Station TLS CA private key may be stored at rest as an owner-only file checked on every start. This is the only exception to ADR-013's no-reusable-secrets-at-rest constraint. A Station webmail interface may exist during Station development, served only over the authenticated TLS listener, and is removed or off by default once the native clients are good.
+
+**Affected components:** Station (TLS listener, packaging), Desktop/native apps (unchanged direction).
+
+**Status:** ACTIVE (owner decisions). See [ADR-013](docs/decisions/ADR-013-station-lan-api-authentication.md), "Owner decisions (2026-12-06)".
+
 ## 2026-12-06 — OCP chosen as the transport layer on Mercury
 
 **Decision:** OceanMail goes with OCP (OceanMail Custody Protocol), the thin framing and custody layer on Mercury's ARQ, as its transport. Owner: "we are going with OCP, we can re-evaluate options later if OCP doesn't work."
@@ -109,6 +143,8 @@ redistribution or RF operation. External-fork acceptance remains unverified.
 See [PUBLICATION.md](PUBLICATION.md) and [public collaboration](docs/specifications/public-collaboration.md).
 
 ## 2026-09-22 — Personal mail control in Band 2 and encryption boundaries
+
+**Superseded in part on 2026-12-05:** the pending confidentiality choice became mandatory encryption for personal Band 2 content and metadata, with public OCP framing and no plaintext fallback. [ADR-009](docs/decisions/ADR-009-personal-traffic-and-encryption.md) records that direction and signed public Station updates. [ADR-016](docs/decisions/ADR-016-station-keys-and-boat-to-boat-delivery.md) defines native delivery endpoints. The original decision is retained below.
 
 **Decision:** Band 1 is public discovery/route/access coordination plus authorized urgent public updates. Band 2 includes ordinary manifests, requests, receipts, custody/repair/stop-flow/tombstones, account reconciliation, and payload, with expedited mail control within its fairness shares. Bands 0/1/3 are public over HF. Client–own Station, direct Client–Server Internet, and gateway–Server connections are always authenticated and encrypted. Personal HF encryption, if adopted, terminates at Station and Server through untrusted relays/gateways; the deployed path has no plaintext capability or fallback. A single deployment choice remains pending feasibility, not a user or per-message option. External SMTP is a separate boundary without a universal encryption guarantee.
 
@@ -335,4 +371,6 @@ Gateway policy is independent of relay willingness and uses **Full**, **Minimal*
 
 **Affected components:** BEMPIC, historical 0.1 stack, Station STORE / TRANSPORT, future GRID / CONTROL.
 
-**Status:** ACTIVE program decision; BEMPIC itself is FROZEN.
+**Superseded in part (2026-12-06):** BEMPIC no longer resumes as an independent protocol. The owner chose OCP (ADR-014, entry "OCP chosen as the transport layer on Mercury" above); BEMPIC's requirements are carried forward as candidate later OCP versions, built only where measurement justifies them. The authorized OCP 0.1 prototype is lab code in the S0 simulator; the production OCP implementation and its repository remain a separate decision (ADR-014). The M4P part of this entry is unchanged.
+
+**Status:** SUPERSEDED IN PART by the 2026-12-06 OCP decision (BEMPIC as an independent track). M4P tabling remains ACTIVE; the archived BEMPIC repositories stay frozen and read-only.

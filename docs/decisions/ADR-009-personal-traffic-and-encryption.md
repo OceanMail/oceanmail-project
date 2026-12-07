@@ -63,7 +63,7 @@ The client, own ship Station, OceanMail Server, and relevant external mail provi
 
 The Station and Server can prepare/compress content before encryption on their respective outgoing protected paths. Forwarding nodes do not need plaintext for carriage. Packet framing, nonpersonal routing fields, and visible traffic patterns require a minimized outer envelope; detailed field classification remains protocol design work. No claim of anonymity or hidden RF activity is made.
 
-Direct native Station-to-Station delivery remains an existing architectural capability. Its exact encryption/key boundary must be reconciled before implementation; this decision does not silently force all native delivery through the Server or authorize plaintext native exceptions in an encrypted deployment.
+For direct native Station-to-Station delivery, [ADR-016](ADR-016-station-keys-and-boat-to-boat-delivery.md) defines sealing to the authorized destination Station keys and to the Server copy. Relays carry the ciphertext, and delivery need not wait for the Server if a valid destination key record is available.
 
 ## Failure and independent security requirements
 
@@ -77,7 +77,7 @@ Public Emergency traffic retains existing technical, legal, and authentication/a
 
 ## Supersession and implementation
 
-This decision supersedes ADR-008's original ordinary-manifest/receipt/control placement and the earlier proposal for runtime plaintext/encrypted selection. ADR-008 and the privacy, delivery-evidence, and accounting specifications are reconciled with this decision. Component traffic classification, private-control formats, key management, and security enforcement remain implementation work; existing laboratory evidence does not prove these requirements. Native direct-delivery encryption remains an explicit unresolved boundary without a plaintext exception. No physical RF authorization or production cryptography is selected here.
+This decision supersedes ADR-008's original ordinary-manifest/receipt/control placement and the earlier proposal for runtime plaintext/encrypted selection. ADR-008 and the privacy, delivery-evidence, and accounting specifications are reconciled with this decision. Component traffic classification, private-control formats, key management, and security enforcement remain implementation work; existing laboratory evidence does not prove these requirements. ADR-016 defines the native direct-delivery boundary. The cryptographic suite and operational key handling remain open. No physical RF authorization or production cryptography is selected here.
 
 ## Owner decisions and security design follow-up (2026-12-05)
 
@@ -97,6 +97,6 @@ ADR-005 requires compact delivery evidence to suppress redundant forwarding, but
 
 ### Other open security work
 
-Reconcile direct Station-to-Station encryption endpoints with the existing Station/Server trust boundary; recipient-level encryption is an option, not a decision. Design offline key distribution, rotation, revocation, recovery and storage. Distinguish hostile relays, compromised Station hosts and ordinary Station administrators. Existing at-rest and per-user authorization requirements remain unchanged.
+Implement the ADR-016 trust boundary. Choose the cryptographic suite, sealed-object encoding and operational details for key distribution, rotation, revocation, recovery and storage. Distinguish hostile relays, compromised Station hosts and ordinary Station administrators. Existing at-rest and per-user authorization requirements remain unchanged.
 
 Restricting customer OS root/shell access is tabled by the owner, particularly because standalone Stations on owner-controlled laptops make a universal prohibition impractical (ADR-010). This does not relax existing application authentication, authorization or storage-security requirements.
