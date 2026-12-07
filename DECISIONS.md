@@ -4,7 +4,7 @@
 
 **Decision:** Owner: "each repo has its own versioning and build a compatibility table. adopt compatible formats of SemVer for each repo." Format `MAJOR.MINOR.PATCH+BUILD` (SemVer 2.0.0; `-` only for real pre-releases), protocols and data formats versioned separately, compatibility table in `docs/compatibility/COMPATIBILITY.md`.
 
-**Status:** ACTIVE. See ADR-020.
+**Status:** ACTIVE. See ADR-021.
 
 ## 2026-12-06 — Station keys and boat-to-boat delivery (ADR-016)
 

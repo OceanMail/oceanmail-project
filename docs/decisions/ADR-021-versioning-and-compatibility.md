@@ -1,4 +1,4 @@
-# ADR-020 — Versioning: SemVer per repository, build numbers, compatibility table
+# ADR-021 — Versioning: SemVer per repository, build numbers, compatibility table
 
 Status: ACCEPTED (owner, 2026-12-07: "each repo has its own versioning and build a compatibility table. adopt compatible formats of SemVer for each repo.")
 Date: 2026-12-07
