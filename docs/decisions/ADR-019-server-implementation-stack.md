@@ -1,6 +1,6 @@
 # ADR-019 — Server implementation stack: Rust, axum, PostgreSQL
 
-Status: PROPOSED. Owner confirmed the stack choice 2026-12-07 (AKST); acceptance of this record pending.
+Status: ACCEPTED (owner accepted 2026-12-07 12:08 AKST; stack confirmed 2026-12-07 11:55 AKST).
 Date: 2026-12-07
 Authority requested: owner.
 Builds on:
