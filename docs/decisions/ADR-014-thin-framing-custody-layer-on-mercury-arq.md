@@ -14,6 +14,7 @@ The owner chose OCP as OceanMail's transport layer on Mercury's ARQ. What this c
 - **Direction is set.** OCP is the transport OceanMail builds toward. UUCP+HERMES (C1), NNCP and BEMPIC are no longer competing candidates; alternatives are re-evaluated only if OCP does not work in practice.
 - **The 25% bar no longer gates adoption.** It stays a measurement target and a "does OCP work" signal. The open question of which channel mix its median is taken over is now a measurement note, not a blocker.
 - **C1 stays the running path** until an OCP implementation in the Station is built, tested and switched on. Nothing in today's mail path changes by this acceptance.
+- **UUCP and NNCP dropped (owner, 2026-12-07):** "we are dropping UUCP and NNCP and we are going forward with OCP." No further development, measurement arms or pin work on UUCP or NNCP as OceanMail transports. The existing HERMES/UUCP lab path stays in the code only until OCP replaces it, then it is removed. Mercury stays.
 - **Still separate decisions:** the production Rust implementation and its repository (own ADR when it starts), (Open question 3, band in the clear hello, was settled yes the same day.)
 - **Evidence rule unchanged.** S0 numbers are simulator results only. On-air claims need S1/S2 measurements.
 

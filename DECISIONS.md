@@ -1,5 +1,15 @@
 # OceanMail Decisions
 
+## 2026-12-07 — UUCP and NNCP dropped; OCP is the transport
+
+**Decision:** Owner: "we are dropping UUCP and NNCP and we are going forward with OCP."
+
+**Meaning:** No further development, measurement or pin work on Taylor UUCP (with HERMES uucpd/uuxcomp) or NNCP as OceanMail transports. The existing HERMES/UUCP lab path stays in the code only until the Station's OCP implementation replaces it, then it is removed. Mercury remains the HF modem.
+
+**Affected components:** Station STORE/TRANSPORT, boat packaging, measurement plan (C1/NNCP arms become historical baselines only).
+
+**Status:** ACTIVE. See ADR-014.
+
 ## 2026-12-06 — Station keys and boat-to-boat delivery (ADR-016)
 
 **Decision:** Each Station has its own encryption key pair, published in Server-signed public key records that work offline. Each boat-to-boat message is sealed once and its content key wrapped to every destination Station and to the Server; there is no Server master key. Delivery is notice, then approval, then transit. Users have four auto-approve checkboxes (address book, auto-approve flag on address-book entries, message under a fixed size, attachments under a fixed size). Auto-approve only pre-selects the download: the notice is never skipped, quotas still apply, and the user sees scheduled and download status.
