@@ -1,5 +1,11 @@
 # OceanMail Decisions
 
+## 2026-12-07 — Versioning: SemVer per repository, build numbers, compatibility table
+
+**Decision:** Owner: "each repo has its own versioning and build a compatibility table. adopt compatible formats of SemVer for each repo." Format `MAJOR.MINOR.PATCH+BUILD` (SemVer 2.0.0; `-` only for real pre-releases), protocols and data formats versioned separately, compatibility table in `docs/compatibility/COMPATIBILITY.md`.
+
+**Status:** ACTIVE. See ADR-021.
+
 ## 2026-12-07 — UUCP and NNCP dropped; OCP is the transport
 
 **Decision:** Owner: "we are dropping UUCP and NNCP and we are going forward with OCP."
