@@ -35,14 +35,14 @@ The owner assigned `Primary` to personal Claude and `Jurgen-Work` to work Claude
 
 | Role | Handoff |
 | --- | --- |
-| Owner liaison and dispatcher | Coordinate who takes each ready issue in Primary's sequence, track blockers, and compile progress and results for Primary and the owner. |
+| Owner liaison and dispatcher | Identify and flag issues and bugs, coordinate who takes each ready issue in Primary's sequence, track blockers, and compile progress and results for Primary and the owner. |
 | Architect and lead builder | Decide what work the Squad takes on and in what order. Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
 | Context editor | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
 | Implementers | Work in separate branches and return linked PRs with test evidence and open questions. |
 | Independent reviewer | Review the proposed revision against the issue and accepted design from a fresh session independent of its author. Record findings and their disposition in the PR. |
 | Release operator | Manage merge order and confirm the reviewed revision has current required checks. Merge only when the owner explicitly authorizes that specific PR. |
 
-Primary records the selected issues and their order in GitHub. The dispatcher links each brief and agent assignment from its issue. When a blocker affects the order, the dispatcher reports it to Primary for a sequencing decision. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
+The dispatcher can identify issues and bugs and flag them to Primary as they are found. Reuse an existing issue or file one in the appropriate repository. Include the observed behavior, supporting evidence, impact, and any uncertainty. Follow the project's private reporting process for sensitive findings. Primary triages flagged issues and records the selected work and its order in GitHub. The dispatcher links each brief and agent assignment from its issue. When a blocker affects the order, the dispatcher reports it to Primary for a sequencing decision. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
 
 ## Success criteria
 
