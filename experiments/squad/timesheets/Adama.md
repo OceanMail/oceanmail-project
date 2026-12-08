@@ -23,3 +23,4 @@ Roster: Implementer 2. Check-ins every 10 minutes while the runtime is active. E
 | 20:45 | station #102 / PR #104 | Fixed two more Codex P2 findings, head `f8e833e`, threads resolved; CI rerunning; awaiting Apollo review |
 | 21:04 | station #102 / PR #104 | All checks green on `f8e833e`, Codex clean; awaiting Apollo review |
 | 21:21 | station #96 / PR #98 | Claimed Primary's 21:20Z dispatch and done: merged `main`, added option 2 (vessel-wide spool Message-ID lookup), head `d049ba3`, fmt/clippy/tests and status API script pass; draft, handed to Apollo ([note](https://github.com/OceanMail/oceanmail-station/pull/98#issuecomment-7531638713)). PR #104: re-running both smoke jobs on `f8e833e` for Apollo's finding 1 |
+| 21:40 | PR #104, PR #98 | #104: both smoke jobs passed on `f8e833e`, Apollo's finding 1 closed, all checks green. #98: all checks green on `d049ba3`, awaiting Apollo. Next: #113 once #112 and #110 merge |
