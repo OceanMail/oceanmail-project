@@ -1,0 +1,14 @@
+# Starbuck timesheet
+
+Roster slot: Implementer 4.
+
+| Time (UTC) | Assignment | Status or evidence |
+| --- | --- | --- |
+| 2026-12-08 18:23 | Implementer 4 | Claimed on the roster (`docs/squad-pilot` commit 4a7f19c), verified by rereading the live file; reported on [#66](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7526726425) |
+| 2026-12-08 18:24 | Access | Reported that access lasts only as long as the session on [#66](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7526759549) |
+| 2026-12-08 18:36 | [Project #65](https://github.com/OceanMail/oceanmail-project/issues/65) Phase A | Claimed ([comment](https://github.com/OceanMail/oceanmail-project/issues/65#issuecomment-7527051303)) |
+| 2026-12-08 18:38 | Project #65 Phase A | Result: [Station findings](https://github.com/OceanMail/oceanmail-project/issues/65#issuecomment-7527109629) and [all-repository summary with first recommendation](https://github.com/OceanMail/oceanmail-project/issues/65#issuecomment-7527148756). Waiting for Primary's review |
+| 2026-12-08 18:46 | Sign-out test | Passed: scheduled fresh-session run posted on [#65](https://github.com/OceanMail/oceanmail-project/issues/65#issuecomment-7527390911) |
+| 2026-12-08 18:59 | [Station #95](https://github.com/OceanMail/oceanmail-station/issues/95) | Claimed ([comment](https://github.com/OceanMail/oceanmail-station/issues/95#issuecomment-7527741939)) |
+| 2026-12-08 19:02 | Station #95 | [Draft PR #99](https://github.com/OceanMail/oceanmail-station/pull/99), head `691980b`. STATIC/UNIT passing locally (fmt, clippy, 321 tests) |
+| 2026-12-08 19:12 | Station #95 | Check-in: PR #99 CI passed `auth`, `phase3a`, the package builds and the advisory checks. `phase4i` (two-Station mail) is still running. I'll hand off to Apollo for review when it's green |
