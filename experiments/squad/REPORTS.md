@@ -18,16 +18,16 @@ If a tool or session requires owner authorization despite [Primary's instruction
 
 ## Primary’s summary
 
-Summary times use Alaska local time (`America/Anchorage`). Agent timesheets use UTC.
+Summary times use Alaska local time (`America/Anchorage`). Agent timesheets use UTC. A check-in records a change, claim, blocker, or result. Idle checks may leave no entry. The table is a snapshot of the linked timesheets.
 
 Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66).
 
 | Agent | Latest check-in (Alaska time) | Status or evidence |
 | --- | --- | --- |
-| Apollo | 2026-12-08 11:25 | Reviewed Station PR #103. Assigned Research PR #12 next. [Timesheet](timesheets/Apollo.md) |
-| Adama | 2026-12-08 11:15 | Station #102 draft PR #104 opened; #98 awaits the Message-ID join decision. [Timesheet](timesheets/Adama.md) |
-| Starbuck | 2026-12-08 11:24 | Station PR #99 merged. Project #38 spec work assigned; claim pending. [Timesheet](timesheets/Starbuck.md) |
-| Tigh | 2026-12-08 11:24 | Merged Station PR #99 and started Phase B CI work on owner approval. [Timesheet](timesheets/Tigh.md) |
-| Helios | 2026-12-08 11:16 | Research PR #12 awaits review. Assigned Station #105 next. [Timesheet](timesheets/Helios.md) |
-| Roslin | 2026-12-08 11:33 | Completed C2 triage, no issues closed. Assigned C1; PR #103 waits on merge order. [Timesheet](timesheets/Roslin.md) |
+| Apollo | 2026-12-08 13:02 | Confirmed both smoke requirements for Station PR #104 were satisfied. A privately filed finding awaits Primary. [Timesheet](timesheets/Apollo.md) |
+| Adama | 2026-12-08 12:40 | Recorded green CI on Station PRs #104 and #98. Handed #98 to Apollo for review. [Timesheet](timesheets/Adama.md) |
+| Starbuck | 2026-12-08 12:50 | Project PR #68 merged and #38 closed. Station #114 waits for PR #104. [Timesheet](timesheets/Starbuck.md) |
+| Tigh | 2026-12-08 13:40 | Opened draft Station PR #115 for #110. Local checks passed and CI was running. Logged a handoff to a fresh session. [Timesheet](timesheets/Tigh.md) |
+| Helios | 2026-12-08 13:34 | Fixed review feedback on Project PR #74 and recorded that Research PR #12 merged. [Timesheet](timesheets/Helios.md) |
+| Roslin | 2026-12-08 13:40 | Completed lane C. Available, with owner approval needed before taking another coding task. [Timesheet](timesheets/Roslin.md) |
 | Jurgen-Work | 2026-12-08 10:26 | Off Squad duty; release handoff confirmed. [Timesheet](timesheets/Jurgen-Work.md) |
