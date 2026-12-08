@@ -24,3 +24,4 @@ Roster role: Context editor.
 | 2026-12-08 22:05 | [Project #69](https://github.com/OceanMail/oceanmail-project/issues/69) OMail object spec | Claimed. |
 | 2026-12-08 22:07 | [Project #69](https://github.com/OceanMail/oceanmail-project/issues/69) | **Review-ready:** [project PR #74](https://github.com/OceanMail/oceanmail-project/pull/74), docs check clean. 13 OPEN questions listed for Primary. Needs an independent review. |
 | 2026-12-08 22:34 | [Project PR #74](https://github.com/OceanMail/oceanmail-project/pull/74); research #12 | PR #74: Codex P2 (Internet addresses and Bcc in the envelope) fixed in 64a271e, new OPEN-15, thread resolved, Codex re-review clean. Research PR #12 merged. |
+| 2026-12-08 23:05 | [Station #105](https://github.com/OceanMail/oceanmail-station/issues/105): next 3 S/M OCP issues not on owner Qs 16–19 ([dispatch](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7533467090)) | Claimed (work session). |
