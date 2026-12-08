@@ -1,6 +1,6 @@
 # ADR-018 — Desktop updates: Mozilla's updater, an OceanMail update server, and a separate extension channel
 
-Status: PROPOSED. Owner direction given 2026-12-07 (AKST); open questions below need answers before implementation.
+Status: ACCEPTED (owner, 2026-12-07 15:44 AKST: answered all four open questions; see "Owner answers"). Owner direction given 2026-12-07 (AKST).
 Date: 2026-12-07
 Authority requested: owner.
 Builds on:
@@ -39,9 +39,17 @@ Owner decision (2026-12-07): keep Mozilla's updater and leave the update button 
 - Mozilla remains the only party able to sign Thunderbird code; OceanMail controls timing only.
 - Phones and tablets are unaffected (ADR-017: Station-served web app).
 
-## Open questions (owner)
+## Open questions (owner) — answered 2026-12-07
 
 1. **Update server name and host.** Depends on the domain decision (ADR-011 and Desktop #33). Static hosting on the Server VPS is the simplest.
 2. **Release gate.** How long after a Mozilla ESR release OceanMail offers it, and who approves the release (proposal: offer after the extension test suite passes on the new build; security releases same day when tests pass).
 3. **Extension signing.** The extension is loaded unsigned today. Project PR #28 asks for signed software updates. Options: sign extension packages with an OceanMail release key checked by the extension loader, or rely on HTTPS plus the hash in the update manifest until a key-custody decision exists (Server key custody is deferred).
 4. **Linux install location.** The Linux package installs under `/opt`, which a user-run updater cannot write. Options: a user-owned install location, or Linux updates through the package manager only.
+
+## Owner answers (2026-12-07 15:44 AKST)
+
+1. **Host:** static files on the Hetzner Server VPS at `updates.oceanmail.fyi` (oceanmail.fyi is the decided Station/certificate domain; movable later).
+2. **Release gate:** offer a new Mozilla ESR build once the extension test suite passes on it; security releases the same day when tests pass; the owner approves each release by merging its release PR.
+3. **Extension signing:** HTTPS plus a SHA-256 hash in the update manifest for now; add an OceanMail release-key signature once key custody is decided.
+4. **Linux:** install into a user-owned folder so Mozilla's partial updates work, as on Windows and macOS. No apt repository at the start.
+
