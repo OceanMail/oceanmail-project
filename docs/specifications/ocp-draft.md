@@ -2,7 +2,7 @@
 
 Status: DRAFT FOR PROTOTYPE (ADR-014). This is the **0.1 prototype**, not a finished version (owner, 2026-12-05). Versions are major.minor; 0.x versions are prototypes, and 1.0 is reserved for the first version the owner declares finished. This document will change while the prototype is measured. Nothing here is a production commitment.
 
-OCP is the thin framing and custody layer that runs inside one Mercury ARQ session (ADR-014). Mercury delivers the bytes in order and without errors within a session; OCP adds only: who is talking and which version, what items are on offer, which bytes the receiver still wants, the items themselves, and a custody record per item.
+OCP is the thin framing and custody layer that runs inside one Mercury ARQ session (ADR-014). Scope (ADR-025): OCP is Station-to-Station over any RF link, HF through Mercury today; the Server never speaks OCP, and gateway Stations reach the Server over standard, always-encrypted Internet protocols. Mercury delivers the bytes in order and without errors within a session; OCP adds only: who is talking and which version, what items are on offer, which bytes the receiver still wants, the items themselves, and a custody record per item.
 
 Analogy: Mercury is the courier van that signs for every box. OCP is the packing list, the "send me these" note, and the receipt slip.
 
@@ -84,7 +84,7 @@ Caller-to-responder transfer, version negotiation, whole-item and from-offset wa
 
 Status: prototype, Rust only (`oceanmail-station` `ocp/`, station PR #84). Negotiated in HELLO like any version: a peer that lists only 0.1 gets a 0.1 session. The Python S0 prototype stays at 0.1.
 
-Owner decision (2026-12-08, project issue #42): every established connection exchanges a manifest and a request for selected mail in both directions; inbound manifests are always pulled during a connection; roles swap inside the same call, with no callback. Which items a Station offers to which peer (for example, a boat Station's outbound mail goes to the Server) is GRID/CONTROL routing, not OCP.
+Owner decision (2026-12-08, project issue #42): every established connection exchanges a manifest and a request for selected mail in both directions; inbound manifests are always pulled during a connection; roles swap inside the same call, with no callback. Which items a Station offers to which peer (for example, a boat Station's outbound mail goes toward a gateway Station) is GRID/CONTROL routing, not OCP. Per ADR-025 the exchange is Station-to-Station only; the gateway hands mail to the Server over an encrypted standard Internet protocol, not OCP.
 
 Analogy: in 0.1 the van delivers and drives off. In 0.2 the same van also loads the return boxes before it leaves, and the warehouse calls out "still unloading" now and then so the driver does not give up on a slow unload.
 

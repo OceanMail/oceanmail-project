@@ -12,7 +12,7 @@ Related: project issues #35 and #37 (the questions), Server issue #11 (holder co
 ### Station ↔ Server (issue #35, option A)
 
 1. **Mutual TLS.** At registration the Server issues the Station a client certificate from the Server's Station CA. That certificate identifies the Station on every later connection and can be revoked at the Server.
-2. **Two channels, one identity.** OCP over TLS carries mail items (OCP stays the only item protocol, ADR-014). A small HTTPS API carries control: key records and revocations (ADR-016/022), account sync (ADR-015 join, leave, purge), telemetry.
+2. **Two channels, one identity.** A standard Internet protocol over the mutual-TLS identity carries mail items; the Server never speaks OCP (amended by [ADR-025](ADR-025-ocp-scope-rf-only-and-encrypted-gateway-server-leg.md), 2026-12-08; originally "OCP over TLS"). A small HTTPS API carries control: key records and revocations (ADR-016/022), account sync (ADR-015 join, leave, purge), telemetry.
 3. **Registration** is approved by hand by an OceanMail operator at the Server for now.
 
 ### Crew sign-in on a Station (issue #37, closest to option B, extended)

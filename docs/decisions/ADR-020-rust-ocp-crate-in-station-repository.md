@@ -1,6 +1,8 @@
 # ADR-020 — The production Rust OCP is a workspace crate in the Station repository
 
 Status: ACCEPTED (owner chose this option 2026-12-07 11:54 AKST in the project thread).
+
+Amended by [ADR-025](ADR-025-ocp-scope-rf-only-and-encrypted-gateway-server-leg.md) (2026-12-08): the Server does not use the OCP crate; Server references below are void.
 Date: 2026-12-07
 Authority: owner.
 Builds on:
