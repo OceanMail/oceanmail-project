@@ -80,6 +80,8 @@ Physical-radio Phase 5 remains held pending authorization/hardware scope.
 
 ## Test and hardware planning
 
+The [simulation environments proposal](../docs/specifications/simulation-environments-proposal.md) (2026-12-06, PROPOSED) extends the staged plan with layered functional, impaired-link, network-scale, appliance and physical validation; it requires inventory/reuse of existing S0 and Mercury harnesses, and distinguishes OCP prototype evidence from the legacy transport. It is not implementation or RF authorization.
+
 The component-local staged test/acquisition plan is [`OceanMail/oceanmail-station/docs/testing-hardware-acquisition-plan.md`](https://github.com/OceanMail/oceanmail-station/blob/main/docs/testing-hardware-acquisition-plan.md). It preserves the currently available development resources and intended validation progression:
 
 - virtual/container hosts with independently isolated nodes for no-radio and failure-domain testing;
@@ -119,7 +121,7 @@ The initial permanent Station is an owner-operated pilot; its specific location 
 
 ## Accepted personal-traffic boundary (2026-09-22)
 
-Band 1 is public discovery/route/access coordination plus authorized urgent public updates. Band 2 includes ordinary manifests, requests, receipts, custody/repair/stop-flow/tombstones, account reconciliation, and payload, with expedited mail control within its fairness shares. Bands 0/1/3 are public over HF. Client–own Station, direct Client–Server Internet, and gateway–Server connections are always authenticated and encrypted. Personal HF encryption, if adopted, terminates at Station and Server through untrusted relays/gateways; the deployed path has no plaintext capability or fallback. A single deployment choice remains pending feasibility, not a user or per-message option. External SMTP is a separate boundary without a universal encryption guarantee.
+Band 1 is public discovery/route/access coordination plus authorized urgent public updates. Band 2 includes ordinary manifests, requests, receipts, custody/repair/stop-flow/tombstones, account reconciliation, and payload, with expedited mail control within its fairness shares. Bands 0/1/3 are public over HF. Client–own Station, direct Client–Server Internet, and gateway–Server connections are always authenticated and encrypted. Personal Band 2 content and metadata require encryption through relays and gateways. ADR-009 rules out plaintext fallback, and ADR-016 defines the authorized destination Station and Server keys for native mail. Production use remains gated on legal, operational, technical and cost feasibility. External SMTP is a separate boundary without a universal encryption guarantee.
 
 [ADR-009](../docs/decisions/ADR-009-personal-traffic-and-encryption.md) governs follow-on work. Component classification, API/transport security, and key management require implementation and validation; no production capability is claimed by this documentation.
 

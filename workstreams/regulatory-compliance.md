@@ -192,6 +192,23 @@ Record in Git:
 
 If the answer is conditional or ambiguous, preserve that ambiguity instead of marking the workstream complete.
 
+## Pre-go-live and pre-RF-test checklist
+
+Owner direction (Jurgen, 2026-12-07): open regulatory items are logged here as
+to-do items on the final checklist before going live, or before actual RF
+testing where they apply to it. An item is ticked only with the evidence listed
+in "Evidence required before clearing the physical-radio gate".
+
+| # | Item | Must be closed before | Source |
+|---|---|---|---|
+| 1 | [ ] **Unattended transmission and the M.625 condition.** 47 CFR 80.179(b) allows automatic NB-DP transmission "in accordance with § 80.219", and 80.219 allows any modulation only if the equipment is also capable of ITU-R M.625-3. Mercury has no M.625 mode. SailMail (KZN508) is licensed for 2K80J2B with no unattended-operation waiver, so it most likely relies on Pactor modems' SITOR/M.625 mode. Get counsel's reading: add an M.625-capable mode to the Station radio interface, or confirm another lawful basis. | Going live. Also before any RF test in which a Station keys the transmitter with no operator present. | oceanmail-research `hf-network-architecture-2026-12-06/` §3.2, §3.6 |
+| 2 | [ ] **Boat Station in gateway mode serving other ships.** Gateway rollout step 2 is the owner's boat on Starlink in Ketchikan harbour. Confirm whether a ship station may carry other ships' traffic to the internet under its ship station licence, or needs a coast station licence for that role (80.5 defines a ship station as aboard a vessel "not permanently moored"; ship-to-ship data channels are in 80.361(b)). | That boat goes live as a gateway. | oceanmail-research `hf-network-architecture-2026-12-06/` §13.1 |
+
+Related facts for whoever closes these items: SailMail's frequencies are
+individually assigned (MC Coastal Group, class FCL, 500 W above 5 MHz,
+2K80J2B); coast stations in Alaska are limited to 150 W on 1605–12000 kHz
+(80.215(b)(3)).
+
 ## Ownership and boundaries
 
 This is organization-level regulatory work because its conclusions may constrain Station, Infrastructure, Server/gateway operation, supported transports, hardware, and field testing. Component-specific implementation changes belong in the owning repository after the regulatory constraint is settled.

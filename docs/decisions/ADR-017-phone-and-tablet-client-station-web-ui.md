@@ -19,9 +19,9 @@ Analogy: instead of printing and mailing a new rule book to every crew member's 
 ## Decision (proposed)
 
 1. **OceanMail views live on the Station as a web app.** The Station serves an installable web app (PWA) with the OceanMail-specific views: Available with approve/decline and the ADR-016 auto-approve settings, Sent evidence for the user's own messages (ADR-013 account-scoped routes), and Station link/radio status. It uses the same Station API as Desktop; no separate back end.
-2. **Same security as Desktop.** Served only on the ADR-013 TLS listener; the device enrolls with the ADR-013 pairing code; the device key is a non-extractable WebCrypto key held by the browser. No plain HTTP on the LAN.
+2. **Same security as Desktop.** Served only on the ADR-013 TLS listener; the device enrolls with the ADR-013 pairing code and proves possession of a non-extractable browser-held WebCrypto key. Account-scoped views require the separate ADR-013 account grant. No plain HTTP on the LAN.
 3. **Plain mail reading and writing on phones** (phase 1): any stock IMAP/SMTP app pointed at the Station. The OceanMail views stay in the web app. A full webmail on the Station is a separate choice (below), not part of this decision.
-4. **Desktop is unchanged.** Thunderbird ESR plus extension stays the laptop client (decision 0005). Where a Desktop view and a web view show the same thing, both read the same Station API so they cannot disagree.
+4. **Desktop is unchanged.** Thunderbird ESR plus extension stays the laptop client (decision 0005). Where a Desktop view and a web view show the same thing, both use the same Station API as their source.
 5. **Small updates.** The web app ships inside the Station package. Devices fetch only changed files, cached by the browser. Over HF only Station-relayed, KB-sized OceanMail-code updates are realistic.
 
 ## Certificate trust on phones (owner agreed 2026-12-07)
