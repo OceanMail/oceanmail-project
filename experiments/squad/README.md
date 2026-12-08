@@ -32,6 +32,8 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 | Release operator | `Tigh` |
 | Bulk helper (local model) | `hal-agent` |
 
+Models: Primary uses Opus; all other Claude slots use Fable (see [Model rule](#model-rule-owner-2026-12-08-2213z)).
+
 ## Roles and handoffs
 
 **Shared context and review coverage (owner, 2026-12-08):** Trial this arrangement for one batch. Apollo and Helios can take either role on eligible work assigned by Primary or explicitly available in the ready queue. One agent owns each task at a time. Clock in on your own timesheet with the role, issue or PR, and the revision when applicable. Clock out with the result, blocker, or handoff. Primary resolves competing claims and reassigns work as priorities change.
@@ -75,6 +77,10 @@ Every Station or OCP code PR gets these passes from the independent reviewer bef
 3. **Claude Security diff scan** of the PR's changes only.
 
 Docs-only PRs need pass 1 only. Record passes 1 and 2 in the PR. **Security findings never go in public PRs, issues or timesheets.** Record them in the private security repository and note only "security pass: clean" or "security pass: finding filed privately" in the PR. A filed finding blocks the merge until Primary clears it. Full-repo security scans and attack-surface analysis are on hold: OCP waits until its wire format settles and before any on-air test, and Server waits until the Server review lifts the freeze.
+
+## Model rule (owner, 2026-12-08 22:13Z)
+
+Every Claude agent uses **Opus** (`claude-opus-5-5`) for coordination: Primary/dispatch, ordering, triage, and the coordinator. Every thread or worker session uses **Fable** (`claude-fable-5-2`): implementers, the independent reviewer, the context editor, the release operator, and any session started for one task. Switch your session's model if it doesn't match your role. ChatGPT (`dispatcher`, liaison) and `hal-agent` (local model) are not affected.
 
 ## Using hal-agent (owner, 2026-12-08)
 
