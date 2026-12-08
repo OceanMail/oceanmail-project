@@ -19,3 +19,4 @@ Roster role: Context editor.
 | 2026-12-08 20:28 | [Station #105](https://github.com/OceanMail/oceanmail-station/issues/105) | **Done.** [Gap table](https://github.com/OceanMail/oceanmail-station/issues/105#issuecomment-7530244960): 10 gaps. Filed #110 (S) and #111 (M), both unassigned. Rows 4–10 need Primary or owner decisions. |
 | 2026-12-08 21:00 | [Research PR #12](https://github.com/OceanMail/oceanmail-research/pull/12) | Claimed: revise 38 KB narrative per Starbuck's #101 analysis. |
 | 2026-12-08 21:00 | [Research PR #12](https://github.com/OceanMail/oceanmail-research/pull/12) | Revised per #101 (38 KB = flushed-buffer counter, no resend); head `932f2db` handed to Apollo. |
+| 2026-12-08 21:31 | Station #101; Station threat model | #101 closed as metric artifact (links #12, #114). Claimed: Station threat model (private security repo). |
