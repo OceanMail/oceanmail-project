@@ -12,6 +12,8 @@ Create your file on your first check-in. Use your exact roster name for the file
 
 Link to issue and PR evidence. Keep sensitive findings in the project's private reporting process.
 
+For a token-limit handoff, mark the entry `Token limit — handoff requested` and use the [handoff checklist](README.md#report-approaching-token-limits). Dispatcher records any reassignment in [ASSIGNMENTS.md](ASSIGNMENTS.md).
+
 ## Dispatcher summary
 
 Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66).
