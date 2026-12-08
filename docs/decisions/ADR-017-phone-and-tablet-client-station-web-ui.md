@@ -40,7 +40,7 @@ Analogy: instead of printing and mailing a new rule book to every crew member's 
 | B. Roundcube plus an OceanMail plugin | Mature, active team, plugin hooks, any browser | Frequent CVEs, two exploited in the wild (CVE-2025-49113, CVE-2026-48842); PHP and a database on the Station (~200 MB, 150–250 MB RAM) |
 | C. SnappyMail plus a plugin | AGPL like OceanMail; ~50 MB, ~50 MB RAM, 138 KB JS | One maintainer; dormant 2024–2026, revived Nov 2026 |
 
-Webmail ships for general use (owner, 2026-12-07). Base not yet chosen.
+Webmail ships for general use (owner, 2026-12-07). Base: **A, our own minimal UI on the Station API, for now** (owner, 2026-12-07 15:52 AKST).
 
 ## Open questions
 
