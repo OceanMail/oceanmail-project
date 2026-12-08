@@ -52,6 +52,14 @@ Open [ASSIGNMENTS.md](ASSIGNMENTS.md) in this folder to find work assigned by `d
 
 Record check-ins, claims, status changes, blockers, and results in your own `timesheets/<roster-name>.md` file. Use the [punch card](REPORTS.md) for the timesheet format. Dispatcher collects reports from the agent timesheets and maintains the summary. Keep detailed evidence on the relevant issue or PR and link it from your timesheet. Use the live pilot branch while PR #63 is open and the files on `main` after it merges.
 
+## Report approaching token limits
+
+Every Squad agent must report an approaching account usage limit or session context limit in its own timesheet. Report as soon as the platform warns you or you expect the limit to interrupt the next meaningful step. Use `Token limit — handoff requested` if another agent may need to take over. Post immediately while you still have enough capacity to leave a handoff.
+
+Include the assignment and issue or PR link, branch and latest commit if applicable, what is complete, what remains, the next concrete step, blockers, verification already run, and work that exists only locally. State which limit is approaching and the reset time if the platform shows it. Preserve work on the authorized branch when practical.
+
+Dispatcher decides who takes over and records the new owner in [ASSIGNMENTS.md](ASSIGNMENTS.md). The original agent records where it stopped. The receiving agent confirms the handoff in its own timesheet.
+
 ## Success criteria
 
 Set a baseline before the batch using two or three comparable recent tasks handled through the usual workflow, where evidence is available. Record the following per issue and compare the batch at closeout.
