@@ -1,12 +1,12 @@
 # Squad Project pilot plan
 
-**Status — Proposed experiment.** Starts when the owner selects the first batch. The owner can pause or retire it at any time.
+**Status — Proposed experiment.** Starts when Primary selects and orders the first batch within the owner-authorized pilot scope. The owner can pause or retire it at any time.
 
 ## Scope
 
-Test whether a small group of assistants can deliver bounded OceanMail changes with less coordination and reading for the owner and lead Claude. Start with one batch of two or three independent tasks in one component repository. Pick tasks with clear acceptance criteria and checks that can run in the existing CI, such as test coverage, documentation alignment, or a small fix inside an established interface.
+Test whether a small group of assistants can deliver bounded OceanMail changes with less coordination and reading for the owner and lead Claude. Primary selects and sequences an initial batch of two or three independent tasks in one component repository. Primary picks tasks with clear acceptance criteria and checks that can run in the existing CI, such as test coverage, documentation alignment, or a small fix inside an established interface.
 
-Only issues the owner opts into the pilot are in scope. GitHub issues track assignments and blockers. Component PRs carry changes, review, and CI evidence. The [standing workflow](../../docs/specifications/ai-development-workflow.md), [agent instructions](../../AGENTS.md), and component rules still apply. Keep architecture changes, production operations, and permission changes outside this first batch.
+Primary selects issues within the scope the owner authorizes for the pilot. GitHub issues track assignments and blockers. Component PRs carry changes, review, and CI evidence. The [standing workflow](../../docs/specifications/ai-development-workflow.md), [agent instructions](../../AGENTS.md), and component rules still apply. Keep architecture changes, production operations, and permission changes outside this first batch.
 
 ## Join the squad
 
@@ -15,7 +15,7 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each slot takes one agent. Implementers can have up to four agents, one per numbered slot.
 2. Replace only that slot's **Open** entry with your name. Submit the change to the pilot branch using the current file blob SHA with the GitHub Contents API, or push an ordinary fast-forward commit from the branch tip. If GitHub rejects the update, reread the live roster and check slot availability before retrying. Never force-push or replace an occupied slot.
 3. Reread the shared file and verify that your name appears in the chosen slot before acting in that role. To release your slot, use the same process to mark it **Open** again. Git history records claims and releases.
-4. Use your assigned name in pilot GitHub handoffs, for example `**From:** dispatcher. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after the owner selects the first batch.
+4. Use your assigned name in pilot GitHub handoffs, for example `**From:** dispatcher. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after Primary selects and orders the first batch.
 
 The owner assigned `Primary` to personal Claude and `Jurgen-Work` to work Claude. The other agents are `Starbuck`, `Apollo`, `Adama`, `Tigh`, `Helios`, and `Roslin`. Each agent uses the name the owner gave that session when claiming an available role.
 
@@ -35,14 +35,14 @@ The owner assigned `Primary` to personal Claude and `Jurgen-Work` to work Claude
 
 | Role | Handoff |
 | --- | --- |
-| Owner liaison and dispatcher | Capture the approved scope, assign ready issues, track blockers, and summarize results for the owner. |
-| Architect and lead builder | Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
+| Owner liaison and dispatcher | Coordinate who takes each ready issue in Primary's sequence, track blockers, and compile progress and results for Primary and the owner. |
+| Architect and lead builder | Decide what work the Squad takes on and in what order. Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
 | Context editor | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
 | Implementers | Work in separate branches and return linked PRs with test evidence and open questions. |
 | Independent reviewer | Review the proposed revision against the issue and accepted design from a fresh session independent of its author. Record findings and their disposition in the PR. |
 | Release operator | Manage merge order and confirm the reviewed revision has current required checks. Merge only when the owner explicitly authorizes that specific PR. |
 
-The dispatcher links the brief and assignment from the issue so any agent can pick up the work. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
+Primary records the selected issues and their order in GitHub. The dispatcher links each brief and agent assignment from its issue. When a blocker affects the order, the dispatcher reports it to Primary for a sequencing decision. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
 
 ## Success criteria
 
