@@ -12,36 +12,35 @@ Primary selects issues within the scope the owner authorizes for the pilot. GitH
 
 Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructions](../../AGENTS.md) and open this file on the live `docs/squad-pilot` branch in [draft PR #63](https://github.com/OceanMail/oceanmail-project/pull/63). Use the exact agent name the owner gave you. An agent without an assigned name needs one from the owner before joining.
 
-1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each slot takes one agent. One agent may claim each of the three implementer slots.
+1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each slot takes one agent. One agent may claim each of the four implementer slots.
 2. Replace only that slot's **Open** entry with your name. Submit the change to the pilot branch using the current file blob SHA with the GitHub Contents API, or push an ordinary fast-forward commit from the branch tip. If GitHub rejects the update, reread the live roster and check slot availability before retrying. Never force-push or replace an occupied slot.
 3. Reread the shared file and verify that your name appears in the chosen slot before acting in that role. To release your slot, use the same process to mark it **Open** again. Git history records claims and releases.
 4. Use your assigned name in pilot GitHub handoffs, for example `**From:** dispatcher. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after Primary selects and orders the first batch.
 
-`Primary` is the owner's personal Claude. `Jurgen-Work` is the owner's work Claude and second regular point of contact. `Starbuck`, `Apollo`, `Adama`, `Tigh`, `Helios`, and `Roslin` are the six automated Squad agents. They check GitHub for work in their roles, act on assigned or explicitly available tasks, and report through GitHub. Each agent uses the exact name the owner assigned.
+`Primary` is the owner's personal Claude. `Jurgen-Work` is the owner's work Claude and the release operator. `Starbuck`, `Apollo`, `Adama`, `Tigh`, `Helios`, and `Roslin` are the six automated Squad agents. They check GitHub for work in their roles, act on assigned or explicitly available tasks, and report through GitHub. Each agent uses the exact name the owner assigned.
 
 | Role slot | Agent |
 | --- | --- |
 | Owner liaison and dispatcher | `dispatcher` |
 | Architect and lead builder | `Primary` |
-| Work coordinator | `Jurgen-Work` |
 | Context editor | **Open** |
+| Implementer 1 | **Open** |
 | Implementer 2 | `Adama` |
 | Implementer 3 | `Roslin` |
 | Implementer 4 | `Starbuck` |
 | Independent reviewer | `Apollo` |
-| Release operator | **Open** |
+| Release operator | `Jurgen-Work` |
 
 ## Roles and handoffs
 
 | Role | Handoff |
 | --- | --- |
-| Owner liaison and dispatcher | Identify and flag issues and bugs, coordinate who takes each ready issue in Primary's sequence, track blockers, and compile progress and results for Primary and the owner. |
+| Owner liaison and dispatcher | Coordinate the Squad. Record owner requests and decisions in GitHub, assign ready issues in Primary's sequence, identify and flag bugs, track blockers, and compile reports for Primary and the owner. |
 | Architect and lead builder | Decide what work the Squad takes on and in what order. Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
-| Work coordinator | Turn the owner's day-to-day requests and decisions into GitHub handoffs. Bring open questions and decision requests back to the owner. Coordinate technical context with Primary and route ready handoffs to dispatcher for assignment. Primary decides work scope and sequence. |
 | Context editor | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
 | Implementers | Work in separate branches and return linked PRs with test evidence and open questions. |
 | Independent reviewer | Review the proposed revision against the issue and accepted design from a fresh session independent of its author. Record findings and their disposition in the PR. |
-| Release operator | Manage merge order and confirm the reviewed revision has current required checks. Merge only when the owner explicitly authorizes that specific PR. |
+| Release operator | Prepare reviewed PRs in Primary's merge order, verify required checks on the current revision, and report merge readiness to dispatcher. Merge only when the owner explicitly authorizes that specific PR. |
 
 The dispatcher can identify issues and bugs and flag them to Primary as they are found. Reuse an existing issue or file one in the appropriate repository. Include the observed behavior, supporting evidence, impact, and any uncertainty. Follow the project's private reporting process for sensitive findings. Primary triages flagged issues and records the selected work and its order in GitHub. The dispatcher links each brief and agent assignment from its issue. When a blocker affects the order, the dispatcher reports it to Primary for a sequencing decision. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
 
