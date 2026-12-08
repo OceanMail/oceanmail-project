@@ -24,7 +24,7 @@ The owner assigned `Primary` to personal Claude and `Jurgen-Work` to work Claude
 | Owner liaison and dispatcher | `dispatcher` |
 | Architect and lead builder | `Primary` |
 | Context editor | **Open** |
-| Implementer 1 | **Open** |
+| Implementer 1 | `Jurgen-Work` |
 | Implementer 2 | **Open** |
 | Implementer 3 | **Open** |
 | Implementer 4 | **Open** |
