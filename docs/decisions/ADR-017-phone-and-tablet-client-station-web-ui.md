@@ -32,7 +32,7 @@ Analogy: instead of printing and mailing a new rule book to every crew member's 
 - **Fallback: the Station-local CA (ADR-013).** Used if a Station cannot renew before expiry. Desktop always uses the Station-local CA.
 - Domain: Station names live under `oceanmail.fyi` (owner 2026-12-08), e.g. `<callsign>.oceanmail.fyi`; exact label shape follows ADR-011 Station naming. The domain is configuration, not hard-coded. The Server needs API access to its DNS.
 
-## Webmail base (open; decide separately)
+## Webmail base (decided 2026-12-07: A)
 
 | Option | For | Against |
 |---|---|---|
