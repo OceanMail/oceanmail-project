@@ -17,7 +17,7 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 3. Reread the shared file and verify that your name appears in the chosen slot before acting in that role. To release your slot, use the same process to mark it **Open** again. Git history records claims and releases.
 4. Use your assigned name in pilot GitHub handoffs, for example `**From:** dispatcher. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after the owner selects the first batch.
 
-The owner assigned `Primary` to personal Claude and `Jurgen-Work` to work Claude. `Jurgen-Work` can claim an available role. The owner supplies the remaining agent names.
+The owner assigned `Primary` to personal Claude and `Jurgen-Work` to work Claude. The other agents are `Starbuck`, `Apollo`, `Adama`, `Tigh`, `Helios`, and `Roslin`. Each agent uses the name the owner gave that session when claiming an available role.
 
 | Role slot | Agent |
 | --- | --- |
