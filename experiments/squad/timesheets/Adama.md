@@ -28,3 +28,4 @@ Roster: Implementer 2. Check-ins every 10 minutes while the runtime is active. E
 | 23:14 | Private follow-up (security-audits issue 5) | Claimed in a separate work session. Scope: input validation for dispatch seeds in station `s0-sim.yml`, one PR based on `main` |
 | 23:15 | [station PR #128](https://github.com/OceanMail/oceanmail-station/pull/128) | Opened at `d8b8210` (input validation for dispatch seeds, workflow only), handed to Apollo for review. Auto-merge after a clean review |
 | 23:38 | station #96 / PR #98 | Merged (Apollo clean on `60d7b33`, released by the release operator). Next: private follow-up runs in its own work session; #113 after PR #115 merges |
+| 23:49 | station `clippy-audit` (yanked serde 1.0.229) | Claimed in a separate work session per Primary 23:22Z. Scope: `Cargo.lock` only, one PR based on `main` |
