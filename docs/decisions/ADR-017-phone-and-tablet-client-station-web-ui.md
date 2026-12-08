@@ -32,7 +32,7 @@ Analogy: instead of printing and mailing a new rule book to every crew member's 
 - **Fallback: the Station-local CA (ADR-013).** Used if a Station cannot renew before expiry. Desktop always uses the Station-local CA.
 - Domain: Station names live under `oceanmail.fyi` (owner 2026-12-08), e.g. `<callsign>.oceanmail.fyi`; exact label shape follows ADR-011 Station naming. The domain is configuration, not hard-coded. The Server needs API access to its DNS.
 
-## Webmail base (open; decide separately)
+## Webmail base (decided 2026-12-07: A)
 
 | Option | For | Against |
 |---|---|---|
@@ -40,7 +40,7 @@ Analogy: instead of printing and mailing a new rule book to every crew member's 
 | B. Roundcube plus an OceanMail plugin | Mature, active team, plugin hooks, any browser | Frequent CVEs, two exploited in the wild (CVE-2025-49113, CVE-2026-48842); PHP and a database on the Station (~200 MB, 150–250 MB RAM) |
 | C. SnappyMail plus a plugin | AGPL like OceanMail; ~50 MB, ~50 MB RAM, 138 KB JS | One maintainer; dormant 2024–2026, revived Nov 2026 |
 
-Webmail ships for general use (owner, 2026-12-07). Base not yet chosen.
+Webmail ships for general use (owner, 2026-12-07). Base: **A, our own minimal UI on the Station API, for now** (owner, 2026-12-07 15:52 AKST).
 
 ## Open questions
 
