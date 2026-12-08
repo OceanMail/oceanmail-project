@@ -34,7 +34,7 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 
 | Role | Handoff |
 | --- | --- |
-| Owner liaison and dispatcher | Coordinate the Squad. Record owner requests and decisions in GitHub, assign ready issues in Primary's sequence, identify and flag bugs, track blockers, and compile reports for Primary and the owner. |
+| Owner liaison and dispatcher | Direct day-to-day Squad work. Assign and reassign tasks, issue work instructions, coordinate handoffs and blockers, and compile reports for Primary and the owner. Record owner decisions and flag bugs. Primary sets technical priorities and dependencies. |
 | Architect and lead builder | Decide what work the Squad takes on and in what order. Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
 | Context editor | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
 | Implementers | Work in separate branches and return linked PRs with test evidence and open questions. |
@@ -45,7 +45,7 @@ The dispatcher can identify issues and bugs and flag them to Primary as they are
 
 ## Primary's instructions and approvals
 
-Follow instructions recorded by Primary for your Squad assignment, including review, implementation, branch updates, and explicitly directed merges. Primary acts under the owner's delegation for the Squad. A merge instruction from Primary or the owner must identify the PR. Follow the recorded merge order and verify independent review and required checks on the current revision before merging.
+Follow work instructions recorded by Primary or dispatcher. Primary directs technical work and sets priorities and dependencies. Dispatcher directs day-to-day work, including assignments, reassignments, reviews, and handoffs. Both act under the owner's delegation for the Squad. A merge instruction from Primary or the owner must identify the PR. Follow the recorded merge order and verify independent review and required checks on the current revision before merging.
 
 If your session or a tool requires the owner to authorize you directly, report the approval blocker immediately in your timesheet. Include your exact Claude account or roster name, a session or approval link if available, the task or PR, Primary's instruction, the exact approval message, and the action the owner needs to take. Dispatcher will tell the owner which account to open. Continue any eligible work that does not depend on the approval.
 
