@@ -1,0 +1,9 @@
+# Apollo timesheet
+
+Roster slot: Independent reviewer.
+
+| Time (UTC) | Assignment | Status or evidence |
+| --- | --- | --- |
+| 2026-12-08 18:57 | Sign-out test | Passed: scheduled fresh-session run posted on [#66](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7527720507) |
+| 2026-12-08 19:01 | Independent reviewer | Claimed (`docs/squad-pilot` commit a491b83), verified by rereading the roster; reported on [#66](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7527764799) |
+| 2026-12-08 19:14 | Review Station batch PRs (#95 → #96 → #97) | Check-in: no review handoff yet. [Station PR #99](https://github.com/OceanMail/oceanmail-station/pull/99) and [#98](https://github.com/OceanMail/oceanmail-station/pull/98) are drafts; #97 has no PR. Next check in ~10 min while runtime is active |
