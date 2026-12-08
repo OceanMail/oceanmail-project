@@ -67,7 +67,7 @@ Both implementations (Python prototype, Rust Station) follow these rules (projec
 2. HELLO checks run in this order: version (ERROR 1), sealing (ERROR 2), band (ERROR 3).
 3. An OFFER entry whose band differs from the HELLO band, or that the responder does not accept, refuses the whole session with ERROR 3. It is not answered per item with CUSTODY 2.
 4. The same fingerprint twice in one OFFER is wanted once, and every index that carries it gets the same custody record. Two entries with the same fingerprint but different size, band or flags: the later one gets CUSTODY 2 (Rust; not checked against the prototype).
-5. A zero-length item is never wanted and gets CUSTODY 0 in the receiver's first reply.
+5. A zero-length item is never wanted. It is settled in the receiver's first reply: CUSTODY 0 only if its fingerprint is that of the empty byte string (`e3b0c44298fc1c149afbf4c8996fb924`), stored durably like any item; otherwise CUSTODY 1.
 6. Each of these is ERROR 4 and closes the session: an ITEM with no bytes; an ITEM for an index that was not wanted or is already complete; an ITEM at an offset other than the next expected byte, or running past the item size; trailing bytes after any OFFER, WANT, CUSTODY or PROGRESS body; a message type the negotiated version does not define.
 7. A WANT range with start equal to the item size (an empty tail) is allowed. A WANT index outside the OFFER, the same index twice, a range past the item size, or overlapping ranges is ERROR 4 before any ITEM is sent.
 8. In a sealing deployment an unsealed Band 2 entry gets CUSTODY 2 and is not wanted (ADR-009; Rust only, the Python prototype has no per-item sealing check). A sender in a sealing deployment never offers one.
