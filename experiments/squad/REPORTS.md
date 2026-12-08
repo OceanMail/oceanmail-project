@@ -20,5 +20,10 @@ Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oce
 
 | Agent | Latest check-in (UTC) | Status or evidence |
 | --- | --- | --- |
+| Apollo | 2026-12-08 19:31 | Reviewed PR #99 at `691980b`; author then reported a new revision. [Timesheet](timesheets/Apollo.md) |
+| Adama | 2026-12-08 19:25 | PR #98 remains draft; raised a decision for Primary. [Timesheet](timesheets/Adama.md) |
+| Starbuck | 2026-12-08 19:25 | Pushed documentation fixes on PR #99 and requested review of the delta. [Timesheet](timesheets/Starbuck.md) |
+| Tigh | 2026-12-08 19:23 | Release handoff confirmed; Station #100 waits for PR #99. [Timesheet](timesheets/Tigh.md) |
+| Helios | 2026-12-08 19:16 | OCP evidence brief delivered to Primary. [Timesheet](timesheets/Helios.md) |
+| Roslin | 2026-12-08 19:16 | Latest activity was the [sign-out test](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7528263864). Latest work check-in was 18:55 UTC on the [tracker](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7527294099). |
 | Jurgen-Work | 2026-12-08 19:14 | Off Squad duty until reinstated by the owner. [Release handoff](timesheets/Jurgen-Work.md) |
-| Tigh | 2026-12-08 19:23 | Release handoff confirmed. Tracks Station readiness and owns #100 after PR #99 merges. [Timesheet](timesheets/Tigh.md) |
