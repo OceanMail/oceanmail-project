@@ -1,0 +1,42 @@
+# Squad Project pilot plan
+
+**Status — Proposed experiment.** Starts when the owner selects the first batch. The owner can pause or retire it at any time.
+
+## Scope
+
+Test whether a small group of assistants can deliver bounded OceanMail changes with less coordination and reading for the owner and lead Claude. Start with one batch of two or three independent tasks in one component repository. Pick tasks with clear acceptance criteria and checks that can run in the existing CI, such as test coverage, documentation alignment, or a small fix inside an established interface.
+
+Only issues the owner opts into the pilot are in scope. GitHub issues track assignments and blockers. Component PRs carry changes, review, and CI evidence. The [standing workflow](../../docs/specifications/ai-development-workflow.md), [agent instructions](../../AGENTS.md), and component rules still apply. Keep architecture changes, production operations, and permission changes outside this first batch.
+
+## Roles and handoffs
+
+| Role | Pilot assignment | Handoff |
+| --- | --- | --- |
+| Owner liaison and dispatcher | ChatGPT | Capture the approved scope, assign ready issues, track blockers, and summarize results for the owner. |
+| Architect and lead builder | Lead Claude | Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
+| Context editor | One Claude assistant | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
+| Implementers | Up to four Claude assistants | Work in separate branches and return linked PRs with test evidence and open questions. |
+| Independent reviewer | One Claude assistant | Review the proposed revision against the issue and accepted design from a fresh session independent of its author. Record findings and their disposition in the PR. |
+| Release operator | One Claude assistant | Manage merge order and confirm the reviewed revision has current required checks. Merge only when the owner explicitly authorizes that specific PR. |
+
+The dispatcher links the brief and assignment from the issue so any agent can pick up the work. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
+
+## Success criteria
+
+Set a baseline before the batch using two or three comparable recent tasks handled through the usual workflow, where evidence is available. Record the following per issue and compare the batch at closeout.
+
+| Measure | Proposed success criterion |
+| --- | --- |
+| Lead Claude effort | Less time spent on broad reading and context reconstruction. Record lead-session token usage if visible and comparable. Otherwise, record broad reads and clarifications as proxies and mark token savings unmeasured. |
+| Owner effort | Fewer routine interventions per task, measured by requests to clarify assignments, relay context, or chase status. Track approval and design decisions separately. |
+| Delivery and quality | At least two tasks reach independently reviewed, CI-passing PRs that meet their acceptance criteria. Record time to review-ready and substantive rework so any slowdown is visible. |
+| Traceability | Each completed task links its issue, brief, PR, review, and checks. Review and merge authority follow the standing workflow. |
+
+At batch closeout, record the results, gaps in the baseline, and the owner's choice to continue, adjust, or retire. Treat a missing baseline as inconclusive for the efficiency comparison.
+
+## Retirement
+
+1. Stop dispatching pilot work. Reassign open issues and PRs to the standing workflow or close them with a disposition. Record the next owner and the latest verified status for work that continues.
+2. Preserve merged work, decisions, review evidence, and outstanding commitments in their usual records. Save a short closeout in the pilot tracking issue so the result survives removal of this folder.
+3. Remove any pilot-only routing or access that was actually created. Verify that branches and worktrees contain no needed unmerged changes before cleanup. The owner can then retire the seven assistant agents when ready.
+4. Remove `experiments/squad/` through a normal PR. The lead Claude and standing OceanMail workflow continue. The folder removal leaves Git history and existing issues and PRs available.
