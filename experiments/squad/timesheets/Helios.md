@@ -20,3 +20,4 @@ Roster role: Context editor.
 | 2026-12-08 21:00 | [Research PR #12](https://github.com/OceanMail/oceanmail-research/pull/12) | Claimed: revise 38 KB narrative per Starbuck's #101 analysis. |
 | 2026-12-08 21:00 | [Research PR #12](https://github.com/OceanMail/oceanmail-research/pull/12) | Revised per #101 (38 KB = flushed-buffer counter, no resend); head `932f2db` handed to Apollo. |
 | 2026-12-08 21:31 | Station #101; Station threat model | #101 closed as metric artifact (links #12, #114). Claimed: Station threat model (private security repo). |
+| 2026-12-08 21:33 | Station threat model | **Done.** Filed privately (security repo PR #6) for Primary's triage. Public-safe items posted on station #105. Next: project #69. |
