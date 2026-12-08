@@ -1,4 +1,4 @@
-# OCP 0.1 — OceanMail Custody Protocol, wire format (prototype)
+# OCP 0.1 / 0.2 — OceanMail Custody Protocol, wire format (prototype)
 
 Status: DRAFT FOR PROTOTYPE (ADR-014). This is the **0.1 prototype**, not a finished version (owner, 2026-12-05). Versions are major.minor; 0.x versions are prototypes, and 1.0 is reserved for the first version the owner declares finished. This document will change while the prototype is measured. Nothing here is a production commitment.
 
@@ -57,7 +57,20 @@ caller    → BYE, then Mercury DISCONNECT
 - The responder writes item bytes to durable storage as they arrive, verifies the fingerprint when an item is complete, and only then reports CUSTODY 0. A partial item survives a broken session and is resumed from its stored length next time.
 - The caller records custody per item as received. An item without CUSTODY 0 stays queued and is offered again next session.
 - Guard timers only end a stuck session; they never cause a resend inside the session.
-- Mail in the other direction (responder to caller) is out of scope for the prototype; the planned rule is that the responder may follow its CUSTODY with its own OFFER and the roles swap for the rest of the session.
+- Mail in the other direction (responder to caller) is not carried in 0.1. OCP 0.2 adds it (§7).
+
+### 4.1 Receiver rules (0.1 and later)
+
+Both implementations (Python prototype, Rust Station) follow these rules (project #43). A third implementation must too.
+
+1. A HELLO band outside 0–3 is ERROR 4 (malformed), not ERROR 3.
+2. HELLO checks run in this order: version (ERROR 1), sealing (ERROR 2), band (ERROR 3).
+3. An OFFER entry whose band differs from the HELLO band, or that the responder does not accept, refuses the whole session with ERROR 3. It is not answered per item with CUSTODY 2.
+4. The same fingerprint twice in one OFFER is wanted once, and every index that carries it gets the same custody record. Two entries with the same fingerprint but different size, band or flags: the later one gets CUSTODY 2 (Rust; not checked against the prototype).
+5. A zero-length item is never wanted. It is settled in the receiver's first reply: CUSTODY 0 only if its fingerprint is that of the empty byte string (`e3b0c44298fc1c149afbf4c8996fb924`), stored durably like any item; otherwise CUSTODY 1.
+6. Each of these is ERROR 4 and closes the session: an ITEM with no bytes; an ITEM for an index that was not wanted or is already complete; an ITEM at an offset other than the next expected byte, or running past the item size; trailing bytes after any OFFER, WANT, CUSTODY or PROGRESS body; a message type the negotiated version does not define.
+7. A WANT range with start equal to the item size (an empty tail) is allowed. A WANT index outside the OFFER, the same index twice, a range past the item size, or overlapping ranges is ERROR 4 before any ITEM is sent.
+8. In a sealing deployment an unsealed Band 2 entry gets CUSTODY 2 and is not wanted (ADR-009; Rust only, the Python prototype has no per-item sealing check). A sender in a sealing deployment never offers one.
 
 ## 5. Multi-hop
 
@@ -66,3 +79,51 @@ OCP has no routing and no per-hop wrapper. A relay that took custody becomes the
 ## 6. What the S0 prototype implements
 
 Caller-to-responder transfer, version negotiation, whole-item and from-offset wants, durable partial storage and resume, custody records, and relays for the multi-hop chain. Python, over Mercury's TCP TNC interface, in `oceanmail-station` `lab/s0-sim/`. A production implementation would be Rust in the Station and must be measured again.
+
+## 7. OCP 0.2 (two-way exchange, PROGRESS)
+
+Status: prototype, Rust only (`oceanmail-station` `ocp/`, station PR #84). Negotiated in HELLO like any version: a peer that lists only 0.1 gets a 0.1 session. The Python S0 prototype stays at 0.1.
+
+Owner decision (2026-12-08, project issue #42): every established connection exchanges a manifest and a request for selected mail in both directions; inbound manifests are always pulled during a connection; roles swap inside the same call, with no callback. Which items a Station offers to which peer (for example, a boat Station's outbound mail goes to the Server) is GRID/CONTROL routing, not OCP.
+
+Analogy: in 0.1 the van delivers and drives off. In 0.2 the same van also loads the return boxes before it leaves, and the warehouse calls out "still unloading" now and then so the driver does not give up on a slow unload.
+
+### 7.1 New message
+
+| Type | Name | Body |
+|---|---|---|
+| 0x08 | PROGRESS | `n: varint`, then per item: `index: varint` (position in the OFFER being received), `have: varint` (bytes of that item now held durably) |
+
+PROGRESS is defined only at 0.2 and later; at 0.1 it is an unknown type and an error. `have` must not exceed the item size. PROGRESS is a liveness and diagnostics signal: it refreshes the sender's guard and may be logged. It is **never** custody and never causes a resend.
+
+All 0.1 messages keep their 0.1 encoding.
+
+### 7.2 Session (0.2)
+
+```text
+caller    → HELLO, OFFER(c)
+responder → HELLO, [CUSTODY(c) held], WANT(c), OFFER(r)
+caller    → [CUSTODY(r) held], WANT(r), ITEM(c) ... ITEM(c), END     (responder may send PROGRESS)
+responder → CUSTODY(c), ITEM(r) ... ITEM(r), END                    (caller may send PROGRESS)
+caller    → CUSTODY(r), BYE, then Mercury DISCONNECT
+```
+
+- Same five radio turnarounds as 0.1; the return direction rides in turns the 0.1 session already had.
+- The responder's OFFER(r) is always sent, possibly empty, so every call pulls the inbound manifest. The caller's WANT(r) is always sent, possibly empty. ITEM/END and the final CUSTODY are always sent, possibly empty, for both directions.
+- OFFER(r) carries only items in the session band (the caller's HELLO band) that may travel under the deployment's sealing rule; other items wait for a call in their band. A caller refuses an OFFER(r) entry outside the session band with ERROR 3.
+- Every CUSTODY and every WANT a side receives refers to its own OFFER (indices into the OFFER it sent); every CUSTODY and WANT a side sends refers to the peer's OFFER. There is no ambiguity about direction.
+- Wanting is selective on both sides. An item the receiver does not want now (for example, not yet approved by the user, ADR-016) gets no WANT and no CUSTODY record and stays offered for a later call. Items already held complete still get CUSTODY 0 (repairing a lost custody slip, no bytes moved).
+- All §4 rules hold in both directions: durable writes as bytes arrive, fingerprint check before CUSTODY 0, partial items resumed from their stored length, guards end a stuck session and never resend.
+
+### 7.3 PROGRESS timing
+
+A receiver sends PROGRESS for the item it is receiving when a progress interval has passed since it last sent anything. Prototype default: 300 s, one third of the 900 s guard, so a healthy slow transfer refreshes the sender's guard at least twice per guard period. On Mercury each PROGRESS costs a short reverse turn; measured cost is part of the 0.2 S0 runs.
+
+### 7.4 Receiver-side streaming (not a wire change)
+
+Implementations should write ITEM bytes to durable storage as they arrive rather than per whole ITEM message, so a link that drops mid-ITEM keeps every byte that arrived and the next WANT starts from there. The Rust implementation does this for 0.1 and 0.2 sessions.
+
+### 7.5 Open for later versions
+
+- Item metadata in the manifest (sender, subject, notice class) so a user can approve from the OFFER alone: today the OFFER carries only fingerprint, size, band and flags, and notices are their own OMail objects (ADR-016).
+- Speculative resume (sending from a remembered offset without waiting for WANT) to save a turnaround after a drop: not done, needs measurement.
