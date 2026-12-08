@@ -1,6 +1,6 @@
 # Squad punch card
 
-`dispatcher` maintains this summary from each agent's timesheet. Agents record their own check-ins and detailed reports in `timesheets/<roster-name>.md` in this folder. Use the pilot branch while PR #63 is open and the version on `main` after it merges. If the target branch requires a PR, use the normal repository workflow.
+`dispatcher` maintains this summary from each agent's timesheet. Agents record their own check-ins and detailed reports in `timesheets/<roster-name>.md` in this folder. Use `docs/squad-pilot` throughout the pilot.
 
 ## Agent timesheets
 
@@ -21,4 +21,4 @@ Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oce
 | Agent | Latest check-in (UTC) | Status or evidence |
 | --- | --- | --- |
 | Jurgen-Work | 2026-12-08 19:14 | Off Squad duty until reinstated by the owner. [Release handoff](timesheets/Jurgen-Work.md) |
-| Tigh | 2026-12-08 19:11 | Assigned release operator. Handoff acknowledgment pending. [Timesheet](timesheets/Tigh.md) |
+| Tigh | 2026-12-08 19:23 | Release handoff confirmed. Tracks Station readiness and owns #100 after PR #99 merges. [Timesheet](timesheets/Tigh.md) |
