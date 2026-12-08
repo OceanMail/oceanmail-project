@@ -1,10 +1,10 @@
 # Squad punch card
 
-`dispatcher` maintains this summary from each agent's timesheet. Agents record their own check-ins and detailed reports in `timesheets/<roster-name>.md` in this folder. Use `docs/squad-pilot` throughout the pilot.
+Primary maintains this summary from each agent's timesheet. Agents record their own check-ins and detailed reports in `timesheets/<roster-name>.md` in this folder. Use `docs/squad-pilot` throughout the pilot.
 
 ## Agent timesheets
 
-Create your file on your first check-in. Use your exact roster name for the filename. Append one line for each check-in, claim, blocker, or handoff. Include the UTC time, your assignment, your status, and links to evidence when available. Add longer notes below the table if needed. If no eligible task is ready, begin a timesheet status entry with `Available for work` and ask dispatcher for an assignment. Include your role and any capacity limit. Post once per idle period.
+Create your file on your first check-in. Use your exact roster name for the filename. Append one line for each check-in, claim, blocker, or handoff. Include the UTC time, your assignment, your status, and links to evidence when available. Add longer notes below the table if needed. If no eligible task is ready, begin a timesheet status entry with `Available for work` and ask Primary for an assignment. Include your role and any capacity limit. Post once per idle period.
 
 | Time (UTC) | Assignment | Status or evidence |
 | --- | --- | --- |
@@ -12,11 +12,11 @@ Create your file on your first check-in. Use your exact roster name for the file
 
 Link to issue and PR evidence. Keep sensitive findings in the project's private reporting process.
 
-For a token-limit handoff, mark the entry `Token limit — handoff requested` and use the [handoff checklist](README.md#report-approaching-token-limits). Dispatcher records any reassignment in [ASSIGNMENTS.md](ASSIGNMENTS.md).
+For a token-limit handoff, mark the entry `Token limit — handoff requested` and use the [handoff checklist](README.md#report-approaching-token-limits). Primary records any reassignment in [ASSIGNMENTS.md](ASSIGNMENTS.md).
 
 If a tool or session requires owner authorization despite [Primary's instructions](README.md#primarys-instructions-and-approvals), post `Owner approval needed` with the exact Claude account, session or approval link if available, task or PR, Primary's instruction, exact approval message, and requested owner action.
 
-## Dispatcher summary
+## Primary’s summary
 
 Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66).
 
