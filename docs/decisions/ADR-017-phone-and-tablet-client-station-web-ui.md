@@ -24,6 +24,14 @@ Analogy: instead of printing and mailing a new rule book to every crew member's 
 4. **Desktop is unchanged.** Thunderbird ESR plus extension stays the laptop client (decision 0005). Where a Desktop view and a web view show the same thing, both use the same Station API as their source.
 5. **Small updates.** The web app ships inside the Station package. Devices fetch only changed files, cached by the browser. Over HF only Station-relayed, KB-sized OceanMail-code updates are realistic.
 
+## Certificate trust on phones (owner agreed 2026-12-07)
+
+- **No plain HTTP on the boat LAN.** Service workers (offline/installable app) and WebCrypto keys need a secure context, and HTTP exposes credentials and mail to anyone on the boat or marina Wi-Fi (ADR-009, ADR-013).
+- **Primary for browsers: a public Let's Encrypt certificate.** Each Station gets a name under `oceanmail.fyi`; the Station answers that name on the boat LAN itself, so it resolves offline.
+- **Renewal through the Server.** The Station sends its certificate request to the Server; the Server completes the DNS challenge and returns the certificate. The exchange is a few KB, so it can travel over Starlink, shore Internet, or HF via a gateway. Renew at one third of lifetime (90 days today; Let's Encrypt plans 45 days by 2028).
+- **Fallback: the Station-local CA (ADR-013).** Used if a Station cannot renew before expiry. Desktop always uses the Station-local CA.
+- Domain: Station names live under `oceanmail.fyi` (owner 2026-12-08), e.g. `<callsign>.oceanmail.fyi`; exact label shape follows ADR-011 Station naming. The domain is configuration, not hard-coded. The Server needs API access to its DNS.
+
 ## Webmail base (open; decide separately)
 
 | Option | For | Against |
@@ -36,7 +44,6 @@ Recommendation: phase 1 ships only the OceanMail views (no webmail). Revisit A v
 
 ## Open questions
 
-- **Certificate trust on phones.** ADR-013 trusts a Station-local CA. Desktop installs it in its own profile; a phone browser needs the CA installed as a user certificate (iOS: configuration profile; Android: user CA, which some apps ignore). This is awkward for crew. Options: guided CA install during pairing; a native wrapper app that pins the CA; a public certificate for a Station name obtained while online (ADR-013 option F, rejected for offline renewal; certificate lifetimes are shrinking). Needs a decision before implementation.
 - Push notifications for new Available items while the phone is on the boat LAN without Internet (web push needs a push service on the Internet).
 - Whether the Station web app replaces some Desktop extension views later, which would shrink the Desktop Experiment surface.
 
