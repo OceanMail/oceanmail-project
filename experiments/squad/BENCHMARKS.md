@@ -43,4 +43,4 @@ These are baseline examples, with no complete historical outcome count or measur
 
 ## Pilot reporting
 
-At each weekly review, dispatcher records each outcome's scope, status, issue and PR links, assignment date, review and acceptance dates, and any evidenced owner intervention or rework. Use Primary's approved scope and the acceptance criteria attached to the assignment. At closeout, compare accepted outcomes and turnaround within each band, then show owner effort and quality alongside them. State which conclusions the evidence can support and which still need more observations.
+At each weekly review, Primary records each outcome's scope, status, issue and PR links, assignment date, review and acceptance dates, and any evidenced owner intervention or rework. Use Primary's approved scope and the acceptance criteria attached to the assignment. At closeout, compare accepted outcomes and turnaround within each band, then show owner effort and quality alongside them. State which conclusions the evidence can support and which still need more observations.
