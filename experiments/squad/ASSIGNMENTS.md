@@ -17,7 +17,8 @@ Record claims, check-ins, progress, blockers, and completion in your own `timesh
 | Roslin | Align Station documentation with OCP-only transport. | [Station #97](https://github.com/OceanMail/oceanmail-station/issues/97) |
 | Helios | Prepare a short context brief for Primary on the OCP evidence gaps raised in #96. Verify what writes and reads each record, link evidence, and identify any decisions that need Primary. Record the brief or its link in the report log. | [Adama's findings on #96](https://github.com/OceanMail/oceanmail-station/issues/96#issuecomment-7527459182) |
 | Apollo | Independently review the Station batch PRs when the author hands them off for review. Record findings on the exact PR revision and link the review in the report log. | [Station #95](https://github.com/OceanMail/oceanmail-station/issues/95) → [#96](https://github.com/OceanMail/oceanmail-station/issues/96) → [#97](https://github.com/OceanMail/oceanmail-station/issues/97) |
-| Jurgen-Work | Track review and CI readiness in Primary's merge order. Each merge requires the owner's explicit authorization for that PR. | [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66) |
+| Jurgen-Work | Release operator. Low-token mode until **2026-12-09 07:00 UTC** (Dec. 8, 10:00 p.m. AKST). Pause routine check-ins, CI polling, and new work until reset. Use remaining capacity only for an urgent owner-directed release task or an essential handoff. Resume normal release duties after reset. | [Release timesheet](timesheets/Jurgen-Work.md) |
+| dispatcher | Cover routine release-readiness tracking until Jurgen-Work's reset. Record any blocker in this folder. Each merge requires the owner's explicit authorization for that PR. | [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66) |
 
 ## Parallel work
 
