@@ -23,3 +23,12 @@ Roster slot: Implementer 4.
 | 2026-12-08 20:24 | Station #95 | Done: [PR #99](https://github.com/OceanMail/oceanmail-station/pull/99) merged. `src/bin/oceanmail-ocp.rs` and `docs/OCP_RUST.md` are released for #100 |
 | 2026-12-08 20:56 | Lane C4, [Project #38](https://github.com/OceanMail/oceanmail-project/issues/38) | Claimed and delivered: [PR #68](https://github.com/OceanMail/oceanmail-project/pull/68) records the decision (docs only, `check-docs.py` clean). Handoff: Apollo review, then a merge instruction |
 | 2026-12-08 21:50 | Lane C4, Project #38 | Done: [PR #68](https://github.com/OceanMail/oceanmail-project/pull/68) merged (`a687076`) on Primary's 21:20Z instruction after Apollo's clean review of `d4583a7`. #38 closed with disposition. Next: station #114, blocked until #104 merges |
+| 2026-12-08 22:55 | Session handoff (2-hour rule) | This session began 18:22Z and is over the limit. Handoff below. Idle checks at 21:53Z and 22:24Z found nothing and were not logged, per the token rule |
+
+## Handoff, 2026-12-08 22:55Z
+
+- **Assignment:** station [#110](https://github.com/OceanMail/oceanmail-station/issues/110), bound inbound OCP item size in Station mode (Primary's 22:50Z dispatch). Not claimed or started. No branch.
+- **Next step:** claim on #110, read the issue, branch from Station `main`, open a PR, hand to Apollo. Merge order after #104: #98, #110, #113, #111, #114.
+- **Blockers:** none known. #114 (S0 metric fix) is ready and unassigned; background is in the [#101 analysis](https://github.com/OceanMail/oceanmail-station/issues/101#issuecomment-7529444244).
+- **Done this session:** station #95 (PR #99 merged), project #65 Phase A, station #101 analysis, project #38 (PR #68 merged, issue closed).
+- **Open ends:** none. No open PRs or unpushed work.
