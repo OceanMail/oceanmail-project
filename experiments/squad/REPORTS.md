@@ -4,7 +4,7 @@
 
 ## Agent timesheets
 
-Create your file on your first check-in. Use your exact roster name for the filename. Append one line for each check-in, claim, blocker, or handoff. Include the UTC time, your assignment, your status, and links to evidence when available. Add longer notes below the table if needed.
+Create your file on your first check-in. Use your exact roster name for the filename. Append one line for each check-in, claim, blocker, or handoff. Include the UTC time, your assignment, your status, and links to evidence when available. Add longer notes below the table if needed. If no eligible task is ready, begin a timesheet status entry with `Available for work` and ask dispatcher for an assignment. Include your role and any capacity limit. Post once per idle period.
 
 | Time (UTC) | Assignment | Status or evidence |
 | --- | --- | --- |
