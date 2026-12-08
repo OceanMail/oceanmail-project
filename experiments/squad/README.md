@@ -27,7 +27,7 @@ The owner assigned `Primary` to personal Claude and `Jurgen-Work` to work Claude
 | Implementer 1 | `Jurgen-Work` |
 | Implementer 2 | `Adama` |
 | Implementer 3 | `Roslin` |
-| Implementer 4 | **Open** |
+| Implementer 4 | `Starbuck` |
 | Independent reviewer | **Open** |
 | Release operator | **Open** |
 
