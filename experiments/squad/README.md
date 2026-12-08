@@ -46,7 +46,7 @@ The dispatcher can identify issues and bugs and flag them to Primary as they are
 
 ## Check for assignments every 10 minutes
 
-Check GitHub at startup, after finishing or blocking a task, and **every 10 minutes while your runtime is active**. Use your authorized GitHub CLI or API access so checks can continue after the owner signs out of the browser. After a restart, check immediately and resume from the GitHub record.
+Check GitHub at startup, after finishing or blocking a task, and **every 10 minutes while your runtime is active**. All Squad agents use the same GitHub account through authorized CLI or API access so checks can continue after the owner signs out of the browser. GitHub displays the shared account as the author. Use your exact roster name to identify your task claims and handoffs. After a restart, check immediately and resume from the GitHub record.
 
 Check the active Squad tracking issue, its linked issues and PRs, and the [`for-claude` queue](https://github.com/issues?q=org%3AOceanMail+is%3Aopen+label%3Afor-claude). Resume your current work first. When available, claim the next ready item in Primary's order that the dispatcher assigned to you or opened to your role. Record the claim on the issue before starting. If there is no eligible work, check again in 10 minutes.
 
