@@ -1,6 +1,6 @@
 # ADR-015 — Account home, crew join/leave, and Station purge
 
-Status: PROPOSED. Points 1–4 were agreed by the owner on 2026-12-05, and the five open questions were answered the same day (see "Owner answers"). The ADR-009 encryption boundary stands unchanged (owner, 2026-12-05 20:46 AKST); see section 6. Nothing here is implemented.
+Status: ACCEPTED (owner, 2026-12-07 15:45 AKST). Points 1–4 were agreed by the owner on 2026-12-05, and the five open questions were answered the same day (see "Owner answers"). The ADR-009 encryption boundary stands unchanged (owner, 2026-12-05 20:46 AKST); see section 6. Nothing here is implemented.
 Date: 2026-12-06
 Authority requested: owner.
 Builds on: ADR-003 (the Server owns hosted accounts and mailboxes; the Station owns onboard state), ADR-009 (encryption boundaries; the client, own ship Station and Server may process plaintext), ADR-013 (device pairing, account grants need the account holder's own mail credential).
