@@ -109,3 +109,11 @@ Evidence stays truthful. Notice delivered, approved, transferred, and read are s
   - Server: record signing and revocation, ingest of sealed copies;
   - Desktop and apps: approve/decline UI and the four checkboxes.
 - Open for the ADR-011 directory work: distribution of the person-to-Station map, its size, and refresh.
+
+## Owner amendments (2026-12-08 22:47Z)
+
+**Q18** (owner, 2026-12-08 22:47Z): "Station-side approval engine and API now, UI later".
+
+This sets the order of the approval work listed under Consequences: the Station engine and its API come first; the Desktop and app approval UI follows later.
+
+Source: the owner's exact wording is not in the repository or in [issue #77](https://github.com/OceanMail/oceanmail-project/issues/77); the quote above is the issue's own statement of the answer. Related Station issues: [station #116](https://github.com/OceanMail/oceanmail-station/issues/116), [station #117](https://github.com/OceanMail/oceanmail-station/issues/117), [station #118](https://github.com/OceanMail/oceanmail-station/issues/118). This note does not change this ADR's status, and nothing in it is implemented.
