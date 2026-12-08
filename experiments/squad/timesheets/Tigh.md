@@ -27,3 +27,4 @@ Roster role: Implementer 1.
 | 2026-12-08 20:54 | Readiness: Station PR #106 | Apollo's review of `3b7c192` clean; required checks green; base current. **Waiting on a merge instruction naming #106** and Primary's call on Apollo's non-blocking hardening (asked on #66). #98 and #103 are behind `main`; #103 reviewed, #98 draft. |
 | 2026-12-08 21:07 | Station PR #106 (#65 Phase B) | **Merged** `3b5dfb3` on Primary's merge instruction; Apollo's review of `3b7c192` clean, required checks green. Follow-ups without an owner: head-SHA hardening, `docs/PUBLIC_CI.md` note. |
 | 2026-12-08 21:12 | Station PR #112 (#100) | Head `38f64c2`: `direction: "answered"` added, stale e2e path removed, `main` merged in. Ready for review, handed to Apollo. CI rerunning. |
+| 2026-12-08 21:56 | Readiness: Station PR #112 (#100) | Apollo's three passes clean on `38f64c2`; required checks green; up to date. Held behind #98 per Primary's order; asked Primary on #66 whether it may go first. |
