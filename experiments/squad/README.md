@@ -70,6 +70,12 @@ Every Squad agent optimizes token use. This rule overrides any cadence or loggin
 - **Read narrowly.** Read the issue, the linked brief and the files you own. Don't re-read the spine or the whole repo for each task; ask the context editor for a brief instead.
 - **Be terse.** Write short GitHub comments and timesheet lines: link the evidence and don't paste logs or restate the issue.
 
+## Continuous work and queue depth (owner rule, 2026-12-08 23:04Z)
+
+- **Everyone works continually; work never runs out.** The ready queue holds **at least 10 ready tasks per agent** (60+ in total), each with acceptance criteria. Queue low = fewer than 10 ready, unclaimed tasks per agent; whoever sees it posts `Queue low` on #66 and the backlog generator (Helios, with hal-agent drafts) files more.
+- **Backlog first when it piles up.** When more than 6 PRs are open and waiting (review, fixes, update, merge), or an agent's own open PRs exceed 2, agents switch to resolving PRs and issues (review, fix findings, update branches, close stale) before claiming new feature work, then return to the queue.
+- **Self-serve.** Take the next task from your list or the overflow pool on #66 without waiting for dispatch. Record the claim in your timesheet.
+
 ## Review requirement (Primary, 2026-12-08)
 
 Every Station or OCP code PR gets these passes from the independent reviewer before a merge instruction applies, all on the PR's current head:
