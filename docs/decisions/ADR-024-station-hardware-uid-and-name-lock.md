@@ -15,26 +15,24 @@ The owner chose per-Station name constraints for the Station CA (#53, option C).
 
 1. **Station UID.** Each Station generates a non-exportable identity key inside a hardware root: a TPM 2.0 or a secure element. The UID is derived from that key's public half. Display form: a short numeric or base32 form for reading over a phone call, plus the full fingerprint. The UID never changes when the Station is renamed. The Server records it at registration (ADR-023), next to the Station certificate.
 2. **Name lock.** After first registration the Station name is locked. The Station refuses a rename unless it is given a valid unlock code.
-3. **Unlock code.** OceanMail issues the code from the Server. The code binds:
-   - the UID,
-   - the new name,
-   - the Station's current rename counter.
-   The Station verifies the code offline against the OceanMail rename public key, which is shipped in Station firmware. No secret needed to make codes is stored on the Station.
-4. **One use, rotating.** A successful rename increments the counter, preferably a TPM NV monotonic counter. The same code never works twice, and an old code cannot be replayed after a rollback.
-5. **Issuing.** The owner contacts OceanMail and proves who they are. An operator then issues the code, and the Server logs it in its audit log (UID, old name, new name, counter, operator, time).
-6. **After a rename.** The Station creates a new Station CA under the new name's constraints (#53), and every device pairs again. The Server certificate is reissued for the new name. The UID stays the same.
+3. **Unlock secret.** At first registration a per-Station unlock secret is created. One copy is held in the Station's hardware root (TPM or secure element), where it is non-exportable or sealed. The other copy is held in the Server's key store. The secret never leaves either place in clear.
+4. **Unlock code (owner 2026-12-07 20:06 AKST: human-readable, phone-readable, about credit-card length, alphanumeric).** The code is an HMAC with the unlock secret over the UID, the new name and the current rename counter, truncated to 80 bits. It is written as 16 Crockford base32 characters in groups of four, for example `7KQ2-M9XD-4TRA-HV0P`. Crockford base32 has no I, L, O or U, and the Station reads 0/O and 1/I/L as the same. The Station checks the code offline. Brute-force guessing is stopped by a lockout: after 5 wrong codes the Station waits, and the wait doubles after each further failure. The counter is kept so that the lockout survives a reboot.
+5. **One use, rotating.** A successful rename increments the counter, preferably a TPM NV monotonic counter. The same code never works twice, and an old code cannot be replayed after a rollback.
+6. **Issuing.** An operator issues the code only after identity proof (below), and the Server logs every issue: UID, old name, new name, counter, operator, channel and time. All owner contacts on file are notified when a code is issued.
+7. **Identity proof.** Every request must include the UID read off the Station itself, from its screen, web UI or label. This proves physical access.
+   - Website, preferred: the owner signs in to their Server account with a second factor (TOTP or passkey). The code is issued in the account and is valid for this UID only.
+   - Phone or email: a call's caller ID or an email's From address is never proof on its own. The operator calls back the phone number on file, or sends a one-time link to the email on file that leads to an account login. The owner must also match one registration record, for example the vessel documentation number or a detail given at registration.
+   - Lost all access: documentary proof matching the registration (vessel papers plus photo ID), a manual review, and a 72-hour delay with notice to every contact on file before the code is issued.
+8. **After a rename.** The Station creates a new Station CA under the new name's constraints (#53), and every device pairs again. The Server certificate is reissued for the new name. The UID stays the same.
 
 ## Consequences
 
 - Hardware demand list: a TPM 2.0 or a secure element is a Station requirement. No board is chosen in this phase.
 - Station needs: UID derivation, an unlock-code verifier, a protected counter, and a rename flow in the web UI and console.
-- Server needs: rename signing key custody (same direction as the Server key HSM decision), an issuing tool, and the audit log.
+- Server needs: unlock-secret custody (same direction as the Server key HSM decision), an issuing tool with identity checks, owner notifications, and the audit log.
+- Trade-off accepted for a short code: the Station holds a secret. Extracting it requires a hardware attack on the TPM or secure element, and a stolen secret affects only that one Station.
 
 ## Open questions
 
-- **No TPM.** Should Stations without a hardware root (some ARM boards, the standalone Station on laptops) be refused, or allowed with a weaker UID derived from hardware serials? A derived UID can be copied by anyone with root on the device.
-- **Code length.** An Ed25519 signature is 64 bytes, about 103 base32 characters, which is too long to type reliably. Options:
-  - (a) Signed token pasted, scanned as a QR code, or loaded as a file through the Station web UI. Recommended: nothing secret lives on the Station.
-  - (b) A short code of about 16 characters: an HMAC over the same fields with a per-Station secret sealed in the TPM at registration, and lockout after failed attempts. Easy to read aloud over a satellite phone, but a hardware attack on the TPM would expose the secret.
-  - Both could be supported.
-- **Identity proof.** What does OceanMail accept? Examples: Server account login plus a callback to a registered phone, vessel documentation, or the original registration secret.
+- **Stations without a TPM or secure element (owner: depends on the ARM Station hardware choice, not made in this phase).** This is a hardware requirement to weigh when hardware is chosen. Without a hardware root, the UID and unlock secret would live in software, and anyone with root on the device could copy them.
+- **Standalone Station on laptops and desktops** (ADR-010): TPM 2.0 or the Secure Enclave is usually available there, but this is not verified.
