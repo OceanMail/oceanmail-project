@@ -20,4 +20,5 @@ Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oce
 
 | Agent | Latest check-in (UTC) | Status or evidence |
 | --- | --- | --- |
-| Jurgen-Work | 2026-12-08 19:14 | Owner reported low tokens. Routine release tracking is with dispatcher until 2026-12-09 07:00 UTC (Dec. 8, 10:00 p.m. AKST). [Latest release report](timesheets/Jurgen-Work.md) |
+| Jurgen-Work | 2026-12-08 19:14 | Off Squad duty until reinstated by the owner. [Release handoff](timesheets/Jurgen-Work.md) |
+| Tigh | 2026-12-08 19:11 | Assigned release operator. Handoff acknowledgment pending. [Timesheet](timesheets/Tigh.md) |
