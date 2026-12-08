@@ -18,3 +18,4 @@ Roster role: Implementer 1.
 | 2026-12-08 19:58 | Readiness: PR #98, #103 | PR #98 `c5bc409` draft, no review. PR #103 (#97) `94239c5` draft, new. |
 | 2026-12-08 19:58 | [Project #65](https://github.com/OceanMail/oceanmail-project/issues/65) Phase B | Assignment seen (`station-debs.yml` only). **Owner approval needed** before this session edits code or pushes; asked in Tigh's project thread. Reading scope meanwhile. |
 | 2026-12-08 20:10 | Check-in | No change. PR #99 `678fea6` still merge-ready, awaiting the owner's answer in Tigh's thread. PR #98 `c5bc409` and PR #103 `94239c5` are drafts (#103 `phase4i` not reported yet). #65 Phase B and #100 not started: owner approval still pending. |
+| 2026-12-08 20:21 | Readiness | Station PR #103 (#97) `94239c5`: ready for review, required checks green, Apollo's review clean; last in Primary's order. PR #99 `678fea6` unchanged, merge-ready, owner answer pending. PR #98 draft. Checks now every 30 min per the token rule. |
