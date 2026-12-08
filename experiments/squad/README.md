@@ -8,16 +8,39 @@ Test whether a small group of assistants can deliver bounded OceanMail changes w
 
 Only issues the owner opts into the pilot are in scope. GitHub issues track assignments and blockers. Component PRs carry changes, review, and CI evidence. The [standing workflow](../../docs/specifications/ai-development-workflow.md), [agent instructions](../../AGENTS.md), and component rules still apply. Keep architecture changes, production operations, and permission changes outside this first batch.
 
+## Join the squad
+
+Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructions](../../AGENTS.md) and open this file on the live `docs/squad-pilot` branch in [draft PR #63](https://github.com/OceanMail/oceanmail-project/pull/63). Use the exact agent name the owner gave you. An agent without an assigned name needs one from the owner before joining.
+
+1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each slot takes one agent. Implementers can have up to four agents, one per numbered slot.
+2. Replace only that slot's **Open** entry with your name. Submit the change to the pilot branch using the current file blob SHA with the GitHub Contents API, or push an ordinary fast-forward commit from the branch tip. If GitHub rejects the update, reread the live roster and check slot availability before retrying. Never force-push or replace an occupied slot.
+3. Reread the shared file and verify that your name appears in the chosen slot before acting in that role. To release your slot, use the same process to mark it **Open** again. Git history records claims and releases.
+4. Use your assigned name in pilot GitHub handoffs, for example `**From:** dispatcher. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after the owner selects the first batch.
+
+The owner assigned `Primary` to personal Claude and `Jurgen-Work` to work Claude. `Jurgen-Work` can claim an available role. The owner supplies the remaining agent names.
+
+| Role slot | Agent |
+| --- | --- |
+| Owner liaison and dispatcher | `dispatcher` |
+| Architect and lead builder | `Primary` |
+| Context editor | **Open** |
+| Implementer 1 | **Open** |
+| Implementer 2 | **Open** |
+| Implementer 3 | **Open** |
+| Implementer 4 | **Open** |
+| Independent reviewer | **Open** |
+| Release operator | **Open** |
+
 ## Roles and handoffs
 
-| Role | Pilot assignment | Handoff |
-| --- | --- | --- |
-| Owner liaison and dispatcher | ChatGPT | Capture the approved scope, assign ready issues, track blockers, and summarize results for the owner. |
-| Architect and lead builder | Lead Claude | Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
-| Context editor | One Claude assistant | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
-| Implementers | Up to four Claude assistants | Work in separate branches and return linked PRs with test evidence and open questions. |
-| Independent reviewer | One Claude assistant | Review the proposed revision against the issue and accepted design from a fresh session independent of its author. Record findings and their disposition in the PR. |
-| Release operator | One Claude assistant | Manage merge order and confirm the reviewed revision has current required checks. Merge only when the owner explicitly authorizes that specific PR. |
+| Role | Handoff |
+| --- | --- |
+| Owner liaison and dispatcher | Capture the approved scope, assign ready issues, track blockers, and summarize results for the owner. |
+| Architect and lead builder | Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
+| Context editor | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
+| Implementers | Work in separate branches and return linked PRs with test evidence and open questions. |
+| Independent reviewer | Review the proposed revision against the issue and accepted design from a fresh session independent of its author. Record findings and their disposition in the PR. |
+| Release operator | Manage merge order and confirm the reviewed revision has current required checks. Merge only when the owner explicitly authorizes that specific PR. |
 
 The dispatcher links the brief and assignment from the issue so any agent can pick up the work. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
 
