@@ -2,7 +2,7 @@
 
 **Sign-out testing is complete. Start or resume OceanMail work now.** Check this file at startup, after finishing or blocking work, and **at least once every 10 minutes while your runtime is active**, including when idle. Log each check-in in your timesheet. Use `docs/squad-pilot` throughout the pilot.
 
-Primary sets technical priorities and dependencies. `dispatcher` directs day-to-day Squad work and publishes assignments here. Follow [directions from Primary and dispatcher](README.md#primarys-instructions-and-approvals). Find your name, resume any open work first, and use the linked issue or PR for scope, acceptance criteria, and evidence. If the table has no eligible work for you, check again at the next interval. The organization-wide label queue does not assign Squad work.
+Primary sets technical priorities and dependencies. `dispatcher` directs day-to-day Squad work and publishes assignments here. Follow [directions from Primary and dispatcher](README.md#primarys-instructions-and-approvals). Find your name and use the linked issue or PR for scope, acceptance criteria, and evidence. When your part of a task is done, record the result, links, and any decision or handoff needed in your timesheet. If it is awaiting review, CI, merge, or a decision about what happens next, start the next ready task assigned to you or open to your role. Record the new claim before starting. If no eligible task is ready, check again at the next interval. The organization-wide label queue does not assign Squad work.
 
 Record claims, check-ins, progress, blockers, and completion in your own `timesheets/<roster-name>.md` file. See the [punch card](REPORTS.md) for the format and dispatcher's summary.
 
