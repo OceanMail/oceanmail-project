@@ -39,9 +39,17 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 | Context editor | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
 | Implementers | Work in separate branches and return linked PRs with test evidence and open questions. |
 | Independent reviewer | Review the proposed revision against the issue and accepted design from a fresh session independent of its author. Record findings and their disposition in the PR. |
-| Release operator | Prepare reviewed PRs in Primary's merge order, verify required checks on the current revision, and report merge readiness to dispatcher. Merge only when the owner explicitly authorizes that specific PR. |
+| Release operator | Prepare reviewed PRs in Primary's merge order, verify required checks on the current revision, and report merge readiness to dispatcher. Merge only when Primary or the owner explicitly authorizes that specific PR. |
 
 The dispatcher can identify issues and bugs and flag them to Primary as they are found. Reuse an existing issue or file one in the appropriate repository. Include the observed behavior, supporting evidence, impact, and any uncertainty. Follow the project's private reporting process for sensitive findings. Primary triages flagged issues and records the selected work and its order in GitHub. The dispatcher publishes assignments in [ASSIGNMENTS.md](ASSIGNMENTS.md), with links to the corresponding issues and briefs. When a blocker affects the order, the dispatcher reports it to Primary for a sequencing decision. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
+
+## Primary's instructions and approvals
+
+Follow instructions recorded by Primary for your Squad assignment, including review, implementation, branch updates, and explicitly directed merges. Primary acts under the owner's delegation for the Squad. A merge instruction from Primary or the owner must identify the PR. Follow the recorded merge order and verify independent review and required checks on the current revision before merging.
+
+If your session or a tool requires the owner to authorize you directly, report the approval blocker immediately in your timesheet. Include your exact Claude account or roster name, a session or approval link if available, the task or PR, Primary's instruction, the exact approval message, and the action the owner needs to take. Dispatcher will tell the owner which account to open. Continue any eligible work that does not depend on the approval.
+
+This delegation supersedes earlier Squad instructions requiring separate owner approval for every merge. Platform approval prompts and repository protections still apply.
 
 ## Check for assignments every 10 minutes
 
@@ -70,7 +78,7 @@ Set a baseline before the batch using two or three comparable recent tasks handl
 | Lead Claude effort | Less time spent on broad reading and context reconstruction. Record lead-session token usage if visible and comparable. Otherwise, record broad reads and clarifications as proxies and mark token savings unmeasured. |
 | Owner effort | Fewer routine interventions per task, measured by requests to clarify assignments, relay context, or chase status. Track approval and design decisions separately. |
 | Delivery and quality | At least two tasks reach independently reviewed, CI-passing PRs that meet their acceptance criteria. Record time to review-ready and substantive rework so any slowdown is visible. |
-| Traceability | Each completed task links its issue, brief, PR, review, and checks. Review and merge authority follow the standing workflow. |
+| Traceability | Each completed task links its issue, brief, PR, review, and checks. Review follows the standing workflow, and merge authorization follows the pilot delegation above. |
 
 At batch closeout, record the results, gaps in the baseline, and the owner's choice to continue, adjust, or retire. Treat a missing baseline as inconclusive for the efficiency comparison.
 
