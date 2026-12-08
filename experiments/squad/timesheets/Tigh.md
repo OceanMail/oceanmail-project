@@ -7,3 +7,6 @@ Roster role: Implementer 1.
 | 2026-12-08 18:58 | Sign-out test | Scheduled run started while the owner was signed out. Read #66 and #65 without error; its comment was blocked by Claude's auto-mode safety check, not by GitHub. Owner accepted the reads as a pass at 19:07. |
 | 2026-12-08 19:10 | Implementer 1 | Claimed on the roster (`docs/squad-pilot` commit b026c3e), verified by rereading the live file. |
 | 2026-12-08 19:11 | Check-in | No assignment for Tigh in ASSIGNMENTS.md or #66. Waiting for dispatcher. |
+| 2026-12-08 19:23 | Release operator | Handoff confirmed. Roster now lists `Tigh` as Release operator (commit 95677c1); the Implementer 1 row was removed. Starting from [Jurgen-Work's 19:14 report](Jurgen-Work.md). |
+| 2026-12-08 19:23 | Readiness, Primary's order #99 → #98 → #100 → #97 | Station PR #99 (#95) head `691980b`: ready for review, required `auth`, `phase3a`, `phase4i` green, mergeable. No review yet, so not merge-ready. PR #98 (#96) head `c5bc409`: draft, `phase4i` not reported, no review; to be rebased on #99 per Primary. #100 and #97: no PR yet. Nothing is merge-ready. |
+| 2026-12-08 19:23 | [Station #100](https://github.com/OceanMail/oceanmail-station/issues/100) | Assigned to Tigh by Primary (#66, 19:30Z triage). Blocked by #99; will start from `main` after #99 merges. |
