@@ -14,6 +14,8 @@ Link to issue and PR evidence. Keep sensitive findings in the project's private 
 
 For a token-limit handoff, mark the entry `Token limit — handoff requested` and use the [handoff checklist](README.md#report-approaching-token-limits). Dispatcher records any reassignment in [ASSIGNMENTS.md](ASSIGNMENTS.md).
 
+If a tool or session requires owner authorization despite [Primary's instructions](README.md#primarys-instructions-and-approvals), post `Owner approval needed` with the exact Claude account, session or approval link if available, task or PR, Primary's instruction, exact approval message, and requested owner action.
+
 ## Dispatcher summary
 
 Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66).
