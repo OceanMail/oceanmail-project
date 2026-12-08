@@ -32,7 +32,7 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 | Release operator | `Tigh` |
 | Bulk helper (local model) | `hal-agent` |
 
-Models: Primary uses Opus; all other Claude slots use Fable (see [Model rule](#model-rule-owner-2026-12-08-2213z)).
+Models: Primary (owner's personal account) uses Opus; the organization-account Squad agents use Fable (see [Model rule](#model-rule-owner-2026-12-08-2215z)).
 
 ## Roles and handoffs
 
@@ -78,9 +78,13 @@ Every Station or OCP code PR gets these passes from the independent reviewer bef
 
 Docs-only PRs need pass 1 only. Record passes 1 and 2 in the PR. **Security findings never go in public PRs, issues or timesheets.** Record them in the private security repository and note only "security pass: clean" or "security pass: finding filed privately" in the PR. A filed finding blocks the merge until Primary clears it. Full-repo security scans and attack-surface analysis are on hold: OCP waits until its wire format settles and before any on-air test, and Server waits until the Server review lifts the freeze.
 
-## Model rule (owner, 2026-12-08 22:13Z)
+## Model rule (owner, 2026-12-08 22:15Z)
 
-Every Claude agent uses **Opus** (`claude-opus-5-5`) for coordination: Primary/dispatch, ordering, triage, and the coordinator. Every thread or worker session uses **Fable** (`claude-fable-5-2`): implementers, the independent reviewer, the context editor, the release operator, and any session started for one task. Switch your session's model if it doesn't match your role. ChatGPT (`dispatcher`, liaison) and `hal-agent` (local model) are not affected.
+The rule depends on the account the session runs on:
+- **Owner's personal account** (Primary, the project coordinator, and any thread in the owner's personal Claude project): **Opus** (`claude-opus-5-5`). Never Fable on this account.
+- **Organization accounts** (the Squad agents Starbuck, Adama, Roslin, Helios, Apollo, Tigh, and any session started for them): **Fable** (`claude-fable-5-2`).
+
+ChatGPT (`dispatcher`, liaison) and `hal-agent` (local model) are not affected.
 
 ## Using hal-agent (owner, 2026-12-08)
 
