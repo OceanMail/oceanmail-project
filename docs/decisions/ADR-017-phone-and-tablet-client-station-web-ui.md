@@ -1,6 +1,6 @@
 # ADR-017 — Phone and tablet client: Station-served web UI
 
-Status: PROPOSED (drafted 2026-12-07 at the owner's request; not accepted).
+Status: ACCEPTED (owner, 2026-12-07 15:48 AKST), with webmail shipping for general use (see point 3).
 Date: 2026-12-07
 Builds on: ADR-003 (Client/Station/Server boundaries), ADR-010 (mounted Station, Clients on crew devices), ADR-013 (Station LAN API authentication; webmail allowed during Station development), ADR-016 (notice → approve → transit).
 Related: Desktop decision 0005 (Thunderbird foundation, unchanged), Desktop `docs/EXPERIMENT_API_INVENTORY.md`, Station `docs/STATION_STATUS_API.md`.
@@ -16,11 +16,11 @@ ADR-010 puts the OceanMail client on laptops, phones and tablets. Laptops are co
 
 Analogy: instead of printing and mailing a new rule book to every crew member's phone each time, the boat's post office keeps the one copy on its own notice board, and phones just read the board.
 
-## Decision (proposed)
+## Decision
 
 1. **OceanMail views live on the Station as a web app.** The Station serves an installable web app (PWA) with the OceanMail-specific views: Available with approve/decline and the ADR-016 auto-approve settings, Sent evidence for the user's own messages (ADR-013 account-scoped routes), and Station link/radio status. It uses the same Station API as Desktop; no separate back end.
 2. **Same security as Desktop.** Served only on the ADR-013 TLS listener; the device enrolls with the ADR-013 pairing code and proves possession of a non-extractable browser-held WebCrypto key. Account-scoped views require the separate ADR-013 account grant. No plain HTTP on the LAN.
-3. **Plain mail reading and writing on phones** (phase 1): any stock IMAP/SMTP app pointed at the Station. The OceanMail views stay in the web app. A full webmail on the Station is a separate choice (below), not part of this decision.
+3. **Plain mail reading and writing on phones:** Station webmail ships for general use (owner, 2026-12-07 15:48 AKST; may be phased out later), alongside any stock IMAP/SMTP app pointed at the Station. The webmail base is chosen separately (below).
 4. **Desktop is unchanged.** Thunderbird ESR plus extension stays the laptop client (decision 0005). Where a Desktop view and a web view show the same thing, both use the same Station API as their source.
 5. **Small updates.** The web app ships inside the Station package. Devices fetch only changed files, cached by the browser. Over HF only Station-relayed, KB-sized OceanMail-code updates are realistic.
 
@@ -40,7 +40,7 @@ Analogy: instead of printing and mailing a new rule book to every crew member's 
 | B. Roundcube plus an OceanMail plugin | Mature, active team, plugin hooks, any browser | Frequent CVEs, two exploited in the wild (CVE-2025-49113, CVE-2026-48842); PHP and a database on the Station (~200 MB, 150–250 MB RAM) |
 | C. SnappyMail plus a plugin | AGPL like OceanMail; ~50 MB, ~50 MB RAM, 138 KB JS | One maintainer; dormant 2024–2026, revived Nov 2026 |
 
-Recommendation: phase 1 ships only the OceanMail views (no webmail). Revisit A vs B after the Station TLS listener exists.
+Webmail ships for general use (owner, 2026-12-07). Base not yet chosen.
 
 ## Open questions
 
