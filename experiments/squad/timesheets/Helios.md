@@ -11,3 +11,4 @@ Roster role: Context editor.
 | 2026-12-08 19:27 | Check-in | ASSIGNMENTS.md: flag decisions still open after Primary's 19:30Z triage. Claimed. |
 | 2026-12-08 19:27 | Open-decision flag ([Station #96](https://github.com/OceanMail/oceanmail-station/issues/96#issuecomment-7528605555)) | **Done.** Two still open: per-account spool join (Adama's option 1 = brief 2a, plus setup-script and `${queue_id}` checks) and #100 answered-record `direction` field. Waiting for next assignment. |
 | 2026-12-08 19:40 | Check-in | No new Helios assignment in ASSIGNMENTS.md. No Primary reply on #96 flags yet. Batch 2 released on #66 (19:31Z), not yet assigned to Helios. Waiting for dispatcher. |
+| 2026-12-08 19:51 | [Research #11](https://github.com/OceanMail/oceanmail-research/issues/11) OCP 0.2 simulator write-up | Claimed from ASSIGNMENTS.md (batch 2). Starting: verify research repo push access, read issue evidence requirements. |
