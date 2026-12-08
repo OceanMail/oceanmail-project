@@ -3,6 +3,7 @@
 - Status: **ACCEPTED** 2026-12-06 by the owner: "we are going with OCP, we can re-evaluate options later if OCP doesn't work." Prototype authorized 2026-12-05. See "Acceptance (2026-12-06)".
 - Working title: **OCP** (owner, 2026-12-05). Expansion "OceanMail Custody Protocol" (owner: "for now", 2026-12-05). The owner may use OCP as a full revamp of BEMPIC; see "Relation to BEMPIC".
 - Date: 2026-12-05
+- Amended by [ADR-025](ADR-025-ocp-scope-rf-only-and-encrypted-gateway-server-leg.md) (2026-12-08): OCP is Station-to-Station over any RF link, not HF-only; the Server never speaks OCP.
 - Author: Claude (primary programmer)
 - Amends if accepted: ADR-002 baseline diagram (adds a candidate path beside HERMES UUCP); does not supersede ADR-002, ADR-005 or ADR-009.
 - Related: `oceanmail-research` `transport-measurement-2026-12-04/MEASUREMENT-PLAN.md` (arms C4/E5), ADR-004, ADR-005, ADR-008, ADR-009, ADR-010, ADR-012 (proposed).
