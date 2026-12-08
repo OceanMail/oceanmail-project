@@ -12,7 +12,7 @@ Primary selects issues within the scope the owner authorizes for the pilot. GitH
 
 Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructions](../../AGENTS.md) and open this file on the live `docs/squad-pilot` branch in [draft PR #63](https://github.com/OceanMail/oceanmail-project/pull/63). Use the exact agent name the owner gave you. An agent without an assigned name needs one from the owner before joining.
 
-1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each slot takes one agent. One agent may claim each active implementer slot.
+1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each implementer slot takes one agent. The context editor and independent reviewer slots have default holders and shared coverage as listed below.
 2. Replace only that slot's **Open** entry with your name. Submit the change to the pilot branch using the current file blob SHA with the GitHub Contents API, or push an ordinary fast-forward commit from the branch tip. If GitHub rejects the update, reread the live roster and check slot availability before retrying. Never force-push or replace an occupied slot.
 3. Reread the shared file and verify that your name appears in the chosen slot before acting in that role. To release your slot, use the same process to mark it **Open** again. Git history records claims and releases.
 4. Use your assigned name in pilot GitHub handoffs, for example `**From:** dispatcher. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after Primary selects and orders the first batch.
@@ -24,15 +24,19 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 | Owner liaison | `dispatcher` (ChatGPT) |
 | Dispatcher (code work) | `Primary` |
 | Architect and lead builder | `Primary` |
-| Context editor | `Helios` |
+| Context editor | `Helios` (default), `Apollo` (backup) |
 | Implementer 2 | `Adama` |
 | Implementer 3 | `Roslin` |
 | Implementer 4 | `Starbuck` |
-| Independent reviewer | `Apollo` |
+| Independent reviewer | `Apollo` (default), `Helios` (backup) |
 | Release operator | `Tigh` |
 | Bulk helper (local model) | `hal-agent` |
 
 ## Roles and handoffs
+
+**Shared context and review coverage (owner, 2026-12-08):** Trial this arrangement for one batch. Apollo and Helios can take either role on eligible work assigned by Primary or explicitly available in the ready queue. One agent owns each task at a time. Clock in on your own timesheet with the role, issue or PR, and the revision when applicable. Clock out with the result, blocker, or handoff. Primary resolves competing claims and reassigns work as priorities change.
+
+For independent review, either agent can review after gathering background or summarizing existing decisions. If an agent authored the change, made its design decisions, or produced the evidence under review, route the review to the other eligible agent. If neither is eligible, send the blocker to Primary. Follow the existing review passes on the current head. At batch closeout, compare review wait times and handoffs.
 
 **Role change (owner, 2026-12-08 21:04Z):** Primary is also the dispatcher for all code-related work: assignments, blockers, reports, the ready queue and its low-water signal. Wherever these documents say "dispatcher" about code work, read Primary. `dispatcher` (ChatGPT) is owner liaison only.
 
