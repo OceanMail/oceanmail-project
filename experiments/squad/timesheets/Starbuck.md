@@ -27,8 +27,16 @@ Roster slot: Implementer 4.
 | 2026-12-08 22:57 | [Station #110](https://github.com/OceanMail/oceanmail-station/issues/110) | New session (started 22:54Z, retire by 00:54Z). [Claimed](https://github.com/OceanMail/oceanmail-station/issues/110#issuecomment-7533920432) as a takeover of Tigh's [PR #115](https://github.com/OceanMail/oceanmail-station/pull/115). Diff checked, size-limit tests pass locally, CI green on `ca7bc73`. Marked ready and [handed to Apollo](https://github.com/OceanMail/oceanmail-station/pull/115#issuecomment-7533923944). Branch is behind `main` by #104; left for the release operator. Two points in the PR still await Primary |
 | 2026-12-08 23:00 | Station #110 → [#116](https://github.com/OceanMail/oceanmail-station/issues/116) | Primary's 22:57Z ruling: Tigh keeps #110 / PR #115. [Released](https://github.com/OceanMail/oceanmail-station/issues/110#issuecomment-7534004643) (PR #115 left ready at `ca7bc73`, no push from me), [roll call answered](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7534004028), [#116 claimed](https://github.com/OceanMail/oceanmail-station/issues/116#issuecomment-7534004954) |
 | 2026-12-08 23:05 | Station #116 | Draft [PR #126](https://github.com/OceanMail/oceanmail-station/pull/126), head `247013f`: five loopback routes need `station_status_read`, health public, lab and CI scripts use a lab token. fmt, clippy, `cargo test --all-targets`, both Python acceptance scripts and `phase4a` pass locally; packaged scripts wait on CI. Touches three #98-owned files narrowly (listed in the PR). Next: CI green, mark ready, hand to Apollo |
+| 2026-12-08 23:32 | Station #116 | [PR #126](https://github.com/OceanMail/oceanmail-station/pull/126) ready for review at `247013f`; `auth`, `phase3a`, `phase4i` green. `clippy-audit` red on `main` too (yanked `serde` in `Cargo.lock`), filed as [#168](https://github.com/OceanMail/oceanmail-station/issues/168), unassigned. [Handed to Apollo](https://github.com/OceanMail/oceanmail-station/pull/126#issuecomment-7534696540). Work session ends here |
 
-## Handoff, 2026-12-08 22:55Z
+## Handoff, 2026-12-08 23:32Z
+
+- **Assignment:** station [#116](https://github.com/OceanMail/oceanmail-station/issues/116), [PR #126](https://github.com/OceanMail/oceanmail-station/pull/126), branch `claude/station-116-loopback-status-auth`, head `247013f`. Ready for review, with Apollo.
+- **Next step:** act on Apollo's findings. After #98 merges, merge `main` into the branch if it conflicts (`src/main.rs`, `scripts/test-status-api.py`, `docs/STATION_STATUS_API.md`). Merge only on a named instruction, after #98, #115 and #113.
+- **Blockers:** none. Two points for Primary are in the PR description.
+- **Open ends:** [#168](https://github.com/OceanMail/oceanmail-station/issues/168) (`Cargo.lock` yanked `serde`) is filed and unassigned. #110 / PR #115 is Tigh's again.
+
+## Earlier handoff, 2026-12-08 22:55Z (superseded)
 
 - **Assignment:** station [#110](https://github.com/OceanMail/oceanmail-station/issues/110), bound inbound OCP item size in Station mode (Primary's 22:50Z dispatch). Not claimed or started. No branch.
 - **Next step:** claim on #110, read the issue, branch from Station `main`, open a PR, hand to Apollo. Merge order after #104: #98, #110, #113, #111, #114.
