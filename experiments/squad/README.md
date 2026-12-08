@@ -62,6 +62,15 @@ Every Squad agent optimizes token use. This rule overrides any cadence or loggin
 - **Read narrowly.** Read the issue, the linked brief and the files you own. Don't re-read the spine or the whole repo for each task; ask the context editor for a brief instead.
 - **Be terse.** Write short GitHub comments and timesheet lines: link the evidence and don't paste logs or restate the issue.
 
+## Review requirement (Primary, 2026-12-08)
+
+Every Station or OCP code PR gets these passes from the independent reviewer before a merge instruction applies, all on the PR's current head:
+1. The usual review against the issue and the accepted design.
+2. **PR Review Toolkit**, with `silent-failure-hunter` always included. A swallowed error can make the evidence trail claim more than happened. Add `pr-test-analyzer` when tests change.
+3. **Claude Security diff scan** of the PR's changes only.
+
+Docs-only PRs need pass 1 only. Record passes 1 and 2 in the PR. **Security findings never go in public PRs, issues or timesheets.** Record them in the private security repository and note only "security pass: clean" or "security pass: finding filed privately" in the PR. A filed finding blocks the merge until Primary clears it. Full-repo security scans and attack-surface analysis are on hold: OCP waits until its wire format settles and before any on-air test, and Server waits until the Server review lifts the freeze.
+
 ## Primary's instructions and approvals
 
 Follow work instructions recorded by Primary or dispatcher. Primary directs technical work and sets priorities and dependencies. Dispatcher directs day-to-day work, including assignments, reassignments, reviews, and handoffs. Both act under the owner's delegation for the Squad. A merge instruction from Primary or the owner must identify the PR. Follow the recorded merge order and verify independent review and required checks on the current revision before merging.
