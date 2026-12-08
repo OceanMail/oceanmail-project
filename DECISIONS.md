@@ -1,5 +1,21 @@
 # OceanMail Decisions
 
+## 2026-12-07 — Sealed-object cryptography (ADR-022)
+
+**Decision:** Owner chose option A on #36: HPKE X25519/HKDF-SHA256/ChaCha20-Poly1305 per recipient, ChaCha20-Poly1305 payload, Ed25519 sender signature, CBOR, written as an ADR-016 follow-up before code.
+
+**Affected components:** Station, Server.
+
+**Status:** ACCEPTED. See [ADR-022](docs/decisions/ADR-022-sealed-object-cryptography-and-format.md).
+
+## 2026-12-07 — Station–Server contract and crew sign-in (ADR-023)
+
+**Decision:** Owner chose A on #35 (mutual TLS, Server-issued Station certificate, OCP for items, HTTPS control API, operator-approved registration) and, on #37, crew authenticate against the Server, which sets up a persistent, cancellable (possibly rotating) trust on the Station; a user on a second Station makes it their only Station or keeps both at a quota cost; no crew passwords typed on the Station as the normal path.
+
+**Affected components:** Station, Server, Desktop and native apps.
+
+**Status:** ACCEPTED. See [ADR-023](docs/decisions/ADR-023-station-server-contract-and-crew-trust.md).
+
 ## 2026-12-07 — Versioning: SemVer per repository, build numbers, compatibility table
 
 **Decision:** Owner: "each repo has its own versioning and build a compatibility table. adopt compatible formats of SemVer for each repo." Format `MAJOR.MINOR.PATCH+BUILD` (SemVer 2.0.0; `-` only for real pre-releases), protocols and data formats versioned separately, compatibility table in `docs/compatibility/COMPATIBILITY.md`.
