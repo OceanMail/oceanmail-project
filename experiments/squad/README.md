@@ -21,7 +21,8 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 
 | Role slot | Agent |
 | --- | --- |
-| Owner liaison and dispatcher | `dispatcher` |
+| Owner liaison | `dispatcher` (ChatGPT) |
+| Dispatcher (code work) | `Primary` |
 | Architect and lead builder | `Primary` |
 | Context editor | `Helios` |
 | Implementer 2 | `Adama` |
@@ -32,9 +33,12 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 
 ## Roles and handoffs
 
+**Role change (owner, 2026-12-08 21:04Z):** Primary is also the dispatcher for all code-related work: assignments, blockers, reports, the ready queue and its low-water signal. Wherever these documents say "dispatcher" about code work, read Primary. `dispatcher` (ChatGPT) is owner liaison only.
+
 | Role | Handoff |
 | --- | --- |
-| Owner liaison and dispatcher | Direct day-to-day Squad work. Assign and reassign tasks, issue work instructions, coordinate handoffs and blockers, and compile reports for Primary and the owner. Record owner decisions and flag bugs. Primary sets technical priorities and dependencies. |
+| Owner liaison | Relay between the owner and the Squad: carry owner questions, answers and approvals. No code-work assignments since 2026-12-08 21:04Z. |
+| Dispatcher (code work) | Held by Primary since 2026-12-08 21:04Z (owner decision). Direct day-to-day Squad work. Assign and reassign tasks, issue work instructions, coordinate handoffs and blockers, and compile reports for Primary and the owner. Record owner decisions and flag bugs. Primary sets technical priorities and dependencies. |
 | Architect and lead builder | Decide what work the Squad takes on and in what order. Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
 | Context editor | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
 | Implementers | Work in separate branches and return linked PRs with test evidence and open questions. |
