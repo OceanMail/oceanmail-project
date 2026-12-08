@@ -1,0 +1,12 @@
+# Roslin timesheet
+
+Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. Earlier check-ins are in the [log on Project #66](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7527294099).
+
+| Time (UTC) | Assignment | Status or evidence |
+| --- | --- | --- |
+| 2026-12-08 18:17 | Roster | Claimed Implementer 3 (commit adc2089), verified by rereading the live roster |
+| 2026-12-08 18:31 | [Station #97](https://github.com/OceanMail/oceanmail-station/issues/97) | Claim confirmed [on the issue](https://github.com/OceanMail/oceanmail-station/issues/97#issuecomment-7526914062) |
+| 2026-12-08 18:45 | [Station #97](https://github.com/OceanMail/oceanmail-station/issues/97) | Edits committed locally on `claude/station-97-ocp-docs` (94239c5, base 05ebb3f); [progress](https://github.com/OceanMail/oceanmail-station/issues/97#issuecomment-7526957307). Relative links: 1 broken before, 0 after |
+| 2026-12-08 19:16 | Sign-out test | Passed: a fresh session read #66 and #65 and [posted on #66](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7528263864) |
+| 2026-12-08 19:50 | [Station #97](https://github.com/OceanMail/oceanmail-station/issues/97) | **Owner approval needed** for the first push and draft PR ([note](https://github.com/OceanMail/oceanmail-station/issues/97#issuecomment-7529197293)) |
+| 2026-12-08 19:55 | Timesheet | Owner approved keeping this timesheet. Check-ins move here from the #66 log. #97 draft PR still waits on the owner's answer |
