@@ -66,7 +66,7 @@ Both implementations (Python prototype, Rust Station) follow these rules (projec
 1. A HELLO band outside 0–3 is ERROR 4 (malformed), not ERROR 3.
 2. HELLO checks run in this order: version (ERROR 1), sealing (ERROR 2), band (ERROR 3).
 3. An OFFER entry whose band differs from the HELLO band, or that the responder does not accept, refuses the whole session with ERROR 3. It is not answered per item with CUSTODY 2.
-4. The same fingerprint twice in one OFFER is wanted once, and every index that carries it gets the same custody record. Two entries with the same fingerprint but different size, band or flags: the later one gets CUSTODY 2.
+4. The same fingerprint twice in one OFFER is wanted once, and every index that carries it gets the same custody record. Two entries with the same fingerprint but different size, band or flags: the later one gets CUSTODY 2 (Rust; not checked against the prototype).
 5. A zero-length item is never wanted and gets CUSTODY 0 in the receiver's first reply.
 6. Each of these is ERROR 4 and closes the session: an ITEM with no bytes; an ITEM for an index that was not wanted or is already complete; an ITEM at an offset other than the next expected byte, or running past the item size; trailing bytes after any OFFER, WANT, CUSTODY or PROGRESS body; a message type the negotiated version does not define.
 7. A WANT range with start equal to the item size (an empty tail) is allowed. A WANT index outside the OFFER, the same index twice, a range past the item size, or overlapping ranges is ERROR 4 before any ITEM is sent.
