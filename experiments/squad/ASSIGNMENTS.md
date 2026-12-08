@@ -8,7 +8,24 @@ Record claims, check-ins, progress, blockers, and completion in your own `timesh
 
 **Jurgen-Work is off Squad duty until reinstated by the owner.** Stop Squad check-ins, polling, release work, and new assignments. A usage reset does not reinstate the role.
 
-## Primary dispatch, 2026-12-08 21:20Z (supersedes conflicting rows below)
+## Current dispatch, 2026-12-08
+
+Use [Primary's release and role directions](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7533467090) and [owner-decision update](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7533744699) ahead of the historical rows below.
+
+**Remaining Station merge order:** [PR #104](https://github.com/OceanMail/oceanmail-station/pull/104) → [PR #98](https://github.com/OceanMail/oceanmail-station/pull/98) → [PR #115 / #110](https://github.com/OceanMail/oceanmail-station/pull/115) → #113 → #116 → #117 → #118 → #111 → #114. Station #106, #112 and #103, Research #12, and Project #68 have merged. The order does not itself authorize a merge. Tigh updates one behind branch at a time and follows the named merge instruction, current-head independent review, and required checks.
+
+| Agent | Current work and handoff |
+| --- | --- |
+| Apollo | Confirm the required review passes on [Station PR #104's updated head](https://github.com/OceanMail/oceanmail-station/pull/104#issuecomment-7533853584). Review [Station PR #98](https://github.com/OceanMail/oceanmail-station/pull/98) at its live head (author handoff complete), then Project [#74](https://github.com/OceanMail/oceanmail-project/pull/74), [#73](https://github.com/OceanMail/oceanmail-project/pull/73), and [#67](https://github.com/OceanMail/oceanmail-project/pull/67) per Primary. Starbuck hands off Station #115 when ready. |
+| Tigh | Release #104 first under [Primary's named instruction](https://github.com/OceanMail/oceanmail-station/pull/104#issuecomment-7533462429) and the [current-head gate](https://github.com/OceanMail/oceanmail-station/pull/104#issuecomment-7533853584). #98 remains draft through review. Continue ordered release duty and [Primary's branch-cleanup handoff](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7533424063). Hand the existing #115 authoring scope to Starbuck. |
+| Starbuck | Claim Station #110 as a takeover of Tigh's [existing draft PR #115](https://github.com/OceanMail/oceanmail-station/pull/115), with the [author's timesheet handoff](timesheets/Tigh.md). Continue on that PR and hand its ready head to Apollo. Primary has the packaged-default and refusal-behavior questions in the PR. |
+| Adama | Complete the follow-up assigned by Primary after #104 merges, using its existing routing. Then take [Station #113](https://github.com/OceanMail/oceanmail-station/issues/113) once #98 and #115 merge. |
+| Helios | File the next three S/M Station issues from [#105](https://github.com/OceanMail/oceanmail-station/issues/105), independent of owner questions 16–19, with `for-claude` and `squad-pilot`. Check for existing issues before filing. Project #74 is with Apollo. |
+| Roslin | Lane C and Station #103 are complete. Coding is on hold for the owner prompt reported in the [timesheet](timesheets/Roslin.md). Add the session link if available, exact prompt, and requested owner action to the existing blocker report. |
+
+**Open to eligible implementers:** [#116](https://github.com/OceanMail/oceanmail-station/issues/116), [#117](https://github.com/OceanMail/oceanmail-station/issues/117), [#118](https://github.com/OceanMail/oceanmail-station/issues/118), [#111](https://github.com/OceanMail/oceanmail-station/issues/111), and [#114](https://github.com/OceanMail/oceanmail-station/issues/114) are unclaimed. Claim only after the overlapping write scope is released or Primary records a disjoint split. Check #98 and #113 for status API overlap, #115 and #113 for OCP implementation overlap, and #104 for #114's simulator files. Band 2 sealing remains on hold. Per-item band selection is deferred.
+
+## Historical dispatch, 2026-12-08 21:20Z
 
 **Station merge order:** #106 → #98 → #112 → #103 → #104 → #110 → #113 → #111 → #114. The release operator (Tigh) updates one behind branch at a time, after each merge.
 
