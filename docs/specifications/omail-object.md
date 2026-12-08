@@ -83,8 +83,8 @@ Inside the seal for Band 2 (ADR-009: content **and** metadata):
 | Field | Meaning | Source |
 |---|---|---|
 | `msg_id` | OceanMail logical message ID, stable across retries | ADR-005 decision 3, Available contract |
-| `from` | sender Grid address | ADR-011 |
-| `to` | recipient Grid addresses, one or more | ADR-011 |
+| `from` | envelope sender: a Grid address, or an Internet address for mail that entered at the Server | ADR-011, ADR-006 |
+| `to` | envelope recipients, one or more, each a Grid address or an Internet address; includes Bcc recipients | ADR-011, ADR-006 |
 | `components` | list of body and attachment components: component id, media type, size before compression | Available contract, ADR-016 §5 (attachment sizes) |
 | `body` | the RFC 5322 message, compressed | ADR-009, ADR-014 Consequences |
 | `compression` | algorithm id | ADR-014 Consequences |
@@ -93,7 +93,10 @@ Inside the seal for Band 2 (ADR-009: content **and** metadata):
 - OPEN-7, **`msg_id` format.** The Available contract leaves the format, collision and origin binding open. Suggested: the origin Station's Grid name plus 128 random bits. It is unique without coordination and tied to the signer.
 - OPEN-8, **compression algorithm.** Stage C uses xz preset 9 extreme (station #111, matching S0's `uuxcomp_like`). Confirm for target B, and set a maximum decompressed size.
 - OPEN-9, **one object per message, or per component.** ADR-016 and ADR-022 say one sealed object per message. The Available contract allows selecting individual attachments. Suggested: one `mail` object per message for now, with per-component selection deferred, as ADR-014 defers difference discovery.
-- `from` and `to` are Grid addresses. Public-address rewriting stays at the Server (ADR-011, ADR-006). Recipients on several Stations get one wrap per Station (ADR-016 §3).
+- `from` and `to` are the **envelope** (RFC 5321 sense), not copies of the `From`/`To` headers. `to` carries every recipient, Bcc included, so the body's headers never need to list Bcc recipients.
+- Each address is tagged as Grid (`<mailbox>@<station>`) or Internet (any other RFC 5321 mailbox). Mail to or from the Internet crosses the boundary only at the Server (ADR-006). An Internet recipient is delivered by the Server, so the object carries the Server as its destination for that recipient. Public-address and `From` rewriting stays at the Server (ADR-011).
+- Recipients on several Stations get one wrap per Station (ADR-016 §3).
+- OPEN-15, **Internet recipients and Bcc privacy.** How the outer fields name the Server as a destination for Internet recipients, and whether each wrap should list only the recipients it serves, so a destination Station or the Server cannot see Bcc recipients meant for others. Suggested: one wrap per destination (each Station, plus the Server for all Internet recipients), each with its own `to` subset.
 
 ## 6. Receipts
 
@@ -152,3 +155,4 @@ OCP wire changes, Station code, Server ingest, key records and revocation format
 | OPEN-12 | storage ceiling for an isolated boat under R2 | owner decision |
 | OPEN-13 | per-kind size caps | small caps on notice and receipt |
 | OPEN-14 | when Stations stop sending stage C | after target B is implemented and measured |
+| OPEN-15 | routing Internet recipients via the Server, and hiding Bcc recipients per wrap | one wrap per destination, each with its own `to` subset |
