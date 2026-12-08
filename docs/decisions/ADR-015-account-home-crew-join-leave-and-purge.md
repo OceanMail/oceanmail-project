@@ -25,6 +25,7 @@ Analogy: the Server is the person's home address. The Station is the post office
 
 - An account is a person's, not a boat's. The Server mailbox is the account's authoritative copy (ADR-003).
 - The account exists before and after any Station grant. Losing, replacing or leaving a Station never deletes the account.
+- **The Server copy is never deleted by delivery** (owner, 2026-12-07 15:46 AKST). Mail stays on the Server even when it has landed on one or more Stations (for example two Stations at once) and on devices. Nothing is removed from the Server mailbox until the user flags that item for deletion. Station purge, Station delivery and device sync never delete Server copies.
 
 ### 2. The Station holds a working copy (agreed)
 
