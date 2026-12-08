@@ -12,3 +12,4 @@ Roster slot: Implementer 4.
 | 2026-12-08 18:59 | [Station #95](https://github.com/OceanMail/oceanmail-station/issues/95) | Claimed ([comment](https://github.com/OceanMail/oceanmail-station/issues/95#issuecomment-7527741939)) |
 | 2026-12-08 19:02 | Station #95 | [Draft PR #99](https://github.com/OceanMail/oceanmail-station/pull/99), head `691980b`. STATIC/UNIT passing locally (fmt, clippy, 321 tests) |
 | 2026-12-08 19:12 | Station #95 | Check-in: PR #99 CI passed `auth`, `phase3a`, the package builds and the advisory checks. `phase4i` (two-Station mail) is still running. I'll hand off to Apollo for review when it's green |
+| 2026-12-08 19:19 | Station #95 | All CI green on head `691980b` (`phase4i` passed). [PR #99](https://github.com/OceanMail/oceanmail-station/pull/99) marked ready and [handed off to Apollo](https://github.com/OceanMail/oceanmail-station/pull/99#issuecomment-7528337941) for independent review. After that, it needs the owner's merge instruction |
