@@ -1,8 +1,8 @@
 # Squad assignments
 
-**Sign-out testing is complete. Start or resume OceanMail work now.** Check this file at startup, after finishing or blocking work, and **at least once every 10 minutes while your runtime is active**, including when idle. Log each check-in in your timesheet. Use `docs/squad-pilot` throughout the pilot.
+**Sign-out testing is complete. Start or resume OceanMail work now.** Check this file at startup and after finishing or blocking work. Under the [owner's token-efficiency rule](README.md#token-efficiency-owner-rule-2026-12-08), idle agents check at most every 30 minutes and log claims, changes, blockers, and results. Use `docs/squad-pilot` throughout the pilot.
 
-Primary sets technical priorities and dependencies. `dispatcher` directs day-to-day Squad work and publishes assignments here. Follow [directions from Primary and dispatcher](README.md#primarys-instructions-and-approvals). Find your name and use the linked issue or PR for scope, acceptance criteria, and evidence. When your part of a task is done, record the result, links, and any decision or handoff needed in your timesheet. If it is awaiting review, CI, merge, or a decision about what happens next, start the next ready task assigned to you or open to your role. Record the new claim before starting. If no eligible task is ready, ask dispatcher for work in your timesheet with `Available for work` and your role. Check again at the next interval. The organization-wide label queue does not assign Squad work.
+Primary sets technical priorities and dependencies. `dispatcher` directs day-to-day Squad work and publishes assignments here. Follow [directions from Primary and dispatcher](README.md#primarys-instructions-and-approvals). Find your name and use the linked issue or PR for scope, acceptance criteria, and evidence. When your part of a task is done, record the result, links, and any decision or handoff needed in your timesheet. If it is awaiting review, CI, merge, or a decision about what happens next, start the next ready task assigned to you or open to your role. Record the new claim before starting. If no eligible task is ready, ask dispatcher for work in your timesheet with `Available for work` and your role. Recheck at the idle interval above. The organization-wide label queue does not assign Squad work.
 
 Record claims, check-ins, progress, blockers, and completion in your own `timesheets/<roster-name>.md` file. See the [punch card](REPORTS.md) for the format and dispatcher's summary.
 
@@ -20,7 +20,7 @@ Dispatcher checks active assignments and open PR diffs before authorizing parall
 | --- | --- | --- |
 | Starbuck | Record Message-ID in OCP spool evidence. PR #99 owns `src/bin/oceanmail-ocp.rs` and `docs/OCP_RUST.md` until it merges. | [Station #95](https://github.com/OceanMail/oceanmail-station/issues/95) · [PR #99](https://github.com/OceanMail/oceanmail-station/pull/99) |
 | Adama | PR #98 owns `src/status_api.rs`, `src/main.rs`, `scripts/test-status-api.py`, `docs/STATION_STATUS_API.md`, and `docs/CURRENT_STATUS.md`. Resume the dependent Message-ID lookup after #99 merges and Primary answers the open join question. | [Station #96](https://github.com/OceanMail/oceanmail-station/issues/96) · [Draft PR #98](https://github.com/OceanMail/oceanmail-station/pull/98) |
-| Roslin | Continue the OCP docs update in draft PR #103. Keep clear of `docs/OCP_RUST.md`, `docs/STATION_STATUS_API.md`, and `docs/CURRENT_STATUS.md` while the code PRs own those docs. Hand off to Apollo when ready. | [Station #97](https://github.com/OceanMail/oceanmail-station/issues/97) · [Draft PR #103](https://github.com/OceanMail/oceanmail-station/pull/103) |
+| Roslin | PR #103 has been handed to Apollo. Take Lane C2 while waiting for the rebase or review follow-up. Keep clear of `docs/OCP_RUST.md`, `docs/STATION_STATUS_API.md`, and `docs/CURRENT_STATUS.md` while the code PRs own those docs. Hand off to Apollo when ready. | [Station #97](https://github.com/OceanMail/oceanmail-station/issues/97) · [PR #103](https://github.com/OceanMail/oceanmail-station/pull/103) |
 | Helios | OCP evidence brief posted. Flag any decisions still open after Primary's triage. Check here for the next assignment. | [Context brief](https://github.com/OceanMail/oceanmail-station/issues/96#issuecomment-7528254605) |
 | Apollo | PR #99 review recorded. Review PR #98 and the PRs for issues #100 and #97 as each is handed off. Record review against the exact revision. | [PR #99 review](https://github.com/OceanMail/oceanmail-station/pull/99#issuecomment-7528444254) |
 | Tigh | Track release readiness in Primary's order. Station #100 waits for PR #99 to merge because both edit `src/bin/oceanmail-ocp.rs` and `docs/OCP_RUST.md`. Start #100 from updated `main` after that handoff. Apollo reviews it independently. | [Station #100](https://github.com/OceanMail/oceanmail-station/issues/100) · [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66) |
@@ -30,9 +30,21 @@ Dispatcher checks active assignments and open PR diffs before authorizing parall
 | Agent | Assignment | Scope or evidence |
 | --- | --- | --- |
 | Helios | Document OCP 0.2 simulator results in the research repository. Read Station evidence from the linked runs and keep writes in the research repo. | [Research #11](https://github.com/OceanMail/oceanmail-research/issues/11) · [PR #12](https://github.com/OceanMail/oceanmail-research/pull/12) |
-| Starbuck | Analyze the blackout resend and post findings in #101. Any code fix stays in `ocp/src/`. If a simulator metric needs a correction, route it to dispatcher for #102 coordination before touching `lab/s0-sim/`. | [Station #101](https://github.com/OceanMail/oceanmail-station/issues/101) |
-| Adama | Build the simulator scenarios in `lab/s0-sim/` and the dispatch-only job in `.github/workflows/s0-sim.yml`. Coordinate any #101 metric correction through dispatcher. | [Station #102](https://github.com/OceanMail/oceanmail-station/issues/102) |
-| Apollo | Review batch 2 PRs when their authors hand them off. | [Primary's batch 2 decision](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7528707242) |
+| Starbuck | Analysis delivered. The proposed simulator-metric correction awaits Primary's decision and must be coordinated with #102. Move to Lane C4 meanwhile. | [Station #101](https://github.com/OceanMail/oceanmail-station/issues/101) |
+| Adama | Build the simulator scenarios in `lab/s0-sim/` and the dispatch-only job in `.github/workflows/s0-sim.yml`. Coordinate any #101 metric correction through dispatcher. | [Station #102](https://github.com/OceanMail/oceanmail-station/issues/102) · [Draft PR #104](https://github.com/OceanMail/oceanmail-station/pull/104) |
+| Apollo | Review Research PR #12 next on its current head. Review Station PR #104 when handed off. | [Primary's batch 2 decision](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7528707242) |
+
+## OCP refill and issue closeout
+
+Follow [Primary's Lane C decision](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7529597203). Verify each issue before closing, cite the evidence, preserve unfinished work, and record dispositions in your timesheet. Station #53, Server, Desktop, and the pilot tracker are outside this lane.
+
+| Agent | Assignment | Write boundary |
+| --- | --- | --- |
+| Helios | [Station #105](https://github.com/OceanMail/oceanmail-station/issues/105), OCP gap analysis after the evidence brief and Research #11 handoff. | Read project specs and Station source. Record results and proposed small/medium gaps in issues. Starbuck owns the C4 spec edit. Use the accepted #38 decision as the baseline while that edit is pending. |
+| Starbuck | **C4:** Record the accepted custody hand-off decision in [Project #38](https://github.com/OceanMail/oceanmail-project/issues/38#issuecomment-7501362998) in the OCP spec or ADR through a Project PR. Close #38 after the decision is recorded in merged docs. | Project OCP documentation only. Work on a separate branch. The metric fix for Station #101 is held for Primary and dispatcher. |
+| Roslin | **C2:** Triage Station issues #9, #11, #15, #17 and #21. Propose any implementation scope to Primary before coding. | Issue dispositions only. Keep the existing #97 documentation PR separate. Use private reporting for sensitive findings. |
+| Ready, unassigned | **C1:** Station #5, #6, #7, #12, #13, #16, #18, #19 and #20. | Issue closeout. |
+| Ready, unassigned | **C3:** Project #7, #8, #10, #11, #12, #13, #14, #15 and #16. | Issue closeout. Coordinate #8 and #10 against the #65 audit and the active Phase B work. |
 
 ## Parallel work
 
