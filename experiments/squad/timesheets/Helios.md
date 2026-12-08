@@ -16,3 +16,4 @@ Roster role: Context editor.
 | 2026-12-08 20:05 | Check-in | PR #12 awaiting Apollo's review (Codex bot review: no findings on `c3397cb`). No new Helios assignment; no Primary reply on #96 flags. |
 | 2026-12-08 20:16 | Check-in | PR #12 still awaiting Apollo. No new Helios assignment (Primary's lane C closeout list posted on #66 at 20:04Z; waiting for dispatcher to assign). |
 | 2026-12-08 20:27 | [Station #105](https://github.com/OceanMail/oceanmail-station/issues/105) OCP gap analysis | Claimed. |
+| 2026-12-08 20:28 | [Station #105](https://github.com/OceanMail/oceanmail-station/issues/105) | **Done.** [Gap table](https://github.com/OceanMail/oceanmail-station/issues/105#issuecomment-7530244960): 10 gaps. Filed #110 (S) and #111 (M), both unassigned. Rows 4–10 need Primary or owner decisions. |
