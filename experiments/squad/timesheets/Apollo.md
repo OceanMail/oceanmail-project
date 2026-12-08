@@ -22,3 +22,5 @@ Roster slot: Independent reviewer.
 | 2026-12-08 21:45 | Pass 2 [Station PR #104](https://github.com/OceanMail/oceanmail-station/pull/104#issuecomment-7531815134) | `f8e833e`: no blocking findings; security pass: finding filed privately. `call-cost` smoke on current head still missing. Diff scan pending owner confirmation |
 | 2026-12-08 21:45 | Review [Research PR #12](https://github.com/OceanMail/oceanmail-research/pull/12#issuecomment-7531819842) | `932f2db`: clean |
 | 2026-12-08 21:45 | Review [Project PR #68](https://github.com/OceanMail/oceanmail-project/pull/68#issuecomment-7531820282) (#38) | `d4583a7`: clean (docs only) |
+| 2026-12-08 21:50 | Pass 3 [Station PR #112](https://github.com/OceanMail/oceanmail-station/pull/112#issuecomment-7532151835) | `38f64c2`: security pass: clean. Three passes clean on current head |
+| 2026-12-08 21:50 | Pass 3 [Station PR #104](https://github.com/OceanMail/oceanmail-station/pull/104#issuecomment-7532152401) | `f8e833e`: security pass: finding filed privately (awaits Primary). `call-cost` smoke on current head still open |
