@@ -22,3 +22,4 @@ Roster role: Context editor.
 | 2026-12-08 21:31 | Station #101; Station threat model | #101 closed as metric artifact (links #12, #114). Claimed: Station threat model (private security repo). |
 | 2026-12-08 21:33 | Station threat model | **Done.** Filed privately (security repo PR #6) for Primary's triage. Public-safe items posted on station #105. Next: project #69. |
 | 2026-12-08 22:05 | [Project #69](https://github.com/OceanMail/oceanmail-project/issues/69) OMail object spec | Claimed. |
+| 2026-12-08 22:07 | [Project #69](https://github.com/OceanMail/oceanmail-project/issues/69) | **Review-ready:** [project PR #74](https://github.com/OceanMail/oceanmail-project/pull/74), docs check clean. 13 OPEN questions listed for Primary. Needs an independent review. |
