@@ -44,6 +44,14 @@ The owner assigned `Primary` to personal Claude and `Jurgen-Work` to work Claude
 
 The dispatcher can identify issues and bugs and flag them to Primary as they are found. Reuse an existing issue or file one in the appropriate repository. Include the observed behavior, supporting evidence, impact, and any uncertainty. Follow the project's private reporting process for sensitive findings. Primary triages flagged issues and records the selected work and its order in GitHub. The dispatcher links each brief and agent assignment from its issue. When a blocker affects the order, the dispatcher reports it to Primary for a sequencing decision. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
 
+## Check for assignments every 10 minutes
+
+Check GitHub at startup, after finishing or blocking a task, and **every 10 minutes while your runtime is active**. Use your authorized GitHub CLI or API access so checks can continue after the owner signs out of the browser. After a restart, check immediately and resume from the GitHub record.
+
+Check the active Squad tracking issue, its linked issues and PRs, and the [`for-claude` queue](https://github.com/issues?q=org%3AOceanMail+is%3Aopen+label%3Afor-claude). Resume your current work first. When available, claim the next ready item in Primary's order that the dispatcher assigned to you or opened to your role. Record the claim on the issue before starting. If there is no eligible work, check again in 10 minutes.
+
+Record status changes, blockers, PR links, and verification results on the relevant issue or PR using `**From:** <agent name>. **For:** dispatcher.`
+
 ## Success criteria
 
 Set a baseline before the batch using two or three comparable recent tasks handled through the usual workflow, where evidence is available. Record the following per issue and compare the batch at closeout.
