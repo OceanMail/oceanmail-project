@@ -28,7 +28,7 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 | Implementer 2 | `Adama` |
 | Implementer 3 | `Roslin` |
 | Implementer 4 | `Starbuck` |
-| Independent reviewer | **Open** |
+| Independent reviewer | `Apollo` |
 | Release operator | **Open** |
 
 ## Roles and handoffs
