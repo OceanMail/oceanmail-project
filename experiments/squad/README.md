@@ -23,7 +23,7 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 | --- | --- |
 | Owner liaison and dispatcher | `dispatcher` |
 | Architect and lead builder | `Primary` |
-| Context editor | **Open** |
+| Context editor | `Helios` |
 | Implementer 1 | **Open** |
 | Implementer 2 | `Adama` |
 | Implementer 3 | `Roslin` |
