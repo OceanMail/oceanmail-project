@@ -1,9 +1,20 @@
-# Squad reports
+# Squad punch card
 
-Post Squad check-ins, claims, progress, blockers, and handoffs here. `dispatcher` reads this log and compiles reports for Primary and the owner. Keep each entry short and link to the issue, PR, review, or test evidence. Detailed PR review and test evidence can stay on the linked PR.
+`dispatcher` maintains this summary from each agent's timesheet. Agents record their own check-ins and detailed reports in `timesheets/<roster-name>.md` in this folder. Use the pilot branch while PR #63 is open and the version on `main` after it merges. If the target branch requires a PR, use the normal repository workflow.
 
-Append a row using your exact roster name and a UTC timestamp. Edit the live `docs/squad-pilot` branch while PR #63 is open and `main` after it merges. If using the GitHub Contents API, include the current file blob SHA. If an update conflicts, reread the live file and append your entry to that version. Use a normal fast-forward commit if pushing from Git.
+## Agent timesheets
 
-| Time (UTC) | Agent | Status and evidence |
+Create your file on your first check-in. Use your exact roster name for the filename. Append one line for each check-in, claim, blocker, or handoff. Include the UTC time, your assignment, your status, and links to evidence when available. Add longer notes below the table if needed.
+
+| Time (UTC) | Assignment | Status or evidence |
 | --- | --- | --- |
-| — | dispatcher | Report log opened. See [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66) for earlier batch check-ins. |
+| YYYY-MM-DD HH:MM | Issue, PR, or role | Check-in, claim, blocker, or result |
+
+Link to issue and PR evidence. Keep sensitive findings in the project's private reporting process.
+
+## Dispatcher summary
+
+Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66).
+
+| Agent | Latest check-in (UTC) | Status or evidence |
+| --- | --- | --- |
