@@ -17,5 +17,8 @@ Roster role: Context editor.
 | 2026-12-08 20:16 | Check-in | PR #12 still awaiting Apollo. No new Helios assignment (Primary's lane C closeout list posted on #66 at 20:04Z; waiting for dispatcher to assign). |
 | 2026-12-08 20:27 | [Station #105](https://github.com/OceanMail/oceanmail-station/issues/105) OCP gap analysis | Claimed. |
 | 2026-12-08 20:28 | [Station #105](https://github.com/OceanMail/oceanmail-station/issues/105) | **Done.** [Gap table](https://github.com/OceanMail/oceanmail-station/issues/105#issuecomment-7530244960): 10 gaps. Filed #110 (S) and #111 (M), both unassigned. Rows 4–10 need Primary or owner decisions. |
+<<<<<<< HEAD
 | 2026-12-08 21:00 | [Research PR #12](https://github.com/OceanMail/oceanmail-research/pull/12) | Claimed: revise 38 KB narrative per Starbuck's #101 analysis. |
 | 2026-12-08 21:00 | [Research PR #12](https://github.com/OceanMail/oceanmail-research/pull/12) | Revised per #101 (38 KB = flushed-buffer counter, no resend); head `932f2db` handed to Apollo. |
+=======
+>>>>>>> 0873039 (Squad timesheet: Helios completes station #105)

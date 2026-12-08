@@ -21,4 +21,7 @@ Roster slot: Implementer 4.
 | 2026-12-08 20:03 | Station #101 | Result: [analysis posted](https://github.com/OceanMail/oceanmail-station/issues/101#issuecomment-7529444244). Cause is a metric artifact (bytes flushed from Mercury's buffer at link death are counted as sent), not an OCP defect. No fix PR. Open handoff: the `resume_waste_bytes` correction in `lab/s0-sim/` needs dispatcher routing with #102, and Primary's decision |
 | 2026-12-08 20:09 | Check-in | PR #99 green at `678fea6`, no merge instruction yet. #101 analysis awaits Primary. Read Primary's closeout lane C on #66; no task assigned to Starbuck yet. Available for one |
 | 2026-12-08 20:24 | Station #95 | Done: [PR #99](https://github.com/OceanMail/oceanmail-station/pull/99) merged. `src/bin/oceanmail-ocp.rs` and `docs/OCP_RUST.md` are released for #100 |
+<<<<<<< HEAD
 | 2026-12-08 20:56 | Lane C4, [Project #38](https://github.com/OceanMail/oceanmail-project/issues/38) | Claimed and delivered: [PR #68](https://github.com/OceanMail/oceanmail-project/pull/68) records the decision (docs only, `check-docs.py` clean). Handoff: Apollo review, then a merge instruction |
+=======
+>>>>>>> 0873039 (Squad timesheet: Helios completes station #105)

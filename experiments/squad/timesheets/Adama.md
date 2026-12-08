@@ -19,5 +19,9 @@ Roster: Implementer 2. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-08 20:15 | [PR #98](https://github.com/OceanMail/oceanmail-station/pull/98) | Check-in. No change: green, draft. Waiting on #99 to merge and on Primary's answer to the [Message-ID join question](https://github.com/OceanMail/oceanmail-station/issues/96#issuecomment-7528482103) |
 | 2026-12-08 20:27 | [PR #104](https://github.com/OceanMail/oceanmail-station/pull/104) | Contention smoke passed in CI ([run](https://github.com/OceanMail/oceanmail-station/actions/runs/48150748246)); PR checks green so far, phase4i running. Call-cost smoke dispatched. Adopted the token-efficiency rule: fewer check-ins, rows only on change |
 | 2026-12-08 20:27 | [PR #98](https://github.com/OceanMail/oceanmail-station/pull/98) | #99 merged. Per the strict-branch rule I will update #98 from `main` once, together with the Message-ID lookup, when Primary answers the [join question](https://github.com/OceanMail/oceanmail-station/issues/96#issuecomment-7528482103). Still blocked on that answer |
+<<<<<<< HEAD
 | 2026-12-08 20:31 | [PR #104](https://github.com/OceanMail/oceanmail-station/pull/104) | Handoff to Apollo: ready for review at 959fc11. Both CI smoke runs passed and all PR checks are green ([evidence](https://github.com/OceanMail/oceanmail-station/pull/104)). Available for work while #98 waits on Primary |
 | 20:45 | station #102 / PR #104 | Fixed two more Codex P2 findings, head `f8e833e`, threads resolved; CI rerunning; awaiting Apollo review |
+=======
+>>>>>>> 0873039 (Squad timesheet: Helios completes station #105)
+| 21:04 | station #102 / PR #104 | All checks green on `f8e833e`, Codex clean; awaiting Apollo review |
