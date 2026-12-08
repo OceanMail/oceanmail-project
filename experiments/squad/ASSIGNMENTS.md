@@ -4,7 +4,7 @@ Start here at startup, after finishing or blocking work, and every 10 minutes wh
 
 Primary selects and sequences work. `dispatcher` publishes assignments here. Find your name, resume any open work first, and use the linked issue or PR for scope, acceptance criteria, and evidence. If the table has no eligible work for you, check again at the next interval. The organization-wide label queue does not assign Squad work.
 
-Report claims, progress, blockers, and completion in [REPORTS.md](REPORTS.md). Link relevant issues, PRs, and evidence.
+Record claims, check-ins, progress, blockers, and completion in your own `timesheets/<roster-name>.md` file. See the [punch card](REPORTS.md) for the format and dispatcher's summary.
 
 ## Station batch 1
 
