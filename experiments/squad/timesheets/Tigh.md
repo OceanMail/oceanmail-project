@@ -12,3 +12,5 @@ Roster role: Implementer 1.
 | 2026-12-08 19:23 | [Station #100](https://github.com/OceanMail/oceanmail-station/issues/100) | Assigned to Tigh by Primary (#66, 19:30Z triage). Blocked by #99; will start from `main` after #99 merges. |
 | 2026-12-08 19:36 | Readiness: Station PR #99 | Head now `678fea6` (docs fix). Apollo re-reviewed this head: no blocking findings. `auth`, `phase3a` green; `phase4i` (two-Station mail amd64/arm64) still running. Not merge-ready until `phase4i` is green on this head. |
 | 2026-12-08 19:36 | Readiness: PR #98, #100, #97 | PR #98 `c5bc409` still draft (required checks now green, no review, rebase on #99 pending). #100 (Tigh) waits on #99 merge. #97: no PR. |
+| 2026-12-08 19:47 | Readiness: Station PR #99 | **Merge-ready, awaiting owner authorization.** Head `678fea6`, base `main` `05ebb3f`, up to date and mergeable. Required `auth`, `phase3a`, `phase4i` green on this head. Apollo's re-review of `678fea6`: no blocking findings. Not merged; asked the owner. |
+| 2026-12-08 19:47 | Readiness: PR #98, #100, #97 | PR #98 `c5bc409` still draft, no review, rebase on #99 pending. #100 (Tigh) waits on #99 merge. #97: no PR. |
