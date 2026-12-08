@@ -27,10 +27,10 @@ Analogy: instead of printing and mailing a new rule book to every crew member's 
 ## Certificate trust on phones (owner agreed 2026-12-07)
 
 - **No plain HTTP on the boat LAN.** Service workers (offline/installable app) and WebCrypto keys need a secure context, and HTTP exposes credentials and mail to anyone on the boat or marina Wi-Fi (ADR-009, ADR-013).
-- **Primary for browsers: a public Let's Encrypt certificate.** Each Station gets a name under an OceanMail domain; the Station answers that name on the boat LAN itself, so it resolves offline.
+- **Primary for browsers: a public Let's Encrypt certificate.** Each Station gets a name under `oceanmail.fyi`; the Station answers that name on the boat LAN itself, so it resolves offline.
 - **Renewal through the Server.** The Station sends its certificate request to the Server; the Server completes the DNS challenge and returns the certificate. The exchange is a few KB, so it can travel over Starlink, shore Internet, or HF via a gateway. Renew at one third of lifetime (90 days today; Let's Encrypt plans 45 days by 2028).
 - **Fallback: the Station-local CA (ADR-013).** Used if a Station cannot renew before expiry. Desktop always uses the Station-local CA.
-- Depends on choosing an OceanMail domain (open).
+- Domain: Station names live under `oceanmail.fyi` (owner 2026-12-08), e.g. `<callsign>.oceanmail.fyi`; exact label shape follows ADR-011 Station naming. The domain is configuration, not hard-coded. The Server needs API access to its DNS.
 
 ## Webmail base (open; decide separately)
 
