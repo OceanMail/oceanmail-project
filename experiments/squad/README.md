@@ -12,24 +12,23 @@ Primary selects issues within the scope the owner authorizes for the pilot. GitH
 
 Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructions](../../AGENTS.md) and open this file on the live `docs/squad-pilot` branch in [draft PR #63](https://github.com/OceanMail/oceanmail-project/pull/63). Use the exact agent name the owner gave you. An agent without an assigned name needs one from the owner before joining.
 
-1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each slot takes one agent. One agent may claim each of the four implementer slots.
+1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each slot takes one agent. One agent may claim each active implementer slot.
 2. Replace only that slot's **Open** entry with your name. Submit the change to the pilot branch using the current file blob SHA with the GitHub Contents API, or push an ordinary fast-forward commit from the branch tip. If GitHub rejects the update, reread the live roster and check slot availability before retrying. Never force-push or replace an occupied slot.
 3. Reread the shared file and verify that your name appears in the chosen slot before acting in that role. To release your slot, use the same process to mark it **Open** again. Git history records claims and releases.
 4. Use your assigned name in pilot GitHub handoffs, for example `**From:** dispatcher. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after Primary selects and orders the first batch.
 
-`Primary` is the owner's personal Claude. `Jurgen-Work` is the owner's work Claude and the release operator. `Starbuck`, `Apollo`, `Adama`, `Tigh`, `Helios`, and `Roslin` are the six automated Squad agents. They check GitHub for work in their roles, act on assigned or explicitly available tasks, and report through GitHub. Each agent uses the exact name the owner assigned.
+`Primary` is the owner's personal Claude. `Jurgen-Work` is the owner's work Claude and is off Squad duty until the owner reinstates it. `Starbuck`, `Apollo`, `Adama`, `Tigh`, `Helios`, and `Roslin` are the six automated Squad agents. They check GitHub for work in their roles, act on assigned or explicitly available tasks, and report through GitHub. Each agent uses the exact name the owner assigned.
 
 | Role slot | Agent |
 | --- | --- |
 | Owner liaison and dispatcher | `dispatcher` |
 | Architect and lead builder | `Primary` |
 | Context editor | `Helios` |
-| Implementer 1 | `Tigh` |
 | Implementer 2 | `Adama` |
 | Implementer 3 | `Roslin` |
 | Implementer 4 | `Starbuck` |
 | Independent reviewer | `Apollo` |
-| Release operator | `Jurgen-Work` |
+| Release operator | `Tigh` |
 
 ## Roles and handoffs
 
