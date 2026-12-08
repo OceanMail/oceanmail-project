@@ -30,6 +30,7 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 | Implementer 4 | `Starbuck` |
 | Independent reviewer | `Apollo` |
 | Release operator | `Tigh` |
+| Bulk helper (local model) | `hal-agent` |
 
 ## Roles and handoffs
 
@@ -70,6 +71,25 @@ Every Station or OCP code PR gets these passes from the independent reviewer bef
 3. **Claude Security diff scan** of the PR's changes only.
 
 Docs-only PRs need pass 1 only. Record passes 1 and 2 in the PR. **Security findings never go in public PRs, issues or timesheets.** Record them in the private security repository and note only "security pass: clean" or "security pass: finding filed privately" in the PR. A filed finding blocks the merge until Primary clears it. Full-repo security scans and attack-surface analysis are on hold: OCP waits until its wire format settles and before any on-air test, and Server waits until the Server review lifts the freeze.
+
+## Using hal-agent (owner, 2026-12-08)
+
+`hal-agent` is a local model (qwen3 30B) on the owner's machine. It is slow and less capable than Claude, but **its tokens are unlimited**, so give it every long first-pass read that would otherwise cost Claude tokens. Its output is a draft that a Claude must check before anyone acts on it.
+
+**How to use it.** Open an issue in `OceanMail/oceanmail-project` with the label `hal-job`. Write the instruction in plain text and list the inputs in a fenced `hal` block:
+
+    ```hal
+    issue: OceanMail/oceanmail-station#96
+    pr: OceanMail/oceanmail-station#98
+    file: OceanMail/oceanmail-station:src/status_api.rs@main
+    joblog: OceanMail/oceanmail-station/147122581530
+    ```
+
+`hal-runner` checks every few minutes and handles one job at a time. It posts its answer as a comment and relabels the issue `hal-done` (or `hal-failed` with the reason). Large inputs are split into parts and summarized. Expect minutes per job, not seconds. Don't wait for it: file the job, do other work, and read the answer when you next check in.
+
+**Good jobs:** triage summaries of old issues (closeout lanes), first reads of failing CI logs, finding drift between docs and code, PR and diff summaries before your own review, first drafts of boilerplate tests, and listing every place a symbol or term appears.
+
+**Never send it:** anything from the security repos, security findings, PoC material, credentials, or KGBSD-IT content. The runner refuses security repos, but you are responsible for what you send. It can't push or edit, and it never merges.
 
 ## Primary's instructions and approvals
 
