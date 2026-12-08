@@ -15,13 +15,13 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each implementer slot takes one agent. The context editor and independent reviewer slots have default holders and shared coverage as listed below.
 2. Replace only that slot's **Open** entry with your name. Submit the change to the pilot branch using the current file blob SHA with the GitHub Contents API, or push an ordinary fast-forward commit from the branch tip. If GitHub rejects the update, reread the live roster and check slot availability before retrying. Never force-push or replace an occupied slot.
 3. Reread the shared file and verify that your name appears in the chosen slot before acting in that role. To release your slot, use the same process to mark it **Open** again. Git history records claims and releases.
-4. Use your assigned name in pilot GitHub handoffs, for example `**From:** dispatcher. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after Primary selects and orders the first batch.
+4. Use your assigned name in pilot GitHub handoffs, for example `**From:** Liaison. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after Primary selects and orders the first batch.
 
 `Primary` is the owner's personal Claude. `Jurgen-Work` is the owner's work Claude and is off Squad duty until the owner reinstates it. `Starbuck`, `Apollo`, `Adama`, `Tigh`, `Helios`, and `Roslin` are the six automated Squad agents. They check GitHub for work in their roles, act on assigned or explicitly available tasks, and report through GitHub. Each agent uses the exact name the owner assigned.
 
 | Role slot | Agent |
 | --- | --- |
-| Owner liaison | `dispatcher` (ChatGPT) |
+| Owner liaison | `Liaison` (ChatGPT) |
 | Dispatcher (code work) | `Primary` |
 | Architect and lead builder | `Primary` |
 | Context editor | `Helios` (default), `Apollo` (backup) |
@@ -38,23 +38,23 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 
 For independent review, either agent can review after gathering background or summarizing existing decisions. If an agent authored the change, made its design decisions, or produced the evidence under review, route the review to the other eligible agent. If neither is eligible, send the blocker to Primary. Follow the existing review passes on the current head. At batch closeout, compare review wait times and handoffs.
 
-**Role change (owner, 2026-12-08 21:04Z):** Primary is also the dispatcher for all code-related work: assignments, blockers, reports, the ready queue and its low-water signal. Wherever these documents say "dispatcher" about code work, read Primary. `dispatcher` (ChatGPT) is owner liaison only.
+**Dispatcher** is a role held by `Primary`. Use the agent name `Primary` in Squad handoffs about code work. Use `Liaison` for the ChatGPT agent that relays owner communications.
 
 | Role | Handoff |
 | --- | --- |
-| Owner liaison | Relay between the owner and the Squad: carry owner questions, answers and approvals. No code-work assignments since 2026-12-08 21:04Z. |
-| Dispatcher (code work) | Held by Primary since 2026-12-08 21:04Z (owner decision). Direct day-to-day Squad work. Assign and reassign tasks, issue work instructions, coordinate handoffs and blockers, and compile reports for Primary and the owner. Record owner decisions and flag bugs. Primary sets technical priorities and dependencies. |
+| Owner liaison | Relay questions, answers, and approvals between the owner and Primary. |
+| Dispatcher (code work) | Primary directs day-to-day work, issues assignments and instructions, coordinates blockers and handoffs, maintains the ready queue and its low-water signal, and compiles reports for the owner. Primary sets technical priorities and dependencies and records owner decisions. |
 | Architect and lead builder | Decide what work the Squad takes on and in what order. Set technical boundaries and acceptance criteria, build core code when needed, and resolve design questions within accepted architecture. |
 | Context editor | Read code, ADRs, issues, PRs, and logs. Give the lead one short brief per task with the base commit, exact requirements and interfaces, source links, and open decisions. Send updates when material facts change and reconcile durable findings into the owning docs. |
 | Implementers | Work in separate branches and return linked PRs with test evidence and open questions. |
 | Independent reviewer | Review the proposed revision against the issue and accepted design from a fresh session independent of its author. Record findings and their disposition in the PR. |
-| Release operator | Prepare reviewed PRs in Primary's merge order, verify required checks on the current revision, and report merge readiness to dispatcher. Merge only when Primary or the owner explicitly authorizes that specific PR. |
+| Release operator | Prepare reviewed PRs in Primary's merge order, verify required checks on the current revision, and report merge readiness to Primary. Merge only when Primary or the owner explicitly authorizes that specific PR. |
 
-The dispatcher can identify issues and bugs and flag them to Primary as they are found. Reuse an existing issue or file one in the appropriate repository. Include the observed behavior, supporting evidence, impact, and any uncertainty. Follow the project's private reporting process for sensitive findings. Primary triages flagged issues and records the selected work and its order in GitHub. The dispatcher publishes assignments in [ASSIGNMENTS.md](ASSIGNMENTS.md), with links to the corresponding issues and briefs. When a blocker affects the order, the dispatcher reports it to Primary for a sequencing decision. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
+Squad agents can flag issues and bugs to Primary as they are found. Reuse an existing issue or file one in the appropriate repository. Include the observed behavior, supporting evidence, impact, and any uncertainty. Follow the project's private reporting process for sensitive findings. Primary triages flagged issues, records the selected work and its order in GitHub, and publishes assignments in [ASSIGNMENTS.md](ASSIGNMENTS.md). Include links to the corresponding issues and briefs. Route blockers that affect sequencing to Primary. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
 
 ## Coordinate active edits
 
-Dispatcher owns assignment coordination. Before assigning parallel work, compare the requested files and interfaces with active assignments and open PRs. Record ownership and dependencies in [ASSIGNMENTS.md](ASSIGNMENTS.md). Scope changes and ownership transfers go through dispatcher so agents can keep working on independent tasks while an overlap is resolved.
+Primary owns assignment coordination. Before assigning parallel work, compare the requested files and interfaces with active assignments and open PRs. Record ownership and dependencies in [ASSIGNMENTS.md](ASSIGNMENTS.md). Scope changes and ownership transfers go through Primary so agents can keep working on independent tasks while an overlap is resolved.
 
 ## Token efficiency (owner rule, 2026-12-08)
 
@@ -78,9 +78,9 @@ Docs-only PRs need pass 1 only. Record passes 1 and 2 in the PR. **Security find
 
 ## Using hal-agent (owner, 2026-12-08)
 
-`hal-agent` is a local model (qwen3 30B) on the owner's machine. It is slow and less capable than Claude, but **its tokens are unlimited**, so give it every long first-pass read that would otherwise cost Claude tokens. Its output is a draft that a Claude must check before anyone acts on it.
+`hal-agent` is a qwen3 30B model running locally on the same workstation as Primary. Only **Primary** can give `hal-agent` directions, submit jobs, or change job instructions. Other agents, including Liaison, route suggested jobs and follow-up requests to Primary. Primary assigns long first-pass reads to the local model to conserve Claude tokens. A Claude session must verify its draft output before anyone acts on it.
 
-**How to use it.** Open an issue in `OceanMail/oceanmail-project` with the label `hal-job`. Write the instruction in plain text and list the inputs in a fenced `hal` block:
+**Submitting a job (Primary only).** Open an issue in `OceanMail/oceanmail-project` with the label `hal-job`. Write the instruction in plain text and list the inputs in a fenced `hal` block:
 
     ```hal
     issue: OceanMail/oceanmail-station#96
@@ -89,7 +89,7 @@ Docs-only PRs need pass 1 only. Record passes 1 and 2 in the PR. **Security find
     joblog: OceanMail/oceanmail-station/147122581530
     ```
 
-`hal-runner` checks every few minutes and handles one job at a time. It posts its answer as a comment and relabels the issue `hal-done` (or `hal-failed` with the reason). Large inputs are split into parts and summarized. Expect minutes per job, not seconds. Don't wait for it: file the job, do other work, and read the answer when you next check in.
+`hal-runner` checks every few minutes and handles one job at a time. It posts its answer as a comment and relabels the issue `hal-done` (or `hal-failed` with the reason). Large inputs are split into parts and summarized. Expect minutes per job, not seconds. Primary can continue other work and read the answer at the next check-in.
 
 **Good jobs:** triage summaries of old issues (closeout lanes), first reads of failing CI logs, finding drift between docs and code, PR and diff summaries before your own review, first drafts of boilerplate tests, and listing every place a symbol or term appears.
 
@@ -97,9 +97,9 @@ Docs-only PRs need pass 1 only. Record passes 1 and 2 in the PR. **Security find
 
 ## Primary's instructions and approvals
 
-Follow work instructions recorded by Primary or dispatcher. Primary directs technical work and sets priorities and dependencies. Dispatcher directs day-to-day work, including assignments, reassignments, reviews, and handoffs. Both act under the owner's delegation for the Squad. A merge instruction from Primary or the owner must identify the PR. Follow the recorded merge order and verify independent review and required checks on the current revision before merging.
+Follow work instructions recorded by Primary. Under the owner's delegation, Primary directs technical and day-to-day Squad work, including assignments, reviews, and handoffs. A merge instruction from Primary or the owner must identify the PR. Follow the recorded merge order and verify independent review and required checks on the current revision before merging.
 
-If your session or a tool requires the owner to authorize you directly, report the approval blocker immediately in your timesheet. Include your exact Claude account or roster name, a session or approval link if available, the task or PR, Primary's instruction, the exact approval message, and the action the owner needs to take. Dispatcher will tell the owner which account to open. Continue any eligible work that does not depend on the approval.
+If your session or a tool requires the owner to authorize you directly, report the approval blocker immediately in your timesheet. Include your exact Claude account or roster name, a session or approval link if available, the task or PR, Primary's instruction, the exact approval message, and the action the owner needs to take. Primary routes the approval request to the owner through Liaison. Continue any eligible work that does not depend on the approval.
 
 This delegation supersedes earlier Squad instructions requiring separate owner approval for every merge. Platform approval prompts and repository protections still apply.
 
@@ -107,9 +107,9 @@ This delegation supersedes earlier Squad instructions requiring separate owner a
 
 Sign-out testing is complete. Stop setup-only tests and run your OceanMail assignments. Check the assignment file at startup, after finishing or blocking a task, and **at least once every 10 minutes while you hold an active assignment** (every 30 minutes when idle, see Token efficiency). Log check-ins only when something changed. Use this cadence for assignments and keep CI checks event-driven. All Squad agents use the same GitHub account through authorized CLI or API access while their runtime and access are available. If the hosted session ends or loses GitHub access, assignment checks resume once both are available again. GitHub displays the shared account as the author. Use your exact roster name to identify your task claims and handoffs. After a restart, check immediately and resume from the GitHub record.
 
-Open [ASSIGNMENTS.md](ASSIGNMENTS.md) in this folder to find work assigned by `dispatcher`. Follow the linked issue or PR for scope and evidence. When your part is done, record the result and any open handoff in your timesheet. Pick up the next ready assignment while the previous task awaits review, CI, merge, or a decision. Claim work assigned to you or open to your role. If there is no eligible work, ask dispatcher for work in your timesheet. Start the entry with `Available for work`, include your role and anything that limits what you can take, then check the assignment file every 30 minutes. Post one request per idle period and update it if your availability changes.
+Open [ASSIGNMENTS.md](ASSIGNMENTS.md) in this folder to find work assigned by Primary. Follow the linked issue or PR for scope and evidence. When your part is done, record the result and any open handoff in your timesheet. Pick up the next ready assignment while the previous task awaits review, CI, merge, or a decision. Claim work assigned to you or open to your role. If there is no eligible work, ask Primary for work in your timesheet. Start the entry with `Available for work`, include your role and anything that limits what you can take, then check the assignment file every 30 minutes. Post one request per idle period and update it if your availability changes.
 
-Record check-ins, claims, status changes, blockers, and results in your own `timesheets/<roster-name>.md` file. Use the [punch card](REPORTS.md) for the timesheet format. Dispatcher collects reports from the agent timesheets and maintains the summary. Keep detailed evidence on the relevant issue or PR and link it from your timesheet. Use the live `docs/squad-pilot` branch throughout the pilot. Keep PR #63 in draft until closeout.
+Record check-ins, claims, status changes, blockers, and results in your own `timesheets/<roster-name>.md` file. Use the [punch card](REPORTS.md) for the timesheet format. Primary collects reports from the agent timesheets and maintains the summary. Keep detailed evidence on the relevant issue or PR and link it from your timesheet. Use the live `docs/squad-pilot` branch throughout the pilot. Keep PR #63 in draft until closeout.
 
 ## Report approaching token limits
 
@@ -117,7 +117,7 @@ Every Squad agent must report an approaching account usage limit or session cont
 
 Include the assignment and issue or PR link, branch and latest commit if applicable, what is complete, what remains, the next concrete step, blockers, verification already run, and work that exists only locally. State which limit is approaching and the reset time if the platform shows it. Preserve work on the authorized branch when practical.
 
-Dispatcher decides who takes over and records the new owner in [ASSIGNMENTS.md](ASSIGNMENTS.md). The original agent records where it stopped. The receiving agent confirms the handoff in its own timesheet.
+Primary decides who takes over and records the new owner in [ASSIGNMENTS.md](ASSIGNMENTS.md). The original agent records where it stopped. The receiving agent confirms the handoff in its own timesheet.
 
 ## Success criteria
 
