@@ -98,7 +98,7 @@ caller    → CUSTODY(r), BYE, then Mercury DISCONNECT
 - Same five radio turnarounds as 0.1; the return direction rides in turns the 0.1 session already had.
 - The responder's OFFER(r) is always sent, possibly empty, so every call pulls the inbound manifest. The caller's WANT(r) is always sent, possibly empty. ITEM/END and the final CUSTODY are always sent, possibly empty, for both directions.
 - OFFER(r) carries only items in the session band (the caller's HELLO band) that may travel under the deployment's sealing rule; other items wait for a call in their band. A caller refuses an OFFER(r) entry outside the session band with ERROR 3.
-- Every CUSTODY a side receives refers to its own OFFER; every WANT refers to the other side's OFFER. There is no ambiguity about direction.
+- Every CUSTODY and every WANT a side receives refers to its own OFFER (indices into the OFFER it sent); every CUSTODY and WANT a side sends refers to the peer's OFFER. There is no ambiguity about direction.
 - Wanting is selective on both sides. An item the receiver does not want now (for example, not yet approved by the user, ADR-016) gets no WANT and no CUSTODY record and stays offered for a later call. Items already held complete still get CUSTODY 0 (repairing a lost custody slip, no bytes moved).
 - All §4 rules hold in both directions: durable writes as bytes arrive, fingerprint check before CUSTODY 0, partial items resumed from their stored length, guards end a stuck session and never resend.
 
