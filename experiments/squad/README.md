@@ -61,6 +61,8 @@ Dispatcher decides who takes over and records the new owner in [ASSIGNMENTS.md](
 
 ## Success criteria
 
+Use [BENCHMARKS.md](BENCHMARKS.md) for the GitHub-based baseline and outcome scorecard.
+
 Set a baseline before the batch using two or three comparable recent tasks handled through the usual workflow, where evidence is available. Record the following per issue and compare the batch at closeout.
 
 | Measure | Proposed success criterion |
