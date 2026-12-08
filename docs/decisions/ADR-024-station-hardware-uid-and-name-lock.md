@@ -1,6 +1,6 @@
 # ADR-024 — Station hardware UID and name lock
 
-Status: PROPOSED
+Status: ACCEPTED (owner, 2026-12-07 20:08 AKST). Hardware root requirement (TPM or secure element) stays open until the ARM Station hardware is chosen.
 Date: 2026-12-08
 Authority: owner.
 Builds on: ADR-013 (Station LAN CA), ADR-017 (`oceanmail.fyi` Station names), ADR-023 (Server-issued Station certificate, operator-approved registration).
