@@ -10,7 +10,7 @@ Analogy: Mercury is the courier van that signs for every box. OCP is the packing
 
 1. No retransmission, fragmentation, windowing or per-message acknowledgement. In-session reliability is Mercury's.
 2. Version negotiation in the hello: the session runs at the highest version both sides list.
-3. Items are identified on the wire by a content fingerprint. The OMail logical identity (ADR-005) travels inside the item, sealed where Band 2 sealing applies.
+3. Items are identified on the wire by a content fingerprint. The OMail logical identity (ADR-005) travels inside the item, sealed where Band 2 sealing applies. The item is opaque to OCP. The accepted target is a full OMail object, unpacked and delivered by a Station OMail object store; the lab staging item is mail-shaped and handed to local mail delivery (owner 2026-12-07, project #38; see `DECISIONS.md`). Neither changes the wire format.
 4. Wants are byte ranges. 0.1 uses only "whole item" and "from offset to end"; later versions can ask for any ranges in the same message shape.
 5. The hello carries the session's band (0–3) in the clear (owner 2026-12-06, ADR-014 Q3).
 6. Band 2 sealing is a fixed deployment setting. The hello states it; a mismatch ends the session. No version or capability can change it, and there is no fallback to clear.
