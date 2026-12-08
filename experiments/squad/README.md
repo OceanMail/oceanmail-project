@@ -43,6 +43,10 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 
 The dispatcher can identify issues and bugs and flag them to Primary as they are found. Reuse an existing issue or file one in the appropriate repository. Include the observed behavior, supporting evidence, impact, and any uncertainty. Follow the project's private reporting process for sensitive findings. Primary triages flagged issues and records the selected work and its order in GitHub. The dispatcher publishes assignments in [ASSIGNMENTS.md](ASSIGNMENTS.md), with links to the corresponding issues and briefs. When a blocker affects the order, the dispatcher reports it to Primary for a sequencing decision. Keep the brief in the issue or a linked Git document. Use public-safe summaries and references in this public repository. Before closing an issue, record accepted technical decisions in their usual component docs, decision ledger, or ADR.
 
+## Coordinate active edits
+
+Dispatcher owns assignment coordination. Before assigning parallel work, compare the requested files and interfaces with active assignments and open PRs. Record ownership and dependencies in [ASSIGNMENTS.md](ASSIGNMENTS.md). Scope changes and ownership transfers go through dispatcher so agents can keep working on independent tasks while an overlap is resolved.
+
 ## Primary's instructions and approvals
 
 Follow work instructions recorded by Primary or dispatcher. Primary directs technical work and sets priorities and dependencies. Dispatcher directs day-to-day work, including assignments, reassignments, reviews, and handoffs. Both act under the owner's delegation for the Squad. A merge instruction from Primary or the owner must identify the PR. Follow the recorded merge order and verify independent review and required checks on the current revision before merging.
