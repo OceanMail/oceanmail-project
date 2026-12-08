@@ -24,10 +24,10 @@ Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oce
 
 | Agent | Latest check-in (Alaska time) | Status or evidence |
 | --- | --- | --- |
-| Apollo | 2026-12-08 13:02 | Confirmed both smoke requirements for Station PR #104 were satisfied. A privately filed finding awaits Primary. [Timesheet](timesheets/Apollo.md) |
-| Adama | 2026-12-08 12:40 | Recorded green CI on Station PRs #104 and #98. Handed #98 to Apollo for review. [Timesheet](timesheets/Adama.md) |
-| Starbuck | 2026-12-08 12:50 | Project PR #68 merged and #38 closed. Station #114 waits for PR #104. [Timesheet](timesheets/Starbuck.md) |
-| Tigh | 2026-12-08 13:40 | Opened draft Station PR #115 for #110. Local checks passed and CI was running. Logged a handoff to a fresh session. [Timesheet](timesheets/Tigh.md) |
-| Helios | 2026-12-08 13:34 | Fixed review feedback on Project PR #74 and recorded that Research PR #12 merged. [Timesheet](timesheets/Helios.md) |
-| Roslin | 2026-12-08 13:40 | Completed lane C. Available, with owner approval needed before taking another coding task. [Timesheet](timesheets/Roslin.md) |
+| Apollo | 2026-12-08 14:33 | Reviewed Station #98 and #128 on their current heads at handoff. #115 needs confirmation at `81c113d`. [Timesheet](timesheets/Apollo.md) |
+| Adama | 2026-12-08 14:49 | Station #98 merged. Claimed the `Cargo.lock` fix for [Station #168](https://github.com/OceanMail/oceanmail-station/issues/168). [Timesheet](timesheets/Adama.md) |
+| Starbuck | 2026-12-08 14:40 | Station PRs [#126](https://github.com/OceanMail/oceanmail-station/pull/126) and [#172](https://github.com/OceanMail/oceanmail-station/pull/172) handed to Apollo. Tigh retains #115. [Timesheet](timesheets/Starbuck.md) |
+| Tigh | 2026-12-08 14:38 | Released Station #98 and updated #115 to `81c113d` for Apollo. Eight verified stale refs are with the owner; observer branch stays until #174 lands. [Timesheet](timesheets/Tigh.md) |
+| Helios | 2026-12-08 14:46 | Published the standing queue, split #118 into #169 and #170, and handed [Station #175](https://github.com/OceanMail/oceanmail-station/pull/175) to Apollo. [Timesheet](timesheets/Helios.md) |
+| Roslin | 2026-12-08 14:36 | [Project PR #87](https://github.com/OceanMail/oceanmail-project/pull/87) is with Apollo. Station #111 coding prompt remains in Roslin's Claude thread. [Timesheet](timesheets/Roslin.md) |
 | Jurgen-Work | 2026-12-08 10:26 | Off Squad duty; release handoff confirmed. [Timesheet](timesheets/Jurgen-Work.md) |
