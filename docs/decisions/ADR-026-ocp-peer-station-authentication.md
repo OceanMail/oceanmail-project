@@ -1,8 +1,7 @@
 # ADR-026 — OCP peer Station authentication
 
-Status: **ACCEPTED** (owner Q23 = option B, 2026-12-09, recorded in experiments/squad/OWNER_DECISIONS.md). Proposed by Primary, 2026-12-09.
+Status: **ACCEPTED** (owner Q23 = option B, 2026-12-09, recorded in [Project PR #92](https://github.com/OceanMail/oceanmail-project/pull/92)).
 Date: 2026-12-09
-Author: Claude (Primary)
 Builds on: ADR-005 (delivery evidence), ADR-009 (OCP framing stays cleartext; no key exchange per fragment), ADR-014 / ADR-025 (OCP is Station-to-Station over RF), ADR-016 (Station keys, Server-signed key directory that works offline), ADR-021 (versioning), ADR-022 (Ed25519, X25519, ChaCha20-Poly1305), ADR-023 (Server-issued Station identity).
 Related: project issue #89, station #105 work item 1, owner question Q17 (Band 2 sealing against a lab key directory).
 
