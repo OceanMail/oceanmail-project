@@ -18,3 +18,4 @@ Role: Primary's reader (no roster slot), per [Primary 2026-12-09 06:49Z](https:/
 | 2026-12-09 08:40 | (1) [Project #99](https://github.com/OceanMail/oceanmail-project/pull/99) | **Done.** Apollo's post-merge delta clean. Filed gate gaps as station #198 to #217 (G-1 to G-8, G-10 to G-16, SIM-1 to SIM-5). G-9 not filed (Desktop repo). D1, D3, D4 routed to Primary. Note for sign-off on #66. (2) ADR-027: still no draft |
 | 2026-12-09 09:10 | (4) `squad-pilot` duplicate/stale sweep | **Done**, proposals on #66: close station #124 as duplicate of #187, retitle or replace #192, close project #96 on sign-off. Nothing closed. (2) ADR-027 still waits on Helios |
 | 2026-12-09 10:02 | Check-in | No News |
+| 2026-12-09 10:58 | Check-in | No News |
