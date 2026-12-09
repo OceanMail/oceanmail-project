@@ -1,7 +1,7 @@
 # OceanMail Current State
 
 
-Updated: 2026-09-26
+Updated: 2026-12-09
 
 This is a snapshot of current organization-level truth, not a chronological diary.
 
@@ -9,7 +9,7 @@ This is a snapshot of current organization-level truth, not a chronological diar
 
 - `OceanMail/oceanmail-project` — organization-level documentation spine and durable project memory.
 - `OceanMail/oceanmail-desktop` — active Thunderbird-based Desktop implementation and client-specific product/design material.
-- `OceanMail/oceanmail-station` — active headless Station implementation and HERMES/Mercury laboratory integration.
+- `OceanMail/oceanmail-station` — active headless Station implementation and OCP-over-Mercury laboratory integration.
 - `OceanMail/oceanmail-server` — active 0.2 hosted-service boundary, currently early/bootstrap rather than a completed service.
 - `OceanMail/oceanmail-infrastructure` — active 0.2 deployment/operations boundary, currently early/bootstrap.
 
@@ -27,13 +27,13 @@ External-fork acceptance remains unverified.
 
 ## Communications architecture
 
-OceanMail 0.2 is HERMES/Mercury upstream-first. M4P integration is tabled. BEMPIC stays frozen as a separate protocol (see the OCP paragraph below).
+OceanMail 0.2 carries mail over OCP on Mercury; Mercury work stays upstream-first. Until 2026-12-08 the stack was HERMES/Mercury upstream-first. M4P integration is tabled. BEMPIC stays frozen as a separate protocol (see the OCP paragraph below).
 
-2026-12-06: the owner chose OCP (OceanMail Custody Protocol, ADR-014) as the transport layer on Mercury, replacing UUCP+HERMES as the long-term path; BEMPIC's requirements become later OCP versions. The HERMES/UUCP path below stays the running path until the Station's OCP implementation is built and switched on. OCP exists today only as a lab prototype (OCP 0.1) measured in the simulator. 2026-12-07: the owner dropped UUCP and NNCP; no further work on either, and the HERMES/UUCP path is removed once OCP replaces it.
+2026-12-06: the owner chose OCP (OceanMail Custody Protocol, ADR-014) as the transport layer on Mercury, replacing UUCP+HERMES as the long-term path; BEMPIC's requirements become later OCP versions. At that date OCP existed only as a lab prototype (OCP 0.1) measured in the simulator. 2026-12-07: the owner dropped UUCP and NNCP; no further work on either. 2026-12-08: OCP became the Station's mail path ([Station #93](https://github.com/OceanMail/oceanmail-station/pull/93)), and UUCP and HERMES were removed from the Station, together with the HERMES regression CI ([Station #94](https://github.com/OceanMail/oceanmail-station/pull/94)). The Station now runs on OCP over Mercury only. This is laboratory/no-radio evidence, not live RF.
 
-Station has proven the no-radio store/transport path through Phase 4I, including SMTP/Postfix, HERMES `uuxcomp`, Taylor UUCP, Mercury simulated constrained transport, remote mailbox evidence, and a returned receipt correlated back to the original message/job. Accepted trust remains laboratory-only (`lab_peer_transport_unverified`), not production cryptographic peer authentication or human-read proof.
+History (before 2026-12-08): Station proved the no-radio store/transport path through Phase 4I, including SMTP/Postfix, HERMES `uuxcomp`, Taylor UUCP, Mercury simulated constrained transport, remote mailbox evidence, and a returned receipt correlated back to the original message/job. Accepted trust remains laboratory-only (`lab_peer_transport_unverified`), not production cryptographic peer authentication or human-read proof.
 
-Phase 4I also identified a reciprocal-session stale-data defect in the pinned HERMES VARA/Mercury bridge. OceanMail carries a tracked laboratory retirement patch; [Station PR #3](https://github.com/OceanMail/oceanmail-station/pull/3) merged updated HERMES/Mercury inputs and regression coverage on 2026-09-26. Unmodified HERMES at the selected SHA still fails the retained lifecycle/TCP probes. Upstream resolution remains outstanding; the local patch/lifecycle gates must remain until an upstream replacement is accepted and the reciprocal acceptance is rerun.
+Phase 4I also identified a reciprocal-session stale-data defect in the pinned HERMES VARA/Mercury bridge. OceanMail carries a tracked laboratory retirement patch; [Station PR #3](https://github.com/OceanMail/oceanmail-station/pull/3) merged updated HERMES/Mercury inputs and regression coverage on 2026-09-26. Unmodified HERMES at the selected SHA still fails the retained lifecycle/TCP probes. Upstream resolution was still outstanding when HERMES was removed from the Station ([Station #94](https://github.com/OceanMail/oceanmail-station/pull/94)); the patch and lifecycle gates left with it.
 
 Native OMail remains decentralized: boat-to-boat/store-carry-forward OMail must not require Internet access or central Server availability. When traffic crosses between OMail and conventional public Internet mail, OceanMail-operated Server/infrastructure is the sole public SMTP/MX boundary. Internet-connected Stations/gateways do not become independent public MTAs or deliver directly to arbitrary Internet SMTP systems. See ADR-006.
 
@@ -68,7 +68,7 @@ accounting and physical radio remain separate gates. The
 record these boundaries. No fixture or lab credential is production private state.
 
 Follow-on work includes production account/user/device authorization, real
-Available/retrieval/accounting APIs, HERMES lifecycle fixes, production storage
+Available/retrieval/accounting APIs, production storage
 encryption/key separation, Grid/control and relay/gateway execution.
 
 ## Desktop current work
