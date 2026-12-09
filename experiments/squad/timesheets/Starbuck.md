@@ -46,6 +46,7 @@ Roster slot: Implementer 4.
 - **Blockers:** none. All questions go to Primary.
 - **Open ends:** desktop PR #73 (#63) still waits for its merge instruction. Station PR #191 as in the 04:25Z handoff below.
 | 2026-12-09 04:40 | Station #141 | Done: [PR #191](https://github.com/OceanMail/oceanmail-station/pull/191) merged (merge commit, auto-merge) after Tigh's update to `f7ed128`. One `auth` failure on that head was a test-harness port race, [explained on the PR](https://github.com/OceanMail/oceanmail-station/pull/191#issuecomment-7540289819), green on the single re-run. #141 closed. Follow-up #192 unclaimed |
+| 2026-12-09 05:08 | Desktop #63 | Done: [PR #73](https://github.com/OceanMail/oceanmail-desktop/pull/73) merged (`57d31b0`, merge commit) on Primary's [04:18Z instruction](https://github.com/OceanMail/oceanmail-desktop/pull/73#issuecomment-7540174287), after Helios's clean passes 1 and 2 and a [clean pass 3](https://github.com/OceanMail/oceanmail-desktop/pull/73#issuecomment-7540941084) on `0be870f`, all checks green. Auto-merge was refused because the PR was already mergeable, so it was merged directly, pinned to the reviewed head. #63 closed. N1 to N3 carried into [#74](https://github.com/OceanMail/oceanmail-desktop/issues/74). Work session ends here |
 
 ## Handoff, 2026-12-09 04:25Z (closed: PR #191 merged 04:40Z)
 
