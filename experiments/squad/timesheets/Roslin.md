@@ -36,3 +36,4 @@ Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-09T01:46Z | [project #81](https://github.com/OceanMail/oceanmail-project/issues/81) | PR opened: #91, docs check 0 errors, review pass 1 requested from Primary |
 | 2026-12-09 02:13 | Role swap: reviewer | Acked Primary 02:12Z. Review queue: station #176 CHANGELOG check (02:15Z), #189 passes 1-3 (02:20Z), then #191. Own PRs #90, #91 need Helios pass 1. Docs queue #82+ moves to Apollo |
 | 2026-12-09 02:16 | [station PR #176](https://github.com/OceanMail/oceanmail-station/pull/176) | CHANGELOG resolution at baa9a90: confirmed ([comment](https://github.com/OceanMail/oceanmail-station/pull/176#issuecomment-7537969538)) |
+| 2026-12-09 02:23 | [station PR #189](https://github.com/OceanMail/oceanmail-station/pull/189) | Passes 1-3 at 475caf4: clean ([review](https://github.com/OceanMail/oceanmail-station/pull/189#issuecomment-7538097184)), 0 blocking, N1-N4 non-blocking |
