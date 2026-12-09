@@ -1,6 +1,6 @@
 # Jurgen-Work timesheet
 
-Roster slot: Release operator.
+Role: Primary's reader (no roster slot), per [Primary 2026-12-09 06:49Z](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7542923120). Release operator until 2026-12-08 19:23Z.
 
 | Time (UTC) | Assignment | Status or evidence |
 | --- | --- | --- |
@@ -9,3 +9,6 @@ Roster slot: Release operator.
 | 2026-12-08 19:14 | [Project PR #63](https://github.com/OceanMail/oceanmail-project/pull/63) | Roster is full. PR is still a draft and its head has moved past the revision named in Primary's 18:06Z note. Not merging without the owner's instruction for the current revision |
 | 2026-12-08 19:21 | Sign-out test | Scheduled fresh-session run posted on [#66](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7528414388). The owner was signed in at the time, so this shows only that a fresh session can read and comment, not access after sign-out. No further test planned |
 | 2026-12-08 19:26 | Roster | Check-in. Roster now lists `Tigh` as Release operator (commit 95677c1) and marks `Jurgen-Work` off Squad duty until the owner reinstates it. Standing down: no readiness tracking, updates, or merges from this session. Asked the owner to confirm |
+| 2026-12-09 06:55 | Reinstated | Owner reinstated Jurgen-Work at 06:52Z. Claimed Primary's reader tasks (a) to (c). No roster slot taken; all are occupied. For Primary: README roster note and ASSIGNMENTS.md still say off duty |
+| 2026-12-09 06:55 | (a) [Project #99](https://github.com/OceanMail/oceanmail-project/pull/99) | Waiting: Apollo's pass 1 on `d41921b` asked for changes; Helios pushed fixes and requested a delta re-review. I start when that review is clean |
+| 2026-12-09 06:55 | (b) [Project #112](https://github.com/OceanMail/oceanmail-project/issues/112) ADR-027 and mailcow summary | Started |
