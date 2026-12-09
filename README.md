@@ -18,6 +18,11 @@ Read, in order:
 6. the relevant file under [`workstreams/`](workstreams/).
 7. relevant ADRs/specifications/interfaces here and implementation documentation in the owning component repository.
 
+## Station UX mockups
+
+- [Early Station dashboard mockup](https://github.com/OceanMail/oceanmail-desktop/blob/main/desktop/docs/design/old-dashboard-mockup.png)
+- [Station web and Thunderbird mockups](https://github.com/OceanMail/oceanmail-desktop/blob/main/docs/design/mockups/2026-12-station-ui/README.md) — four screens covering the Station overview, message evidence trail, Thunderbird Station space, and Sent folder.
+
 ## Authority boundary
 
 `OceanMail/oceanmail-project` owns organization-level truth. It does not duplicate detailed component implementation documentation.
