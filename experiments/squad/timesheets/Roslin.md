@@ -62,3 +62,4 @@ Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-09 08:15 | [server #23](https://github.com/OceanMail/oceanmail-server/issues/23) | PR opened: https://github.com/OceanMail/oceanmail-server/pull/29, tests pass, review requested |
 | 2026-12-09 08:35 | Reviews / Server | #189 delta clean (f2a710c). Server #23 PR #29 open, awaiting reviewer. #8 PR still blocked (owner card). Started station #197 passes 1-3 (08:37Z) |
 | 2026-12-09 08:42 | [station PR #197](https://github.com/OceanMail/oceanmail-station/pull/197) | Passes 1-3 at edbe95f: clean (0 blocking, 6 non-blocking); manual (Toolkit unavailable) |
+| 2026-12-09 09:38 | Check-in | No News. Waiting: server PR #29 reviewer; #8 PR owner card; #190 author fixes then Roslin delta |
