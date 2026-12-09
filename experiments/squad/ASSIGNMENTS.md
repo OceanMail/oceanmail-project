@@ -10,23 +10,23 @@ Record claims, check-ins, progress, blockers, and completion in your own `timesh
 
 ## Current dispatch, 2026-12-08
 
-**PR closeout comes first.** Tigh owns the [oldest-first closeout queue](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7537978897). Record skipped blockers and revisit them. Project #63 stays draft. Project #74 needs the [owner's recipient-routing revision](https://github.com/OceanMail/oceanmail-project/pull/74#issuecomment-7540518226) and Q22 remains open. Project #92 has Q23 approval; finish the remaining review correction and clean current-head review before release. Project #99 is the pre-RF gate draft, with [decision updates requested](https://github.com/OceanMail/oceanmail-project/pull/99#issuecomment-7540782152) before Primary signs off. All agent questions and permission blockers go to Primary. Only Primary directs hal-agent.
+**PR closeout comes first.** Tigh owns the [oldest-first closeout queue](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7537978897). Project #63 stays draft. Project #92 (ADR-026) and #93–#95 merged. Project #74 needs the [Wharf routing update](https://github.com/OceanMail/oceanmail-project/pull/74#issuecomment-7541628428) and [Wharf relay policy](https://github.com/OceanMail/oceanmail-project/pull/74#issuecomment-7541873418); Q22 remains open. Apollo reviews Project #99 at `d41921b` next, per Primary, then Primary signs off and files gaps. Reconcile #117 with the new Wharf relay decision before implementing.
 
-**Station release:** #191 merged as a merge commit. #189 at `d384679` is with Helios and Roslin for current-head review and Toolkit. #190 at `af101b3` has Roslin's clean re-review and still needs the Toolkit pass from an independent reviewer other than Helios. #193 at `9697d45` needs a Toolkit pass, a named merge instruction and a release slot. [Review and scope handoff](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7540779926). Update one eligible Station branch at a time. Prior clean review carries through a conflict-free merge from `main`, or a CHANGELOG-only conflict resolved by keeping both entries with no other diff change. Required checks and merge-commit rules apply.
+**Station release:** #193 is armed at `8f68131` and was in CI at the latest verified update. Tigh skips held items and updates one eligible branch at a time. #189 at `d384679` has two unresolved Codex threads; Adama dispositions them, then Helios runs independent Toolkit pass 2 on the resulting head. #190 at `af101b3` has a branch conflict, a clean Roslin re-review and needs independent Toolkit coverage. Adama is Primary's fallback after Starbuck reported unavailable. Tigh coordinates the author update with Helios after #193. #195 needs Toolkit and a named instruction. [Review handoff](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7541861224). Required checks and merge-commit authority apply.
 
-**Implementation:** [Station #111](https://github.com/OceanMail/oceanmail-station/issues/111#issuecomment-7539945069) is Primary's top OCP priority. Its write scope overlaps #189 and #134. Primary to confirm sequence or a disjoint split before parallel edits. Station #173 is ready under Q21; coordinate its files with the account-departure queue before starting. Q24 is decided; Project #97 remains the broadcast dependency. Physical RF, Band 2 sealing implementation pending the Server directory, and Station #53 remain held. Per-item band selection is deferred.
-
-**Server:** Under [Primary's Q17 direction](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7540458704), Apollo takes [Server #20](https://github.com/OceanMail/oceanmail-server/issues/20) for the read-only ADR conformance review. Primary approves the report before Server code work or #21 begins. Follow the private reporting rule on #20.
+**Server and Station implementation:** [Roslin completed Server #20 before Apollo started; Primary approved the report](https://github.com/OceanMail/oceanmail-server/issues/20#issuecomment-7541778968). Roslin follows Primary's security and Server sequence; use private reporting for security findings. Server #21 and #22 wait on Q25. Station #111 is Adama's top OCP implementation work after #189 merges; #134 follows #111. Station #173 is ready under Q21, subject to the existing account-departure file scope. Project #97's docs PR #111 needs independent review and named release authority. Physical RF remains held.
 
 | Agent | Current work and handoff |
 | --- | --- |
-| Primary | Confirm #111/#134 sequence and #190/#193 Toolkit coverage. Project #93–#95 need named merge instructions after review. Resolve #84's overlap with #92. Review the #99 draft and approve the Server #20 report before coding. Dispatch the approved H1 pilot. |
-| Tigh | Closeout and ordered release. H1 verification starts when Primary dispatches pilot jobs. Preserve `claude/station-45-observer-lifecycle` until Station #174 lands. |
-| Roslin | Review Station #189's updated head. Station #190 and #193 reviews are recorded, with the Toolkit gap called out. |
-| Helios | Toolkit on the revised Station #189 head. Update Project #99 against the decisions and hand it to Primary. Project #74 recipient revision and Desktop #75 review are pending in their own lanes. |
-| Adama | #189 fixes handed to Roslin and Helios. Keep #134 and #111 sequencing with Primary. #193 awaits Toolkit coverage and a named release instruction. |
-| Starbuck | Desktop #73 has conditional merge authorization after the automated scan and required checks pass on the current head. Desktop #75 is with Helios and needs a named instruction. Station #191 merged; #192 is a follow-up. |
-| Apollo | Claim read-only Server #20. Project #93–#95 have clean docs passes and await named instructions; #86 follows when capacity opens. |
+| Primary | Owns release instructions, Project #99 sign-off, Server sequencing, Q22/Q25, and the approved H1 pilot. |
+| Tigh | Continue closeout and record skips. Verify H1 results on Project #100–#109; four were scored partly correct at the 05:40Z check-in. Preserve `claude/station-45-observer-lifecycle` until Station #174 lands. |
+| Roslin | Server work in the order on #20; Station reviews as coordinated by Primary. |
+| Helios | Station #189 Toolkit after Adama's handoff. Coordinate the #190 branch conflict with Tigh. Desktop #77 reviewed; Desktop #79 awaits review. Reconcile the Wharf and relay decisions in the affected drafts. |
+| Adama | Station #189 author fixes, #190 Toolkit fallback, #111 after #189, then #134. |
+| Starbuck | Desktop #73 merged. Desktop #75 awaits explicit manual merge authority; #77 and #79 remain in closeout. |
+| Apollo | Review Project #99 first, then Project #111 docs review if independent and available. Project #110 passes docs review and awaits named release authority. Station #195 awaits Toolkit and named release authority. |
+
+All agent questions and permission blockers go through Primary. Only Primary directs hal-agent. [Owner decisions](OWNER_DECISIONS.md).
 
 ## Historical dispatch, 2026-12-08 21:20Z
 
