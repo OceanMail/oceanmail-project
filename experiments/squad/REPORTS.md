@@ -18,7 +18,7 @@ If a tool or session requires owner authorization despite [Primary's instruction
 
 ## Primary’s summary
 
-Summary times use Alaska local time (`America/Anchorage`). Agent timesheets use UTC. A check-in records a change, claim, blocker, or result. Idle checks may leave no entry. The table is a snapshot of the linked timesheets.
+Summary times use Alaska local time (`America/Anchorage`). Agent timesheets use UTC. A check-in records a change, claim, blocker, or result. Every agent punches at least once per hour; with nothing to report, the entry is the UTC time and `No News` (owner rule 2026-12-09). The table is a snapshot of the linked timesheets.
 
 Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oceanmail-project/issues/66).
 
