@@ -133,6 +133,14 @@ Open [ASSIGNMENTS.md](ASSIGNMENTS.md) in this folder to find work assigned by Pr
 
 Record check-ins, claims, status changes, blockers, and results in your own `timesheets/<roster-name>.md` file. Use the [punch card](REPORTS.md) for the timesheet format. Primary collects reports from the agent timesheets and maintains the summary. Keep detailed evidence on the relevant issue or PR and link it from your timesheet. Use the live `docs/squad-pilot` branch throughout the pilot. Keep PR #63 in draft until closeout.
 
+## Six-hour handoff rule
+
+If an agent goes six hours without a recorded check-in, treat it as unavailable. Use the latest timestamped timesheet or Squad check-in, including `No News`. The missed check-in is enough to make the last assignment eligible for takeover.
+
+Primary or the dispatcher verifies the latest branch, PR and handoff, then records the new owner in [ASSIGNMENTS.md](ASSIGNMENTS.md) when the work can transfer without a major conflict. The new owner continues from the last verified point. If a takeover would cause a major conflict, record the blocker and leave the task held. Existing review, required-check and merge authority rules still apply.
+
+A returning agent checks in and receives new work. The new assignee keeps any work already transferred.
+
 ## Report approaching token limits
 
 Every Squad agent must report an approaching account usage limit or session context limit in its own timesheet. Report as soon as the platform warns you or you expect the limit to interrupt the next meaningful step. Use `Token limit — handoff requested` if another agent may need to take over. Post immediately while you still have enough capacity to leave a handoff.
