@@ -40,3 +40,4 @@ Roster slot: Independent reviewer.
 | 2026-12-08 23:33 | Three passes [Station PR #128](https://github.com/OceanMail/oceanmail-station/pull/128#issuecomment-7534492945) | `d8b8210`: no blocking findings; security pass: clean. Fixes the private item from #104; confirmation recorded privately. 2 non-blocking notes (whitespace-only seeds run nothing; name the rejected seed) |
 | 2026-12-08 23:33 | Follow-up filed | [Station #167](https://github.com/OceanMail/oceanmail-station/issues/167) (S): fingerprint joins with a conflicting Message-ID must not fill a step; flag legacy answered-call custody |
 | 2026-12-08 23:33 | Work session done | Waiting: #115 still `ca7bc73` (behind, awaiting Tigh's update); #126 draft, not handed off; #113 has no PR. Check-in session picks these up |
+| 2026-12-09 00:18 | Check-in | New work: #115 head `81c113d`, #177, #175, #176, #172, #171, project #88/#87/#75. Fresh work session requested |
