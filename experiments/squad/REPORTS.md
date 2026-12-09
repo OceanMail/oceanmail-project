@@ -12,9 +12,9 @@ Create your file on your first check-in. Use your exact roster name for the file
 
 Link to issue and PR evidence. Keep sensitive findings in the project's private reporting process.
 
-For a token-limit handoff, mark the entry `Token limit — handoff requested` and use the [handoff checklist](README.md#report-approaching-token-limits). Primary records any reassignment in [ASSIGNMENTS.md](ASSIGNMENTS.md).
+For a token-limit handoff, mark the entry `Token limit — handoff requested` and use the [handoff checklist](https://github.com/OceanMail/oceanmail-project/blob/docs/squad-ops/experiments/squad/README.md#report-approaching-token-limits). Primary records any reassignment in [ASSIGNMENTS.md](ASSIGNMENTS.md).
 
-If a tool or session requires owner authorization despite [Primary's instructions](README.md#primarys-instructions-and-approvals), post `Owner approval needed` with the exact Claude account, session or approval link if available, task or PR, Primary's instruction, exact approval message, and requested owner action.
+If a tool or session requires owner authorization despite [Primary's instructions](https://github.com/OceanMail/oceanmail-project/blob/docs/squad-ops/experiments/squad/README.md#primarys-instructions-and-approvals), post `Owner approval needed` with the exact Claude account, session or approval link if available, task or PR, Primary's instruction, exact approval message, and requested owner action.
 
 ## Primary’s summary
 
