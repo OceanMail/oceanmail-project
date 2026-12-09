@@ -33,13 +33,14 @@ not a bypass for real private-account APIs. Keep the global auth/LAN/storage
 capability gates false until their broader acceptance criteria are met. Detailed
 wire fields and tests belong in the component documents/PRs.
 
-## Station ↔ HERMES/Mercury
+## Station ↔ Station (OCP over Mercury and other RF links)
 
-- HERMES/Mercury and Taylor UUCP remain authoritative upstream/store-transport components for their responsibilities.
-- SMTP and IMAP terminate at the local mail-service boundary; they do not traverse the constrained link. The constrained middle remains HERMES/UUCP/Mercury (or another accepted Station transport), preserving bandwidth-sensitive store/forward behavior independently of the desktop mail engine.
+- OCP ([ADR-014](../decisions/ADR-014-thin-framing-custody-layer-on-mercury-arq.md), [ADR-025](../decisions/ADR-025-ocp-scope-rf-only-and-encrypted-gateway-server-leg.md), [`../specifications/ocp-draft.md`](../specifications/ocp-draft.md)) is the Station-to-Station transport over any RF link: HF through Mercury's ARQ today, other RF bearers later. OCP stops at the gateway Station; the Server never speaks OCP.
+- Mercury remains the authoritative upstream component for the radio link and its ARQ. History: until 2026-12-08 the transport was HERMES/Taylor UUCP over Mercury; both were removed from the Station.
+- SMTP and IMAP terminate at the local mail-service boundary; they do not traverse the constrained link. The constrained middle is OCP over Mercury (or another accepted Station transport), preserving bandwidth-sensitive store/forward behavior independently of the desktop mail engine.
 - Station owns OceanMail-specific policy, evidence correlation, state, management, and Grid/control behavior around them.
 - Within Station, GRID / CONTROL owns peer/topology observations, relay/gateway policy, OChat Grid behavior, and future selection/routing intelligence; STORE / TRANSPORT coordinates authoritative stores/transports and executes accepted work.
-- OceanMail relay/gateway/OChat/routing policy must not be pushed into HERMES, Mercury, Taylor UUCP, Postfix, Dovecot, or a later store/transport adapter merely because it holds or moves the bytes.
+- OceanMail relay/gateway/OChat/routing policy must not be pushed into Mercury, OCP, Postfix, Dovecot, or a later store/transport adapter merely because it holds or moves the bytes.
 - GRID / CONTROL may authorize/select work; STORE / TRANSPORT reports measurable execution/evidence back. This policy/execution boundary is organization-level architecture; see ADR-004.
 - Stable logical OMail identity, returned destination evidence, patient query-before-retry behavior, and bounded repair are OceanMail semantics above lower-layer job/session identities; transport success alone cannot manufacture delivery.
 - Do not duplicate authoritative payload queues merely to create an OceanMail abstraction.
@@ -51,6 +52,7 @@ wire fields and tests belong in the component documents/PRs.
 - Station-less hosted/Lite operation must preserve equivalent client authentication, account-grant, durable-plan, and privacy semantics at the hosted service.
 - Server may answer delivery/repair queries only for state it actually owns or can authoritatively evidence; Server acceptance, destination mailbox receipt, external-service evidence, and human reading remain distinct claims.
 - Internet-connected gateway Stations exchange eligible OMail traffic with Server through an authenticated OceanMail service contract; public Internet SMTP delivery is not a Station responsibility.
+- The gateway-to-Server leg uses a standard Internet protocol, not OCP, and is always encrypted (ADR-023 mutual TLS is the baseline; ADR-025). Which protocol carries items is chosen when Server work resumes. OCP custody ends at the gateway Station, so the hand-off to Server needs its own evidence step (ADR-005).
 - If Server is unreachable, Internet-boundary work may queue/retry locally or in the appropriate authoritative store, while viable native OMail paths continue independently.
 
 ## OceanMail Server ↔ external Internet mail/services
