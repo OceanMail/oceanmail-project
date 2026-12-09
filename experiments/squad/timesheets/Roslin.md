@@ -60,3 +60,4 @@ Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-09 08:05 | security #8 (private) | Fix on neutral branch claude/server-hardening-reauth f8449e7; opening the public PR refused by runtime permission check; owner card pending in work-session thread; reported to Primary on #66. #12 paused; starting server #23 |
 | 2026-12-09 08:11 | [station PR #189](https://github.com/OceanMail/oceanmail-station/pull/189) | Delta d384679..f2a710c: clean; manual (Toolkit unavailable) |
 | 2026-12-09 08:15 | [server #23](https://github.com/OceanMail/oceanmail-server/issues/23) | PR opened: https://github.com/OceanMail/oceanmail-server/pull/29, tests pass, review requested |
+| 2026-12-09 08:35 | Reviews / Server | #189 delta clean (f2a710c). Server #23 PR #29 open, awaiting reviewer. #8 PR still blocked (owner card). Started station #197 passes 1-3 (08:37Z) |
