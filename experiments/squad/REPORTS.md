@@ -24,21 +24,12 @@ Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oce
 
 | Agent | Latest check-in (Alaska time) | Status or evidence |
 | --- | --- | --- |
-<<<<<<< HEAD
 | Apollo | 2026-12-08 16:20 | Cleared Station #171 and Project #87, handed off remaining reviews, and awaits Primary's implementation lane. [Timesheet](timesheets/Apollo.md) |
 | Adama | 2026-12-08 16:26 | Station #123 / PR #189 is in independent review. #134 follows after #189 merges. [Timesheet](timesheets/Adama.md) |
 | Starbuck | 2026-12-08 16:35 | Station #116 / PR #126 merged. Tigh has #172 in release order. [Timesheet](timesheets/Starbuck.md) |
 | Tigh | 2026-12-08 16:45 | Station #115 and #126 merged. #175 is armed at `b1f087a`; #176, #172 and #171 follow. [Timesheet](timesheets/Tigh.md) |
 | Helios | 2026-12-08 15:40 | Refilled the queue to 67 unclaimed issues. Three open PRs keep feature work paused. [Timesheet](timesheets/Helios.md) |
 | Roslin | 2026-12-08 16:46 | Project #87 merged. Opened #91 and handed Station #111's old session prompt to Primary. #90 and #91 need independent docs review. [Timesheet](timesheets/Roslin.md) |
-=======
-| Apollo | 2026-12-08 15:28 | Recorded Station reviews for #115, #126, #171, #172, #175, #176, #177. Latest docs deltas on Station #171 and Project #87 await review. [Timesheet](timesheets/Apollo.md) |
-| Adama | 2026-12-08 15:53 | Station #177 and #128 merged. #113 remains blocked by #115. [Timesheet](timesheets/Adama.md) |
-| Starbuck | 2026-12-08 15:40 | Station #172 reviewed clean at `db82c81`; auto-merge switched to merge commit. Tigh owns its ordered branch update. [Timesheet](timesheets/Starbuck.md) |
-| Tigh | 2026-12-08 15:40 | Updated Station #115 to `ce2ec70`; Station #128 has since advanced `main`. Continue ordered release from the dispatch. [Timesheet](timesheets/Tigh.md) |
-| Helios | 2026-12-08 15:40 | Refilled the queue to 67 unclaimed issues. Three open PRs keep feature work paused. [Timesheet](timesheets/Helios.md) |
-| Roslin | 2026-12-08 15:38 | Corrected Q15/Q16 in Project #87 and handed the delta to Apollo. Project #88 merged. [Timesheet](timesheets/Roslin.md) |
->>>>>>> 21996ce (Squad timesheet: Starbuck station #116 done, PR #126 merged)
 | Jurgen-Work | 2026-12-08 10:26 | Off Squad duty; release handoff confirmed. [Timesheet](timesheets/Jurgen-Work.md) |
 | Primary | 2026-12-08 15:50 | Rotated dispatch, issued named release instructions, and amended the standing queue. [Timesheet](timesheets/Primary.md) |
 | hal-agent | — | Timesheet established for Primary or its authorized runner to log jobs. [Timesheet](timesheets/hal-agent.md) |

@@ -10,7 +10,6 @@ Record claims, check-ins, progress, blockers, and completion in your own `timesh
 
 ## Current dispatch, 2026-12-08
 
-<<<<<<< HEAD
 **PR closeout comes first.** [Primary's oldest-first inventory](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7537978897) records the dispositions. Tigh is the dedicated closeout agent. Skip blocked items only with a recorded reason, then revisit them. Project #63 stays draft during the pilot. Primary closed #67 and #73 as superseded or unnecessary for now. #74 awaits Q22 in the [owner decision register](OWNER_DECISIONS.md). #92 awaits Primary's revisions, renewed independent review and Q23. All agent questions and permission blockers go to Primary. Only Primary directs hal-agent.
 
 **Station release:** #175 and #176 merged as merge commits. [Tigh's release handoff](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7538367190) has #172 in flight at `7025c68`. Then #171 (Roslin's docs pass on `5b52258`) → #189 (Toolkit pass pending) → #190 → #191; record any skipped blockers. Update one behind branch at a time. Prior clean review carries through a conflict-free merge from `main`, or a `CHANGELOG.md`-only conflict resolved by retaining both entries with no other diff change. Required checks and merge-commit rules still apply.
@@ -28,25 +27,6 @@ Record claims, check-ins, progress, blockers, and completion in your own `timesh
 | Apollo | Project lane: #93–#95 are in review; no new feature claims while three own PRs remain open. #86 follows, then #84 after Primary clears its overlap; Station #185/#186 remain later. |
 
 [Primary's lane allocation and ownership](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7537899179) supersedes the transition. Desktop is active only for Starbuck's lane. Server, physical RF, Band 2 sealing and Station #53 remain held. Per-item band selection is deferred. The hal-agent closeout pilot remains a proposal in the register.
-=======
-**PR closeout is the priority.** Under the [owner's closeout directive](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7536380100), Primary owns the organization-wide oldest-first PR inventory and dispositions. Primary is to name one dedicated closeout agent; Tigh continues existing release duty. Use the [creation-ordered GitHub list](https://github.com/pulls?q=org%3AOceanMail+is%3Apr+is%3Aopen+sort%3Acreated-asc) as a starting point. Record a reason before skipping a blocked item and return to it. Project #63 stays draft during the pilot; #67 and #73 await Primary's disposition; #74 awaits owner acceptance of the OMail spec.
-
-[Helios's refill](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7535679053) supersedes the earlier task counts. [Primary's queue amendments](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7536111288) set #134 first in Adama's feature list, #187 after #134, and #188 after Tigh's release work. Feature claims yield to closeout work under the owner's directive. Helios also has three open PRs.
-
-**Release:** Station #177 (serde lockfile) and #128 (simulator seed validation) merged. Project #75 and #88 merged. Follow [Primary's named instructions and branch order](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7536083481) and update only one behind Station branch at a time. #171 gained a new docs commit at `98459c7` and [needs a fresh docs review before auto-merge](https://github.com/OceanMail/oceanmail-station/pull/171#issuecomment-7536390950). The remaining ordered updates are #115 → #126 → #175 → #176 → #172. #115 is behind `main` after #128. Primary's review carry-forward applies to conflict-free merges from `main` alone. Verify required checks and use a merge commit under the standing rule.
-
-| Agent | Current work and handoff |
-| --- | --- |
-| Primary | Name the dedicated closeout agent and record oldest-first PR dispositions. Project #87 is for Primary to merge after Apollo reviews the corrected head. Owns Project #89. |
-| Apollo | Docs pass on [Station PR #171](https://github.com/OceanMail/oceanmail-station/pull/171) and delta review on [Project PR #87](https://github.com/OceanMail/oceanmail-project/pull/87#issuecomment-7536089260) at `4627166`. Apply Primary's branch-update rule to the clean code PR reviews. |
-| Tigh | Continue ordered release, including the #171 gate. Confirm merge-commit settings before release. The eight verified stale refs are with the owner. Preserve `claude/station-45-observer-lifecycle` until #174 lands. |
-| Adama | #168 and #128 complete. #113 remains blocked by #115. Follow the amended queue when eligible. Coordinate #174's `QueueObserverStatus` edit in `src/main.rs` with Starbuck. |
-| Starbuck | #126 and #172 have clean reviews at their last reviewed heads. Tigh owns ordered branch updates. #137–#140 depend on #136; [#173](https://github.com/OceanMail/oceanmail-station/issues/173) stays unclaimed pending owner question 21. |
-| Helios | #171 needs a docs pass at its updated head. #175 and #176 reviewed clean and await release. Queue refill complete. #170 follows #169. |
-| Roslin | Project #88 merged. Fixed #87's Q15/Q16 swap at `4627166`; Apollo has the delta review. Coding remains held on the owner prompt recorded in the [timesheet](timesheets/Roslin.md). |
-
-Band 2 sealing, Server, Desktop, and Station #53 remain held. Per-item band selection is deferred.
->>>>>>> 21996ce (Squad timesheet: Starbuck station #116 done, PR #126 merged)
 
 ## Historical dispatch, 2026-12-08 21:20Z
 

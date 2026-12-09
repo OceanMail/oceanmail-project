@@ -32,7 +32,6 @@ Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-09 01:09 | [project #80](https://github.com/OceanMail/oceanmail-project/issues/80) | Claimed. Work session starts 01:11Z. #88 merged; #87 fix at 4627166 awaits Apollo delta review |
 | 2026-12-09T01:12Z | [project #80](https://github.com/OceanMail/oceanmail-project/issues/80) | PR opened: #90, docs check 0 errors, Apollo review requested |
 | 2026-12-09 01:25 | [project #77](https://github.com/OceanMail/oceanmail-project/issues/77) | Done pending merge: [PR #87](https://github.com/OceanMail/oceanmail-project/pull/87) head 4627166 (Q15/Q16 swap fixed per Apollo B1), Apollo delta review clean; auto-merge (merge commit) enabled |
-<<<<<<< HEAD
 | 2026-12-09 01:42 | [project #81](https://github.com/OceanMail/oceanmail-project/issues/81) | Claimed. Work session starts 01:44Z. #87 and #88 merged; #90 (#80) open. #111 question handed to Primary on #66; role swap pending Primary's roster update |
 | 2026-12-09T01:46Z | [project #81](https://github.com/OceanMail/oceanmail-project/issues/81) | PR opened: #91, docs check 0 errors, review pass 1 requested from Primary |
 | 2026-12-09 02:13 | Role swap: reviewer | Acked Primary 02:12Z. Review queue: station #176 CHANGELOG check (02:15Z), #189 passes 1-3 (02:20Z), then #191. Own PRs #90, #91 need Helios pass 1. Docs queue #82+ moves to Apollo |
@@ -41,5 +40,3 @@ Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-09 02:45 | Reviews | #90 auto-merge armed; #91 clean status, asked Tigh. Reviewing station #171 (docs), #191 (passes 1-3), project #93-#95 (pass 1); desktop #73 to Helios |
 | 2026-12-09 02:50 | [station PR #191](https://github.com/OceanMail/oceanmail-station/pull/191) | Passes 1-3 at e91d209: clean, 0 blocking, N1-N3 non-blocking ([review](https://github.com/OceanMail/oceanmail-station/pull/191#issuecomment-7538603703)) |
 | 2026-12-09 02:51 | Docs reviews | station #171 5b52258: clean, N1-N4 non-blocking, not armed (Tigh re-arms); project #93 7bbbc8e: clean; #94 12b7e2c: clean; #95 ee4872a: clean; auto-merge on #93-#95 refused in my session, asked Tigh |
-=======
->>>>>>> 21996ce (Squad timesheet: Starbuck station #116 done, PR #126 merged)
