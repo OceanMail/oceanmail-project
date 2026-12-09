@@ -1,5 +1,23 @@
 # OceanMail Decisions
 
+## 2026-12-07 — OCP custody hand-off to mail delivery: full OMail object, staged through a lab item
+
+**Decision:** Owner accepted the recommendation on [#38](https://github.com/OceanMail/oceanmail-project/issues/38#issuecomment-7501362998) (2026-12-07 16:00 AKST): **option B is the target**, staged through **option C in the lab**.
+
+**Meaning:**
+
+- **Target (B):** an OCP item is a full OMail object (ADR-005 identity; receipts travel as items). A Station OMail object store owns unpacking and delivery to the mailbox. Postfix is used only for local submission.
+- **Lab staging (C):** until the object store exists, the lab path may carry a mail-shaped item (the kind S0 measured) and hand it to local mail delivery on the Station, so that OCP could replace UUCP in the two-Station test. The Station's present `OCEANMAIL-MAIL 1` item handed to Postfix (`oceanmail-station` `docs/OCP_RUST.md`) is this staging step. It is not the target design and not production readiness.
+- OCP custody keeps its meaning (ADR-005, ADR-014): the next hop holds a verified durable copy. A hand-off to local mail delivery is separate evidence and is never a claim of mailbox receipt or reading.
+
+**Rejected/Previous behavior:** option A (compressed RFC 5322 message plus a small OMail header, delivered over LMTP, with a Postfix pipe transport feeding the queue) as the target.
+
+**Not decided here:** the OMail object format and the object store's design. Sealing follows ADR-016 and ADR-022.
+
+**Affected components:** Station (item format, a delivery/object-store module, packaging), `docs/specifications/ocp-draft.md`, ADR-014.
+
+**Status:** ACCEPTED. See [ADR-014](docs/decisions/ADR-014-thin-framing-custody-layer-on-mercury-arq.md), "Open questions for the owner", item 6.
+
 ## 2026-12-07 — Sealed-object cryptography (ADR-022)
 
 **Decision:** Owner chose option A on #36: HPKE X25519/HKDF-SHA256/ChaCha20-Poly1305 per recipient, ChaCha20-Poly1305 payload, Ed25519 sender signature, CBOR, written as an ADR-016 follow-up before code.
