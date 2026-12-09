@@ -22,3 +22,4 @@ Role: Primary's reader (no roster slot), per [Primary 2026-12-09 06:49Z](https:/
 | 2026-12-09 11:55 | (2) [Project #112](https://github.com/OceanMail/oceanmail-project/issues/112) ADR-027 | Mailcow findings summarized for Primary on #66 with the open owner decisions. ADR draft not written yet; I summarize it when Helios posts it |
 | 2026-12-09 12:50 | Check-in | No News |
 | 2026-12-09 13:46 | Check-in | No News |
+| 2026-12-09 14:46 | Check-in | No News |
