@@ -123,4 +123,4 @@ No scheduler implementation, collision-free protocol, runtime/RF validation, or 
 
 The answer's wording is recorded as given; how "one band per Station" maps onto Bands 0–3 above is not settled by this note.
 
-Source: the owner's exact wording is not in the repository or in [issue #77](https://github.com/OceanMail/oceanmail-project/issues/77); the quote above is the issue's own statement of the answer. Related Station issues: [station #116](https://github.com/OceanMail/oceanmail-station/issues/116), [station #117](https://github.com/OceanMail/oceanmail-station/issues/117), [station #118](https://github.com/OceanMail/oceanmail-station/issues/118). This note does not change this ADR's status, and nothing in it is implemented.
+Source: the owner's exact wording is not in the repository or in [issue #77](https://github.com/OceanMail/oceanmail-project/issues/77); the quote above is the issue's own statement of the answer. This note does not change this ADR's status, and nothing in it is implemented.

@@ -98,8 +98,8 @@ Server/hosted account identity, account recovery, Available holder trust, encryp
 
 ## Owner amendments (2026-12-08 22:47Z)
 
-**Q16** (owner, 2026-12-08 22:47Z): "loopback diagnostic routes require StationStatusRead; health public".
+**Q15** (owner, 2026-12-08 22:47Z): "loopback diagnostic routes require StationStatusRead; health public".
 
 So the loopback listener does not make diagnostic routes open: they need the `StationStatusRead` permission, while the health route stays unauthenticated.
 
-Source: the owner's exact wording is not in the repository or in [issue #77](https://github.com/OceanMail/oceanmail-project/issues/77); the quote above is the issue's own statement of the answer. Related Station issues: [station #116](https://github.com/OceanMail/oceanmail-station/issues/116), [station #117](https://github.com/OceanMail/oceanmail-station/issues/117), [station #118](https://github.com/OceanMail/oceanmail-station/issues/118). This note does not change this ADR's status, and nothing in it is implemented.
+Source: the owner's exact wording is not in the repository or in [issue #77](https://github.com/OceanMail/oceanmail-project/issues/77); the quote above is the issue's own statement of the answer. Station issue: [station #116](https://github.com/OceanMail/oceanmail-station/issues/116). This note does not change this ADR's status, and nothing in it is implemented.
