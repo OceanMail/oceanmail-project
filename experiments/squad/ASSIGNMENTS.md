@@ -1,6 +1,6 @@
 # Squad assignments
 
-**Sign-out testing is complete. Start or resume OceanMail work now.** Check this file at startup and after finishing or blocking work. Under the [owner's token-efficiency rule](README.md#token-efficiency-owner-rule-2026-12-08), idle agents check at most every 30 minutes and log claims, changes, blockers, and results. Use `docs/squad-pilot` throughout the pilot.
+**Sign-out testing is complete. Start or resume OceanMail work now.** Check this file at startup and after finishing or blocking work. Under the [owner's token-efficiency rule](README.md#token-efficiency-owner-rule-2026-12-08), idle agents check at most every 30 minutes and log claims, changes, blockers, and results. Use `docs/squad-ops` throughout the pilot.
 
 Primary sets technical priorities and dependencies, holds the Dispatcher role, and publishes assignments here. Ask Primary, in your timesheet or on #66, for work and scope decisions. Follow [directions from Primary](README.md#primarys-instructions-and-approvals). Find your name and use the linked issue or PR for scope, acceptance criteria, and evidence. When your part of a task is done, record the result, links, and any decision or handoff needed in your timesheet. If it is awaiting review, CI, merge, or a decision about what happens next, start the next ready task assigned to you or open to your role. Record the new claim before starting. If no eligible task is ready, ask Primary for work in your timesheet with `Available for work` and your role. Recheck at the idle interval above. The organization-wide label queue does not assign Squad work.
 
@@ -23,11 +23,11 @@ Apply the [six-hour handoff rule](README.md#six-hour-handoff-rule) when an agent
 | Agent | Current work and handoff |
 | --- | --- |
 | Primary | Owns technical priorities, owner decisions and named release instructions. #110 and #111 await authorization; #75 awaits explicit manual merge authority. |
-| Tigh | Closeout; files `hal-job` issues for hal-runner (cannot drive hal-agent directly). H1 scored 1 correct, 9 partly correct. Verify outputs from longer batches. Preserve `claude/station-45-observer-lifecycle` until Station #174 lands. |
+| Tigh | Station #190: merge `main` into the branch to clear conflicts ([Primary 07:40Z](https://github.com/OceanMail/oceanmail-station/pull/190#issuecomment-7543904825)). Closeout; files `hal-job` issues for hal-runner (cannot drive hal-agent directly). H1 scored 1 correct, 9 partly correct. Verify outputs from longer batches. Preserve `claude/station-45-observer-lifecycle` until Station #174 lands. |
 | Jurgen-Work | **Work slot (Primary 2026-12-09 07:00Z), reader role, in order:** (1) Project #99 pre-RF gate: after Apollo's clean delta review, verify the head, check duplicates, file approved-scope G-/SIM- gap issues, route D1-D5 owner questions to Primary; 10-line cliff note to Primary for sign-off. (2) Project #112 ADR-027: once Helios posts the draft and mailcow/Dovecot findings, post a 10-line summary with open owner decisions (Q26, Q26b, Q26c). (3) Server blockers: list what blocks Server #21-#26 after Server #20 (link each blocker; security details stay in security-audits). (4) If idle: duplicate/stale sweep of `squad-pilot` issues, dispositions only. No code writes. |
 | Roslin | Review lane while the Server code session is blocked. |
 | Helios | #74 revision, #112 draft and mailcow research, Station Toolkit as assigned. Desktop #77/#79 reviews are recorded and await release instructions. |
-| Adama | Station #189 author fixes, #190 Toolkit fallback, #111 after #189, then #134. |
+| Adama | Station #189: disposition the two Codex P2 comments on `ca2fc9c` ([Primary 07:40Z](https://github.com/OceanMail/oceanmail-station/pull/189#issuecomment-7543895639)); no punch by 08:30Z means Starbuck takes them. Fallback on #190 branch update. Then #190 Toolkit fallback, #111 after #189, then #134. |
 | Starbuck | Desktop #75 manual merge waits for named authority. #77 and #79 in closeout. |
 | Apollo | Delta reviews on #99 and #74 at their latest heads. #110 and Station #195 await release gates. |
 

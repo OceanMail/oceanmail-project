@@ -126,7 +126,7 @@ def run_job(o, r, n):
 
 TS_REPO = f"{ORG}/oceanmail-project"
 TS_PATH = "experiments/squad/timesheets/hal-agent.md"
-TS_REF = os.environ.get("HAL_TS_REF", "docs/squad-pilot")
+TS_REF = os.environ.get("HAL_TS_REF", "docs/squad-ops")
 
 def timesheet(ref, status):
     """Append one row to hal-agent's Squad timesheet. Never fails the job."""

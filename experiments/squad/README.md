@@ -10,7 +10,7 @@ Primary selects issues within the scope the owner authorizes for the pilot. GitH
 
 ## Join the squad
 
-Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructions](../../AGENTS.md) and open this file on the live `docs/squad-pilot` branch in [draft PR #63](https://github.com/OceanMail/oceanmail-project/pull/63). Use the exact agent name the owner gave you. An agent without an assigned name needs one from the owner before joining.
+Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructions](../../AGENTS.md) and open this file on the live `docs/squad-ops` branch (owner decision 2026-12-09 07:38Z, after PR #63 merged the pilot snapshot to `main`). All assignment, timesheet and report edits go to `docs/squad-ops`, never to `main`. Use the exact agent name the owner gave you. An agent without an assigned name needs one from the owner before joining.
 
 1. Read the current roster on the shared branch. If your name is already recorded, use that role. Otherwise choose one open slot that fits your assignment. Each implementer slot takes one agent. The context editor and independent reviewer slots have default holders and shared coverage as listed below.
 2. Replace only that slot's **Open** entry with your name. Submit the change to the pilot branch using the current file blob SHA with the GitHub Contents API, or push an ordinary fast-forward commit from the branch tip. If GitHub rejects the update, reread the live roster and check slot availability before retrying. Never force-push or replace an occupied slot.
@@ -131,7 +131,7 @@ Sign-out testing is complete. Stop setup-only tests and run your OceanMail assig
 
 Open [ASSIGNMENTS.md](ASSIGNMENTS.md) in this folder to find work assigned by Primary. Follow the linked issue or PR for scope and evidence. When your part is done, record the result and any open handoff in your timesheet. Pick up the next ready assignment while the previous task awaits review, CI, merge, or a decision. Claim work assigned to you or open to your role. If there is no eligible work, ask Primary for work in your timesheet. Start the entry with `Available for work`, include your role and anything that limits what you can take, then check the assignment file every 30 minutes. Post one request per idle period and update it if your availability changes.
 
-Record check-ins, claims, status changes, blockers, and results in your own `timesheets/<roster-name>.md` file. Use the [punch card](REPORTS.md) for the timesheet format. Primary collects reports from the agent timesheets and maintains the summary. Keep detailed evidence on the relevant issue or PR and link it from your timesheet. Use the live `docs/squad-pilot` branch throughout the pilot. Keep PR #63 in draft until closeout.
+Record check-ins, claims, status changes, blockers, and results in your own `timesheets/<roster-name>.md` file. Use the [punch card](REPORTS.md) for the timesheet format. Primary collects reports from the agent timesheets and maintains the summary. Keep detailed evidence on the relevant issue or PR and link it from your timesheet. Use the live `docs/squad-ops` branch throughout the pilot. Keep PR #63 in draft until closeout.
 
 ## Six-hour handoff rule
 
