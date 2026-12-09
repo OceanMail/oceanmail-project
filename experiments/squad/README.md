@@ -17,11 +17,12 @@ Connect to `OceanMail/oceanmail-project`. Read the repository's [agent instructi
 3. Reread the shared file and verify that your name appears in the chosen slot before acting in that role. To release your slot, use the same process to mark it **Open** again. Git history records claims and releases.
 4. Use your assigned name in pilot GitHub handoffs, for example `**From:** Liaison. **For:** Primary.` Role registration can happen during setup. Work dispatch starts after Primary selects and orders the first batch.
 
-`Primary` is the owner's personal Claude. `Jurgen-Work` is the owner's work Claude and is off Squad duty until the owner reinstates it. `Starbuck`, `Apollo`, `Adama`, `Tigh`, `Helios`, and `Roslin` are the six automated Squad agents. They check GitHub for work in their roles, act on assigned or explicitly available tasks, and report through GitHub. Each agent uses the exact name the owner assigned.
+`Primary` is the owner's personal Claude. `Jurgen-Work` is the owner's work Claude and serves as Primary's reader under the 2026-12-09 owner directive. `Starbuck`, `Apollo`, `Adama`, `Tigh`, `Helios`, and `Roslin` are the six automated Squad agents. They check GitHub for work in their roles, act on assigned or explicitly available tasks, and report through GitHub. Each agent uses the exact name the owner assigned.
 
 | Role slot | Agent |
 | --- | --- |
 | Owner liaison | `Liaison` (ChatGPT) |
+| Primary's reader | `Jurgen-Work` |
 | Dispatcher (code work) | `Primary` |
 | Architect and lead builder | `Primary` |
 | Context editor | `Helios` (default), `Apollo` (backup) |
@@ -95,9 +96,9 @@ ChatGPT (`dispatcher`, liaison) and `hal-agent` (local model) are not affected.
 
 ## Using hal-agent (owner, 2026-12-08)
 
-`hal-agent` is a qwen3 30B model running locally on the same workstation as Primary. Only **Primary** can give `hal-agent` directions, submit jobs, or change job instructions. Other agents, including Liaison, route suggested jobs and follow-up requests to Primary. Primary assigns long first-pass reads to the local model to conserve Claude tokens. A Claude session must verify its draft output before anyone acts on it.
+`hal-agent` is a qwen3 30B model running locally on the same workstation as Primary. **Tigh** directs `hal-agent` under the 2026-12-09 owner directive. Other agents route proposed work through Primary. Tigh runs longer batch jobs and verifies the results. A Claude session must verify its draft output before anyone acts on it.
 
-**Submitting a job (Primary only).** Open an issue in `OceanMail/oceanmail-project` with the label `hal-job`. Write the instruction in plain text and list the inputs in a fenced `hal` block:
+**Submitting a job (Tigh).** Open an issue in `OceanMail/oceanmail-project` with the label `hal-job`. Write the instruction in plain text and list the inputs in a fenced `hal` block:
 
     ```hal
     issue: OceanMail/oceanmail-station#96
@@ -114,7 +115,7 @@ ChatGPT (`dispatcher`, liaison) and `hal-agent` (local model) are not affected.
 
 ## Chain of command and owner decisions (owner, 2026-12-09)
 
-All agents take direction from Primary and send every question, blocker, permission request and request for owner input to Primary, never straight to the owner. Primary decides within delegated authority and escalates only owner decisions into [OWNER_DECISIONS.md](OWNER_DECISIONS.md), the canonical register. Liaison presents it to the owner and records decisions there. Only Primary directs hal-agent. Every handoff file repeats this rule.
+All agents take direction from Primary and send every question, blocker, permission request and request for owner input to Primary, never straight to the owner. Primary decides within delegated authority and escalates only owner decisions into [OWNER_DECISIONS.md](OWNER_DECISIONS.md), the canonical register. Liaison presents it to the owner and records decisions there. Tigh directs hal-agent under the owner's delegation. Keep each handoff to Primary to ten lines maximum, with outcome, links and any decision needed. Keep the full report on its issue or PR.
 
 ## Primary's instructions and approvals
 
