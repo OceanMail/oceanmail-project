@@ -29,6 +29,9 @@ Owner decisions of 2026-12-08, recorded on [station #105](https://github.com/Oce
 - **R2, retention.** A Station keeps everything it carried until the Server has confirmed that it holds it.
 - **S1, sealing.** Build sealing now with lab-only keys. No personal mail on air until then.
 
+Owner decision of 2026-12-09, recorded in the Squad owner decision register (OMail recipients) and on [PR #74](https://github.com/OceanMail/oceanmail-project/pull/74#issuecomment-7540518226), not yet in an ADR:
+- **D1, recipients and routing.** `To` is limited to one recipient. `Cc` and `Bcc` have no recipient-count limit. Every `Cc` and `Bcc` copy goes via the Server, which delivers it onward, even when the recipient is on a boat. The composer must make this routing clear before the sender sends.
+
 ## 2. Object kinds
 
 Every OMail object is one OCP item. The kind is fixed per object.
@@ -67,7 +70,7 @@ ADR-009 allows only a minimized, non-personal outer envelope. The proposed field
 |---|---|---|
 | `band` | 0–3. Must equal the OCP OFFER entry's band | ADR-008, ocp-draft §3 |
 | `class` | `emergency` or `ordinary` | Available contract |
-| `dest_stations` | Grid names of the destination Stations, for GRID/CONTROL next-hop choice | ADR-014 decision 5, ADR-016 §3 |
+| `dest_stations` | Grid names of the destination Stations, for GRID/CONTROL next-hop choice. Under D1 this is at most the `To` recipient's Station; copies for every other recipient travel toward the Server (§5) | ADR-014 decision 5, ADR-016 §3, D1 |
 | `created` | creation time, coarse | delivery evidence spec (patience, backoff) |
 
 OPEN-4: does `dest_stations` belong in the clear? Relays need some destination for next-hop choice (ADR-014 decision 5), but destination Station call signs show who talks to whom. ADR-009 leaves "detailed field classification" to protocol design. Alternatives: destination Stations in the clear (suggested; they are public call signs), only "toward the Server" in the clear, or a routing hint per hop.
@@ -84,7 +87,8 @@ Inside the seal for Band 2 (ADR-009: content **and** metadata):
 |---|---|---|
 | `msg_id` | OceanMail logical message ID, stable across retries | ADR-005 decision 3, Available contract |
 | `from` | envelope sender: a Grid address, or an Internet address for mail that entered at the Server | ADR-011, ADR-006 |
-| `to` | envelope recipients, one or more, each a Grid address or an Internet address; includes Bcc recipients | ADR-011, ADR-006 |
+| `to` | the one direct envelope recipient (the `To` recipient, D1): a Grid address or an Internet address | ADR-011, ADR-006, D1 |
+| `via_server` | the `Cc` and `Bcc` envelope recipients, any number, each a Grid or Internet address tagged `cc` or `bcc`. Read only by the Server, which sends their copies onward (D1). Encoding and isolation: OPEN-15 | D1 |
 | `components` | list of body and attachment components: component id, media type, size before compression | Available contract, ADR-016 §5 (attachment sizes) |
 | `body` | the RFC 5322 message, compressed | ADR-009, ADR-014 Consequences |
 | `compression` | algorithm id | ADR-014 Consequences |
@@ -93,10 +97,16 @@ Inside the seal for Band 2 (ADR-009: content **and** metadata):
 - OPEN-7, **`msg_id` format.** The Available contract leaves the format, collision and origin binding open. Suggested: the origin Station's Grid name plus 128 random bits. It is unique without coordination and tied to the signer.
 - OPEN-8, **compression algorithm.** Stage C uses xz preset 9 extreme (station #111, matching S0's `uuxcomp_like`). Confirm for target B, and set a maximum decompressed size.
 - OPEN-9, **one object per message, or per component.** ADR-016 and ADR-022 say one sealed object per message. The Available contract allows selecting individual attachments. Suggested: one `mail` object per message for now, with per-component selection deferred, as ADR-014 defers difference discovery.
-- `from` and `to` are the **envelope** (RFC 5321 sense), not copies of the `From`/`To` headers. `to` carries every recipient, Bcc included, so the body's headers never need to list Bcc recipients.
-- Each address is tagged as Grid (`<mailbox>@<station>`) or Internet (any other RFC 5321 mailbox). Mail to or from the Internet crosses the boundary only at the Server (ADR-006). An Internet recipient is delivered by the Server, so the object carries the Server as its destination for that recipient. Public-address and `From` rewriting stays at the Server (ADR-011).
-- Recipients on several Stations get one wrap per Station (ADR-016 §3).
-- OPEN-15, **Internet recipients and Bcc privacy.** How the outer fields name the Server as a destination for Internet recipients, and whether each wrap should list only the recipients it serves, so a destination Station or the Server cannot see Bcc recipients meant for others. Suggested: one wrap per destination (each Station, plus the Server for all Internet recipients), each with its own `to` subset.
+- `from`, `to` and `via_server` are the **envelope** (RFC 5321 sense), not copies of the `From`/`To`/`Cc` headers. Bcc recipients appear only in `via_server`, so the body's headers never list them.
+- Each address is tagged as Grid (`<mailbox>@<station>`) or Internet (any other RFC 5321 mailbox). Mail to or from the Internet crosses the boundary only at the Server (ADR-006). Public-address and `From` rewriting stays at the Server (ADR-011).
+- **Destinations (D1).** Only the `To` recipient is delivered directly: a Grid `To` recipient's Station is the one destination Station, and an Internet `To` recipient is delivered by the Server. Every `Cc` and `Bcc` recipient, on the Internet or on a boat, is delivered by the Server as an onward copy. The Server holds a wrap on every `mail` object anyway (ADR-016 §3, R1), so an object has at most two wraps: the `To` recipient's Station, if any, and the Server.
+- **Bcc privacy.** The `To` recipient's Station and every `Cc` recipient must never learn who the Bcc recipients are, and a Bcc recipient must never learn of other Bcc recipients. The Server necessarily sees all `via_server` recipients, because it delivers their copies.
+- OPEN-15, **encoding the D1 recipient split.** D1 settles routing; these points stay open:
+  - (a) **Hiding `via_server` from the `To` Station.** ADR-016 §3 seals one payload to every wrap, so a `via_server` list in the shared inner map would be readable by the `To` recipient's Station. Suggested: carry `via_server` in a part sealed to the Server only (a Server-only inner section inside the same object, covered by the sender signature), not in the shared inner map. Alternative: the Station sends two objects, one for the `To` recipient and one to the Server for `Cc`/`Bcc`, at the cost of sending the body twice over the air.
+  - (b) **Onward copies.** How the Server builds each onward copy (a new object it seals to the recipient's Station, or a forward of the original), how the recipient verifies the original sender's signature, and that each Bcc copy names only its own recipient. `Cc` recipients may share a copy; a Bcc recipient may not.
+  - (c) **Mail with no `To`.** Whether a message may have only `Cc`/`Bcc` recipients, so `to` is absent and the object goes to the Server alone.
+  - (d) **Recipient roles from SMTP.** An SMTP envelope doesn't say which recipient is `To`, `Cc` or `Bcc`. The Station must derive roles at submission (`To`/`Cc` headers; envelope recipients absent from the headers are Bcc), and decide what it does when a stock IMAP/SMTP client (ADR-017 point 3) submits more than one `To` recipient: reject, or treat the extras as `Cc`.
+- **Composer requirement (D1).** Before the sender sends, every OceanMail composer must make the routing clear: the one `To` recipient is delivered directly; every `Cc` and `Bcc` copy goes via the Server, also for a recipient on a boat. The composer must also hold `To` to one recipient. This applies to OceanMail Desktop (`oceanmail-desktop`) and to Station webmail (ADR-017 point 3). Stock IMAP/SMTP clients can't show this notice; see OPEN-15 (d). Follow-up issues track the client work.
 
 ## 6. Receipts
 
@@ -155,4 +165,4 @@ OCP wire changes, Station code, Server ingest, key records and revocation format
 | OPEN-12 | storage ceiling for an isolated boat under R2 | owner decision |
 | OPEN-13 | per-kind size caps | small caps on notice and receipt |
 | OPEN-14 | when Stations stop sending stage C | after target B is implemented and measured |
-| OPEN-15 | routing Internet recipients via the Server, and hiding Bcc recipients per wrap | one wrap per destination, each with its own `to` subset |
+| OPEN-15 | encoding the D1 split: hiding `via_server` from the `To` Station, onward copies, mail with no `To`, roles from SMTP | `via_server` in a Server-only sealed part; one onward copy per Bcc recipient; rest owner decision |
