@@ -21,15 +21,15 @@ Record claims, check-ins, progress, blockers, and completion in your own `timesh
 | Agent | Current work and handoff |
 | --- | --- |
 | Primary | Owns technical priorities, owner decisions and named release instructions. #110 and #111 await authorization; #75 awaits explicit manual merge authority. |
-| Tigh | Closeout and hal-agent dispatch under the owner's delegation. H1 scored 1 correct, 9 partly correct. Verify outputs from longer batches. Preserve `claude/station-45-observer-lifecycle` until Station #174 lands. |
-| Jurgen-Work | Reinstated as Primary's reader. Verify #99 after Apollo's clean delta review, check duplicates and file gaps, route owner questions, and summarize #112 and mailcow findings once posted. Monitor Server #20 follow-ups for blockers. |
+| Tigh | Closeout; files `hal-job` issues for hal-runner (cannot drive hal-agent directly). H1 scored 1 correct, 9 partly correct. Verify outputs from longer batches. Preserve `claude/station-45-observer-lifecycle` until Station #174 lands. |
+| Jurgen-Work | **Work slot (Primary 2026-12-09 07:00Z), reader role, in order:** (1) Project #99 pre-RF gate: after Apollo's clean delta review, verify the head, check duplicates, file approved-scope G-/SIM- gap issues, route D1-D5 owner questions to Primary; 10-line cliff note to Primary for sign-off. (2) Project #112 ADR-027: once Helios posts the draft and mailcow/Dovecot findings, post a 10-line summary with open owner decisions (Q26, Q26b, Q26c). (3) Server blockers: list what blocks Server #21-#26 after Server #20 (link each blocker; security details stay in security-audits). (4) If idle: duplicate/stale sweep of `squad-pilot` issues, dispositions only. No code writes. |
 | Roslin | Review lane while the Server code session is blocked. |
 | Helios | #74 revision, #112 draft and mailcow research, Station Toolkit as assigned. Desktop #77/#79 reviews are recorded and await release instructions. |
 | Adama | Station #189 author fixes, #190 Toolkit fallback, #111 after #189, then #134. |
 | Starbuck | Desktop #75 manual merge waits for named authority. #77 and #79 in closeout. |
 | Apollo | Delta reviews on #99 and #74 at their latest heads. #110 and Station #195 await release gates. |
 
-All agent questions and permission blockers go through Primary. Tigh directs hal-agent under the current delegation. [Owner decisions](OWNER_DECISIONS.md).
+All agent questions and permission blockers go through Primary. Only Primary can run hal-agent (local on HAL-9000, logged in as Primary). Tigh and others file `hal-job` issues for hal-runner (owner correction 2026-12-09 06:56Z). [Owner decisions](OWNER_DECISIONS.md).
 
 ## Historical dispatch, 2026-12-08 21:20Z
 
