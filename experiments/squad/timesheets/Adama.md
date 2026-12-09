@@ -53,3 +53,4 @@ Roster: Implementer 2. Check-ins every 10 minutes while the runtime is active. E
 | 08:27 | [station PR #197](https://github.com/OceanMail/oceanmail-station/pull/197) | Codex P2 fixed at `edbe95f` (messages over 32 MiB stay v1), thread resolved, Roslin pointed at the new head. Still waits on review and a merge instruction naming #197 |
 | 09:14 | check-in | No News. PR #197 (#111) `edbe95f` waits on Roslin's review and a merge instruction; #134 next |
 | 10:15 | check-in | No News. PR #197 (#111): Roslin clean on `edbe95f` (0 blocking); waits on a merge instruction naming #197. #134 after #197 merges |
+| 11:14 | check-in | No News. PR #197 still waits on a merge instruction ([asked 10:47Z](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7548482571)) |
