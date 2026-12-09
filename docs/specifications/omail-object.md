@@ -27,9 +27,9 @@ Already decided elsewhere, and only linked here:
 Owner decisions of 2026-12-08, recorded on [station #105](https://github.com/OceanMail/oceanmail-station/issues/105) and not yet in an ADR:
 - **R1, receipts.** The sender needs to know only that the **Server** received the message, not where it is between hops. The Server needs to know whether the **destination Station** received it.
 - **R2, retention.** A Station keeps everything it carried until the Server has confirmed that it holds it.
+- **S1, sealing.** Build sealing now with lab-only keys. No personal mail on air until then.
 
 Under D2 below, "the Server" in R1 and R2 is the Wharf; D3 refines R2 for relays.
-- **S1, sealing.** Build sealing now with lab-only keys. No personal mail on air until then.
 
 Owner decisions of 2026-12-09, recorded in the Squad owner decision register and not yet in an ADR:
 - **D1, recipients** ([PR #74](https://github.com/OceanMail/oceanmail-project/pull/74#issuecomment-7540518226)). `To` is limited to one recipient. `Cc` and `Bcc` have no recipient-count limit. Full copies for `Cc` and `Bcc` recipients, and their onward delivery, go via the Wharf, even when the recipient is on a boat. The composer must make the routing clear before the sender sends. D2 adds direct manifests for known `Cc` recipients.
@@ -64,11 +64,14 @@ OMail object (CBOR, deterministic, ADR-022 §5)
 ├── kind         mail | notice | receipt | decline
 ├── outer        clear, non-personal fields only (§4)
 └── inner        Band 2: ADR-022 sealed structure (wraps, ciphertext, signature)
+                   └── wharf_only   `mail` with Bcc only: `bcc`, sealed to the Wharf alone
+                                    (D4 (4); encoding OPEN-17)
                  Band 0/1/3: the plain inner map, then the sender signature
 ```
 
 - **Fingerprint input.** The OCP fingerprint covers the whole encoded object, exactly as sent: version, kind, outer and inner (ocp-draft §2). Any change to any byte is a new item.
-- **Immutability.** The object never changes after it is sealed (ADR-016 §3, ADR-022). Hop count, route, attempt or epoch, and local queue IDs therefore live **outside** the object, in Station transfer records, never inside it.
+- **Immutability.** The object never changes after it is sealed (ADR-016 §3, ADR-022). Hop count, route, attempt or epoch, and local queue IDs therefore live **outside** the object, in Station transfer records, never inside it. `dest` (§4) is inside, so a copy headed somewhere else is a different object (§5 "Identity across routes").
+- **Signature coverage.** The sender signature covers `version`, `kind` and `outer` as well as `inner`, for sealed and unsealed objects alike (ADR-022 decision 3 signs "the object header and ciphertext"). A relay can't change `dest` or `band` without breaking the signature.
 - **Encoding.** ADR-022 fixes deterministic CBOR for everything signed. OPEN-2: use CBOR for unsealed objects too (suggested, so there is one parser), or allow a lighter encoding for Band 0/1/3.
 
 ## 4. Outer (clear) fields
@@ -123,11 +126,13 @@ Inside the seal for Band 2 (ADR-009: content **and** metadata):
 
 "Known" means the sender's Station has a valid key record for that boat and its directory shows the recipient active there (ADR-016 §2–3, ADR-015). Without one, the recipient is unknown and only the Wharf can reach them, as ADR-016 §3 already says for a missing key record. Example from D2: one manifest to `BDDY.oceanmail.fyi` notifies Joe (`To`) and Clark (`Cc`); Frank (unknown) and the Bcc recipients are reached by the Wharf; Herman (Internet) by public SMTP.
 
-- **Wraps.** The object is sealed once, so it carries the Wharf's wrap plus one wrap for each known boat that gets a direct manifest. A copy pulled directly and a copy from the Wharf are then the same item with the same fingerprint (ADR-016 §3, ocp-draft §2), and the receiving Station can tell it already holds it. Bcc recipients' Stations get no wrap from the sender; the Wharf serves them (OPEN-15 (b)).
+- **Wraps.** The object is sealed once, so it carries the Wharf's wrap plus one wrap for each known boat that gets a direct manifest. A known boat can then open a copy it pulls directly. Bcc recipients' Stations get no wrap from the sender; the Wharf serves them (OPEN-15 (b)).
+- **Identity across routes.** A directly pulled copy is the original object, with `dest` naming the Wharf; that is harmless, because a direct pull has no next hop to choose. A copy the Wharf sends to a boat names that boat in `dest`, so it is a different object with a different fingerprint, even where it carries the same content. The receiving Station therefore recognises a message it already holds by `msg_id`, the ADR-005 logical identity that is stable across routes, not by fingerprint. The fingerprint stays what ocp-draft §2 makes it: the identity of one item as sent, for custody and resume. Moving the transport destination out of the object (for example into the OCP OFFER entry) would keep one fingerprint but is an OCP wire change, out of scope here.
 - **No serverless mail.** A recipient Station never fetches a body from the sender's Station through a relay, and no Station delivers a full message to a boat on the sender's behalf. Relays carry only objects headed to or from the Wharf, plus direct manifests.
 - **Inbound Internet mail (D2).** Public SMTP hands the message to the Wharf. The Wharf resolves the public address to the Grid mailbox and its Station, builds a `mail` object with `dest` set to that Station, and seals it to that Station. Who signs that object is part of OPEN-15 (b).
 - **Bcc privacy.** The `To` and `Cc` recipients' Stations must never learn who the Bcc recipients are, and a Bcc recipient must never learn of other Bcc recipients. Bcc recipients never get a direct manifest. The Wharf necessarily sees all `bcc` recipients, because it reaches them.
 - **Bcc sealed to the Wharf only (D4 (4), closes OPEN-15 (a)).** ADR-016 §3 seals one payload to every wrap, so a `bcc` list in the shared inner map would be readable by every known boat that pulls the object. The `bcc` list is therefore carried in a Wharf-only inner section of the same object, sealed to the Wharf's key alone and covered by the sender signature.
+- OPEN-17, **encoding the Wharf-only section.** ADR-022 decision 2 has one payload under one content key and one nonce per object, wrapped to every recipient (decision 1), and decision 3 signs one header and ciphertext. A section only the Wharf can open needs a second content key wrapped to the Wharf alone, its own nonce, and a signature over both ciphertexts. That needs an ADR-022 amendment or a version-1 clarification; tracked with the other follow-ups in [#113](https://github.com/OceanMail/oceanmail-project/issues/113). Alternative that needs no amendment: a separate small Wharf-only object naming the `msg_id` and the Bcc recipients.
 - OPEN-15, **encoding the recipient split.** D1, D2 and D4 settle routing and Bcc sealing; these points stay open:
   - (b) **Copies the Wharf sends.** How the Wharf serves unknown and Bcc recipients and inbound Internet mail: forward the original object (only possible where it already carries the right wrap) or seal a new object to the recipient's Station; how the recipient checks the original sender's signature; and that each Bcc copy names only its own recipient. `Cc` recipients may share a copy; a Bcc recipient may not.
   - (c) **Mail with no `To`.** Whether a message may have only `Cc`/`Bcc` recipients, so `to` is absent.
@@ -153,7 +158,7 @@ Flow, following R1 and D2:
 2. The **destination Station** issues `destination_station_stored` to the **Wharf** when it holds the complete object, whether it pulled the body directly from the sender or from the Wharf. The sender isn't sent this one under R1.
 3. Per-hop OCP custody, including a confirmed hand-off to another relay, stays local evidence on each Station. It is never shown to the sender as delivery and never counts as Wharf confirmation (§7).
 
-- OPEN-10, **Wharf receipt signing key.** ADR-022 defines Station signing keys and the Server's directory key. It doesn't say which Wharf key signs receipts. Suggested: a dedicated Wharf receipt key, published in a directory record, not the directory key itself. Key placement across the #112 components is the owner register's Q25.
+- OPEN-10, **Wharf receipt signing key.** ADR-022 defines Station signing keys and the Server's directory key. It doesn't say which Wharf key signs receipts. Suggested: a dedicated Wharf receipt key, published in a directory record, not the directory key itself. Interim key custody is the owner register's Q25; placement across the components is open in #112.
 - OPEN-11, **how a relay learns of Wharf confirmation.** D3 has the relay reconcile its manifest on next Wharf contact (§7), but a relay can't open a receipt sealed to the origin. Suggested: the Wharf answers reconciliation with a signed, fingerprint-only list (`mail_fp`, a 16-byte hash that shows no personal data) of items it holds. The same signed record can travel as the "long-lived delivery tombstone" of the delivery evidence spec, so a relay that hears it before its own Wharf contact may drop its copy. Its band (2 as control, or 1 as public state) is part of the question.
 
 ## 7. Retention
@@ -170,11 +175,12 @@ R2 keeps every carried object until the Wharf confirms it. For relay copies head
 - **Hand-off is not confirmation.** A hand-off moves custody one hop (ADR-014) and changes nothing for the sender. Only Wharf confirmation deletes a copy early or counts as "received by OceanMail".
 - **Reconciliation on next Wharf contact.** The relay sends any mail still pending and reconciles its reconciliation manifest with the Wharf. It reports items still incomplete, items it deleted for lack of confirmation, and items confirmed at the Wharf. Confirmed entries then leave the active manifest. The log is kept after the item bytes are deleted, so the relay can still report a deleted item.
 - **Full buffer.** If the relay buffer is full of mail younger than 12 hours, the relay refuses new mail until space clears. It doesn't evict young mail to make room.
+
 **Storage (D4 (3), owner text applied as written).**
 - **Local mail has priority.** Local mail always has drive-space priority. Relay mail has a capped share, so it can't crowd out local mail.
 - **Sizing.** Mail space is about 2× a month's sendable volume. The relay cap is about 1× or 0.5× that.
 - **Expiry.** Local mail has **no** expiry. Only relayed mail expires (the D3 rules above).
-- **Local mail that has left the Station** is expunged after a receipt from the recipient Station or the Wharf (`destination_station_stored` or `wharf_stored`, §6). Until then the originating Station keeps it, which also serves direct pulls (D2).
+- **Local mail that has left the Station** is expunged after a receipt from the recipient Station or the Wharf (`destination_station_stored` or `wharf_stored`, §6). Until then the originating Station keeps it, which also serves direct pulls (D2). Once `wharf_stored` arrives the origin may expunge it, so a known boat that asks later is told to fetch the body from the Wharf; the manifest flow must not assume the sender still holds the body.
 - Items a Station is the final destination for are local mail and are never purged by the relay rules (#117 AC 2).
 - OPEN-12, **what D3 and D4 leave open.** (a) Whether a relay that deletes an unconfirmed copy also sends a failure notice to the sender's Station, as #117 had for its old 30-day expiry, or only reports it at reconciliation (suggested: report only, since the Wharf learns it and the relay can't open the object to find the sender). (b) How long the log itself is kept. (c) How a recipient Station's receipt reaches the originating Station: R1 sends `destination_station_stored` to the Wharf, so the origin would learn of it through the Wharf, or directly after a direct pull (suggested: both; the sender is still shown only `wharf_stored`). (d) Whether "1× or 0.5×" is a Station setting or one fixed value.
 
@@ -215,3 +221,4 @@ OCP wire changes, Station code, Wharf ingest and the public SMTP interface (#112
 | OPEN-14 | when Stations stop sending stage C | after target B is implemented and measured |
 | OPEN-15 | recipient split: (a) **decided** (D4 (4)): `bcc` sealed to the Wharf only; open: copies the Wharf sends, mail with no `To`, roles from SMTP | one copy per Bcc recipient; rest owner decision |
 | OPEN-16 | direct body pull for a `Cc` recipient | yes, for any recipient named in a direct manifest |
+| OPEN-17 | encoding the Wharf-only `bcc` section (needs an ADR-022 amendment) | second content key and nonce wrapped to the Wharf, one signature over both; or a separate Wharf-only object |
