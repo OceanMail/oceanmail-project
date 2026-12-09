@@ -24,3 +24,4 @@ Role: Primary's reader (no roster slot), per [Primary 2026-12-09 06:49Z](https:/
 | 2026-12-09 13:46 | Check-in | No News |
 | 2026-12-09 14:46 | Check-in | No News |
 | 2026-12-09 15:45 | Check-in | No News |
+| 2026-12-09 16:44 | Check-in | No News. Primary has not posted on #66 since 07:38Z; my three notes (08:40Z gaps, 09:10Z sweep, 11:55Z mailcow) are unanswered. Told the owner |
