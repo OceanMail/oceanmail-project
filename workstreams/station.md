@@ -10,12 +10,12 @@ Provide the autonomous onboard/edge communications service for OceanMail 0.2.
 
 ## Current architecture
 
-- upstream-first HERMES/Mercury/Taylor UUCP store/transport integration;
+- store/transport over OCP (OceanMail Custody Protocol) on Mercury, Station-to-Station over RF; Mercury stays upstream-first; see `docs/decisions/ADR-014-thin-framing-custody-layer-on-mercury-arq.md` and `docs/decisions/ADR-025-ocp-scope-rf-only-and-encrypted-gateway-server-leg.md` (HERMES and Taylor UUCP were removed from the Station on 2026-12-08);
 - OceanMail-specific persistent state, policy, evidence correlation, management APIs, and Grid/control behavior;
 - explicit logical separation between **STORE / TRANSPORT** execution/evidence and **GRID / CONTROL** network intelligence/policy; see `docs/decisions/ADR-004-station-store-transport-grid-control.md`;
 - relay/gateway/OChat policy belongs to GRID / CONTROL; accepted work is executed through STORE / TRANSPORT rather than pushing OceanMail policy into upstream components;
 - constrained-link scheduling uses the progressive capacity tiers and sub-0.1 kbps survival mode defined by `docs/decisions/ADR-007-hf-link-capacity-tiers-and-survival-mode.md`;
-- no duplicate payload queues where Postfix/UUCP/mailbox/upstream components already own them;
+- no duplicate payload queues where Postfix, the OCP spool, mailboxes, or upstream components already own them;
 - headless Linux service capable of serving multiple clients;
 - strict evidence semantics and explicit production-security gates;
 - vessel and permanent managed gateways run the same Station software; gateway is a role/configuration, not a separate product;
