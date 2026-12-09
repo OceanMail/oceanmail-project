@@ -1,9 +1,11 @@
 # Station pre-RF acceptance gate
 
 Status: **DRAFT** (Helios, 2026-12-09), for Primary's sign-off. Project issue [#96](https://github.com/OceanMail/oceanmail-project/issues/96).
-Owner decisions: reconciled with [`OWNER_DECISIONS.md`](https://github.com/OceanMail/oceanmail-project/blob/docs/squad-pilot/experiments/squad/OWNER_DECISIONS.md) at `docs/squad-pilot` `d0263b2`. Q17, Q23 and Q24 are decided; Q22 is open. Row statuses are unchanged from `bf3ec31`; only the reasons for Blocked rows were updated to name the remaining work.
+Owner decisions: reconciled with [`OWNER_DECISIONS.md`](https://github.com/OceanMail/oceanmail-project/blob/docs/squad-pilot/experiments/squad/OWNER_DECISIONS.md) at `docs/squad-pilot` `68d884b`. Decided: Q17, Q23, Q24, Q25, and the owner's Wharf decisions of 2026-12-09 (register rows "OMail recipients", "OMail Wharf" and "Wharf relay retention"; applied in the OMail object spec as D1, D2 and D3, project PR #74 at `606dcc8`). Q22 is open. Evidence statuses are from `bf3ec31`. Since then AUTH-3 moved from Blocked to Absent because its blocker cleared, STO-4 and GRID-6 follow the Wharf decisions, and GRID-7 is new.
+
+**Terminology.** **Wharf** is the OceanMail service that talks to Stations (owner, "OMail Wharf"). This gate says Wharf for that role and Server for the codebase (`oceanmail-server`) and in ADR references written before the decision.
 Owner directive: 2026-12-08, relayed on [#66](https://github.com/OceanMail/oceanmail-project/issues/66) at 02:23Z ("feature-complete Station before RF qualification").
-Bases: Station `main` [`bf3ec31`](https://github.com/OceanMail/oceanmail-station/tree/bf3ec31), project `main` `9b7e4fa`. Inputs: Station gap analysis [station #105](https://github.com/OceanMail/oceanmail-station/issues/105) and its owner answers, the OCP 0.3 brief on [research #13](https://github.com/OceanMail/oceanmail-research/issues/13) (C1–C8, B1–B11), and ADR-026 (owner Q23 = option B, ACCEPTED in [PR #92](https://github.com/OceanMail/oceanmail-project/pull/92)).
+Bases: Station `main` [`bf3ec31`](https://github.com/OceanMail/oceanmail-station/tree/bf3ec31), project `main` `9b7e4fa`. Inputs: Station gap analysis [station #105](https://github.com/OceanMail/oceanmail-station/issues/105) and its owner answers, the OCP 0.3 brief on [research #13](https://github.com/OceanMail/oceanmail-research/issues/13) (C1–C8, B1–B11), and ADR-026 (owner Q23 = option B; ACCEPTED, merged from [PR #92](https://github.com/OceanMail/oceanmail-project/pull/92) as `2bec99d`).
 
 > **Passing this gate does not establish RF readiness.** It shows that the Station software is complete against its accepted requirements, as far as tests without a radio can show. Physical-radio testing is a later qualification phase (Phase 5), and it stays under the existing authorization hold. No row below may be quoted as on-air, bench-RF or field evidence.
 
@@ -67,7 +69,7 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 |---|---|---|---|---|
 | CMP-1 | C1 byte-exact round trip on all of `s0-corpus-1` plus empty, 1-byte and incompressible items | U | **Absent** | #111 |
 | CMP-2 | C2 size within 105% of `corpus.uuxcomp_like()` on small and medium; attach never above raw + 16 B | U | **Absent** | #111 |
-| CMP-3 | C3 compression before sealing on Band 2 | U | **Blocked**: sealing waits for the Server key directory (§3.3 AUTH-4). Re-scope to "compression is inside the item, never on the wire" until then | #111 |
+| CMP-3 | C3 compression before sealing on Band 2 | U | **Blocked**: sealing waits for the server #21 key directory (§3.3 AUTH-4). Re-scope to "compression is inside the item, never on the wire" until then | #111 |
 | CMP-4 | C4 resume with compression on: drop mid-item, resume from offset, fingerprint unchanged; output deterministic | S0 | **Absent** | #111, then a `c4-v02` variant |
 | CMP-5 | C5 a 1-format peer gets raw items; an unknown format is refused with an explicit error | I | **Absent** | #111 (with no wire change this is an item-format check, not a HELLO check) |
 | CMP-6 | C6 decompressed size over `max_item_bytes` or over the declared size: rejected, no custody, no hand-off | U | **Absent** | #111 |
@@ -80,8 +82,8 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 |---|---|---|---|---|---|
 | AUTH-1 | LAN API authentication: pairing, device tokens, TLS listener, account grants (ADR-013 slices 1–3b) | Existing `phase4j-auth.yml` and `tests/device_pairing.rs`, `tests/lan_tls.rs` pass | U, I | **Met** (#42, #43, #44, #52) | Hardening: PR [#191](https://github.com/OceanMail/oceanmail-station/pull/191), [#192](https://github.com/OceanMail/oceanmail-station/issues/192), [#53](https://github.com/OceanMail/oceanmail-station/issues/53) |
 | AUTH-2 | SMTP submission with required AUTH, packaged (Station CURRENT_STATUS "Remaining" 1) | A packaged Station refuses unauthenticated submission and binds the sender to the account grant | I | **Absent** | **G-3** (new) |
-| AUTH-3 | OCP peer authentication (ADR-026; owner Q23 = option B) | Handshake vectors match a reference Noise implementation; impostor, injected, altered and replayed messages each end the session; `require` refuses a 0.2 or unauthenticated peer; custody records carry `peer_auth` | U, I, S0 | **Blocked**: Q23 decided (option B: peer authentication and integrity, messages readable, no link encryption). Waits for ADR-026's remaining review correction and merge ([PR #92](https://github.com/OceanMail/oceanmail-project/pull/92)); no implementation issue yet | After PR #92 merges: implementation issue plus an S0 cost run (ADR-026 "S0 measures the real cost") |
-| AUTH-4 | Band 2 sealing (ADR-009, ADR-022; ocp-draft §4.1 rule 8) | Sealed round trip against the Server-signed key directory (server #21); a sealing deployment refuses unsealed Band 2 with CUSTODY 2 | U, I | **Blocked**: Q17 decided (2026-12-09): the Server is unfrozen and sealing uses the Server key directory, not a lab directory. Waits for the [server #20](https://github.com/OceanMail/oceanmail-server/issues/20) review and Primary's approval of its report, then server #21 (Station key directory). The session check exists; no sealing code | server #20 → server #21, then a Station sealing issue |
+| AUTH-3 | OCP peer authentication (ADR-026, ACCEPTED; owner Q23 = option B) | Handshake vectors match a reference Noise implementation; impostor, injected, altered and replayed messages each end the session; `require` refuses a 0.2 or unauthenticated peer; custody records carry `peer_auth` | U, I, S0 | **Absent**: ADR-026 merged (`2bec99d`); no implementation | **G-12** (new): implementation issue plus an S0 cost run (ADR-026 "S0 measures the real cost") |
+| AUTH-4 | Band 2 sealing (ADR-009, ADR-022; ocp-draft §4.1 rule 8) | Sealed round trip against the Server-signed key directory (server #21); a sealing deployment refuses unsealed Band 2 with CUSTODY 2 | U, I | **Blocked**: waits for the server #21 implementation (Station key directory). Q17: sealing uses the Server key directory. The [server #20](https://github.com/OceanMail/oceanmail-server/issues/20) report is [approved by Primary](https://github.com/OceanMail/oceanmail-server/issues/20#issuecomment-7541778968). Q25 (2026-12-09) lets the directory signing key sit on Server disk as an interim, lab-only measure; there is no production Server until HSM key custody is decided. **Limit:** this row's evidence comes from a lab Server, so a pass here does not show production sealing. The session check exists; no sealing code | server #21, then a Station sealing issue |
 | AUTH-5 | Encryption at rest and per-user key separation (ADR-009; `PHASE4_STORAGE_SECURITY.md`) | No production private state or credential is stored in plaintext; Station Admin cannot read another user's content keys | U, I | **Absent** | [#12](https://github.com/OceanMail/oceanmail-station/issues/12); needs an identity/storage slice decision (`station-client-implementation-gates.md`) |
 | AUTH-6 | Lab credentials are never honoured outside lab mode (threat model item 6) | Packaging test fails if the lab bearer file is honoured with lab mode off | I | **Absent** | [#188](https://github.com/OceanMail/oceanmail-station/issues/188) |
 | AUTH-7 | Broadcast object authenticity (research #13 B6) | Unsigned, tampered or stale Band 1/3 objects rejected | U, S0 | **Blocked**: Q24 decided; waits for the broadcast design after the RaptorQ patent register ([project #97](https://github.com/OceanMail/oceanmail-project/issues/97)) | TRN-4 |
@@ -93,7 +95,7 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 | STO-1 | Durable OCP store (ocp-draft §4) | Every write fsynced; item renamed into place and directory fsynced before CUSTODY 0 | U | **Met** (`ocp/src/store.rs`) | Crash-point coverage is OCP-1 |
 | STO-2 | Restart-durable scheduler state with no minted allowance (ADR-008 acceptance; ADR-007) | A restart through the stores restores fairness and backoff and credits no downtime | U | **Partial**: `src/scheduler_store.rs` exists; harness test open; daemon does not use it | [#180](https://github.com/OceanMail/oceanmail-station/issues/180), [#18](https://github.com/OceanMail/oceanmail-station/issues/18) |
 | STO-3 | Station database schema versioning | Database records a schema version; an unknown newer version refuses to start | U | **Absent** | [#143](https://github.com/OceanMail/oceanmail-station/issues/143) |
-| STO-4 | Relay retention and expiry (ADR-015 Q16 amendment; ocp-draft §5) | A relay deletes its copy 7 days after onward custody; an item with no onward custody expires 30 days after the relay took custody, with a failure notice to the sender's Station. Neither timer waits for a Server receipt, so boat-to-boat mail that never reaches the Server (ADR-006) still expires. A Server receipt, where one arrives, is evidence (GRID-6), not a deletion condition | U, I | **Absent** (ocp-draft §5: no retention or expiry step in the OCP path) | [#117](https://github.com/OceanMail/oceanmail-station/issues/117) |
+| STO-4 | Wharf-bound relay retention (owner "Wharf relay retention", 2026-12-09; OMail object spec D3; replaces the ADR-015 Q16 7-day and 30-day defaults for this flow) | (a) A confirmed full onward hand-off is logged as handed off, still awaiting Wharf confirmation. (b) Wharf confirmation (the `wharf_stored` receipt, GRID-6) deletes the relay's stored copy at once. (c) Without confirmation, the relay looks for a new route to a gateway and retries every 12 h for 3 days, then deletes the stored copy and keeps the log. (d) On the next Wharf contact it sends mail still pending and reconciles its manifest, reporting incomplete items, items deleted for lack of confirmation and items confirmed at the Wharf; confirmed entries leave the active manifest. (e) A full relay buffer holding mail younger than 12 h refuses new mail (CUSTODY 2) until space clears. There is no serverless mail through v1.0 (owner "OMail Wharf"), so every relayed Station-originated item is Wharf-bound | U, I | **Absent** (ocp-draft §5: no retention or expiry step in the OCP path) | [#117](https://github.com/OceanMail/oceanmail-station/issues/117), to be reconciled with these rules (ASSIGNMENTS.md); confirmation format is GRID-6 |
 | STO-5 | ADR-015 departure and purge | Departure set/cancel, pre-purge warning, grant purge at end of grace, refuse new outbound from a departed account, return before purge | U, I | **Partial** (admin slice in `DEVICE_PAIRING.md`) | [#137](https://github.com/OceanMail/oceanmail-station/issues/137)–[#140](https://github.com/OceanMail/oceanmail-station/issues/140), [#173](https://github.com/OceanMail/oceanmail-station/issues/173) |
 | STO-6 | Power-loss recovery of the whole Station (ADR-010) | Kill -9 of every Station service during a two-way session, then restart: no lost item, no duplicate hand-off to Postfix, no false custody; the queue resumes | I | **Absent** | **G-4** (new) |
 
@@ -116,17 +118,18 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 | ID | Requirement (source) | Criterion | Class | Status | Gap / tracking |
 |---|---|---|---|---|---|
 | GRID-1 | Relay store-and-forward, copy kept (ocp-draft §5) | Item crosses a 3-hop S0 chain unchanged; every relay keeps its copy; custody per hop | U, S0 | **Partial**: relay mode `--from-store` (`src/bin/oceanmail-ocp.rs` L307); S0 multi-hop exists for 0.1 (`c4-rust`) | 0.2 multi-hop S0 run: **G-6** (new) |
-| GRID-2 | Routing: GRID/CONTROL chooses the next hop (ADR-004; ocp-draft §5) | Given a topology table, the Station offers an item only to the chosen next hop; a lost route fails over to the next candidate | U, S0 | **Absent**: peers are configured by hand | **Owner/design decision** (§6 D3): no accepted routing design exists |
+| GRID-2 | Routing: GRID/CONTROL chooses the next hop (ADR-004; ocp-draft §5) | Given a topology table, the Station offers an item only to the chosen next hop; a lost route fails over to the next candidate. Routing must fit the Wharf model (GRID-7): Station-originated `mail` objects are headed to the Wharf, and only direct manifests and Wharf-sent objects name a boat | U, S0 | **Absent**: peers are configured by hand | **Owner/design decision** (§6 D3): no accepted routing design exists |
 | GRID-3 | Eager/Reluctant relay and survival-mode relay rule (ADR-004, ADR-007) | Relay acceptance follows the policy setting and tier | U | **Absent** | after GRID-2 |
 | GRID-4 | Gateway mode (ADR-012 "boat and shore gateway are the same product"; ADR-025) | Gateway service advertised only while the Internet link is up; the advertisement expires when it drops | U, I | **Absent** | **G-7** (new, Station side only) |
-| GRID-5 | Gateway-to-Server leg (ADR-025 decisions 2–4, ADR-023) | Contract only: mutual TLS, standard protocol, encrypted; its own evidence step | Contract | **Blocked**: protocol not chosen. Server work follows Primary's approval of the server #20 report | INT-4 |
-| GRID-6 | Station-side Server receipt (owner, station #105 row 7) | Contract only: the format of the one Server receipt a Station receives | Contract | **Blocked**: the OMail object spec is project PR #74, and owner Q22 is still open | INT-4 |
+| GRID-5 | Gateway-to-Wharf leg (ADR-025 decisions 2–4, ADR-023) | Contract only: mutual TLS, standard protocol, encrypted; its own evidence step | Contract | **Blocked**: protocol not chosen. The server #20 report is approved; Server work follows Primary's sequence (server #21 first) | INT-4 |
+| GRID-6 | Station-side Wharf receipt and confirmation (owner, station #105 row 7; OMail object spec R1, D3) | Contract only: the format of the `wharf_stored` receipt the originating Station receives. The same receipt is the Wharf confirmation that deletes a relay copy (STO-4) | Contract | **Blocked**: the OMail object spec is project PR #74, and owner Q22 is still open | INT-4 |
+| GRID-7 | Wharf routing (owner "OMail Wharf" and "OMail recipients", 2026-12-09; OMail object spec D1, D2) | Every Station-originated message sends a full copy to the Wharf. Known `To`/`Cc` recipients on a known boat get a manifest only, one per boat. A full body is pulled from the sender's Station only during direct contact, otherwise requested from the Wharf; no Station fetches a body through a relay or delivers a full message to a boat for the sender. `To` holds one recipient; `Cc` and `Bcc` go via the Wharf, and Bcc recipients never get a direct manifest. Tested with a mock Wharf | U, I | **Absent**: the daemon has no Wharf path | **G-13** (new, Station side). Object encoding follows project PR #74 (Q22 open; OPEN-15, OPEN-16). Composer notice: desktop [#76](https://github.com/OceanMail/oceanmail-desktop/issues/76), station [#194](https://github.com/OceanMail/oceanmail-station/issues/194) |
 
 ### 3.7 Transport selection
 
 | ID | Requirement (source) | Criterion | Class | Status | Gap / tracking |
 |---|---|---|---|---|---|
-| TRN-1 | RF vs Internet: OCP over RF between Stations, the standard Internet protocol to the Server (ADR-025) | A Station with a live Internet link hands mail to the Server leg; without it, mail goes by OCP to a gateway Station | I | **Blocked** with GRID-5 | — |
+| TRN-1 | RF vs Internet: OCP over RF between Stations, the standard Internet protocol to the Wharf (ADR-025) | A Station with a live Internet link hands mail to the Wharf leg; without it, mail goes by OCP to a gateway Station | I | **Blocked** with GRID-5 | — |
 | TRN-2 | Mercury mode and band selection (ADR-012 radio profiles; research #13 §3) | Station pins a mode table and refuses a Mercury build that does not match | U, I | **Absent** | **G-8** (new) |
 | TRN-3 | Shared-radio use and borrowing (ADR-012) | Quiet calendar and rig observation stop transmission when the radio is borrowed | U | **Partial** (`src/radio_borrow.rs`, `src/radio_observer.rs`), not wired to the daemon | SCH-5 |
 | TRN-4 | Broadcast as a second Mercury plane (owner, OCP 0.3 scope; research #13 §1) | B1–B11 | U, S0, CI | **Blocked** on the RaptorQ patent register ([project #97](https://github.com/OceanMail/oceanmail-project/issues/97)). Q24 decided: Bands 0, 1 and 3 each carry broadcast and addressed sessions; broadcast evidence records sent only; custody stays with addressed exchanges; band-by-band policy deferred. The physical RF hold is unchanged | Becomes rows BC-1–BC-11 when released |
@@ -140,7 +143,7 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 | INT-1 | Status API (`STATION_STATUS_API.md`) | Every documented route has a test; evidence-trail rules hold (no step filled without a join) | U, I | **Partial** (`scripts/test-status-api.py`) | PR [#193](https://github.com/OceanMail/oceanmail-station/pull/193) (#167), [#133](https://github.com/OceanMail/oceanmail-station/issues/133), [#174](https://github.com/OceanMail/oceanmail-station/issues/174) |
 | INT-2 | Desktop pairing and device contract (ADR-013) | Desktop tests run against a real Station build, not only fixtures | I | **Partial**: Desktop tests use fixtures | **G-9** (new, cross-repo) |
 | INT-3 | Available manifests and retrieval plans (station #6; `AVAILABLE_MANIFEST_ACCOUNT_CONTRACT.md`) | — | — | **Blocked**: identity/trust/storage slice not decided (`station-client-implementation-gates.md`) | Owner decision (§6 D4) |
-| INT-4 | Station–Server contract (ADR-023, ADR-025) | A written contract with test vectors: registration, mutual TLS identity, item hand-off, control, Server receipt, balance sync. A Station-side mock Server passes them | U (against a mock) | **Absent** | **G-10** (new): contract doc and Station-side mock. Server code follows Primary's approval of the server #20 report |
+| INT-4 | Station–Wharf contract (ADR-023, ADR-025; owner "OMail Wharf") | A written contract with test vectors: registration, mutual TLS identity, item hand-off, control, Wharf receipt, balance sync. A Station-side mock Wharf passes them | U (against a mock) | **Absent** | **G-10** (new): contract doc and Station-side mock. Server code follows Primary's sequence (server #21 first) |
 
 ## 4. Gate summary at `bf3ec31`
 
@@ -148,13 +151,13 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 |---|---|---|---|---|---|
 | OCP custody and resume | 12 | 0 | 9 | 3 | 0 |
 | Compression | 8 | 0 | 1 | 6 | 1 |
-| Authentication and encryption | 7 | 1 | 0 | 3 | 3 |
+| Authentication and encryption | 7 | 1 | 0 | 4 | 2 |
 | Storage and recovery | 6 | 1 | 2 | 3 | 0 |
 | Scheduling and accounting | 9 | 1 | 4 | 3 | 1 |
-| Grid routing, relay, gateway | 6 | 0 | 1 | 3 | 2 |
+| Grid routing, relay, gateway | 7 | 0 | 1 | 4 | 2 |
 | Transport selection | 6 | 0 | 1 | 2 | 3 |
 | Integration contracts | 4 | 0 | 2 | 1 | 1 |
-| **Total** | **58** | **3** | **20** | **24** | **11** |
+| **Total** | **59** | **3** | **20** | **26** | **10** |
 
 The gate does not pass today. Simulator gaps SIM-1 to SIM-5 are not counted as rows. They are gate prerequisites (§2), and each is named by at least one row: SIM-1 SCH-3, SIM-2 OCP-5, SIM-3 OCP-3, SIM-4 OCP-3, SIM-5 every S0 row.
 
@@ -173,8 +176,10 @@ Proposed as Station issues unless noted. Sizes are estimates.
 | G-7 | Gateway-mode advertisement that follows Internet link state (Station side) | M | No Server work |
 | G-8 | Pin a Mercury mode table; refuse a mismatched Mercury build | S | research #13 §3 drift |
 | G-9 | Desktop contract tests against a real Station build in CI | M | Desktop repo, cross-repo |
-| G-10 | Station–Server contract doc with test vectors, and a Station-side mock Server | M | Project + Station; Server code after Primary approves the server #20 report |
+| G-10 | Station–Wharf contract doc with test vectors, and a Station-side mock Wharf | M | Project + Station; Server code follows server #21 |
 | G-11 | Native Station path on Windows and macOS: OCP daemon, local mail hand-off and evidence store, packaged; two-way test against a Linux Station | L | ADR-012 decision 2; TRN-6. May split per platform |
+| G-12 | ADR-026 implementation: OCP 0.3 handshake, per-message tags and `peer_auth` policy, with an S0 cost run | L | AUTH-3. Station `ocp` crate; may split handshake / policy / S0 |
+| G-13 | Wharf routing on the Station: full copy to the Wharf, direct manifests to known boats, direct pull only in direct contact, against a mock Wharf | M | GRID-7; uses PR #74's object fields once Q22 is settled |
 | SIM-1 | S0 profile for ADR-007 Tier 0–1 rates | S | |
 | SIM-2 | S0 knob for extra one-way delay | S | OCP-5 |
 | SIM-3 | Random blackout schedule per seed | S | |
@@ -187,12 +192,12 @@ Proposed as Station issues unless noted. Sizes are estimates.
 
 The directive asks for a feature-complete Station, but several capabilities are deferred or undecided. Escalated rather than assumed:
 
-- **D1. Scope of "complete".** Does the gate pass with Deferred and Blocked rows listed as exclusions (this draft's reading), or must each be decided first? Rows: SCH-9, AUTH-3, AUTH-4, AUTH-7, TRN-1, TRN-4, GRID-5, GRID-6, INT-3, CMP-3.
+- **D1. Scope of "complete".** Does the gate pass with Deferred and Blocked rows listed as exclusions (this draft's reading), or must each be decided first? Rows: SCH-9, AUTH-4, AUTH-7, TRN-1, TRN-4, GRID-5, GRID-6, INT-3, CMP-3. Out-of-scope rows (TRN-5) are excluded outright and need no decision.
 - ~~**D2. Band 2 sealing (AUTH-4).**~~ Answered by Q17 (2026-12-09): sealing uses the Server key directory. Remaining work is in AUTH-4.
-- **D3. Grid routing (GRID-2, GRID-3).** No accepted routing design exists. It needs an ADR before rows can be met. Recommend Primary drafts it.
+- **D3. Grid routing (GRID-2, GRID-3).** No accepted routing design exists. It needs an ADR before rows can be met, and it must fit the owner's Wharf model (GRID-7). Recommend Primary drafts it.
 - **D4. Identity/storage slice (AUTH-5, INT-3).** Needed before encryption at rest and Available can be built.
 - ~~**D5. Server freeze vs contracts.**~~ Answered by Q17 (2026-12-09): the Server is unfrozen and Primary chooses Server work. G-10 needs no owner decision.
-- Decided: Q17 (AUTH-4, CMP-3, D2, D5), Q23 (AUTH-3), Q24 (AUTH-7, TRN-4). Still open: Q22 (OMail object spec, GRID-6).
+- Decided: Q17 (AUTH-4, CMP-3, D2, D5), Q23 (AUTH-3), Q24 (AUTH-7, TRN-4), Q25 (AUTH-4, lab only), and the Wharf decisions (STO-4, GRID-6, GRID-7). Still open: Q22 (OMail object spec, GRID-6, GRID-7).
 
 ## 7. Proposed implementation sequence
 
@@ -202,10 +207,11 @@ Ordered by dependency and by how much of the gate each step unblocks. Primary de
 2. **Simulator conditions:** SIM-3, SIM-5, then SIM-1, SIM-2, SIM-4, and thresholds in #121. Every later S0 row depends on these.
 3. **Compression:** #111 (CMP-1, -2, -4 to -7), then G-2 for CMP-8.
 4. **Inbound safety:** #124/#187, #135, #134, #188, #169/#170. These finish OCP-7, OCP-10, OCP-11 and AUTH-6.
-5. **Storage and lifecycle:** #143, #130–#132, G-4, #117, ADR-015 issues #137–#140 and #173.
+5. **Storage and lifecycle:** #143, #130–#132, G-4, #117 (Wharf rules), ADR-015 issues #137–#140 and #173.
 6. **Scheduler into the daemon:** #182 brief, then #21 with #178, #179, #180 and PR #190. Then G-5. SCH-6 (Band 0 preemption, #17/#20) needs a design first.
-7. **Relay, gateway, transport:** G-6, G-8, G-7, G-11. GRID-2 after D3.
-8. **Contracts and Server:** G-10, G-9, INT-1 follow-ups. Server #20 report approval, then server #21 (key directory).
-9. **After prerequisites:** AUTH-3 once PR #92 merges; AUTH-4 and CMP-3 once server #21 lands; TRN-4 and AUTH-7 once project #97 and the broadcast design are done; AUTH-5 and INT-3 after D4; GRID-6 after Q22.
+7. **Relay, gateway, transport:** G-6, G-8, G-7, G-11, G-13. GRID-2 after D3.
+8. **Contracts and Server:** G-10, G-9, INT-1 follow-ups. Server #21 (key directory) under Q25.
+9. **Peer authentication:** G-12 (AUTH-3).
+10. **After prerequisites:** AUTH-4 and CMP-3 once server #21 lands; TRN-4 and AUTH-7 once project #97 and the broadcast design are done; AUTH-5 and INT-3 after D4; GRID-6 after Q22.
 
 Then the gate report: one Station commit, every in-scope row Met with linked evidence, and the exclusions listed. After that comes Phase 5 RF qualification, only if the owner authorizes it.
