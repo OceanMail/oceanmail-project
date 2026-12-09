@@ -1,7 +1,7 @@
 # OceanMail Patent-Risk and Design-Around Register
 
 Status: **ACTIVE RESEARCH / ENGINEERING REVIEW GATE**  
-Reviewed: **2026-09-22**  
+Reviewed: **2026-09-22**; RaptorQ review trigger added **2026-12-09** (project #97)  
 Scope: OceanMail Station HF rendezvous, channel selection, routing/relay, link establishment, and related lower-layer boundaries.
 
 ## Purpose
@@ -39,6 +39,7 @@ Before implementing or materially changing any of the following, compare the pro
 - multi-hop relay discovery;
 - Emergency propagation/collision avoidance;
 - cooperative/broadcast retransmission;
+- forward error correction or fountain coding implemented in OceanMail code (see [Coding and FEC](#coding-and-fec-review-triggers));
 - wideband probing or adaptive link-rate selection.
 
 A design is not considered cleared merely because one literal word differs from a claim. If a proposed design becomes materially close to one of the combinations below, stop implementation and obtain a patent-specific legal review.
@@ -391,6 +392,42 @@ The claims are tied to a specific HF-email arrangement involving domain/callsign
 
 **OceanMail direction:** preserve native OceanMail Station identity/service routing and the centralized Internet-mail boundary rather than implementing that claimed combination. Recheck validated national status before European deployment.
 
+## Coding and FEC review triggers
+
+This section records standards-body IPR declarations, not claim-level reviews. Each entry is a **review trigger**: it must be resolved before the named design is adopted. No entry here is a legal conclusion.
+
+#### RaptorQ (RFC 6330) — Qualcomm IETF IPR declaration #2554
+
+Status: **needs owner/counsel review.** Not cleared and not blocked.  
+Raised: 2026-12-09 by the OCP 0.3 broadcast brief ([oceanmail-research #13](https://github.com/OceanMail/oceanmail-research/issues/13) §2), project issue [#97](https://github.com/OceanMail/oceanmail-project/issues/97).  
+Source: https://datatracker.ietf.org/ipr/2554/ (submitted 2015-03-19; updates #1958, which listed US7,139,960, US7,451,377, US20090158114 and EP1665539; #2554 lists US20110299629).
+
+**Why it matters.** The broadcast brief recommends reusing the HERMES broadcast wire format, a RaptorQ fountain carousel, for OCP 0.3 broadcast in Bands 0, 1 and 3. Owner Q24 (2026-12-09) put broadcast beside addressed sessions in those bands, so this format is now a live candidate.
+
+**What the declaration offers** (screening summary, not a reading of its legal effect):
+
+- **Non-wireless devices.** For a device that *fully implements* RFC 6330 and does not implement a wireless wide-area standard, Qualcomm will not assert the listed claims. This covers implementing that document only.
+- **Reciprocity.** The non-assertion does not apply against a party that asserts a patent against Qualcomm or its affiliates.
+- **Partial implementations.** Qualcomm reserves the right to assert against a product, or part of a product, that does not fully implement the document.
+- **Wireless wide-area devices.** Licences are offered on Qualcomm's standard terms (example given: a UMTS handset or infrastructure).
+
+**Why OceanMail may fall outside the non-assertion.** This is an open question for review, not a finding.
+
+1. **Wireless.** HF radio is wireless and wide-area in the ordinary sense, but it is not a cellular "wireless wide-area standard" of the kind the declaration names. It is unclear which branch, if either, applies.
+2. **Not a full RFC 6330 implementation.** The HERMES format departs from RFC 6330: an 8-byte OTI instead of 12, a 3-byte FEC payload ID (tag) instead of 4, and a 16-bit ESI. A Station that implements only this variant may be a "product that does not fully implement" the RFC.
+3. **Vendored code.** hermes-broadcast's vendored nanorq `raptorq/` tree has no licence file (brief §2). That is a copyright notice gap, separate from the patent question, but it is another reason not to redistribute that tree as is.
+
+**OceanMail direction**
+
+- Do not adopt RaptorQ, the HERMES fountain format or a RaptorQ library (for example the `raptorq` Rust crate) in Station or OCP code until this entry is reviewed and its status changed here.
+- Research comparisons and S0 interop measurements against unmodified upstream Mercury may continue. Mercury's own broadcast code falls under "Upstream/vendor due diligence" below.
+- **Fallbacks if review blocks RaptorQ** (each still needs its own screening before adoption):
+  - systematic Cauchy Reed-Solomon erasure coding over GF(256), as Mercury's ARQ carousel already uses (`docs/CAROUSEL-ARQ.md` in Mercury);
+  - a plain repeat carousel with a CRC per chunk.
+- The review should cover the variant format as it would actually ship, the target jurisdictions (see "Jurisdiction and release gate") and the reciprocity condition.
+
+Known engineering issues with the same broadcast format are recorded separately in [`hermes-broadcast-interop-drift.md`](hermes-broadcast-interop-drift.md). They do not affect the patent question.
+
 ## Recommended baseline for future HF implementation
 
 The following is the conservative OceanMail baseline to carry into the Station implementation unless later evidence or legal review justifies something different:
@@ -429,7 +466,8 @@ A new patent review is required before implementation if a proposal introduces a
 - explicit desired-signal versus interferer received-power modeling per candidate frequency;
 - geometric relay-position computation from link deficit;
 - simultaneous aggregation of several HF working channels;
-- custom 4G-ALE TLC/SNR or sub-channel-vector collision-avoidance mechanisms.
+- custom 4G-ALE TLC/SNR or sub-channel-vector collision-avoidance mechanisms;
+- RaptorQ (RFC 6330) or any variant of it, or another fountain/rateless code, implemented in OceanMail code (see [Coding and FEC](#coding-and-fec-review-triggers)).
 
 ## Upstream/vendor due diligence
 
