@@ -33,6 +33,7 @@ This ADR records that split and the owner decisions made with it, including wher
    - mailcow is used **unmodified** as a component. OceanMail settings go only in update-safe override files, not in mailcow's tracked files.
    - **Wharf message access** is Dovecot master-user IMAP, with TLS whenever it crosses hosts. This replaces the earlier proposal (05:59Z) of "no IMAP between them", and one master-user credential is used rather than per-user app passwords.
    - The master-user credential is a Server key under decision 3 (Q25): lab-only on disk until the HSM custody decision.
+   - **Per-user auth is to be revisited near Wharf 1.0.** (Owner 21:54Z.) The master user is the decided access method for now; whether the Wharf should instead authenticate per user is to be revisited near Wharf 1.0 and is not decided here.
    - Working design under this decision, for review rather than separately decided: mailcow → Wharf (grid-bound mail) by a Postfix transport to the Wharf mail intake (LMTP on the same host and private network, SMTP with TLS across hosts), after mailcow's filtering (decision 4); Wharf → mailcow (mail to the Internet) by authenticated SMTP submission with a dedicated relay account; the mailcow REST API for provisioning only (accounts, mailboxes, transports, spam scores).
 
 ## Other open points (listed, not decided)
