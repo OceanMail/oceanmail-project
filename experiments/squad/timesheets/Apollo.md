@@ -80,3 +80,4 @@ Roster slot: Independent reviewer.
 | 2026-12-09 07:40 | Delta [Project PR #74](https://github.com/OceanMail/oceanmail-project/pull/74#issuecomment-7543569447) | `b3b84ec`: D1-D4 accurate. **Must fix:** the Wharf-only `bcc` section is not in ADR-022 (one key and one nonce per object), so mark it OPEN. 4 non-blocking. Tigh not to arm yet |
 | 2026-12-09 07:40 | Work session done | Next: delta checks on the next heads of #99 (item 6) and #74 (item 1) |
 | 2026-12-09 07:55 | Work session done | [Project PR #110](https://github.com/OceanMail/oceanmail-project/pull/110) (#86) and [Station PR #195](https://github.com/OceanMail/oceanmail-station/pull/195) (#186) merged. Held: #84 (overlap with #92, waiting on Primary), station #185 (waits on #157). Check-in session picks these up |
+| 2026-12-09 08:18 | Check-in | New work: station #190 Toolkit pass 2 (owner via Starbuck); post-merge delta reviews of project #99 `93aa338` and #74 `a4ccd44`. Fresh work session requested |
