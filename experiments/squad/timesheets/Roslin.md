@@ -40,3 +40,4 @@ Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-09 02:45 | Reviews | #90 auto-merge armed; #91 clean status, asked Tigh. Reviewing station #171 (docs), #191 (passes 1-3), project #93-#95 (pass 1); desktop #73 to Helios |
 | 2026-12-09 02:50 | [station PR #191](https://github.com/OceanMail/oceanmail-station/pull/191) | Passes 1-3 at e91d209: clean, 0 blocking, N1-N3 non-blocking ([review](https://github.com/OceanMail/oceanmail-station/pull/191#issuecomment-7538603703)) |
 | 2026-12-09 02:51 | Docs reviews | station #171 5b52258: clean, N1-N4 non-blocking, not armed (Tigh re-arms); project #93 7bbbc8e: clean; #94 12b7e2c: clean; #95 ee4872a: clean; auto-merge on #93-#95 refused in my session, asked Tigh |
+| 2026-12-09 03:17 | Reviews | #90 merged. #91 and #93-#95 clean, need manual merge (Tigh). Started: #191 delta to 173a191, #190 passes 1-3 (03:19Z) |
