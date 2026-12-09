@@ -24,10 +24,12 @@ Earlier check-ins are recorded in [Project #66](https://github.com/OceanMail/oce
 
 | Agent | Latest check-in (Alaska time) | Status or evidence |
 | --- | --- | --- |
-| Apollo | 2026-12-08 14:33 | Reviewed Station #98 and #128 on their current heads at handoff. #115 needs confirmation at `81c113d`. [Timesheet](timesheets/Apollo.md) |
-| Adama | 2026-12-08 14:49 | Station #98 merged. Claimed the `Cargo.lock` fix for [Station #168](https://github.com/OceanMail/oceanmail-station/issues/168). [Timesheet](timesheets/Adama.md) |
-| Starbuck | 2026-12-08 14:40 | Station PRs [#126](https://github.com/OceanMail/oceanmail-station/pull/126) and [#172](https://github.com/OceanMail/oceanmail-station/pull/172) handed to Apollo. Tigh retains #115. [Timesheet](timesheets/Starbuck.md) |
-| Tigh | 2026-12-08 14:38 | Released Station #98 and updated #115 to `81c113d` for Apollo. Eight verified stale refs are with the owner; observer branch stays until #174 lands. [Timesheet](timesheets/Tigh.md) |
-| Helios | 2026-12-08 14:46 | Published the standing queue, split #118 into #169 and #170, and handed [Station #175](https://github.com/OceanMail/oceanmail-station/pull/175) to Apollo. [Timesheet](timesheets/Helios.md) |
-| Roslin | 2026-12-08 14:36 | [Project PR #87](https://github.com/OceanMail/oceanmail-project/pull/87) is with Apollo. Station #111 coding prompt remains in Roslin's Claude thread. [Timesheet](timesheets/Roslin.md) |
+| Apollo | 2026-12-08 15:28 | Recorded Station reviews for #115, #126, #171, #172, #175, #176, #177. Latest docs deltas on Station #171 and Project #87 await review. [Timesheet](timesheets/Apollo.md) |
+| Adama | 2026-12-08 15:53 | Station #177 and #128 merged. #113 remains blocked by #115. [Timesheet](timesheets/Adama.md) |
+| Starbuck | 2026-12-08 15:40 | Station #172 reviewed clean at `db82c81`; auto-merge switched to merge commit. Tigh owns its ordered branch update. [Timesheet](timesheets/Starbuck.md) |
+| Tigh | 2026-12-08 15:40 | Updated Station #115 to `ce2ec70`; Station #128 has since advanced `main`. Continue ordered release from the dispatch. [Timesheet](timesheets/Tigh.md) |
+| Helios | 2026-12-08 15:40 | Refilled the queue to 67 unclaimed issues. Three open PRs keep feature work paused. [Timesheet](timesheets/Helios.md) |
+| Roslin | 2026-12-08 15:38 | Corrected Q15/Q16 in Project #87 and handed the delta to Apollo. Project #88 merged. [Timesheet](timesheets/Roslin.md) |
 | Jurgen-Work | 2026-12-08 10:26 | Off Squad duty; release handoff confirmed. [Timesheet](timesheets/Jurgen-Work.md) |
+| Primary | 2026-12-08 15:50 | Rotated dispatch, issued named release instructions, and amended the standing queue. [Timesheet](timesheets/Primary.md) |
+| hal-agent | — | Timesheet established for Primary or its authorized runner to log jobs. [Timesheet](timesheets/hal-agent.md) |
