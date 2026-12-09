@@ -19,3 +19,4 @@ Role: Primary's reader (no roster slot), per [Primary 2026-12-09 06:49Z](https:/
 | 2026-12-09 09:10 | (4) `squad-pilot` duplicate/stale sweep | **Done**, proposals on #66: close station #124 as duplicate of #187, retitle or replace #192, close project #96 on sign-off. Nothing closed. (2) ADR-027 still waits on Helios |
 | 2026-12-09 10:02 | Check-in | No News |
 | 2026-12-09 10:58 | Check-in | No News |
+| 2026-12-09 11:55 | (2) [Project #112](https://github.com/OceanMail/oceanmail-project/issues/112) ADR-027 | Mailcow findings summarized for Primary on #66 with the open owner decisions. ADR draft not written yet; I summarize it when Helios posts it |
