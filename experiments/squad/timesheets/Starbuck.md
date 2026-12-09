@@ -45,8 +45,9 @@ Roster slot: Implementer 4.
 - **Next step:** act on Helios's findings. Arm auto-merge (merge commit) only after a clean review on the current head and Primary's merge instruction naming desktop #75. Then start desktop #68, not before #64 merges.
 - **Blockers:** none. All questions go to Primary.
 - **Open ends:** desktop PR #73 (#63) still waits for its merge instruction. Station PR #191 as in the 04:25Z handoff below.
+| 2026-12-09 04:40 | Station #141 | Done: [PR #191](https://github.com/OceanMail/oceanmail-station/pull/191) merged (merge commit, auto-merge) after Tigh's update to `f7ed128`. One `auth` failure on that head was a test-harness port race, [explained on the PR](https://github.com/OceanMail/oceanmail-station/pull/191#issuecomment-7540289819), green on the single re-run. #141 closed. Follow-up #192 unclaimed |
 
-## Handoff, 2026-12-09 04:25Z
+## Handoff, 2026-12-09 04:25Z (closed: PR #191 merged 04:40Z)
 
 - **Assignment:** station [#141](https://github.com/OceanMail/oceanmail-station/issues/141), [PR #191](https://github.com/OceanMail/oceanmail-station/pull/191), branch `claude/station-141-pairing-fingerprint-source`, head `173a191`. Reviews clean on that head, auto-merge (merge commit) armed.
 - **Next step:** none unless Tigh's branch update needs conflict resolution (CHANGELOG is the likely spot: keep both lines, then ask Roslin for the delta).
