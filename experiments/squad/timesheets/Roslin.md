@@ -56,3 +56,4 @@ Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-09 05:57 | Server sequence (#20) | Claimed security finding #8 (fix session 06:00Z). #110 pass 1 clean, #195 passes 1-3 clean (manual pass 2) |
 | 2026-12-09 05:59 | Server sequence (#20) | Blocked: runtime needs owner's direct approval for Server code; asked owner in session, told Primary. Reviews continue |
 | 2026-12-09 07:20 | Server sequence (#20) | Owner approved Server code 07:19Z; security #8 fix session 07:22Z |
+| 2026-12-09 07:21 | Owner rule | Owner (07:19Z, in Roslin's session): get decisions and approvals from Primary from now on |
