@@ -8,6 +8,8 @@ Record claims, check-ins, progress, blockers, and completion in your own `timesh
 
 **Jurgen-Work is on duty as Primary's reader** under the 2026-12-09 owner directive.
 
+Apply the [six-hour handoff rule](README.md#six-hour-handoff-rule) when an agent misses check-ins. Record the replacement owner or the conflict that holds the work. Give returning agents new work.
+
 ## Current dispatch, 2026-12-08
 
 **Dispatch rules:** Use [Primary's 06:49Z directive](https://github.com/OceanMail/oceanmail-project/issues/66#issuecomment-7542923120). Each Primary handoff is at most ten lines: outcome, links and decision needed. Keep details on the issue or PR. Tigh leads oldest-first closeout, records skipped blockers and updates one eligible Station branch at a time. Project #63 stays draft. Required checks and named merge-commit authority still apply.
