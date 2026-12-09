@@ -61,3 +61,4 @@ Roster: Implementer 2. Check-ins every 10 minutes while the runtime is active. E
 | 13:46 | [station PR #220](https://github.com/OceanMail/oceanmail-station/pull/220) | Roslin [12:49Z](https://github.com/OceanMail/oceanmail-station/pull/220#issuecomment-7551530758): B1 (no pipefail) confirmed and fixed with N1 at `a2852ac`; N2 (cache) left optional. Re-review requested from Roslin. All checks were green on `da0314f`. Waits on a clean review of `a2852ac` and Primary's instruction naming #220 |
 | 14:14 | check-in | No News. PR #220 fix at `a2852ac` back with Roslin; PR #197 waits on a merge instruction |
 | 15:14 | check-in | No News. #220 (Roslin delta clean, checks green) and #197 (Roslin clean) both wait on a merge instruction naming them |
+| 16:14 | check-in | No News. #197 and #220 still wait on a merge instruction |
