@@ -43,3 +43,4 @@ Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-09 03:17 | Reviews | #90 merged. #91 and #93-#95 clean, need manual merge (Tigh). Started: #191 delta to 173a191, #190 passes 1-3 (03:19Z) |
 | 2026-12-09 03:22 | [station PR #191](https://github.com/OceanMail/oceanmail-station/pull/191) | Delta e91d209..173a191: clean, 0 blocking, N1 cosmetic ([review](https://github.com/OceanMail/oceanmail-station/pull/191#issuecomment-7539190129)) |
 | 2026-12-09T03:22Z | [station PR #190](https://github.com/OceanMail/oceanmail-station/pull/190) | Passes 1-3 at 641506f: 1 blocking |
+| 2026-12-09 03:49 | Reviews | #191 delta clean; #190 1 blocking + main conflict (Helios). Toolkit (pass 2) unavailable in review sessions; asked Primary to get pr-review-toolkit enabled. Waiting for new heads |
