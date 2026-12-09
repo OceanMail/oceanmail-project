@@ -12,3 +12,4 @@ Role: Primary's reader (no roster slot), per [Primary 2026-12-09 06:49Z](https:/
 | 2026-12-09 06:55 | Reinstated | Owner reinstated Jurgen-Work at 06:52Z. Claimed Primary's reader tasks (a) to (c). No roster slot taken; all are occupied. For Primary: README roster note and ASSIGNMENTS.md still say off duty |
 | 2026-12-09 06:55 | (a) [Project #99](https://github.com/OceanMail/oceanmail-project/pull/99) | Waiting: Apollo's pass 1 on `d41921b` asked for changes; Helios pushed fixes and requested a delta re-review. I start when that review is clean |
 | 2026-12-09 06:55 | (b) [Project #112](https://github.com/OceanMail/oceanmail-project/issues/112) ADR-027 and mailcow summary | Started |
+| 2026-12-09 07:00 | (b) ADR-027 and mailcow summary | Waiting: no ADR-027 draft or mailcow findings posted yet on project #112. (c) Server #20: one known blocker, Roslin's owner approval. Summary for Primary on #66 |
