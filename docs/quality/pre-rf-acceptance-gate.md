@@ -1,7 +1,7 @@
 # Station pre-RF acceptance gate
 
 Status: **DRAFT** (Helios, 2026-12-09), for Primary's sign-off. Project issue [#96](https://github.com/OceanMail/oceanmail-project/issues/96).
-Owner decisions: reconciled with [`OWNER_DECISIONS.md`](https://github.com/OceanMail/oceanmail-project/blob/docs/squad-pilot/experiments/squad/OWNER_DECISIONS.md) at `docs/squad-pilot` `68d884b`. Decided: Q17, Q23, Q24, Q25, and the owner's Wharf decisions of 2026-12-09 (register rows "OMail recipients", "OMail Wharf" and "Wharf relay retention"; applied in the OMail object spec as D1, D2 and D3, project PR #74 at `606dcc8`). Q22 is open. Evidence statuses are from `bf3ec31`. Since then AUTH-3 moved from Blocked to Absent because its blocker cleared, STO-4 and GRID-6 follow the Wharf decisions, and GRID-7 is new.
+Owner decisions: reconciled with [`OWNER_DECISIONS.md`](https://github.com/OceanMail/oceanmail-project/blob/docs/squad-pilot/experiments/squad/OWNER_DECISIONS.md) at `docs/squad-pilot` `16b2c7c`. Decided: Q17, Q22 (2026-12-09 06:43Z: the OMail object spec merges as PROPOSED; sub-decisions recorded in the spec as D4), Q23, Q24, Q25, and the owner's Wharf decisions of 2026-12-09 (register rows "OMail recipients", "OMail Wharf" and "Wharf relay retention"; applied in the OMail object spec as D1, D2 and D3, project PR #74 at `a4ccd44`). Evidence statuses are from `bf3ec31`. Since then AUTH-3 moved from Blocked to Absent because its blocker cleared, STO-4 and GRID-6 follow the Wharf decisions, and GRID-7, OCP-13 and STO-7 are new.
 
 **Terminology.** **Wharf** is the OceanMail service that talks to Stations (owner, "OMail Wharf"). This gate says Wharf for that role and Server for the codebase (`oceanmail-server`) and in ADR references written before the decision.
 Owner directive: 2026-12-08, relayed on [#66](https://github.com/OceanMail/oceanmail-project/issues/66) at 02:23Z ("feature-complete Station before RF qualification").
@@ -58,8 +58,9 @@ Source abbreviations: ADR-nnn = `docs/decisions/` in this repository; `ocp-draft
 | OCP-8 | Hostile input never crashes the decoder (research #13 B8; threat model item 4) | Fuzz the frame decoder, session parser and mail-item parser for ≥ 1 hour each, no crash; corpus kept in the repo | U (fuzz) | **Absent** | [#119](https://github.com/OceanMail/oceanmail-station/issues/119), [#129](https://github.com/OceanMail/oceanmail-station/issues/129) |
 | OCP-9 | Postfix hand-off evidence (ADR-005 §1) | Set-aside, failed and in-doubt hand-offs are recorded, and no record claims delivery that Postfix did not accept | U, I | **Partial** | PR [#189](https://github.com/OceanMail/oceanmail-station/pull/189) (#123), [#113](https://github.com/OceanMail/oceanmail-station/issues/113) |
 | OCP-10 | Selective want, approve before transit (ocp-draft §7.2; owner, station #105 row 8 → #118) | Only approved items are wanted; an unapproved item stays offered and gets no CUSTODY | U, I | **Partial**: approval states exist (`src/delivery_approval.rs`), not wired to want selection | [#169](https://github.com/OceanMail/oceanmail-station/issues/169), [#170](https://github.com/OceanMail/oceanmail-station/issues/170) |
-| OCP-11 | Inbound delivery policy before Postfix (threat model item 3) | Mail outside the accepted recipient and sender policy is set aside with a record, never handed to Postfix | U, I | **Absent** | [#134](https://github.com/OceanMail/oceanmail-station/issues/134) |
+| OCP-11 | Inbound delivery policy before Postfix (threat model item 3) | Mail outside the accepted recipient and sender policy is set aside with a record, never handed to Postfix. The same policy must hold on the object-store path (OCP-13) | U, I | **Absent** | [#134](https://github.com/OceanMail/oceanmail-station/issues/134) |
 | OCP-12 | Daemon lifecycle (packaging) | SIGTERM ends within the guard with no partial custody; stale enqueue temp files removed at start; effective config logged | I | **Absent** | [#130](https://github.com/OceanMail/oceanmail-station/issues/130), [#131](https://github.com/OceanMail/oceanmail-station/issues/131), [#132](https://github.com/OceanMail/oceanmail-station/issues/132) |
+| OCP-13 | Target delivery path: the Station OMail object store (`DECISIONS.md` 2026-12-07, "option B is the target"; ADR-014; OMail object spec) | An inbound full OMail object is verified, unpacked and delivered to the recipient's mailbox by the Station object store, with its own delivery evidence; Postfix is used only for local submission. The `OCEANMAIL-MAIL 1` hand-off to Postfix is lab staging (option C): rows that test it (OCP-9, OCP-11, STO-6) stay as regression evidence and never count as feature completeness for delivery | U, I | **Absent**: inbound delivery is the staging Postfix hand-off (`docs/OCP_RUST.md`) | **G-14** (new); object format is project PR #74 |
 
 ### 3.2 Compression (OCP 0.3, required; owner 2026-12-08)
 
@@ -98,6 +99,7 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 | STO-4 | Wharf-bound relay retention (owner "Wharf relay retention", 2026-12-09; OMail object spec D3; replaces the ADR-015 Q16 7-day and 30-day defaults for this flow) | (a) A confirmed full onward hand-off is logged as handed off, still awaiting Wharf confirmation. (b) Wharf confirmation (the `wharf_stored` receipt, GRID-6) deletes the relay's stored copy at once. (c) Without confirmation, the relay looks for a new route to a gateway and retries every 12 h for 3 days, then deletes the stored copy and keeps the log. (d) On the next Wharf contact it sends mail still pending and reconciles its manifest, reporting incomplete items, items deleted for lack of confirmation and items confirmed at the Wharf; confirmed entries leave the active manifest. (e) A full relay buffer holding mail younger than 12 h refuses new mail (CUSTODY 2) until space clears. There is no serverless mail through v1.0 (owner "OMail Wharf"), so every relayed Station-originated item is Wharf-bound | U, I | **Absent** (ocp-draft §5: no retention or expiry step in the OCP path) | [#117](https://github.com/OceanMail/oceanmail-station/issues/117), to be reconciled with these rules (ASSIGNMENTS.md); confirmation format is GRID-6 |
 | STO-5 | ADR-015 departure and purge | Departure set/cancel, pre-purge warning, grant purge at end of grace, refuse new outbound from a departed account, return before purge | U, I | **Partial** (admin slice in `DEVICE_PAIRING.md`) | [#137](https://github.com/OceanMail/oceanmail-station/issues/137)–[#140](https://github.com/OceanMail/oceanmail-station/issues/140), [#173](https://github.com/OceanMail/oceanmail-station/issues/173) |
 | STO-6 | Power-loss recovery of the whole Station (ADR-010) | Kill -9 of every Station service during a two-way session, then restart: no lost item, no duplicate hand-off to Postfix, no false custody; the queue resumes | I | **Absent** | **G-4** (new) |
+| STO-7 | Mail storage priority and expiry (owner Q22 sub-point 3, 2026-12-09; OMail object spec §7) | (a) Local mail always has drive-space priority; relay mail is held in a capped share and can't crowd out local mail. (b) Mail space is sized at about 2× a month's sendable volume and the relay cap at about 1× or 0.5× that (spec OPEN-12 (d): setting or fixed value). (c) Local mail never expires; only relayed mail expires (STO-4). (d) Local mail that has left the Station is expunged only after a `wharf_stored` or `destination_station_stored` receipt | U, I | **Absent** | **G-15** (new), with [#117](https://github.com/OceanMail/oceanmail-station/issues/117) |
 
 ### 3.5 Scheduling and resource accounting
 
@@ -122,8 +124,8 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 | GRID-3 | Eager/Reluctant relay and survival-mode relay rule (ADR-004, ADR-007) | Relay acceptance follows the policy setting and tier | U | **Absent** | after GRID-2 |
 | GRID-4 | Gateway mode and willingness (ADR-012 "boat and shore gateway are the same product"; ADR-025; ADR-004 "Relay, gateway, and OChat placement"; `DECISIONS.md` gateway policy) | (a) Gateway service is advertised only while the Internet link is up; the advertisement expires when it drops. With the link up, the owner's gateway setting is honoured independently of relay willingness: (b) **Full** advertises and accepts ordinary third-party gateway work; (c) **Minimal** doesn't advertise it and accepts Ordinary third-party traffic only as fallback, when no suitable Full gateway or route exists or excessive delay has accumulated, so a test where a Full gateway is available must see it refuse; (d) **Off** neither advertises nor accepts ordinary third-party gateway work; (e) **Emergency** is accepted in every mode | U, I | **Absent** | **G-7** (new, Station side only) |
 | GRID-5 | Gateway-to-Wharf leg (ADR-025 decisions 2–4, ADR-023) | Contract only: mutual TLS, standard protocol, encrypted; its own evidence step | Contract | **Blocked**: protocol not chosen. The server #20 report is approved; Server work follows Primary's sequence (server #21 first) | INT-4 |
-| GRID-6 | Station-side Wharf receipt and confirmation (owner, station #105 row 7; OMail object spec R1, D3) | Contract only: the format of the `wharf_stored` receipt the originating Station receives. The same receipt is the Wharf confirmation that deletes a relay copy (STO-4) | Contract | **Blocked**: the OMail object spec is project PR #74, and owner Q22 is still open | INT-4 |
-| GRID-7 | Wharf routing (owner "OMail Wharf" and "OMail recipients", 2026-12-09; OMail object spec D1, D2) | Every Station-originated message sends a full copy to the Wharf. Known `To`/`Cc` recipients on a known boat get a manifest only, one per boat. A full body is pulled from the sender's Station only during direct contact, otherwise requested from the Wharf; no Station fetches a body through a relay or delivers a full message to a boat for the sender. `To` holds one recipient; `Cc` and `Bcc` go via the Wharf, and Bcc recipients never get a direct manifest. Tested with a mock Wharf | U, I | **Absent**: the daemon has no Wharf path | **G-13** (new, Station side). Object encoding follows project PR #74 (Q22 open; OPEN-15, OPEN-16). Composer notice: desktop [#76](https://github.com/OceanMail/oceanmail-desktop/issues/76), station [#194](https://github.com/OceanMail/oceanmail-station/issues/194) |
+| GRID-6 | Station-side Wharf receipt and confirmation (owner, station #105 row 7; OMail object spec R1, D3) | Contract only: the format of the `wharf_stored` receipt the originating Station receives. The same receipt is the Wharf confirmation that deletes a relay copy (STO-4) | Contract | **Blocked**: until project PR #74 merges (Q22 decided: merge as PROPOSED) and its OPEN-11 / OPEN-12 settle the confirmation format | INT-4 |
+| GRID-7 | Wharf routing (owner "OMail Wharf" and "OMail recipients", 2026-12-09; OMail object spec D1, D2) | Every Station-originated message sends a full copy to the Wharf. Known `To`/`Cc` recipients on a known boat get a manifest only, one per boat. A full body is pulled from the sender's Station only during direct contact, otherwise requested from the Wharf; no Station fetches a body through a relay or delivers a full message to a boat for the sender. `To` holds one recipient; `Cc` and `Bcc` go via the Wharf, and Bcc recipients never get a direct manifest. Tested with a mock Wharf | U, I | **Absent**: the daemon has no Wharf path | **G-13** (new, Station side). Object encoding follows project PR #74 (merging as PROPOSED under Q22; OPEN-15 to OPEN-17). Composer notice: desktop [#76](https://github.com/OceanMail/oceanmail-desktop/issues/76), station [#194](https://github.com/OceanMail/oceanmail-station/issues/194) |
 
 ### 3.7 Transport selection
 
@@ -131,7 +133,7 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 |---|---|---|---|---|---|
 | TRN-1 | RF vs Internet: OCP over RF between Stations, the standard Internet protocol to the Wharf (ADR-025) | A Station with a live Internet link hands mail to the Wharf leg; without it, mail goes by OCP to a gateway Station | I | **Blocked** with GRID-5 | — |
 | TRN-2 | Mercury mode and band selection (ADR-012 radio profiles; research #13 §3) | Station pins a mode table and refuses a Mercury build that does not match | U, I | **Absent** | **G-8** (new) |
-| TRN-3 | Shared-radio use and borrowing (ADR-012) | Quiet calendar and rig observation stop transmission when the radio is borrowed | U | **Partial** (`src/radio_borrow.rs`, `src/radio_observer.rs`), not wired to the daemon | SCH-5 |
+| TRN-3 | Shared-radio use and borrowing (ADR-012 §4) | (a) Quiet calendar and rig observation stop transmission when the radio is borrowed. (b) Restore (§4 rule 5): the recorded frequency and mode are restored at the end of every window, including after an abort and after an error, tested by the daemon against Hamlib Dummy and the virtual-serial radio model (ADR-012 §8) | U | **Partial** (`src/radio_borrow.rs`, `src/radio_observer.rs`; the library models restore), not wired to the daemon; no restore test through the daemon on abort or error | SCH-5; restore tests **G-16** (new) |
 | TRN-4 | Broadcast as a second Mercury plane (owner, OCP 0.3 scope; research #13 §1) | B1–B11 | U, S0, CI | **Blocked** on the RaptorQ patent register ([project #97](https://github.com/OceanMail/oceanmail-project/issues/97)). Q24 decided: Bands 0, 1 and 3 each carry broadcast and addressed sessions; broadcast evidence records sent only; custody stays with addressed exchanges; band-by-band policy deferred. The physical RF hold is unchanged | Becomes rows BC-1–BC-11 when released |
 | TRN-5 | Non-HF RF bearers (ADR-025 decision 1) | — | — | **Out of scope**: needs hardware | — |
 | TRN-6 | Native Station transport on Windows and macOS laptop Stations (ADR-012 owner decision 2; `DECISIONS.md` 2026-12-04) | A laptop Station on Windows and one on macOS each exchange mail two-way with a Linux Station over OCP through the packaged native Station path (daemon, local mail hand-off, evidence store), not only the `ocp` crate's tests | I | **Absent**: the mail path is Linux-only | **G-11** (new) |
@@ -149,15 +151,15 @@ The ruling on [station #111](https://github.com/OceanMail/oceanmail-station/issu
 
 | Area | Rows | Met | Partial | Absent | Blocked / Deferred / out |
 |---|---|---|---|---|---|
-| OCP custody and resume | 12 | 0 | 9 | 3 | 0 |
+| OCP custody and resume | 13 | 0 | 9 | 4 | 0 |
 | Compression | 8 | 0 | 1 | 6 | 1 |
 | Authentication and encryption | 7 | 1 | 0 | 4 | 2 |
-| Storage and recovery | 6 | 1 | 2 | 3 | 0 |
+| Storage and recovery | 7 | 1 | 2 | 4 | 0 |
 | Scheduling and accounting | 9 | 1 | 4 | 3 | 1 |
 | Grid routing, relay, gateway | 7 | 0 | 1 | 4 | 2 |
 | Transport selection | 6 | 0 | 1 | 2 | 3 |
 | Integration contracts | 4 | 0 | 2 | 1 | 1 |
-| **Total** | **59** | **3** | **20** | **26** | **10** |
+| **Total** | **61** | **3** | **20** | **28** | **10** |
 
 The gate does not pass today. Simulator gaps SIM-1 to SIM-5 are not counted as rows. They are gate prerequisites (§2), and each is named by at least one row: SIM-1 SCH-3, SIM-2 OCP-5, SIM-3 OCP-3, SIM-4 OCP-3, SIM-5 every S0 row.
 
@@ -179,7 +181,10 @@ Proposed as Station issues unless noted. Sizes are estimates.
 | G-10 | Station–Wharf contract doc with test vectors, and a Station-side mock Wharf | M | Project + Station; Server code follows server #21 |
 | G-11 | Native Station path on Windows and macOS: OCP daemon, local mail hand-off and evidence store, packaged; two-way test against a Linux Station | L | ADR-012 decision 2; TRN-6. May split per platform |
 | G-12 | ADR-026 implementation: OCP 0.3 handshake, per-message tags and `peer_auth` policy, with an S0 cost run | L | AUTH-3. Station `ocp` crate; may split handshake / policy / S0 |
-| G-13 | Wharf routing on the Station: full copy to the Wharf, direct manifests to known boats, direct pull only in direct contact, against a mock Wharf | M | GRID-7; uses PR #74's object fields once Q22 is settled |
+| G-13 | Wharf routing on the Station: full copy to the Wharf, direct manifests to known boats, direct pull only in direct contact, against a mock Wharf | M | GRID-7; uses PR #74's object fields once it merges |
+| G-14 | Station OMail object store: verify, unpack and deliver full OMail objects to the mailbox with delivery evidence; Postfix for local submission only | L | OCP-13; target B (`DECISIONS.md` 2026-12-07); needs PR #74 merged |
+| G-15 | Mail storage priority: local-mail priority, capped relay share, no expiry for local mail, expunge after receipt | M | STO-7; with #117 |
+| G-16 | Radio restore tests through the daemon: normal end, abort and error, against Hamlib Dummy and the virtual-serial radio model | S | TRN-3; ADR-012 §4 rule 5, §8 |
 | SIM-1 | S0 profile for ADR-007 Tier 0–1 rates | S | |
 | SIM-2 | S0 knob for extra one-way delay | S | OCP-5 |
 | SIM-3 | Random blackout schedule per seed | S | |
@@ -197,7 +202,7 @@ The directive asks for a feature-complete Station, but several capabilities are 
 - **D3. Grid routing (GRID-2, GRID-3).** No accepted routing design exists. It needs an ADR before rows can be met, and it must fit the owner's Wharf model (GRID-7). Recommend Primary drafts it.
 - **D4. Identity/storage slice (AUTH-5, INT-3).** Needed before encryption at rest and Available can be built.
 - ~~**D5. Server freeze vs contracts.**~~ Answered by Q17 (2026-12-09): the Server is unfrozen and Primary chooses Server work. G-10 needs no owner decision.
-- Decided: Q17 (AUTH-4, CMP-3, D2, D5), Q23 (AUTH-3), Q24 (AUTH-7, TRN-4), Q25 (AUTH-4, lab only), and the Wharf decisions (STO-4, GRID-6, GRID-7). Still open: Q22 (OMail object spec, GRID-6, GRID-7).
+- Decided: Q17 (AUTH-4, CMP-3, D2, D5), Q23 (AUTH-3), Q24 (AUTH-7, TRN-4), Q25 (AUTH-4, lab only), Q22 (OMail object spec merges as PROPOSED; GRID-6, GRID-7, STO-7, OCP-13), and the Wharf decisions (STO-4, GRID-6, GRID-7).
 
 ## 7. Proposed implementation sequence
 
@@ -207,11 +212,11 @@ Ordered by dependency and by how much of the gate each step unblocks. Primary de
 2. **Simulator conditions:** SIM-3, SIM-5, then SIM-1, SIM-2, SIM-4, and thresholds in #121. Every later S0 row depends on these.
 3. **Compression:** #111 (CMP-1, -2, -4 to -7), then G-2 for CMP-8.
 4. **Inbound safety:** #124/#187, #135, #134, #188, #169/#170. These finish OCP-7, OCP-10, OCP-11 and AUTH-6.
-5. **Storage and lifecycle:** #143, #130–#132, G-4, #117 (Wharf rules), ADR-015 issues #137–#140 and #173.
-6. **Scheduler into the daemon:** #182 brief, then #21 with #178, #179, #180 and PR #190. Then G-5. SCH-6 (Band 0 preemption, #17/#20) needs a design first.
+5. **Storage and lifecycle:** #143, #130–#132, G-4, #117 (Wharf rules) with G-15, G-14 once PR #74 merges, ADR-015 issues #137–#140 and #173.
+6. **Scheduler into the daemon:** #182 brief, then #21 with #178, #179, #180 and PR #190. Then G-5 and G-16. SCH-6 (Band 0 preemption, #17/#20) needs a design first.
 7. **Relay, gateway, transport:** G-6, G-8, G-7, G-11, G-13. GRID-2 after D3.
 8. **Contracts and Server:** G-10, G-9, INT-1 follow-ups. Server #21 (key directory) under Q25.
 9. **Peer authentication:** G-12 (AUTH-3).
-10. **After prerequisites:** AUTH-4 and CMP-3 once server #21 lands; TRN-4 and AUTH-7 once project #97 and the broadcast design are done; AUTH-5 and INT-3 after D4; GRID-6 after Q22.
+10. **After prerequisites:** AUTH-4 and CMP-3 once server #21 lands; TRN-4 and AUTH-7 once project #97 and the broadcast design are done; AUTH-5 and INT-3 after D4; GRID-6 once PR #74 merges and its OPEN-11 / OPEN-12 settle.
 
 Then the gate report: one Station commit, every in-scope row Met with linked evidence, and the exclusions listed. After that comes Phase 5 RF qualification, only if the owner authorizes it.
