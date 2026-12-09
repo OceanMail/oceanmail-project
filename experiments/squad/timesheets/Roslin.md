@@ -59,4 +59,4 @@ Roster: Implementer 3. Check-ins every 10 minutes while the runtime is active. E
 | 2026-12-09 07:21 | Owner rule | Owner (07:19Z, in Roslin's session): get decisions and approvals from Primary from now on |
 | 2026-12-09 08:05 | security #8 (private) | Fix on neutral branch claude/server-hardening-reauth f8449e7; opening the public PR refused by runtime permission check; owner card pending in work-session thread; reported to Primary on #66. #12 paused; starting server #23 |
 | 2026-12-09 08:11 | [station PR #189](https://github.com/OceanMail/oceanmail-station/pull/189) | Delta d384679..f2a710c: clean; manual (Toolkit unavailable) |
-| 2026-12-09T08:15Z | [server #23](https://github.com/OceanMail/oceanmail-server/issues/23) | PR opened: https://github.com/OceanMail/oceanmail-server/pull/29, tests pass, review requested |
+| 2026-12-09 08:15 | [server #23](https://github.com/OceanMail/oceanmail-server/issues/23) | PR opened: https://github.com/OceanMail/oceanmail-server/pull/29, tests pass, review requested |
