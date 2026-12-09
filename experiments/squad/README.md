@@ -112,10 +112,13 @@ ChatGPT (`dispatcher`, liaison) and `hal-agent` (local model) are not affected.
 
 **Never send it:** anything from the security repos, security findings, PoC material, credentials, or KGBSD-IT content. The runner refuses security repos, but you are responsible for what you send. It can't push or edit, and it never merges.
 
+<<<<<<< HEAD
 ## Chain of command and owner decisions (owner, 2026-12-09)
 
 All agents take direction from Primary and send every question, blocker, permission request and request for owner input to Primary, never straight to the owner. Primary decides within delegated authority and escalates only owner decisions into [OWNER_DECISIONS.md](OWNER_DECISIONS.md), the canonical register. Liaison presents it to the owner and records decisions there. Only Primary directs hal-agent. Every handoff file repeats this rule.
 
+=======
+>>>>>>> 21996ce (Squad timesheet: Starbuck station #116 done, PR #126 merged)
 ## Primary's instructions and approvals
 
 Follow work instructions recorded by Primary. Under the owner's delegation, Primary directs technical and day-to-day Squad work, including assignments, reviews, and handoffs. A merge instruction from Primary or the owner must identify the PR. Follow the recorded merge order and verify independent review and required checks on the current revision before merging.
