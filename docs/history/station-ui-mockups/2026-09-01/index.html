@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OceanMail UI Prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><span class="wave">≋</span> OceanMail</div>
+  <nav class="primary-nav">
+    <button class="nav active" data-view="mail">✉ Mail</button>
+    <button class="nav" data-view="chat">◫ Chat</button>
+    <button class="nav" data-view="contacts">● Contacts</button>
+    <button class="nav" data-view="calendar">▣ Calendar</button>
+    <button class="nav" data-view="station">⚓ Station</button>
+  </nav>
+  <div class="station-id">● Example Vessel Station</div>
+</header>
+
+<main class="workspace">
+<section class="view active" id="mail">
+  <aside class="sidebar">
+    <div class="sidebar-title">MAIL</div>
+    <button class="compose" id="composeBtn">New OMail</button>
+
+    <div class="account">
+      <div class="account-head">⌄ Example Vessel <span class="muted">VESSEL</span></div>
+      <button class="folder active" data-folder="inbox">▣ Inbox <b>3</b></button>
+      <button class="folder" data-folder="available">◉ Available Mail <b>17</b></button>
+      <button class="folder" data-folder="outbox">⇧ Outbox <b>4</b></button>
+      <button class="folder">✓ Sent</button>
+      <button class="folder">□ Drafts</button>
+      <button class="folder">⌫ Trash</button>
+    </div>
+
+    <div class="account">
+      <div class="account-head">⌄ Alex <button class="icon-btn">⚙</button></div>
+      <button class="folder">▣ Inbox <b>2</b></button>
+      <button class="folder">◉ Available Mail <b>8</b></button>
+      <button class="folder">⇧ Outbox</button>
+      <button class="folder">✓ Sent</button>
+      <button class="folder">□ Drafts</button>
+      <button class="folder">⌫ Trash</button>
+    </div>
+
+    <div class="account locked">
+      <div class="account-head">🔒 Casey <b>4 new</b></div>
+      <button class="unlock" id="unlockBtn">Unlock</button>
+    </div>
+
+    <div class="sidebar-title groups">GROUP MAILBOXES</div>
+    <button class="folder">▣ Troller Fleet <b>7</b></button>
+  </aside>
+
+  <section class="main-pane">
+    <div class="toolbar">
+      <button id="transfersBtn">Transfers</button>
+      <button>Reply</button>
+      <button>Forward</button>
+      <div class="search">Search messages…</div>
+    </div>
+
+    <div id="inboxView" class="mail-layout">
+      <div class="message-list">
+        <div class="column-head"><span></span><span>From</span><span>Subject</span><span>Size</span><span>Received</span><span>Status</span></div>
+        <button class="message-row selected" data-msg="0"><span>☆</span><span>Northern Star</span><span>Engine parts</span><span>1.2 KB</span><span>09:31</span><span class="tag local">LOCAL</span></button>
+        <button class="message-row" data-msg="1"><span>☆</span><span>Harbor Office</span><span>Arrival tomorrow</span><span>312 B</span><span>08:14</span><span class="tag local">LOCAL</span></button>
+        <button class="message-row" data-msg="2"><span>☆</span><span>Casey</span><span>Weather update</span><span>2.1 KB</span><span>07:42</span><span class="tag priority">PRIORITY</span></button>
+        <button class="message-row" data-msg="3"><span>☆</span><span>Troller Fleet</span><span>Meeting Saturday</span><span>612 B</span><span>Yesterday</span><span class="tag group">GROUP</span></button>
+      </div>
+      <article class="reader" id="reader">
+        <div class="reader-head"><h2>Engine parts</h2><span class="tag local">LOCAL</span></div>
+        <div class="meta">From: Northern Star<br>To: Example Vessel<br>Received: Today 09:31<br>Size: 1.2 KB</div>
+        <hr>
+        <p>The spare impeller arrived yesterday. We’ll bring it with us when we cross your path tomorrow.</p>
+        <p>— Bob</p>
+        <div class="public-note">All OMail is public radio traffic. Do not include sensitive information.</div>
+      </article>
+    </div>
+
+    <div id="availableView" class="available-view hidden">
+      <div class="available-summary">
+        <h2>Available OMail</h2>
+        <p>Compact manifest summary. Message bodies are not downloaded yet.</p>
+        <div class="summary-row"><b>Casey @ Example Vessel</b><span>37 messages</span><span class="tag priority">2 PRIORITY</span></div>
+        <div class="summary-row"><b>Northern Star</b><span>8 messages</span><span></span></div>
+        <div class="summary-row"><b>Harbor Office</b><span>4 messages</span><span class="tag priority">1 PRIORITY</span></div>
+        <div class="manifest-cost">Summary received: 114 B of receive quota</div>
+      </div>
+      <div class="statistics-card">
+        <h3>Manifest detail</h3>
+        <p>Expand only what you want to spend RF bytes discovering.</p>
+        <button>Show Priority · ~42 B</button>
+        <button>Show First 4 · ~91 B</button>
+        <button>Expand All · ~640 B</button>
+        <div class="stats">
+          <div><b>49</b><span>messages available</span></div>
+          <div><b>3</b><span>priority</span></div>
+          <div><b>68 KB</b><span>estimated text</span></div>
+          <div><b>7</b><span>attachments</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="transferView" class="transfers hidden">
+      <div class="transfer-head">
+        <h2 id="transferDirection">OUTGOING</h2>
+        <div class="segmented">
+          <button class="seg active" data-dir="outgoing">Outgoing</button>
+          <button class="seg" data-dir="incoming">Incoming</button>
+        </div>
+      </div>
+      <div class="transfer-now">
+        <div><b>TRANSMITTING</b><div class="transfer-title">Engine parts → Northern Star</div></div>
+        <div class="progress"><i style="width:81%"></i></div>
+        <span>81% · ~2m remaining</span>
+      </div>
+      <div class="queue-section"><h3>NEXT</h3>
+        <div class="queue-item">≡ <span>Arrival notice → Harbor Office</span><b>2.1 KB · ~1m</b></div>
+        <div class="queue-item">≡ <span>Generator information → Casey</span><b>11.8 KB · ~5m</b></div>
+        <div class="queue-item">≡ <span>Supplies list → Troller Fleet</span><b>4.3 KB · ~2m</b></div>
+      </div>
+      <div class="queue-section"><h3>WAITING FOR BUDGET</h3>
+        <div class="queue-item warning">≡ <span>Engine manual → Northern Star<br><small>Eligible tomorrow</small></span><button>Use 38.2 KB Credit</button></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="view" id="chat">
+  <aside class="chat-sidebar">
+    <div class="sidebar-title">CHAT</div>
+    <h4>DIRECT</h4>
+    <button>Northern Star — Bob <span>●</span></button>
+    <button>Raven — Alice <span>●</span></button>
+    <h4>REGIONAL</h4>
+    <button>✓ Southeast Alaska</button>
+    <button class="active">✓ Ketchikan <span>●</span></button>
+    <h4>GROUPS</h4>
+    <button>Fishing <span>●</span></button>
+    <button>Saturday Night</button>
+    <h4>RECENTLY SEEN</h4>
+    <button>Aurora <small>8m</small></button>
+    <button>Wanderer <small>12m</small></button>
+  </aside>
+  <section class="chat-main">
+    <div class="chat-head"><div><b># Ketchikan</b><span>REGISTERED</span></div><div>6 active stations</div></div>
+    <div class="public-note">All OChat is public radio traffic.</div>
+    <div class="chat-log">
+      <p><time>13:42</time><b>Northern Star</b><span>Anyone know whether the fuel dock is open?</span></p>
+      <p><time>13:43</time><b>Example Vessel</b><span>Yes, until 1700.</span></p>
+      <p><time>13:43</time><b>Raven</b><span>@ExampleVessel thanks</span></p>
+    </div>
+    <div class="chat-compose"><input value="Thanks!" aria-label="Chat message"><button>Queue</button></div>
+    <div class="pending">Transmission pending · waiting for airtime</div>
+  </section>
+</section>
+
+<section class="view simple-view" id="contacts">
+  <div class="section-title"><h1>Contacts</h1><button>Add Contact</button></div>
+  <div class="cards">
+    <div class="card"><h3>Northern Star</h3><p>Bob Smith</p><p>● Seen 7m ago</p><p>OMail + OChat available</p></div>
+    <div class="card"><h3>Raven</h3><p>Alice</p><p>● Seen 12m ago</p><p>Contact edits pending sync</p></div>
+    <div class="card"><h3>Recently Seen</h3><p>Aurora · 8m</p><p>Wanderer · 12m</p><p>Explorer · 18m</p></div>
+  </div>
+</section>
+
+<section class="view simple-view" id="calendar">
+  <div class="section-title"><h1>Calendar</h1><button>New Event</button></div>
+  <div class="calendar-grid">
+    <div class="day"><b>Mon 1</b></div><div class="day"><b>Tue 2</b><span>Dinner — Northern Star<br><small>◐ Pending sync</small></span></div>
+    <div class="day"><b>Wed 3</b></div><div class="day"><b>Thu 4</b><span>Fuel dock<br><small>Synced</small></span></div>
+    <div class="day"><b>Fri 5</b></div><div class="day"><b>Sat 6</b><span>Troller Fleet meeting</span></div><div class="day"><b>Sun 7</b></div>
+  </div>
+</section>
+
+<section class="view station-view" id="station">
+  <div class="station-grid">
+    <div class="panel"><h3>GRID</h3><strong class="good">● Healthy</strong><p>Last contact: 3m ago</p><p>Estimated path to server: Good · 4.8 kbps</p></div>
+    <div class="panel"><h3>RADIO</h3><strong class="good">● Listening</strong><p>PACTOR</p><p>Trusted time: GPS · 4s old</p></div>
+    <div class="panel"><h3>INTERNET</h3><strong>○ Offline</strong><p>Gateway currently unavailable</p></div>
+    <div class="panel"><h3>OMAIL</h3><p>4 outgoing</p><p>7 available</p><p>2 waiting for budget</p></div>
+    <div class="panel"><h3>GRID VISIBILITY</h3><p>2 vessels · 1 hop</p><p>14 vessels · 2 hops</p><p>37 vessels · 4 hops</p><p>6 OChat stations available</p></div>
+    <div class="panel"><h3>DATA FILES</h3><p>Regional groups: <b>389</b></p><p>Available: <b>393</b></p><p>Regulatory profile: current</p><button>Review Updates</button></div>
+    <div class="panel wide"><h3>RELAY / GATEWAY</h3>
+      <label><input type="radio" name="relay" checked> Eager Relay</label>
+      <label><input type="radio" name="relay"> Reluctant Relay</label>
+      <hr>
+      <label><input type="radio" name="gateway"> Full Gateway</label>
+      <label><input type="radio" name="gateway" checked> Emergency-only Gateway</label>
+      <label><input type="radio" name="gateway"> Gateway Disabled</label>
+      <p class="disclaimer">Gateway service is best effort. Disabling emergency gateway capability may delay or prevent emergency OMail delivery.</p>
+    </div>
+    <div class="panel"><h3>TODAY</h3><p>Send 63 / 100 KB</p><div class="bar"><i style="width:63%"></i></div><p>Receive 112 / 200 KB</p><div class="bar"><i style="width:56%"></i></div><p>Grid credits: <b>840 KB</b></p></div>
+  </div>
+</section>
+</main>
+
+<button class="emergency-launch" id="emergencyBtn">EMERGENCY OMAIL</button>
+
+<footer class="statusbar">
+  <span>● INTERNET <b>Offline</b></span>
+  <span class="good">● RADIO <b>Listening</b></span>
+  <span class="good">● GRID <b>3m ago</b></span>
+  <span>↑ <b>4 outgoing</b></span>
+  <span>↓ <b>7 available</b></span>
+  <span>SEND <b>63/100 KB</b></span>
+  <span>RECEIVE <b>112/200 KB</b></span>
+  <span>CREDIT <b>840 KB</b></span>
+</footer>
+</div>
+
+<div class="modal hidden" id="composeModal">
+ <div class="modal-card compose-modal">
+  <button class="close">×</button>
+  <h2>New OMail</h2>
+  <div class="field-row"><label>From</label><select><option>Alex</option><option>Example Vessel</option></select></div>
+  <div class="field-row"><label>To</label><input value="Northern Star"></div>
+  <div class="field-row"><label>Class</label><select><option>Normal</option><option>Priority (2× quota)</option></select></div>
+  <div class="field-row"><label>Subject</label><input value="Arrival tomorrow"></div>
+  <textarea>We should reach Ketchikan around noon.</textarea>
+  <div class="compose-stats"><span>Text: 382 B</span><span>Estimated Grid cost: 2.5 KB</span><span>Send budget: 63 / 100 KB</span></div>
+  <div class="public-note">All OMail is public radio traffic.</div>
+  <div class="actions"><button>Save Draft</button><button class="primary">Queue for Delivery</button></div>
+ </div>
+</div>
+
+<div class="modal hidden" id="emergencyModal">
+ <div class="modal-card emergency-modal">
+  <button class="close">×</button>
+  <h1>EMERGENCY OMAIL</h1>
+  <div class="gps">55°20.123'N 131°38.456'W · GPS 4s old</div>
+  <div class="emergency-options">
+    <button>Medical</button><button>Fire / Explosion</button><button>Taking on Water</button>
+    <button>Collision</button><button>Grounding</button><button>Disabled / Adrift</button>
+    <button>Person Overboard</button><button>Abandoning Vessel</button><button>Severe Weather Danger</button>
+    <button>Security / Violence</button><button>Other</button>
+  </div>
+  <p>Recipients are determined from location, vessel profile, emergency routing data, and configured emergency contacts.</p>
+ </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

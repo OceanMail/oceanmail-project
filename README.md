@@ -20,6 +20,7 @@ Read, in order:
 
 ## Station UX mockups
 
+- [Dated Station interface mockup archive](docs/history/station-ui-mockups/README.md)
 - [Early Station dashboard mockup](https://github.com/OceanMail/oceanmail-desktop/blob/main/desktop/docs/design/old-dashboard-mockup.png)
 - [Station web and Thunderbird mockups](https://github.com/OceanMail/oceanmail-desktop/blob/main/docs/design/mockups/2026-12-station-ui/README.md) — four screens covering the Station overview, message evidence trail, Thunderbird Station space, and Sent folder.
 
