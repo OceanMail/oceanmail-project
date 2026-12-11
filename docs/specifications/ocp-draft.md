@@ -1,4 +1,4 @@
-# OCP 0.1 / 0.2 — OceanMail Custody Protocol, wire format (prototype)
+# OCP 0.1 / 0.2 / 0.3 — OceanMail Custody Protocol, wire format (prototype)
 
 Status: DRAFT FOR PROTOTYPE (ADR-014). OCP is a **prototype**: versions are major.minor, 0.x versions are prototypes, and 1.0 is reserved for the first version the owner declares finished (ADR-014, ADR-020). This document will change while the prototype is measured. Nothing here is a production commitment.
 
@@ -16,6 +16,7 @@ Per ADR-014 (versioning) and ADR-020 (decision 4: OCP stays a 0.x prototype unti
 |---|---|---|---|
 | 0.1 | Prototype | One-way caller-to-responder exchange (§3, §4) | Rust ([wire.rs:281-293][wire-versions]); Python S0 prototype, 0.1 only ([ocp.py:36][py-versions]) |
 | 0.2 | Prototype | Two-way exchange in one session, PROGRESS (§7) | Rust only ([wire.rs:281-293][wire-versions]) |
+| 0.3 | Prototype, **normative layout below; not on station `main` yet** | Peer Station authentication: KK handshake in the HELLOs, a tag after every later message (§9, ADR-026) | Rust, station PR for #310 (not merged) |
 | 1.0 | Reserved | First version the owner declares finished | None |
 
 - A session runs at the highest version both HELLOs list; a 0.2 side meeting a 0.1-only peer runs a 0.1 session ([wire.rs:290-293][wire-versions], [session.rs:457-469][sess-hello]).
@@ -55,7 +56,7 @@ Type codes and ERROR codes: [wire.rs:13-29][wire-types].
 | 0x05 | END | empty: the sender has nothing more to send in this session |
 | 0x06 | CUSTODY | `n: varint`, then per item: `index: varint`, `status: u8` (0 = stored and fingerprint verified, 1 = fingerprint mismatch, discarded, 2 = refused) |
 | 0x07 | BYE | empty |
-| 0x0F | ERROR | `code: u8`, `reason: str` (1 = no common version, 2 = sealing mismatch, 3 = band refused, 4 = malformed) |
+| 0x0F | ERROR | `code: u8`, `reason: str` (1 = no common version, 2 = sealing mismatch, 3 = band refused, 4 = malformed; 0.3 adds 5 = authentication failed, 6 = unknown peer key, §9.4) |
 
 HELLO layout: [wire.rs:304-360][wire-hello]. A HELLO decoder ignores bytes after `sealing`, so a later version may extend the HELLO ([wire.rs:323-324][wire-hello-trailing]); every other message with trailing bytes is malformed ([wire.rs:187-193][wire-trailing]).
 
@@ -171,6 +172,95 @@ Implementations should write ITEM bytes to durable storage as they arrive rather
 | Approve before transit | **Future**, station #118 | Selection hook exists; mail path wants everything (§7.2). |
 | Station OMail object store | **Future** (project #38) | Mail-shaped items handed to Postfix (§1 rule 3). |
 | OCP on RF bearers other than HF | **Future** (ADR-025) | Mercury TNC only. |
+
+## 9. OCP 0.3 (peer authentication)
+
+Status: prototype. Design: ADR-026 (accepted, owner Q23 option B). This section is the normative byte layout (Primary's ruling (a) on squad-ops #24, comment 7608195815): station code and tests follow it. It is not on station `main` yet; the first implementation is the station PR for issue #310.
+
+0.3 is 0.2 plus peer authentication. No message type is added and every 0.2 body keeps its encoding. Two things change on the wire: the HELLO gains three fields, and after the HELLOs every message except ERROR is followed by a 16-byte tag. Messages stay readable on air (ADR-009): nothing is encrypted.
+
+Analogy: today a boat answering the radio says its name. In 0.3 it answers with a code only the real boat can produce, and every later sentence carries a short checksum only the two boats can compute.
+
+### 9.1 Who lists 0.3
+
+- A side lists 0.3 in its HELLO only when it can authenticate: `peer_auth` is `prefer` or `require` (ADR-026 §4) and it holds link keys. A caller also needs a valid link key for the Station it calls, because KK needs it before the first message.
+- A HELLO that lists 0.3 carries the §9.2 fields. If both HELLOs list 0.3 and one has no §9.2 fields, the side that sees it sends ERROR 5 and closes.
+- A side that cannot authenticate lists at most 0.2; a 0.3 side meeting it runs a 0.2 session, marked unauthenticated, under `prefer`. Under `require` that is ERROR 1 (ADR-026 §4: only `require` prevents a downgrade).
+
+### 9.2 HELLO (0.3)
+
+The 0.1 HELLO fields (§3), then, in this order and with nothing after them:
+
+| Field | Encoding | Meaning |
+|---|---|---|
+| `key_id` | `str` | The sender's link-key id (ADR-026 §1). Lab keys: `lab-` and 16 hex digits. |
+| `e` | `bytes(32)` | A fresh X25519 ephemeral public key for this session only. |
+| `tag` | `bytes(16)` | The sender's handshake payload tag (§9.3). |
+
+A 0.1 or 0.2 reader ignores these bytes (§3: a HELLO decoder ignores bytes after `sealing`). When the session runs at 0.3, bytes after `sealing` that are not exactly these three fields are malformed (ERROR 4).
+
+"The HELLO without `e`" below means the HELLO **body** up to and including `key_id`: the body without its last 48 bytes.
+
+### 9.3 Handshake
+
+`Noise_KK_25519_ChaChaPoly_SHA256` (Noise revision 34) with the two ADR-026 §2 extensions. Both static keys are the link keys from the key directory (lab: the Station-local lab key directory, ADR-026 §7). Both payloads are empty, so each payload tag is exactly the 16-byte ChaCha20-Poly1305 tag of `EncryptAndHash("")`.
+
+```text
+prologue = caller HELLO without e
+-> s                          (pre-message: caller link key, looked up by the responder by station and key_id)
+<- s                          (pre-message: responder link key, looked up by the caller for the Station it calls)
+-> e, es, ss, MixHash(OFFER), payload tag      caller: HELLO carries e and tag; OFFER follows untagged
+<- MixHash(responder HELLO without e), e, ee, se, payload tag      responder: HELLO carries e and tag
+Split() -> c1 tags caller-to-responder messages, c2 responder-to-caller
+```
+
+- `MixHash(OFFER)` covers the caller's whole OFFER message as framed: `type`, `len` and body.
+- The caller's HELLO and OFFER and the responder's HELLO are the only messages without a trailing tag. The OFFER is covered by the message-1 payload tag instead.
+- The responder answers the caller's HELLO only after message 1 verifies. A responder that knows which Station the call is from (the Station: the caller's callsign, which picks the outbox and records it serves) gives ERROR 6 to a HELLO that names another Station, so authentication is bound to the peer it serves. The caller accepts the responder only if its HELLO names the Station it called with the `key_id` it looked up, and message 2 verifies.
+- The OFFER is **not authenticated** when message 1 verifies: message 1 can be replayed (Noise §7.7). The responder treats it as authenticated only when the caller's first tagged message (§9.5) verifies, and records `authenticated` only then (ADR-026 §2). Until then it makes no durable change for the OFFER, and keeps no custody record of its first reply: a session that ends first leaves none. Its first reply may still carry CUSTODY for items it already holds complete, where answering needs no write, and refusals. An item it could settle only by writing is not wanted and gets its record in the responder's final CUSTODY, not in its first reply. That covers every byte held but not yet verified, a zero-length item (§4.1 rule 5), and a held item whose band and flags are not yet recorded.
+- A low-order public key (an all-zero Diffie-Hellman result) fails the handshake.
+
+### 9.4 Tags and errors
+
+After the HELLOs, every message except ERROR is followed by `tag: bytes(16)`, outside `len`:
+
+```text
+type: u8, len: varint, body: bytes(len), tag: bytes(16)
+tag = ChaCha20-Poly1305(key = this direction's Split() key, nonce = this direction's counter, ad = type || len || body exactly as sent, plaintext = empty)
+```
+
+- The nonce is the Noise nonce: 4 zero bytes, then the 64-bit counter little-endian. Each direction's counter starts at 0 with its first tagged message and goes up by one per tagged message. A failed check does not advance it.
+- The tag covers the frame bytes as sent, including the length varint as written.
+- ERROR carries no tag: a side may need to send ERROR before it has `Split()` keys, and an ERROR only ends a session, which jamming can do too. A receiver never records custody from an ERROR.
+- A message whose tag does not verify ends the session with ERROR 5. That covers wrong keys, altered, injected, replayed, reordered and reflected messages. Nothing is retried within that session (ADR-026 §3); items without CUSTODY 0 stay queued.
+- New ERROR codes:
+
+| Code | Meaning |
+|---|---|
+| 5 | Authentication failed: a HELLO that lists 0.3 without the §9.2 fields, a handshake or message tag that does not verify, or a low-order key |
+| 6 | Unknown peer key: no link key for the peer's station and `key_id`, or the key has expired (ADR-026 §5). The item stays queued. |
+
+### 9.5 Session (0.3)
+
+The 0.2 session (§7.2), with the HELLO fields and tags:
+
+```text
+caller    → HELLO(key_id, e, tag1), OFFER(c)                              no tags
+responder → HELLO(key_id, e, tag2), [CUSTODY(c) held]+t, WANT(c)+t, OFFER(r)+t
+caller    → [CUSTODY(r) held]+t, WANT(r)+t, ITEM(c)+t ..., END+t        ← PROGRESS(c)+t
+responder → CUSTODY(c)+t, ITEM(r)+t ..., END+t                          ← PROGRESS(r)+t
+caller    → CUSTODY(r)+t, BYE+t
+```
+
+- The caller's first tagged message (CUSTODY(r) or WANT(r)) is the one that authenticates the OFFER (§9.3). It always comes before any ITEM(c).
+- A receiver checks an ITEM's tag before any of its bytes reach durable storage, so in 0.3 an ITEM is read whole rather than streamed byte by byte (§7.4 still applies across ITEM messages).
+- Same five radio turnarounds as 0.2. Byte cost: 48 bytes plus `key_id` per HELLO, 16 bytes per later message (ADR-026, "Byte cost on HF"); the S0 run (station #312) measures it.
+- Custody records name the peer as `authenticated(<key_id>)` or `unauthenticated` (ADR-026 §6).
+
+### 9.6 Not in 0.3
+
+- Broadcast authentication (ADR-026 "Consequences").
+- The Server-signed key directory (ADR-016, server #21): lab keys stand in for it with no wire change (ADR-026 §7).
 
 ## Station references (`oceanmail-station` `main` @ `039c74c`)
 
