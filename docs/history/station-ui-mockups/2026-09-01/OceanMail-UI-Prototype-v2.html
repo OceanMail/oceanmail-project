@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OceanMail UI Prototype v2</title>
+<style>
+:root{
+  --bg:#08131d; --bg2:#0d1d29; --panel:#102433; --panel2:#142b3d; --panel3:#1b3447;
+  --line:#31495a; --line2:#405b6d; --text:#eef6fb; --muted:#9aafbd; --blue:#2586c7;
+  --blue2:#58b6ec; --green:#57ca63; --yellow:#e1b84f; --red:#df4b4b; --paper:#edf3f6;
+  --paperline:#c5d1d8; --ink:#1c2a33;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#061019;color:var(--text);font:13px/1.35 "Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+#app{height:100%;display:grid;grid-template-rows:54px 1fr 46px;min-width:1180px}
+.top{
+  display:flex;align-items:center;background:linear-gradient(#112232,#0a1721);
+  border-bottom:1px solid #263d4d;box-shadow:0 1px 3px #0008;padding:0 14px
+}
+.brand{display:flex;align-items:center;width:180px;font-size:20px;font-weight:700}
+.logo{width:30px;height:30px;border-radius:50%;margin-right:8px;background:radial-gradient(circle at 40% 35%,#5dc6fa,#0876b6 70%);
+  display:grid;place-items:center;font-size:20px}
+.mainnav{height:100%;display:flex;gap:4px}
+.mainnav button{height:100%;border:0;border-bottom:3px solid transparent;background:transparent;color:#c4d0d7;padding:0 18px}
+.mainnav button.active{background:#17364d;color:#fff;border-bottom-color:#3ba4df}
+.station-name{margin-left:auto;color:#dce9ef}.dot{color:#58cf67}
+.workspace{min-height:0;display:flex;background:#0b1721}
+.leftnav{width:186px;background:#0b1a25;border-right:1px solid #2a4354;display:flex;flex-direction:column}
+.section-label{padding:13px 12px 7px;color:#8ca4b5;font-size:11px;letter-spacing:.08em}
+.compose{margin:0 10px 10px;background:#2587c8;color:#fff;border:0;border-radius:4px;padding:9px;font-weight:600}
+.account-title{margin:0 8px 3px;padding:8px 8px;background:#152c3c;border:1px solid #284458;border-radius:4px;font-weight:700;display:flex;align-items:center}
+.account-title small{margin-left:auto;color:#8ca4b5;font-size:9px}
+.folder{display:flex;align-items:center;width:100%;border:0;background:transparent;color:#d3dde3;padding:6px 12px 6px 22px;text-align:left}
+.folder:hover,.folder.active{background:#174565}
+.folder b{margin-left:auto;background:#237fba;padding:0 6px;border-radius:8px;font-size:10px}
+.locked{color:#f0be4a}.spacer{flex:1}.left-bottom{padding:10px;border-top:1px solid #294254;color:#8fa5b4}
+.content{flex:1;min-width:0;display:flex;flex-direction:column}
+.toolbar{height:45px;border-bottom:1px solid #2d4556;display:flex;align-items:center;gap:6px;padding:6px 10px;background:#10202d}
+.toolbar button{background:#182f40;color:#dae7ee;border:1px solid #345469;border-radius:3px;padding:6px 11px}
+.toolbar .search{margin-left:auto;width:310px;background:#08131c;border:1px solid #2f4c60;color:#7c93a2;padding:7px 11px;border-radius:3px}
+.mailbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(520px,1.9fr) minmax(300px,.95fr)}
+.list{overflow:auto;border-right:1px solid #2e4657;background:#dfe7eb}
+.headrow,.row{display:grid;grid-template-columns:26px 1.25fr 2fr 66px 70px 78px;gap:7px;align-items:center}
+.headrow{position:sticky;top:0;z-index:2;padding:8px 10px;background:#183042;color:#d3dce2;font-size:11px;border-bottom:1px solid #263f51}
+.row{width:100%;border:0;border-bottom:1px solid #bdcbd3;background:#eef3f6;color:#172832;text-align:left;padding:8px 10px}
+.row:hover,.row.selected{background:#d9edf8}
+.tag{display:inline-block;font-size:9px;padding:1px 4px;border:1px solid;border-radius:2px;font-weight:700}
+.tlocal{color:#267744;background:#effff3}.tpriority{color:#d82a2a;background:#fff2f2}.tavailable{color:#236ea4;background:#edf7ff}.tgroup{color:#4f56a8;background:#f2f1ff}
+.reader{background:#eef3f5;color:#16242d;padding:19px 18px;overflow:auto}
+.reader h2{font-size:17px;margin:0 0 7px}.reader .meta{font-size:12px;color:#3c4d57;line-height:1.65}
+.reader hr{border:0;border-top:1px solid #becbd2;margin:15px 0}.reader p{font-size:14px}
+.public{margin-top:26px;padding-top:10px;border-top:1px solid #899ba6;font-size:11px;font-weight:700}
+.attachment{margin-top:18px;padding:10px;background:#e3eaee;border:1px solid #becbd2;border-radius:3px}
+.status{
+  display:flex;align-items:center;gap:22px;padding:0 14px;background:#091721;border-top:1px solid #2b4658;
+  box-shadow:0 -1px 4px #0008;font-size:11px;white-space:nowrap
+}
+.status span b{display:block;color:#dce8ef;font-weight:600}.status .ok{color:#61cc69}.status .warn{color:#e3bc55}
+.statusbar{height:7px;background:#122a38;border:1px solid #2e4b5f;min-width:90px}.statusbar i{display:block;height:100%;background:#5cb84f;width:63%}
+.hidden{display:none!important}
+.view{height:100%}
+.stationview{padding:14px;background:#0b1721;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#102433;border:1px solid #2c495d;border-radius:5px;padding:12px;min-height:115px;box-shadow:inset 0 1px #ffffff08}
+.card h3{font-size:10px;letter-spacing:.08em;color:#a1b5c2;margin:0 0 9px}.card strong{font-size:14px}.good{color:#60cf68}
+.card p{margin:5px 0;color:#d2dce2}.card .sub{font-size:11px;color:#8fa6b6}
+.card.wide{grid-column:span 2}.card label{display:block;margin:6px 0}.card button{background:#1a3548;color:white;border:1px solid #456176;border-radius:3px;padding:6px 10px}
+.card .bigstat{font-size:21px;color:#56baf1;font-weight:700}
+.update-line{display:flex;justify-content:space-between;border-top:1px solid #294659;padding:5px 0}.update-line:first-of-type{border-top:0}
+.chatlayout{height:100%;display:grid;grid-template-columns:230px 1fr;background:#0b1721}
+.chatside{border-right:1px solid #2c4657;padding:11px;background:#0d1d29}.chatside h4{font-size:10px;color:#839cad;margin:14px 5px 5px}
+.chatside button{width:100%;text-align:left;border:0;background:transparent;color:#d6e0e6;padding:7px;border-radius:3px}.chatside button.active,.chatside button:hover{background:#154361}
+.chatmain{display:flex;flex-direction:column}.chathead{padding:13px 17px;border-bottom:1px solid #2c4556;display:flex;justify-content:space-between}
+.chatnotice{padding:8px 17px;color:#c4d1d8;border-bottom:1px solid #283f50;font-size:11px;font-weight:700}
+.chatlog{flex:1;padding:15px 18px;overflow:auto}.chatmsg{display:grid;grid-template-columns:52px 130px 1fr;margin:10px 0}.chatmsg time{color:#718a9b}.chatmsg b{color:#e7eef2}
+.chatcompose{border-top:1px solid #2c4556;padding:10px 15px 5px;display:flex;gap:6px}.chatcompose input{flex:1;background:#08131c;color:white;border:1px solid #35556a;padding:9px}.chatcompose button{width:80px;background:#2585c2;border:0;color:white}
+.pending{text-align:right;color:#54aee1;padding:0 15px 10px;font-size:10px}
+.cardsview{padding:18px;overflow:auto}.cardsrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.person{background:#102433;border:1px solid #2f4c60;border-radius:5px;padding:15px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid #2e4a5c;background:#2e4a5c;gap:1px}.day{background:#102433;min-height:160px;padding:8px}.event{margin-top:12px;background:#184e70;padding:7px;border-radius:3px}
+.modalback{position:fixed;inset:0;background:#000a;z-index:30;display:grid;place-items:center}.modal{width:650px;background:#102433;border:1px solid #52748a;border-radius:6px;padding:18px;box-shadow:0 20px 70px #000}.modal h2{margin-top:0}.formrow{display:grid;grid-template-columns:75px 1fr;align-items:center;margin:7px 0}.formrow input,.formrow select,.modal textarea{background:#08131c;color:#fff;border:1px solid #3b596d;padding:7px}.modal textarea{width:100%;height:145px;margin-top:8px}
+.modal .actions{text-align:right;margin-top:12px}.modal .actions button{padding:8px 13px;margin-left:6px}.primary{background:#2585c2!important;color:#fff;border:0!important}
+.closex{float:right;background:transparent!important;border:0!important;color:white;font-size:20px}
+.emergency-button{position:fixed;right:14px;top:65px;z-index:8;background:#a92020;color:#fff;border:2px solid #f15a5a;border-radius:5px;padding:10px 14px;font-weight:800}
+.emodal{border-color:#a64b4b}.emodal h1{color:#ff6767}.emgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.emgrid button{padding:13px;background:#38242a;color:#fff;border:1px solid #9d505b}
+.transferwrap{height:100%;padding:15px;overflow:auto}.transfer-title{display:flex;justify-content:space-between;align-items:center}.toggle button{padding:7px 16px;background:#183144;border:1px solid #3b596d;color:white}.toggle button.active{background:#267fb9}
+.transferbox{margin-top:10px;background:#102433;border:1px solid #2e4b5f;border-radius:5px;padding:12px}.progress{height:10px;background:#071219;border:1px solid #314e60;margin:9px 0}.progress i{display:block;height:100%;background:#5dbc4f;width:81%}.qitem{display:flex;align-items:center;gap:9px;border-top:1px solid #2b4658;padding:10px 0}.qitem span{flex:1}.qitem button{background:#224962;color:white;border:1px solid #44657b;padding:5px 8px;border-radius:3px}
+.available{height:100%;padding:18px;display:grid;grid-template-columns:1.7fr 1fr;gap:12px;overflow:auto}.lightcard{background:#eaf0f3;color:#192a34;border-radius:5px;padding:16px}.sumrow{display:grid;grid-template-columns:1.5fr 1fr 90px;border-top:1px solid #bdcbd3;padding:11px 0}.lightcard button{display:block;width:100%;margin:7px 0;background:#d9e5eb;border:1px solid #aebfc9;padding:8px;text-align:left}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.stat{background:#dce7ec;padding:10px;border-radius:4px}.stat b{display:block;font-size:20px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><div class="logo">≋</div>OceanMail</div>
+    <div class="mainnav">
+      <button class="tab active" data-view="mail">✉ Mail</button>
+      <button class="tab" data-view="chat">▱ Chat</button>
+      <button class="tab" data-view="contacts">● Contacts</button>
+      <button class="tab" data-view="calendar">▣ Calendar</button>
+      <button class="tab" data-view="station">⚓ Station</button>
+    </div>
+    <div class="station-name"><span class="dot">●</span> Example Vessel Station</div>
+  </header>
+
+  <section class="workspace">
+    <aside class="leftnav" id="mailLeft">
+      <div class="section-label">MAIL</div>
+      <button class="compose" id="composeOpen">New OMail</button>
+
+      <div class="account-title">⌄ Example Vessel <small>VESSEL</small></div>
+      <button class="folder active" data-mail="inbox">▣ Inbox <b>3</b></button>
+      <button class="folder" data-mail="available">◉ Available Mail <b>17</b></button>
+      <button class="folder" data-mail="outgoing">⇧ Outgoing <b>4</b></button>
+      <button class="folder">✓ Sent</button>
+      <button class="folder">□ Drafts</button>
+      <button class="folder">⌫ Trash</button>
+
+      <div class="account-title">⌄ Alex <small>⚙</small></div>
+      <button class="folder">▣ Inbox <b>2</b></button>
+      <button class="folder">◉ Available Mail <b>8</b></button>
+      <button class="folder">⇧ Outgoing</button>
+      <button class="folder">✓ Sent</button>
+      <button class="folder">□ Drafts</button>
+      <button class="folder">⌫ Trash</button>
+
+      <div class="account-title locked">🔒 Casey <small>4 NEW</small></div>
+      <button class="folder">Unlock Account</button>
+
+      <div class="section-label">GROUP MAILBOXES</div>
+      <button class="folder">▣ Troller Fleet <b>7</b></button>
+      <div class="spacer"></div>
+      <div class="left-bottom">Settings</div>
+    </aside>
+
+    <main class="content">
+      <div id="view-mail" class="view">
+        <div class="toolbar">
+          <button id="showInbox">Inbox</button>
+          <button id="showAvailable">Available Mail</button>
+          <button id="showTransfers">Transfers</button>
+          <button>Reply</button><button>Forward</button><button>More ▾</button>
+          <input class="search" placeholder="Search messages">
+        </div>
+
+        <div id="mailInbox" class="mailbody">
+          <div class="list">
+            <div class="headrow"><span></span><span>From</span><span>Subject</span><span>Size</span><span>Received</span><span>Status</span></div>
+            <button class="row selected"><span>☆</span><span>Partner Vessel</span><span>Engine parts</span><span>1.2 KB</span><span>09:31</span><span><i class="tag tlocal">LOCAL</i></span></button>
+            <button class="row"><span>☆</span><span>Harbor Office</span><span>Arrival tomorrow</span><span>312 B</span><span>08:14</span><span><i class="tag tlocal">LOCAL</i></span></button>
+            <button class="row"><span>☆</span><span>Casey</span><span>Weather update</span><span>2.1 KB</span><span>07:42</span><span><i class="tag tpriority">PRIORITY</i></span></button>
+            <button class="row"><span>☆</span><span>Example Vessel</span><span>Fuel report</span><span>782 B</span><span>Yesterday</span><span><i class="tag tlocal">LOCAL</i></span></button>
+            <button class="row"><span>☆</span><span>Troller Fleet</span><span>Meeting Saturday</span><span>612 B</span><span>Yesterday</span><span><i class="tag tgroup">GROUP</i></span></button>
+            <button class="row"><span>☆</span><span>Partner Vessel</span><span>Re: Arrival tomorrow</span><span>420 B</span><span>Yesterday</span><span><i class="tag tlocal">LOCAL</i></span></button>
+            <button class="row"><span>☆</span><span>Casey</span><span>Photos from trip</span><span>1.8 KB</span><span>—</span><span><i class="tag tavailable">AVAILABLE</i></span></button>
+            <button class="row"><span>☆</span><span>Partner Vessel</span><span>Charts update</span><span>3.2 KB</span><span>—</span><span><i class="tag tavailable">AVAILABLE</i></span></button>
+          </div>
+          <article class="reader">
+            <h2>Engine parts <span class="tag tlocal" style="float:right">LOCAL</span></h2>
+            <div class="meta">From: Partner Vessel<br>To: Example Vessel<br>Received: Today 09:31<br>Size: 1.2 KB</div>
+            <hr>
+            <p>The spare impeller arrived yesterday.</p>
+            <p>We’ll bring it with us when we cross your path tomorrow.</p>
+            <p>— Pat</p>
+            <div class="attachment">Attachment: impeller_320.jpg · 1.0 KB</div>
+            <div class="public">ALL OMAIL IS PUBLIC RADIO TRAFFIC.<br>Do not include sensitive information.</div>
+          </article>
+        </div>
+
+        <div id="mailAvailable" class="available hidden">
+          <div class="lightcard">
+            <h2>Available OMail</h2>
+            <p>Compact manifest summary. Message bodies are not downloaded yet.</p>
+            <div class="sumrow"><b>Casey @ Example Vessel</b><span>37 messages</span><span class="tag tpriority">2 PRIORITY</span></div>
+            <div class="sumrow"><b>Partner Vessel</b><span>8 messages</span><span></span></div>
+            <div class="sumrow"><b>Harbor Office</b><span>4 messages</span><span class="tag tpriority">1 PRIORITY</span></div>
+            <p style="color:#5d707c">Mailbox summary received: 114 B</p>
+          </div>
+          <div class="lightcard">
+            <h3>Manifest detail</h3>
+            <p>Spend only the RF bytes needed to learn more.</p>
+            <button>Show Priority · ~42 B</button>
+            <button>Show First 4 · ~91 B</button>
+            <button>Expand All · ~640 B</button>
+            <div class="stats">
+              <div class="stat"><b>49</b><span>messages</span></div>
+              <div class="stat"><b>3</b><span>priority</span></div>
+              <div class="stat"><b>68 KB</b><span>estimated text</span></div>
+              <div class="stat"><b>7</b><span>attachments</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="mailTransfers" class="transferwrap hidden">
+          <div class="transfer-title">
+            <h2 id="dirTitle">OUTGOING</h2>
+            <div class="toggle"><button class="dir active" data-dir="out">Outgoing</button><button class="dir" data-dir="in">Incoming</button></div>
+          </div>
+          <div class="transferbox">
+            <b id="activeLabel">TRANSMITTING</b>
+            <div style="font-size:17px;margin-top:5px" id="activeTransfer">Engine parts → Partner Vessel</div>
+            <div class="progress"><i></i></div>
+            <div>81% · ~2m remaining</div>
+          </div>
+          <div class="transferbox">
+            <h3 style="font-size:10px;color:#91aaba">NEXT</h3>
+            <div class="qitem">≡ <span>Arrival notice → Harbor Office</span><b>2.1 KB · ~1m</b></div>
+            <div class="qitem">≡ <span>Generator information → Casey</span><b>11.8 KB · ~5m</b></div>
+            <div class="qitem">≡ <span>Supplies list → Troller Fleet</span><b>4.3 KB · ~2m</b></div>
+          </div>
+          <div class="transferbox">
+            <h3 style="font-size:10px;color:#91aaba">WAITING FOR BUDGET</h3>
+            <div class="qitem">≡ <span>Engine manual → Partner Vessel<br><small style="color:#e0b84f">Eligible tomorrow</small></span><button>Use 38.2 KB Credit</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-chat" class="view hidden">
+        <div class="chatlayout">
+          <aside class="chatside">
+            <div class="section-label">CHAT</div>
+            <h4>DIRECT</h4><button>Partner Vessel — Pat <span class="dot">●</span></button><button>Raven — Alice <span class="dot">●</span></button>
+            <h4>REGIONAL</h4><button>✓ Southeast Alaska</button><button class="active">✓ Ketchikan <span class="dot">●</span></button>
+            <h4>GROUPS</h4><button>Fishing <span class="dot">●</span></button><button>Saturday Night</button>
+            <h4>RECENTLY SEEN</h4><button>Aurora <small style="float:right">8m</small></button><button>Wanderer <small style="float:right">12m</small></button>
+          </aside>
+          <div class="chatmain">
+            <div class="chathead"><div><b># Ketchikan</b> <span style="color:#58b6ec;font-size:10px">REGISTERED</span></div><span>6 active stations</span></div>
+            <div class="chatnotice">ALL OCHAT IS PUBLIC RADIO TRAFFIC.</div>
+            <div class="chatlog">
+              <div class="chatmsg"><time>13:42</time><b>Partner Vessel</b><span>Anyone know whether the fuel dock is open?</span></div>
+              <div class="chatmsg"><time>13:43</time><b>Example Vessel</b><span>Yes, until 1700.</span></div>
+              <div class="chatmsg"><time>13:43</time><b>Raven</b><span>@ExampleVessel thanks</span></div>
+            </div>
+            <div class="chatcompose"><input value="Thanks!"><button>Queue</button></div>
+            <div class="pending">TRANSMISSION PENDING · waiting for airtime</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-contacts" class="view cardsview hidden">
+        <h2>Contacts</h2>
+        <div class="cardsrow">
+          <div class="person"><h3>Partner Vessel</h3><p>Pat Doe</p><p><span class="dot">●</span> Seen 7m ago</p><p>OMail + OChat available</p></div>
+          <div class="person"><h3>Raven</h3><p>Alice</p><p><span class="dot">●</span> Seen 12m ago</p><p>Contact edits pending sync</p></div>
+          <div class="person"><h3>Recently Seen</h3><p>Aurora · 8m</p><p>Wanderer · 12m</p><p>Explorer · 18m</p></div>
+        </div>
+      </div>
+
+      <div id="view-calendar" class="view cardsview hidden">
+        <h2>Calendar</h2>
+        <div class="calendar">
+          <div class="day"><b>Mon 1</b></div><div class="day"><b>Tue 2</b><div class="event">Dinner — Partner Vessel<br><small>◐ Pending sync</small></div></div>
+          <div class="day"><b>Wed 3</b></div><div class="day"><b>Thu 4</b><div class="event">Fuel dock<br><small>Synced</small></div></div>
+          <div class="day"><b>Fri 5</b></div><div class="day"><b>Sat 6</b><div class="event">Troller Fleet meeting</div></div><div class="day"><b>Sun 7</b></div>
+        </div>
+      </div>
+
+      <div id="view-station" class="view stationview hidden">
+        <div class="grid">
+          <div class="card"><h3>GRID</h3><strong class="good">● Healthy</strong><p>Last contact: 3m ago</p><p class="sub">Estimated path to server: Good · 4.8 kbps</p></div>
+          <div class="card"><h3>RADIO</h3><strong class="good">● Listening</strong><p>PACTOR</p><p class="sub">Trusted time: GPS · 4s old</p></div>
+          <div class="card"><h3>INTERNET</h3><strong>○ Offline</strong><p class="sub">Gateway unavailable</p></div>
+          <div class="card"><h3>OMAIL</h3><p>4 outgoing</p><p>7 available</p><p>2 waiting for budget</p></div>
+          <div class="card"><h3>GRID VISIBILITY</h3><div class="bigstat">37</div><p>vessels · 4 hops</p><p>14 vessels · 2 hops</p><p>2 vessels · 1 hop</p><p>6 OChat stations available</p></div>
+          <div class="card"><h3>DATA FILES</h3>
+            <div class="update-line"><span>Regional groups</span><b>389</b></div>
+            <div class="update-line"><span>Update available</span><b>393</b></div>
+            <div class="update-line"><span>Regulatory profile</span><b>Current</b></div>
+            <button>Review Updates</button>
+          </div>
+          <div class="card wide"><h3>RELAY / GATEWAY</h3>
+            <label><input type="radio" name="relay" checked> Eager Relay</label>
+            <label><input type="radio" name="relay"> Reluctant Relay</label>
+            <hr style="border-color:#2b485a">
+            <label><input type="radio" name="gate"> Full Gateway</label>
+            <label><input type="radio" name="gate" checked> Emergency-only Gateway</label>
+            <label><input type="radio" name="gate"> Gateway Disabled</label>
+            <p class="sub" style="color:#dfb84e">Disabling emergency gateway service may delay or prevent emergency OMail delivery. Best effort only.</p>
+          </div>
+          <div class="card"><h3>TODAY</h3><p>Send 63 / 100 KB</p><div class="statusbar"><i></i></div><p>Receive 112 / 200 KB</p><div class="statusbar"><i style="width:56%"></i></div><p>Grid Credits <b>840 KB</b></p></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <footer class="status">
+    <span class="warn">● INTERNET<b>Offline</b></span>
+    <span class="ok">● RADIO<b>Listening</b></span>
+    <span class="ok">● GRID<b>3m ago</b></span>
+    <span>↑<b>4 outgoing</b></span>
+    <span>↓<b>7 available</b></span>
+    <span>SEND<b>63 / 100 KB</b></span>
+    <span>RECEIVE<b>112 / 200 KB</b></span>
+    <span>CREDIT<b>840 KB</b></span>
+  </footer>
+</div>
+
+<button class="emergency-button" id="emOpen">EMERGENCY OMAIL</button>
+
+<div class="modalback hidden" id="composeModal">
+  <div class="modal">
+    <button class="closex" data-close>×</button>
+    <h2>New OMail</h2>
+    <div class="formrow"><label>From</label><select><option>Alex</option><option>Example Vessel</option></select></div>
+    <div class="formrow"><label>To</label><input value="Partner Vessel"></div>
+    <div class="formrow"><label>Class</label><select><option>Normal</option><option>Priority (2× quota)</option></select></div>
+    <div class="formrow"><label>Subject</label><input value="Arrival tomorrow"></div>
+    <textarea>We should reach Ketchikan around noon.</textarea>
+    <p style="font-size:11px;color:#9fb3c0">Text 382 B · Estimated Grid cost 2.5 KB · Daily send budget 63 / 100 KB</p>
+    <div class="public">ALL OMAIL IS PUBLIC RADIO TRAFFIC.</div>
+    <div class="actions"><button>Save Draft</button><button class="primary">Queue for Delivery</button></div>
+  </div>
+</div>
+
+<div class="modalback hidden" id="emModal">
+  <div class="modal emodal">
+    <button class="closex" data-close>×</button>
+    <h1>EMERGENCY OMAIL</h1>
+    <p><b>55°20.123'N 131°38.456'W</b> · GPS 4s old</p>
+    <div class="emgrid">
+      <button>Medical</button><button>Fire / Explosion</button><button>Taking on Water</button>
+      <button>Collision</button><button>Grounding</button><button>Disabled / Adrift</button>
+      <button>Person Overboard</button><button>Abandoning Vessel</button><button>Severe Weather Danger</button>
+      <button>Security / Violence</button><button>Other</button>
+    </div>
+    <p style="color:#aebfc9">Recipients are determined from location, vessel profile, emergency routing data, and configured emergency contacts.</p>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$$('.tab').forEach(b=>b.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  $$('.view').forEach(v=>v.classList.add('hidden'));
+  $('#view-'+b.dataset.view).classList.remove('hidden');
+  $('#mailLeft').style.display = b.dataset.view==='mail' ? 'flex':'none';
+});
+function showMail(which){
+  $('#mailInbox').classList.add('hidden'); $('#mailAvailable').classList.add('hidden'); $('#mailTransfers').classList.add('hidden');
+  if(which==='inbox') $('#mailInbox').classList.remove('hidden');
+  if(which==='available') $('#mailAvailable').classList.remove('hidden');
+  if(which==='transfers') $('#mailTransfers').classList.remove('hidden');
+}
+$('#showInbox').onclick=()=>showMail('inbox');
+$('#showAvailable').onclick=()=>showMail('available');
+$('#showTransfers').onclick=()=>showMail('transfers');
+$$('.folder[data-mail]').forEach(b=>b.onclick=()=>{
+  $$('.folder[data-mail]').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  showMail(b.dataset.mail==='available'?'available':b.dataset.mail==='outgoing'?'transfers':'inbox');
+});
+$$('.row').forEach(r=>r.onclick=()=>{$$('.row').forEach(x=>x.classList.remove('selected'));r.classList.add('selected')});
+$$('.dir').forEach(b=>b.onclick=()=>{
+  $$('.dir').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  if(b.dataset.dir==='in'){
+    $('#dirTitle').textContent='INCOMING'; $('#activeLabel').textContent='RECEIVING';
+    $('#activeTransfer').textContent='Charts update ← Partner Vessel';
+  }else{
+    $('#dirTitle').textContent='OUTGOING'; $('#activeLabel').textContent='TRANSMITTING';
+    $('#activeTransfer').textContent='Engine parts → Partner Vessel';
+  }
+});
+$('#composeOpen').onclick=()=>$('#composeModal').classList.remove('hidden');
+$('#emOpen').onclick=()=>$('#emModal').classList.remove('hidden');
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modalback').classList.add('hidden'));
+$$('.modalback').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.add('hidden')});
+</script>
+</body>
+</html>
