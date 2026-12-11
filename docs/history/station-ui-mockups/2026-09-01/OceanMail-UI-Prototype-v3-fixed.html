@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OceanMail UI Prototype v3</title>
+<style>
+:root{
+  --bg:#08131d; --bg2:#0d1d29; --panel:#102433; --panel2:#142b3d; --panel3:#1b3447;
+  --line:#31495a; --line2:#405b6d; --text:#eef6fb; --muted:#9aafbd; --blue:#2586c7;
+  --blue2:#58b6ec; --green:#57ca63; --yellow:#e1b84f; --red:#df4b4b; --paper:#edf3f6;
+  --paperline:#c5d1d8; --ink:#1c2a33;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#061019;color:var(--text);font:13px/1.35 "Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+#app{height:100%;display:grid;grid-template-rows:54px 1fr 46px;min-width:1180px}
+.top{display:flex;align-items:center;background:linear-gradient(#112232,#0a1721);border-bottom:1px solid #263d4d;box-shadow:0 1px 3px #0008;padding:0 14px}
+.brand{display:flex;align-items:center;width:180px;font-size:20px;font-weight:700}
+.logo{width:30px;height:30px;border-radius:50%;margin-right:8px;background:radial-gradient(circle at 40% 35%,#5dc6fa,#0876b6 70%);display:grid;place-items:center;font-size:20px}
+.mainnav{height:100%;display:flex;gap:4px}
+.mainnav button{height:100%;border:0;border-bottom:3px solid transparent;background:transparent;color:#c4d0d7;padding:0 18px}
+.mainnav button.active{background:#17364d;color:#fff;border-bottom-color:#3ba4df}
+.station-name{margin-left:auto;color:#dce9ef}.dot{color:#58cf67}
+.workspace{min-height:0;display:flex;background:#0b1721}
+.leftnav{width:196px;background:#0b1a25;border-right:1px solid #2a4354;display:flex;flex-direction:column}
+.section-label{padding:13px 12px 7px;color:#8ca4b5;font-size:11px;letter-spacing:.08em}
+.compose{margin:0 10px 10px;background:#2587c8;color:#fff;border:0;border-radius:4px;padding:9px;font-weight:600}
+.account-title{margin:0 8px 3px;padding:8px 8px;background:#152c3c;border:1px solid #284458;border-radius:4px;font-weight:700;display:flex;align-items:center}
+.account-title small{margin-left:auto;color:#8ca4b5;font-size:9px}
+.account-gear{margin-left:6px;border:0;background:transparent;color:#9bb6c7;padding:0 3px}
+.folder{display:flex;align-items:center;width:100%;border:0;background:transparent;color:#d3dde3;padding:6px 12px 6px 22px;text-align:left}
+.folder:hover,.folder.active{background:#174565}
+.folder b{margin-left:auto;background:#237fba;padding:0 6px;border-radius:8px;font-size:10px}
+.locked{color:#f0be4a}.spacer{flex:1}.left-bottom{padding:10px;border-top:1px solid #294254;color:#8fa5b4}
+.left-bottom button{width:100%;background:transparent;color:#c7d5de;border:0;text-align:left;padding:6px}
+.content{flex:1;min-width:0;display:flex;flex-direction:column}
+.toolbar{height:45px;border-bottom:1px solid #2d4556;display:flex;align-items:center;gap:6px;padding:6px 10px;background:#10202d}
+.toolbar button{background:#182f40;color:#dae7ee;border:1px solid #345469;border-radius:3px;padding:6px 11px}
+.toolbar .search{margin-left:auto;width:310px;background:#08131c;border:1px solid #2f4c60;color:#dbe7ed;padding:7px 11px;border-radius:3px}
+.mailbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(520px,1.9fr) minmax(300px,.95fr)}
+.list{overflow:auto;border-right:1px solid #2e4657;background:#dfe7eb}
+.headrow,.row{display:grid;grid-template-columns:26px 1.25fr 2fr 66px 70px 78px;gap:7px;align-items:center}
+.headrow{position:sticky;top:0;z-index:2;padding:8px 10px;background:#183042;color:#d3dce2;font-size:11px;border-bottom:1px solid #263f51}
+.row{width:100%;border:0;border-bottom:1px solid #bdcbd3;background:#eef3f6;color:#172832;text-align:left;padding:8px 10px}
+.row:hover,.row.selected{background:#d9edf8}
+.tag{display:inline-block;font-size:9px;padding:1px 4px;border:1px solid;border-radius:2px;font-weight:700}
+.tlocal{color:#267744;background:#effff3}.tpriority{color:#d82a2a;background:#fff2f2}.tavailable{color:#236ea4;background:#edf7ff}.tgroup{color:#4f56a8;background:#f2f1ff}.ttrash{color:#655;background:#f3eded}.tdraft{color:#805c17;background:#fff6dd}
+.reader{background:#eef3f5;color:#16242d;padding:19px 18px;overflow:auto}
+.reader h2{font-size:17px;margin:0 0 7px}.reader .meta{font-size:12px;color:#3c4d57;line-height:1.65}
+.reader hr{border:0;border-top:1px solid #becbd2;margin:15px 0}.reader p{font-size:14px}
+.public{margin-top:26px;padding-top:10px;border-top:1px solid #899ba6;font-size:11px;font-weight:700}
+.attachment{margin-top:18px;padding:10px;background:#e3eaee;border:1px solid #becbd2;border-radius:3px}
+.status{display:flex;align-items:center;gap:22px;padding:0 14px;background:#091721;border-top:1px solid #2b4658;box-shadow:0 -1px 4px #0008;font-size:11px;white-space:nowrap}
+.status span b{display:block;color:#dce8ef;font-weight:600}.status .ok{color:#61cc69}.status .warn{color:#e3bc55}
+.statusbar{height:7px;background:#122a38;border:1px solid #2e4b5f;min-width:90px}.statusbar i{display:block;height:100%;background:#5cb84f;width:63%}
+.hidden{display:none!important}
+.view{height:100%}
+.stationview,.settingsview{padding:14px;background:#0b1721;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#102433;border:1px solid #2c495d;border-radius:5px;padding:12px;min-height:115px;box-shadow:inset 0 1px #ffffff08}
+.card h3{font-size:10px;letter-spacing:.08em;color:#a1b5c2;margin:0 0 9px}.card strong{font-size:14px}.good{color:#60cf68}
+.card p{margin:5px 0;color:#d2dce2}.card .sub{font-size:11px;color:#8fa6b6}
+.card.wide{grid-column:span 2}.card label{display:block;margin:6px 0}.card button{background:#1a3548;color:white;border:1px solid #456176;border-radius:3px;padding:6px 10px}
+.card .bigstat{font-size:21px;color:#56baf1;font-weight:700}
+.update-line{display:flex;justify-content:space-between;border-top:1px solid #294659;padding:5px 0}.update-line:first-of-type{border-top:0}
+.chatlayout{height:100%;display:grid;grid-template-columns:230px 1fr;background:#0b1721}
+.chatside{border-right:1px solid #2c4657;padding:11px;background:#0d1d29}.chatside h4{font-size:10px;color:#839cad;margin:14px 5px 5px}
+.chatside button{width:100%;text-align:left;border:0;background:transparent;color:#d6e0e6;padding:7px;border-radius:3px}.chatside button.active,.chatside button:hover{background:#154361}
+.chatmain{display:flex;flex-direction:column}.chathead{padding:13px 17px;border-bottom:1px solid #2c4556;display:flex;justify-content:space-between}
+.chatnotice{padding:8px 17px;color:#c4d1d8;border-bottom:1px solid #283f50;font-size:11px;font-weight:700}
+.chatlog{flex:1;padding:15px 18px;overflow:auto}.chatmsg{display:grid;grid-template-columns:52px 130px 1fr;margin:10px 0}.chatmsg time{color:#718a9b}.chatmsg b{color:#e7eef2}
+.chatcompose{border-top:1px solid #2c4556;padding:10px 15px 5px;display:flex;gap:6px}.chatcompose input{flex:1;background:#08131c;color:white;border:1px solid #35556a;padding:9px}.chatcompose button{width:80px;background:#2585c2;border:0;color:white}
+.pending{text-align:right;color:#54aee1;padding:0 15px 10px;font-size:10px}
+.cardsview{padding:18px;overflow:auto}.cardsrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.person{background:#102433;border:1px solid #2f4c60;border-radius:5px;padding:15px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid #2e4a5c;background:#2e4a5c;gap:1px}.day{background:#102433;min-height:160px;padding:8px}.event{margin-top:12px;background:#184e70;padding:7px;border-radius:3px}
+.modalback{position:fixed;inset:0;background:#000a;z-index:30;display:grid;place-items:center}.modal{width:680px;max-height:88vh;overflow:auto;background:#102433;border:1px solid #52748a;border-radius:6px;padding:18px;box-shadow:0 20px 70px #000}.modal h2{margin-top:0}
+.formrow{display:grid;grid-template-columns:145px 1fr;align-items:center;margin:8px 0;gap:10px}.formrow input,.formrow select,.modal textarea{background:#08131c;color:#fff;border:1px solid #3b596d;padding:7px}.modal textarea{width:100%;height:145px;margin-top:8px}
+.modal .actions{text-align:right;margin-top:12px}.modal .actions button{padding:8px 13px;margin-left:6px}.primary{background:#2585c2!important;color:#fff;border:0!important}
+.closex{float:right;background:transparent!important;border:0!important;color:white;font-size:20px}
+.emergency-button{position:fixed;right:14px;top:65px;z-index:8;background:#a92020;color:#fff;border:2px solid #f15a5a;border-radius:5px;padding:10px 14px;font-weight:800}
+.emodal{border-color:#a64b4b}.emodal h1{color:#ff6767}.emgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.emgrid button{padding:13px;background:#38242a;color:#fff;border:1px solid #9d505b}
+.transferwrap{height:100%;padding:15px;overflow:auto}.transfer-title{display:flex;justify-content:space-between;align-items:center}.toggle button{padding:7px 16px;background:#183144;border:1px solid #3b596d;color:white}.toggle button.active{background:#267fb9}
+.transferbox{margin-top:10px;background:#102433;border:1px solid #2e4b5f;border-radius:5px;padding:12px}.progress{height:10px;background:#071219;border:1px solid #314e60;margin:9px 0}.progress i{display:block;height:100%;background:#5dbc4f;width:81%}.qitem{display:flex;align-items:center;gap:9px;border-top:1px solid #2b4658;padding:10px 0}.qitem span{flex:1}.qitem button{background:#224962;color:white;border:1px solid #44657b;padding:5px 8px;border-radius:3px}
+.available{height:100%;padding:18px;display:grid;grid-template-columns:1.7fr 1fr;gap:12px;overflow:auto}.lightcard{background:#eaf0f3;color:#192a34;border-radius:5px;padding:16px}.sumrow{display:grid;grid-template-columns:1.5fr 1fr 90px;border-top:1px solid #bdcbd3;padding:11px 0}.lightcard button{display:block;width:100%;margin:7px 0;background:#d9e5eb;border:1px solid #aebfc9;padding:8px;text-align:left}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.stat{background:#dce7ec;padding:10px;border-radius:4px}.stat b{display:block;font-size:20px}
+.settings-shell{display:grid;grid-template-columns:220px 1fr;min-height:100%}.settings-nav{border-right:1px solid #2b4658;background:#0d1d29;padding:12px}.settings-nav button{width:100%;text-align:left;background:transparent;color:#d4e0e7;border:0;padding:8px;border-radius:3px}.settings-nav button.active,.settings-nav button:hover{background:#174565}
+.settings-content{padding:18px;overflow:auto}.settings-content h2{margin-top:0}.settings-section{background:#102433;border:1px solid #2e4a5d;border-radius:5px;padding:14px;margin-bottom:12px}.settings-section label{display:block;margin:9px 0}.settings-section select,.settings-section input[type=text],.settings-section input[type=number]{background:#08131c;color:#fff;border:1px solid #3b596d;padding:7px}
+.settings-section .inline{display:flex;gap:10px;align-items:center}.settings-section button{background:#1d4056;color:#fff;border:1px solid #46677d;border-radius:3px;padding:7px 10px}
+.notice{padding:9px 11px;border-radius:4px;background:#203747;border:1px solid #425c6d;color:#cbd8df}.notice.warn{background:#3a2f19;border-color:#7b672f;color:#f2d886}
+.compact{display:grid;place-items:center;height:100%;background:#08131d}.compact-panel{width:720px;background:#0f2230;border:1px solid #345267;border-radius:8px;padding:24px}.compact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.compact-tile{background:#142b3d;border:1px solid #36566d;border-radius:5px;padding:18px;text-align:center}.compact-tile b{display:block;font-size:22px;color:#5cc0f4}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top">
+  <div class="brand"><div class="logo">≋</div>OceanMail</div>
+  <div class="mainnav">
+    <button class="tab active" data-view="mail">✉ Mail</button>
+    <button class="tab" data-view="chat">▱ Chat</button>
+    <button class="tab" data-view="contacts">● Contacts</button>
+    <button class="tab" data-view="calendar">▣ Calendar</button>
+    <button class="tab" data-view="station">⚓ Station</button>
+  </div>
+  <div class="station-name"><span class="dot">●</span> Sea Witch Station</div>
+</header>
+
+<section class="workspace">
+<aside class="leftnav" id="mailLeft">
+  <div class="section-label">MAIL</div>
+  <button class="compose" id="composeOpen">New OMail</button>
+
+  <div class="account-title">⌄ Sea Witch <small>VESSEL</small><button class="account-gear" data-account="Sea Witch">⚙</button></div>
+  <button class="folder active" data-mail="inbox">▣ Inbox <b>3</b></button>
+  <button class="folder" data-mail="available">◉ Available Mail <b>17</b></button>
+  <button class="folder" data-mail="outgoing">⇧ Outgoing <b>4</b></button>
+  <button class="folder" data-mail="sent">✓ Sent</button>
+  <button class="folder" data-mail="drafts">□ Drafts</button>
+  <button class="folder" data-mail="trash">⌫ Trash</button>
+
+  <div class="account-title">⌄ Jurgen <small>USER</small><button class="account-gear" data-account="Jurgen">⚙</button></div>
+  <button class="folder">▣ Inbox <b>2</b></button>
+  <button class="folder">◉ Available Mail <b>8</b></button>
+  <button class="folder">⇧ Outgoing</button>
+  <button class="folder">✓ Sent</button>
+  <button class="folder">□ Drafts</button>
+  <button class="folder">⌫ Trash</button>
+
+  <div class="account-title locked">🔒 Myrna <small>4 NEW</small><button class="account-gear" data-account="Myrna">⚙</button></div>
+  <button class="folder" id="unlockMyrna">Unlock Account</button>
+
+  <div class="section-label">GROUP MAILBOXES</div>
+  <button class="folder" id="groupMailbox">▣ Troller Fleet <b>7</b></button>
+  <div class="spacer"></div>
+  <div class="left-bottom">
+    <button id="compactBtn">◧ Compact Mode</button>
+    <button id="settingsBtn">⚙ Settings</button>
+  </div>
+</aside>
+
+<main class="content">
+  <div id="view-mail" class="view">
+    <div class="toolbar">
+      <button id="showInbox">Inbox</button>
+      <button id="showAvailable">Available Mail</button>
+      <button id="showTransfers">Transfers</button>
+      <button id="replyBtn">Reply</button>
+      <button id="forwardBtn">Forward</button>
+      <button id="deleteBtn">Trash</button>
+      <input class="search" id="mailSearch" placeholder="Search messages">
+    </div>
+
+    <div id="mailInbox" class="mailbody">
+      <div class="list" id="messageList">
+        <div class="headrow"><span></span><span>From</span><span>Subject</span><span>Size</span><span>Received</span><span>Status</span></div>
+      </div>
+      <article class="reader" id="reader"></article>
+    </div>
+
+    <div id="mailAvailable" class="available hidden">
+      <div class="lightcard">
+        <h2>Available OMail</h2>
+        <p>Compact manifest summary. Message bodies are not downloaded yet.</p>
+        <div class="sumrow"><b>Myrna @ Sea Witch</b><span>37 messages</span><span class="tag tpriority">2 PRIORITY</span></div>
+        <div class="sumrow"><b>Northern Star</b><span>8 messages</span><span></span></div>
+        <div class="sumrow"><b>Harbor Office</b><span>4 messages</span><span class="tag tpriority">1 PRIORITY</span></div>
+        <p style="color:#5d707c">Mailbox summary received: 114 B</p>
+      </div>
+      <div class="lightcard">
+        <h3>Manifest detail</h3>
+        <p>Spend only the RF bytes needed to learn more.</p>
+        <button class="manifest-btn" data-mode="priority">Show Priority · ~42 B</button>
+        <button class="manifest-btn" data-mode="first4">Show First 4 · ~91 B</button>
+        <button class="manifest-btn" data-mode="all">Expand All · ~640 B</button>
+        <div id="manifestResult"></div>
+        <div class="stats">
+          <div class="stat"><b>49</b><span>messages</span></div>
+          <div class="stat"><b>3</b><span>priority</span></div>
+          <div class="stat"><b>68 KB</b><span>estimated text</span></div>
+          <div class="stat"><b>7</b><span>attachments</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="mailTransfers" class="transferwrap hidden">
+      <div class="transfer-title">
+        <h2 id="dirTitle">OUTGOING</h2>
+        <div class="toggle"><button class="dir active" data-dir="out">Outgoing</button><button class="dir" data-dir="in">Incoming</button></div>
+      </div>
+      <div class="transferbox">
+        <b id="activeLabel">TRANSMITTING</b>
+        <div style="font-size:17px;margin-top:5px" id="activeTransfer">Engine parts → Northern Star</div>
+        <div class="progress"><i></i></div>
+        <div>81% · ~2m remaining</div>
+      </div>
+      <div class="transferbox" id="queueBox">
+        <h3 style="font-size:10px;color:#91aaba">NEXT</h3>
+        <div class="qitem"><button class="up">↑</button><button class="down">↓</button><span>Arrival notice → Harbor Office</span><b>2.1 KB · ~1m</b></div>
+        <div class="qitem"><button class="up">↑</button><button class="down">↓</button><span>Generator information → Myrna</span><b>11.8 KB · ~5m</b></div>
+        <div class="qitem"><button class="up">↑</button><button class="down">↓</button><span>Supplies list → Troller Fleet</span><b>4.3 KB · ~2m</b></div>
+      </div>
+      <div class="transferbox">
+        <h3 style="font-size:10px;color:#91aaba">WAITING FOR BUDGET</h3>
+        <div class="qitem">≡ <span>Engine manual → Northern Star<br><small style="color:#e0b84f">Eligible tomorrow</small></span><button id="useCreditBtn">Use 38.2 KB Credit</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-chat" class="view hidden">
+    <div class="chatlayout">
+      <aside class="chatside">
+        <div class="section-label">CHAT</div>
+        <h4>DIRECT</h4>
+        <button class="chat-target" data-name="Northern Star — Bob">Northern Star — Bob <span class="dot">●</span></button>
+        <button class="chat-target" data-name="Raven — Alice">Raven — Alice <span class="dot">●</span></button>
+        <h4>REGIONAL</h4>
+        <button class="chat-target" data-name="Southeast Alaska">✓ Southeast Alaska</button>
+        <button class="chat-target active" data-name="# Ketchikan">✓ Ketchikan <span class="dot">●</span></button>
+        <h4>GROUPS</h4>
+        <button class="chat-target" data-name="# Fishing">Fishing <span class="dot">●</span></button>
+        <button class="chat-target" data-name="# Saturday Night">Saturday Night</button>
+        <h4>RECENTLY SEEN</h4>
+        <button>Aurora <small style="float:right">8m</small></button>
+        <button>Wanderer <small style="float:right">12m</small></button>
+      </aside>
+      <div class="chatmain">
+        <div class="chathead"><div><b id="chatTitle"># Ketchikan</b> <span style="color:#58b6ec;font-size:10px">REGISTERED</span></div><span>6 active stations</span></div>
+        <div class="chatnotice">ALL OCHAT IS PUBLIC RADIO TRAFFIC.</div>
+        <div class="chatlog" id="chatLog">
+          <div class="chatmsg"><time>13:42</time><b>Northern Star</b><span>Anyone know whether the fuel dock is open?</span></div>
+          <div class="chatmsg"><time>13:43</time><b>Sea Witch</b><span>Yes, until 1700.</span></div>
+          <div class="chatmsg"><time>13:43</time><b>Raven</b><span>@SeaWitch thanks</span></div>
+        </div>
+        <div class="chatcompose"><input id="chatInput" placeholder="Type message"><button id="queueChat">Queue</button></div>
+        <div class="pending" id="chatPending"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-contacts" class="view cardsview hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Contacts</h2><button id="addContactBtn">Add Contact</button></div>
+    <div class="cardsrow" id="contactCards"></div>
+  </div>
+
+  <div id="view-calendar" class="view cardsview hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Calendar</h2><button id="newEventBtn">New Event</button></div>
+    <div class="calendar">
+      <div class="day"><b>Mon 1</b></div><div class="day"><b>Tue 2</b><div class="event">Dinner — Northern Star<br><small>◐ Pending sync</small></div></div>
+      <div class="day"><b>Wed 3</b></div><div class="day"><b>Thu 4</b><div class="event">Fuel dock<br><small>Synced</small></div></div>
+      <div class="day"><b>Fri 5</b></div><div class="day"><b>Sat 6</b><div class="event">Troller Fleet meeting</div></div><div class="day"><b>Sun 7</b></div>
+    </div>
+  </div>
+
+  <div id="view-station" class="view stationview hidden">
+    <div class="grid">
+      <div class="card"><h3>GRID</h3><strong class="good">● Healthy</strong><p>Last contact: 3m ago</p><p class="sub">Estimated path to server: Good · 4.8 kbps</p><button data-station-detail="grid">Open Grid</button></div>
+      <div class="card"><h3>RADIO</h3><strong class="good">● Listening</strong><p>PACTOR</p><p class="sub">Trusted time: GPS · 4s old</p><button data-station-detail="radio">Open Radio</button></div>
+      <div class="card"><h3>INTERNET</h3><strong>○ Offline</strong><p class="sub">Gateway unavailable</p><button data-station-detail="internet">Open Internet</button></div>
+      <div class="card"><h3>OMAIL</h3><p>4 outgoing</p><p>7 available</p><p>2 waiting for budget</p><button id="stationTransfers">Open Transfers</button></div>
+      <div class="card"><h3>GRID VISIBILITY</h3><div class="bigstat">37</div><p>vessels · 4 hops</p><p>14 vessels · 2 hops</p><p>2 vessels · 1 hop</p><p>6 OChat stations available</p></div>
+      <div class="card"><h3>DATA FILES</h3>
+        <div class="update-line"><span>Regional groups</span><b>389</b></div>
+        <div class="update-line"><span>Update available</span><b>393</b></div>
+        <div class="update-line"><span>Regulatory profile</span><b>Current</b></div>
+        <button id="reviewUpdates">Review Updates</button>
+      </div>
+      <div class="card wide"><h3>RELAY / GATEWAY</h3>
+        <label><input type="radio" name="relay" checked> Eager Relay</label>
+        <label><input type="radio" name="relay"> Reluctant Relay</label>
+        <hr style="border-color:#2b485a">
+        <label><input type="radio" name="gate"> Full Gateway</label>
+        <label><input type="radio" name="gate" checked> Emergency-only Gateway</label>
+        <label><input type="radio" name="gate" id="gatewayDisabled"> Gateway Disabled</label>
+        <p class="sub" style="color:#dfb84e">Disabling emergency gateway service may delay or prevent emergency OMail delivery. Best effort only.</p>
+      </div>
+      <div class="card"><h3>TODAY</h3><p>Send 63 / 100 KB</p><div class="statusbar"><i></i></div><p>Receive 112 / 200 KB</p><div class="statusbar"><i style="width:56%"></i></div><p>Grid Credits <b>840 KB</b></p></div>
+    </div>
+  </div>
+
+  <div id="view-settings" class="view settingsview hidden">
+    <div class="settings-shell">
+      <aside class="settings-nav">
+        <button class="setting-tab active" data-setting="general">General</button>
+        <button class="setting-tab" data-setting="mail">Mail</button>
+        <button class="setting-tab" data-setting="chat">OChat</button>
+        <button class="setting-tab" data-setting="station">Station</button>
+        <button class="setting-tab" data-setting="relay">Relay & Gateway</button>
+        <button class="setting-tab" data-setting="accessibility">Accessibility</button>
+        <button class="setting-tab" data-setting="devices">Devices</button>
+        <button class="setting-tab" data-setting="backups">Backup & Restore</button>
+      </aside>
+      <section class="settings-content" id="settingsContent"></section>
+    </div>
+  </div>
+
+  <div id="view-compact" class="view compact hidden">
+    <div class="compact-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2>SEA WITCH</h2><button id="exitCompact">Exit Compact Mode</button></div>
+      <div class="compact-grid">
+        <div class="compact-tile"><b>GRID</b><span>Healthy · 2m ago</span></div>
+        <div class="compact-tile"><b>3</b><span>OMail available</span></div>
+        <div class="compact-tile"><b>1</b><span>Outgoing</span></div>
+        <div class="compact-tile"><b>#Ketchikan</b><span>active</span></div>
+        <div class="compact-tile"><b>RADIO</b><span>Listening</span></div>
+        <div class="compact-tile"><b>78 KB</b><span>Send budget remaining</span></div>
+      </div>
+    </div>
+  </div>
+</main>
+</section>
+
+<footer class="status">
+  <span class="warn">● INTERNET<b>Offline</b></span>
+  <span class="ok">● RADIO<b>Listening</b></span>
+  <span class="ok">● GRID<b>3m ago</b></span>
+  <span>↑<b>4 outgoing</b></span>
+  <span>↓<b>7 available</b></span>
+  <span>SEND<b>63 / 100 KB</b></span>
+  <span>RECEIVE<b>112 / 200 KB</b></span>
+  <span>CREDIT<b>840 KB</b></span>
+</footer>
+</div>
+
+<button class="emergency-button" id="emOpen">EMERGENCY OMAIL</button>
+
+<div class="modalback hidden" id="composeModal">
+  <div class="modal">
+    <button class="closex" data-close>×</button>
+    <h2 id="composeTitle">New OMail</h2>
+    <div class="formrow"><label>From</label><select id="composeFrom"><option>Jurgen</option><option>Sea Witch</option></select></div>
+    <div class="formrow"><label>To</label><input id="composeTo" value="Northern Star"></div>
+    <div class="formrow"><label>Class</label><select id="composeClass"><option>Normal</option><option>Priority (2× quota)</option></select></div>
+    <div class="formrow"><label>Subject</label><input id="composeSubject" value="Arrival tomorrow"></div>
+    <textarea id="composeBody">We should reach Ketchikan around noon.</textarea>
+    <p style="font-size:11px;color:#9fb3c0">Text 382 B · Estimated Grid cost 2.5 KB · Daily send budget 63 / 100 KB</p>
+    <div class="public">ALL OMAIL IS PUBLIC RADIO TRAFFIC.</div>
+    <div class="actions"><button id="saveDraftBtn">Save Draft</button><button class="primary" id="queueMailBtn">Queue for Delivery</button></div>
+  </div>
+</div>
+
+<div class="modalback hidden" id="emModal">
+  <div class="modal emodal">
+    <button class="closex" data-close>×</button>
+    <h1>EMERGENCY OMAIL</h1>
+    <p><b>55°20.123'N 131°38.456'W</b> · GPS 4s old</p>
+    <div class="emgrid">
+      <button class="emType">Medical</button><button class="emType">Fire / Explosion</button><button class="emType">Taking on Water</button>
+      <button class="emType">Collision</button><button class="emType">Grounding</button><button class="emType">Disabled / Adrift</button>
+      <button class="emType">Person Overboard</button><button class="emType">Abandoning Vessel</button><button class="emType">Severe Weather Danger</button>
+      <button class="emType">Security / Violence</button><button class="emType">Other</button>
+    </div>
+    <div id="emDetail" class="hidden" style="margin-top:14px">
+      <div class="formrow"><label>Persons aboard</label><input value="5"></div>
+      <div class="formrow"><label>Details</label><input id="emDetails" value=""></div>
+      <div class="notice warn">Recipients will be determined from location, vessel profile, emergency routing data, and configured emergency contacts.</div>
+      <div class="actions"><button id="reviewEmergency">Review Emergency</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modalback hidden" id="genericModal">
+  <div class="modal">
+    <button class="closex" data-close>×</button>
+    <div id="genericModalContent"></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let currentView='mail';
+const messages=[
+ {from:'Northern Star',subject:'Engine parts',size:'1.2 KB',received:'09:31',status:'LOCAL',tag:'tlocal',body:'The spare impeller arrived yesterday. We’ll bring it with us when we cross your path tomorrow.\\n\\n— Bob'},
+ {from:'Harbor Office',subject:'Arrival tomorrow',size:'312 B',received:'08:14',status:'LOCAL',tag:'tlocal',body:'Your transient berth is confirmed for tomorrow afternoon.'},
+ {from:'Myrna',subject:'Weather update',size:'2.1 KB',received:'07:42',status:'PRIORITY',tag:'tpriority',body:'Weather is turning earlier than forecast. Check conditions before departing.'},
+ {from:'Sea Witch',subject:'Fuel report',size:'782 B',received:'Yesterday',status:'LOCAL',tag:'tlocal',body:'Fuel log update recorded locally.'},
+ {from:'Troller Fleet',subject:'Meeting Saturday',size:'612 B',received:'Yesterday',status:'GROUP',tag:'tgroup',body:'Fleet meeting Saturday 0900. Location pending final confirmation.'},
+ {from:'Northern Star',subject:'Re: Arrival tomorrow',size:'420 B',received:'Yesterday',status:'LOCAL',tag:'tlocal',body:'Copy. We should already be alongside.'},
+ {from:'Myrna',subject:'Photos from trip',size:'1.8 KB',received:'—',status:'AVAILABLE',tag:'tavailable',body:'Not downloaded yet.'},
+ {from:'Northern Star',subject:'Charts update',size:'3.2 KB',received:'—',status:'AVAILABLE',tag:'tavailable',body:'Not downloaded yet.'}
+];
+let selected=0;
+const sent=[
+ {from:'Sea Witch',subject:'Arrival notice',size:'544 B',received:'Today',status:'SENT',tag:'tlocal',body:'Queued and delivered to OceanMail server.'},
+ {from:'Jurgen',subject:'Generator question',size:'1.1 KB',received:'Yesterday',status:'SENT',tag:'tlocal',body:'Delivered.'}
+];
+const drafts=[
+ {from:'Jurgen',subject:'Provision list',size:'680 B',received:'Draft',status:'DRAFT',tag:'tdraft',body:'Need to finish this before departure.'}
+];
+const trash=[
+ {from:'Harbor Office',subject:'Old berth notice',size:'330 B',received:'3d ago',status:'TRASH',tag:'ttrash',body:'Moved to Trash locally. Will reconcile with server on next Internet sync.'}
+];
+function renderMessages(data=messages){
+ const list=$('#messageList'); list.innerHTML='<div class="headrow"><span></span><span>From</span><span>Subject</span><span>Size</span><span>Received</span><span>Status</span></div>';
+ data.forEach((m,i)=>{
+   const b=document.createElement('button'); b.className='row'+(i===selected?' selected':'');
+   b.innerHTML=`<span>☆</span><span>${m.from}</span><span>${m.subject}</span><span>${m.size}</span><span>${m.received}</span><span><i class="tag ${m.tag}">${m.status}</i></span>`;
+   b.onclick=()=>{selected=i; renderMessages(data); renderReader(m)}; list.appendChild(b);
+ });
+ if(data.length) renderReader(data[Math.min(selected,data.length-1)]);
+ else $('#reader').innerHTML='<h2>No messages</h2>';
+}
+function renderReader(m){
+ $('#reader').innerHTML=`<h2>${m.subject} <span class="tag ${m.tag}" style="float:right">${m.status}</span></h2>
+ <div class="meta">From: ${m.from}<br>To: Sea Witch<br>Received: ${m.received}<br>Size: ${m.size}</div><hr>
+ <p>${m.body.replaceAll('\\n','<br>')}</p>
+ ${m.status==='AVAILABLE'?'':'<div class="attachment">Attachment options would appear here when applicable.</div>'}
+ <div class="public">ALL OMAIL IS PUBLIC RADIO TRAFFIC.<br>Do not include sensitive information.</div>`;
+}
+renderMessages();
+
+function activateView(name){
+ currentView=name; $$('.view').forEach(v=>v.classList.add('hidden')); $('#view-'+name).classList.remove('hidden');
+ $$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===name));
+ $('#mailLeft').style.display=(name==='mail')?'flex':'none';
+}
+$$('.tab').forEach(b=>b.onclick=()=>activateView(b.dataset.view));
+
+function showMail(which){
+ $('#mailInbox').classList.add('hidden'); $('#mailAvailable').classList.add('hidden'); $('#mailTransfers').classList.add('hidden');
+ if(which==='inbox'){ $('#mailInbox').classList.remove('hidden'); selected=0; renderMessages(messages); }
+ if(which==='available') $('#mailAvailable').classList.remove('hidden');
+ if(which==='transfers') $('#mailTransfers').classList.remove('hidden');
+ if(which==='sent'){ $('#mailInbox').classList.remove('hidden'); selected=0; renderMessages(sent); }
+ if(which==='drafts'){ $('#mailInbox').classList.remove('hidden'); selected=0; renderMessages(drafts); }
+ if(which==='trash'){ $('#mailInbox').classList.remove('hidden'); selected=0; renderMessages(trash); }
+}
+$('#showInbox').onclick=()=>showMail('inbox');
+$('#showAvailable').onclick=()=>showMail('available');
+$('#showTransfers').onclick=()=>showMail('transfers');
+$$('.folder[data-mail]').forEach(b=>b.onclick=()=>{
+ $$('.folder[data-mail]').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+ const map={inbox:'inbox',available:'available',outgoing:'transfers',sent:'sent',drafts:'drafts',trash:'trash'};
+ showMail(map[b.dataset.mail]||'inbox');
+});
+$('#groupMailbox').onclick=()=>{ activateView('mail'); showMail('inbox'); generic('<h2>Troller Fleet Group Mailbox</h2><p>This higher-tier delivery group has its own mailbox. Authorized senders and members are controlled by the server-side group configuration.</p><button onclick="closeGeneric()">Close</button>'); };
+$('#unlockMyrna').onclick=()=>generic('<h2>Unlock Myrna</h2><div class="formrow"><label>Password</label><input type="password"></div><div class="actions"><button onclick="closeGeneric()">Cancel</button><button class="primary" onclick="closeGeneric()">Unlock</button></div>');
+
+$('#mailSearch').oninput=e=>{
+ const q=e.target.value.toLowerCase(); renderMessages(messages.filter(m=>(m.from+' '+m.subject).toLowerCase().includes(q)));
+};
+$('#replyBtn').onclick=()=>openCompose('Reply: '+messages[selected].subject,messages[selected].from,'');
+$('#forwardBtn').onclick=()=>openCompose('Fwd: '+messages[selected].subject,'','');
+$('#deleteBtn').onclick=()=>generic('<h2>Moved to Trash</h2><p>The message is hidden from Inbox and remains in local Trash until server reconciliation.</p><button onclick="closeGeneric()">OK</button>');
+
+function openCompose(subject='Arrival tomorrow',to='Northern Star',body='We should reach Ketchikan around noon.'){
+ $('#composeSubject').value=subject; $('#composeTo').value=to; $('#composeBody').value=body; $('#composeModal').classList.remove('hidden');
+}
+$('#composeOpen').onclick=()=>openCompose();
+$('#saveDraftBtn').onclick=()=>{drafts.push({from:$('#composeFrom').value,subject:$('#composeSubject').value||'(no subject)',size:'~400 B',received:'Draft',status:'DRAFT',tag:'tdraft',body:$('#composeBody').value}); $('#composeModal').classList.add('hidden'); generic('<h2>Draft saved</h2><p>The draft remains local until synchronization.</p><button onclick="closeGeneric()">OK</button>');};
+$('#queueMailBtn').onclick=()=>{$('#composeModal').classList.add('hidden'); generic('<h2>Queued for Delivery</h2><p>The OMail is now eligible for opportunistic Grid delivery according to quota and priority rules.</p><button onclick="closeGeneric()">OK</button>');};
+
+$$('.manifest-btn').forEach(b=>b.onclick=()=>{
+ const mode=b.dataset.mode;
+ const htmls={
+  priority:'<h4>Priority messages</h4><p>2 from Myrna · 1 from Harbor Office</p>',
+  first4:'<h4>First 4</h4><p>Myrna: Weather update<br>Northern Star: Engine room photo<br>Harbor Office: Berth update<br>Myrna: Grocery list</p>',
+  all:'<h4>Expanded manifest</h4><p>All 49 headers would now be shown. Prototype does not render the full list.</p>'
+ };
+ $('#manifestResult').innerHTML=htmls[mode];
+});
+$$('.dir').forEach(b=>b.onclick=()=>{
+ $$('.dir').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+ if(b.dataset.dir==='in'){ $('#dirTitle').textContent='INCOMING'; $('#activeLabel').textContent='RECEIVING'; $('#activeTransfer').textContent='Charts update ← Northern Star'; }
+ else { $('#dirTitle').textContent='OUTGOING'; $('#activeLabel').textContent='TRANSMITTING'; $('#activeTransfer').textContent='Engine parts → Northern Star'; }
+});
+function swapItem(btn,delta){
+ const item=btn.closest('.qitem'), parent=item.parentElement, items=[...parent.querySelectorAll('.qitem')], idx=items.indexOf(item), target=items[idx+delta];
+ if(target) parent.insertBefore(delta<0?item:target,delta<0?target:item);
+}
+$$('.up').forEach(b=>b.onclick=()=>swapItem(b,-1)); $$('.down').forEach(b=>b.onclick=()=>swapItem(b,1));
+$('#useCreditBtn').onclick=()=>generic('<h2>Use Grid Credit?</h2><p>This will use 38.2 KB from your server-authorized Grid credit reserve to make this transfer eligible for the next Grid opportunity.</p><div class="actions"><button onclick="closeGeneric()">Cancel</button><button class="primary" onclick="closeGeneric()">Use Credit</button></div>');
+
+$$('.chat-target').forEach(b=>b.onclick=()=>{$$('.chat-target').forEach(x=>x.classList.remove('active')); b.classList.add('active'); $('#chatTitle').textContent=b.dataset.name;});
+$('#queueChat').onclick=()=>{
+ const txt=$('#chatInput').value.trim(); if(!txt)return; $('#chatPending').textContent='TRANSMISSION PENDING · waiting for airtime';
+ setTimeout(()=>{const d=document.createElement('div'); d.className='chatmsg'; d.innerHTML=`<time>now</time><b>Sea Witch</b><span>${txt}</span>`; $('#chatLog').appendChild(d); $('#chatPending').textContent=''; $('#chatInput').value='';},900);
+};
+
+const contacts=[
+ ['Northern Star','Bob Smith','Seen 7m ago','OMail + OChat available'],
+ ['Raven','Alice','Seen 12m ago','Contact edits pending sync'],
+ ['Aurora','','Seen 8m ago','Recently seen']
+];
+function renderContacts(){ $('#contactCards').innerHTML=contacts.map(c=>`<div class="person"><h3>${c[0]}</h3><p>${c[1]}</p><p><span class="dot">●</span> ${c[2]}</p><p>${c[3]}</p><button onclick="generic('<h2>${c[0]}</h2><p>Contact detail prototype.</p><button onclick=&quot;closeGeneric()&quot;>Close</button>')">Open</button></div>`).join('');}
+renderContacts();
+$('#addContactBtn').onclick=()=>generic('<h2>Add Contact</h2><div class="formrow"><label>Name</label><input id="newContactName"></div><div class="actions"><button onclick="closeGeneric()">Cancel</button><button class="primary" onclick="addContact()">Add</button></div>');
+window.addContact=()=>{const n=$('#newContactName').value||'New Contact'; contacts.push([n,'','Local','Pending sync']); renderContacts(); closeGeneric();};
+
+$('#newEventBtn').onclick=()=>generic('<h2>New Calendar Event</h2><div class="formrow"><label>Title</label><input value="Dinner"></div><div class="formrow"><label>Invite</label><input value="Northern Star"></div><div class="notice">Calendar invite response will remain Pending until a compact acceptance/decline receipt arrives.</div><div class="actions"><button onclick="closeGeneric()">Cancel</button><button class="primary" onclick="closeGeneric()">Save Event</button></div>');
+
+$('[data-station-detail="grid"]').onclick=()=>generic('<h2>Grid Detail</h2><p>1-hop vessels: 2<br>2-hop vessels: 14<br>4-hop vessels: 37</p><p>Estimated server path: Good · 4.8 kbps</p><button onclick="closeGeneric()">Close</button>');
+$('[data-station-detail="radio"]').onclick=()=>generic('<h2>Radio Detail</h2><p>PACTOR · Listening<br>Trusted time: GPS · 4s old</p><p>Recent airtime remains below configured Station limits.</p><button onclick="closeGeneric()">Close</button>');
+$('[data-station-detail="internet"]').onclick=()=>generic('<h2>Internet Detail</h2><p>No Internet path currently available.</p><p>OceanMail will use cellular, Wi-Fi, satellite, or other IP connectivity automatically when permitted.</p><button onclick="closeGeneric()">Close</button>');
+$('#stationTransfers').onclick=()=>{activateView('mail');showMail('transfers');};
+$('#reviewUpdates').onclick=()=>generic('<h2>Data Updates</h2><p>Regional groups current: 389<br>Available: 393</p><p>Updates 390–392 contain superseded changes; only the effective latest deltas need transmission.</p><div class="notice">High-priority micro-updates may propagate over Grid. Larger or non-urgent updates can wait for Internet.</div><button onclick="closeGeneric()">Close</button>');
+$('#gatewayDisabled').onchange=()=>{ if($('#gatewayDisabled').checked) generic('<h2>Disable all gateway service?</h2><div class="notice warn">Turning off gateway service may delay or prevent Emergency OMail from reaching Internet-connected services when your Station is the only available path.</div><div class="actions"><button onclick="document.querySelector(\'input[name=gate][value=em]\')">Cancel</button><button class="primary" onclick="closeGeneric()">Disable Anyway</button></div>'); };
+
+$('.account-gear');
+$$('.account-gear').forEach(b=>b.onclick=e=>{e.stopPropagation(); openAccountSettings(b.dataset.account);});
+function openAccountSettings(name){
+ generic(`<h2>${name} Account Settings</h2>
+ <div class="formrow"><label>Auto-lock</label><select><option>15 minutes</option><option>30 minutes</option><option>1 hour</option><option>Never</option></select></div>
+ <label><input type="checkbox" checked> Grid status notifications</label>
+ <label><input type="checkbox"> Auto-receive whitelisted small OMail</label>
+ <div class="notice">Station settings override conflicting account settings.</div>
+ <div class="actions"><button onclick="closeGeneric()">Close</button></div>`);
+}
+
+const settings={
+ general:`<h2>General</h2><div class="settings-section"><h3>Appearance</h3><label>Theme <select><option>Light Blue</option><option>Dark / Night</option></select></label><label><input type="checkbox"> Start in Compact Mode</label></div><div class="settings-section"><h3>Notifications</h3><label><input type="checkbox" checked> Grid status notifications</label><label><input type="checkbox"> New OMail sound</label><label><input type="checkbox"> Direct OChat sound</label></div>`,
+ mail:`<h2>Mail</h2><div class="settings-section"><h3>Auto receive</h3><label><input type="radio" name="ar" checked> Contacts + whitelist only</label><label><input type="radio" name="ar"> Contacts only</label><label><input type="radio" name="ar"> Nobody</label></div><div class="settings-section"><h3>Mailbox full behavior</h3><label><input type="radio" name="mf" checked> Stop accepting new ordinary mail</label><label><input type="radio" name="mf"> Expunge oldest eligible mail as new mail arrives</label><label><input type="checkbox" checked> Preserve retained mail</label><label><input type="checkbox" checked> Preserve Priority mail when possible</label></div><div class="settings-section"><h3>Daily Grid budget</h3><label>Reserve <input type="number" value="20" style="width:70px"> KB until end of day</label><p class="sub">Reserved capacity does not guarantee a later Grid opportunity.</p></div>`,
+ chat:`<h2>OChat</h2><div class="settings-section"><label>Local history retention <select><option>10 minutes</option><option>5 minutes</option><option>30 minutes</option></select></label><label><input type="checkbox" checked> Show regional groups</label><label><input type="checkbox" checked> Show nearby regions</label><label><input type="checkbox"> Show broader regional groups</label><label><input type="checkbox" checked> Show newly heard user-created groups</label></div>`,
+ station:`<h2>Station</h2><div class="settings-section"><h3>Identity</h3><p>Sea Witch Station</p><label>Trusted time source <select><option>Automatic (GPS / Internet)</option></select></label></div><div class="settings-section"><h3>Transmit policy</h3><p>OMail transmission is opportunistic whenever the Station is operating and budget/policy permits.</p></div>`,
+ relay:`<h2>Relay & Gateway</h2><div class="settings-section"><label><input type="radio" name="rr" checked> Eager Relay</label><label><input type="radio" name="rr"> Reluctant Relay</label><hr><label><input type="radio" name="gg"> Full Gateway</label><label><input type="radio" name="gg" checked> Emergency-only Gateway</label><label><input type="radio" name="gg"> Gateway Disabled</label><p class="notice warn">Gateway service is best effort and does not guarantee emergency delivery.</p></div>`,
+ accessibility:`<h2>Accessibility</h2><div class="settings-section"><h3>Vision</h3><label><input type="checkbox"> High contrast</label><label>Color vision profile <select><option>Default</option><option>Deuteranopia</option><option>Protanopia</option><option>Tritanopia</option></select></label><label>Text size <select><option>100%</option><option>125%</option><option>150%</option></select></label><label><input type="checkbox"> Dyslexia-friendly presentation</label><label><input type="checkbox"> Increased line and paragraph spacing</label></div><div class="settings-section"><h3>Interaction</h3><label><input type="checkbox"> Enhanced keyboard shortcuts</label><label><input type="checkbox"> Queue move-up/down hotkeys</label><label><input type="checkbox"> Larger controls</label><label><input type="checkbox"> Reduced motion</label></div><div class="settings-section"><h3>Screen reader</h3><label><input type="checkbox"> Enhanced status announcements</label><label><input type="checkbox"> Announce Grid-state changes</label><label><input type="checkbox"> Announce transfer completion</label></div>`,
+ devices:`<h2>Devices</h2><div class="settings-section"><p>✓ Sea Witch Station · authorized</p><p>✓ Jurgen’s iPhone · authorized</p><p>○ Old iPad · authorized but inactive</p><button onclick="generic('<h2>Deauthorize other devices?</h2><p>A signed revocation will be recorded by the server. Grid propagation can use compact revocation notices; full reconciliation can wait for Internet.</p><button onclick=&quot;closeGeneric()&quot;>Confirm</button>')">Deauthorize Other Devices</button></div>`,
+ backups:`<h2>Backup & Restore</h2><div class="settings-section"><button>Create Password-Protected Backup</button><button style="margin-left:6px">Restore Backup</button><p>Restore requires authorization from an authorized account.</p></div><div class="settings-section"><h3>Online Backup</h3><label><input type="checkbox"> Enable purchased server backup space</label><label>Retention <select><option>30 days</option><option>90 days</option><option>1 year</option></select></label></div>`
+};
+function renderSettings(key){ $('#settingsContent').innerHTML=settings[key]; }
+renderSettings('general');
+$$('.setting-tab').forEach(b=>b.onclick=()=>{$$('.setting-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderSettings(b.dataset.setting);});
+$('#settingsBtn').onclick=()=>activateView('settings');
+$('#compactBtn').onclick=()=>activateView('compact');
+$('#exitCompact').onclick=()=>activateView('mail');
+
+$('#emOpen').onclick=()=>$('#emModal').classList.remove('hidden');
+$$('.emType').forEach(b=>b.onclick=()=>{$('#emDetail').classList.remove('hidden'); $('#emDetails').value=b.textContent;});
+$('#reviewEmergency').onclick=()=>generic(`<h2>Review Emergency</h2><p>Position: 55°20.123'N 131°38.456'W<br>GPS age: 4s</p><p>Emergency OMail bypasses ordinary quota. Routing depends on template, vessel type, jurisdiction, nearby vessels, emergency services, and configured contacts.</p><div class="actions"><button onclick="closeGeneric()">Cancel</button><button class="primary" onclick="closeGeneric()">Queue Emergency</button></div>`);
+
+function generic(html){ $('#genericModalContent').innerHTML=html; $('#genericModal').classList.remove('hidden');}
+window.generic=generic; window.closeGeneric=()=>$('#genericModal').classList.add('hidden');
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modalback').classList.add('hidden'));
+$$('.modalback').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.add('hidden')});
+</script>
+</body>
+</html>
