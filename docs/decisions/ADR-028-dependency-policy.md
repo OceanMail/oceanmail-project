@@ -1,6 +1,6 @@
 # ADR-028 — Dependency and third-party code policy
 
-Status: **PROPOSED** 2026-12-11. Nothing here is accepted until the owner accepts this ADR.
+Status: **ACCEPTED** 2026-12-11 (owner answer Q39, 17:45Z, relayed by Primary on squad-ops #2, comment 7629348512). Proposed 2026-12-11.
 Date: 2026-12-11
 Related: owner task of 2026-12-11 06:20Z, given to the drafter on squad-ops #24 (a private operations repository; comments 7612017328 and 7612019118); [`LICENSING.md`](../../LICENSING.md); [patent register](../research/patent-risk-and-design-around-register.md); [oceanmail-research #13](https://github.com/OceanMail/oceanmail-research/issues/13) (HERMES broadcast and compression brief); project issue [#97](https://github.com/OceanMail/oceanmail-project/issues/97) (RaptorQ review trigger).
 Builds on: ADR-002 (HERMES/Mercury upstream-first), ADR-012 (Linux, Windows and macOS gate), ADR-014 (OCP on Mercury ARQ), ADR-020 (Rust OCP crate in Station), ADR-022 (sealed-object cryptography).
@@ -23,7 +23,7 @@ Only licences compatible with AGPL-3.0-only are accepted. The allowed set, by SP
 
 | Group | Allowed |
 |---|---|
-| Permissive | `MIT`, `MIT-0`, `Apache-2.0` (also `WITH LLVM-exception`), `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `Zlib` |
+| Permissive | `MIT`, `MIT-0`, `Apache-2.0` (also `WITH LLVM-exception`), `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `Zlib`, `Unicode-3.0`, `CDLA-Permissive-2.0` (the last two added by the owner, Q39) |
 | File-level copyleft | `MPL-2.0`, unless marked "Incompatible With Secondary Licenses". MPL-covered files stay under MPL-2.0; changes to those files are published under it. |
 | GPL family | `AGPL-3.0-only`, `AGPL-3.0-or-later`, `GPL-3.0-only`, `GPL-3.0-or-later`, `GPL-2.0-or-later`, `LGPL-2.1-only`, `LGPL-2.1-or-later`, `LGPL-3.0-only`, `LGPL-3.0-or-later` |
 
@@ -118,7 +118,7 @@ When options are evaluated (in an ADR, a brief, or a PR that picks a dependency,
 
 ## Consequences
 
-- Station, Server and Desktop each need a follow-up PR: add `deny.toml` and the required `cargo-deny` job (Desktop when it gains Rust code), and move direct dependencies to exact versions. The drafter's run (appendix A) shows that only `Unicode-3.0` and `CDLA-Permissive-2.0` crates fail today; this ADR does not grant an exception for them (owner question below).
+- Station, Server and Desktop each need a follow-up PR: add `deny.toml` and the required `cargo-deny` job (Desktop when it gains Rust code), and move direct dependencies to exact versions. The drafter's run (appendix A) showed that only `Unicode-3.0` and `CDLA-Permissive-2.0` crates failed; the owner added both to rule 1 (Q39), and the appendix allow list now includes them. The follow-up PRs re-run `cargo-deny` against current `main`.
 - GitHub Actions are already pinned to SHAs in Station, Server and Desktop; Station has some pins without a tag comment, which the follow-up adds.
 - RaptorQ, the HERMES fountain format and RaptorQ crates stay out of OCP until the register entry changes (rule 3 adds nothing new there; it makes the existing practice the rule).
 - HERMES `broadcast_daemon`, `bcast_aead` and `uuxcomp` can no longer be proposed for reuse; OCP 0.3 reimplements any needed format in Rust.
@@ -128,12 +128,12 @@ When options are evaluated (in an ADR, a brief, or a PR that picks a dependency,
 
 - **Desktop npm dependencies.** Rule 5 names `cargo-deny`, which covers only Rust. Desktop's dependencies today are npm packages (`web-ext`, dev only). Whether Desktop gets an equivalent npm licence and advisory check now, and which tool, is open.
 - **Infrastructure and container images.** Pinning of base images by digest and of system packages is not covered here.
-- **Owner question: `Unicode-3.0` and `CDLA-Permissive-2.0`.** Current Station and Server dependencies fail rule 1 only on these two (appendix A). Options: (a) add both to the allowed set in rule 1; (b) keep the set as given and grant per-crate exceptions in each `deny.toml`; (c) remove the crates. The drafter recommends (a): both are permissive, OSI-approved and compatible with AGPL-3.0, and the crates using them are basic (Unicode tables, root certificates) and hard to avoid.
+- **Decided (owner, Q39, 2026-12-11 17:45Z): `Unicode-3.0` and `CDLA-Permissive-2.0`** are added to the allowed set in rule 1 (option (a)). They were the only licences Station and Server dependencies failed on (appendix A).
 - **Existing dependencies.** Whether the follow-up PRs must also bring every existing transitive licence into rule 1 before the check becomes required, or start with owner exceptions for what fails, is for the owner.
 
 ## Appendix A — `cargo-deny` configuration
 
-Tested by the drafter with cargo-deny 0.22.3 on 2026-12-11 against Station `main` (`5e022eb`) and Server `main` (`272b3f2`), with `exceptions` empty. In both, **advisories, bans and sources pass**; **licenses fail** only on two permissive licences outside rule 1's set:
+Tested by the drafter with cargo-deny 0.22.3 on 2026-12-11 against Station `main` (`5e022eb`) and Server `main` (`272b3f2`), with `exceptions` empty. In both, **advisories, bans and sources pass**; **licenses failed** only on two permissive licences then outside rule 1's set, which the owner has since allowed (Q39) and the `allow` list below includes:
 
 - `Unicode-3.0`: Station `unicode-ident`; Server `unicode-ident`, `unicode-normalization`, `unicode-properties` and the ICU4X crates pulled in through `sqlx` (`icu_*`, `litemap`, `potential_utf`, `tinystr`, `writeable`, `yoke`, `yoke-derive`, `zerofrom`, `zerofrom-derive`, `zerotrie`, `zerovec`, `zerovec-derive`).
 - `CDLA-Permissive-2.0`: Server `webpki-roots` (the Mozilla root certificate data).
@@ -179,6 +179,8 @@ allow = [
     "ISC",
     "Zlib",
     "MPL-2.0",
+    "Unicode-3.0",          # owner Q39, 2026-12-11
+    "CDLA-Permissive-2.0",  # owner Q39, 2026-12-11
 ]
 exceptions = [
     # Owner-approved per-crate licence exceptions (ADR-028 rule 7), e.g.
