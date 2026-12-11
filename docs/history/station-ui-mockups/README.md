@@ -4,7 +4,7 @@ Historical Station and Desktop interface concepts for design review. The screens
 
 **Superseded.** These screens are not the current design. In particular, the "all OMail is public radio traffic" model and the delivery statuses shown predate the accepted encryption and evidence decisions (ADR-009, ADR-025). See the decisions in this repository for the current model.
 
-**Redacted.** On 2026-12-11 (UTC), personal, vessel and device names in the September files were replaced with placeholders (Example Vessel, Partner Vessel, Alex, Casey, Pat Doe) in the HTML and JavaScript, and pixelated in both PNGs. The ZIP was rebuilt from the redacted files. Layout, sample positions and everything else are unchanged. The December files needed no redaction.
+**Redacted.** On 2026-12-11 (UTC), the names Sea Witch, Jurgen and Myrna in the September files were replaced with placeholders (Example Vessel, Alex, Casey) in the HTML and JavaScript, and pixelated in both PNGs. The ZIP was rebuilt from the redacted files. Layout, sample positions and everything else are unchanged. The December files needed no redaction.
 
 ## September prototypes
 

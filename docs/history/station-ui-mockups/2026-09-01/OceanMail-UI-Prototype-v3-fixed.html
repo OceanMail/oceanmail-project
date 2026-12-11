@@ -163,7 +163,7 @@ button{cursor:pointer}
         <h2>Available OMail</h2>
         <p>Compact manifest summary. Message bodies are not downloaded yet.</p>
         <div class="sumrow"><b>Casey @ Example Vessel</b><span>37 messages</span><span class="tag tpriority">2 PRIORITY</span></div>
-        <div class="sumrow"><b>Partner Vessel</b><span>8 messages</span><span></span></div>
+        <div class="sumrow"><b>Northern Star</b><span>8 messages</span><span></span></div>
         <div class="sumrow"><b>Harbor Office</b><span>4 messages</span><span class="tag tpriority">1 PRIORITY</span></div>
         <p style="color:#5d707c">Mailbox summary received: 114 B</p>
       </div>
@@ -190,7 +190,7 @@ button{cursor:pointer}
       </div>
       <div class="transferbox">
         <b id="activeLabel">TRANSMITTING</b>
-        <div style="font-size:17px;margin-top:5px" id="activeTransfer">Engine parts → Partner Vessel</div>
+        <div style="font-size:17px;margin-top:5px" id="activeTransfer">Engine parts → Northern Star</div>
         <div class="progress"><i></i></div>
         <div>81% · ~2m remaining</div>
       </div>
@@ -202,7 +202,7 @@ button{cursor:pointer}
       </div>
       <div class="transferbox">
         <h3 style="font-size:10px;color:#91aaba">WAITING FOR BUDGET</h3>
-        <div class="qitem">≡ <span>Engine manual → Partner Vessel<br><small style="color:#e0b84f">Eligible tomorrow</small></span><button id="useCreditBtn">Use 38.2 KB Credit</button></div>
+        <div class="qitem">≡ <span>Engine manual → Northern Star<br><small style="color:#e0b84f">Eligible tomorrow</small></span><button id="useCreditBtn">Use 38.2 KB Credit</button></div>
       </div>
     </div>
   </div>
@@ -212,7 +212,7 @@ button{cursor:pointer}
       <aside class="chatside">
         <div class="section-label">CHAT</div>
         <h4>DIRECT</h4>
-        <button class="chat-target" data-name="Partner Vessel — Pat">Partner Vessel — Pat <span class="dot">●</span></button>
+        <button class="chat-target" data-name="Northern Star — Bob">Northern Star — Bob <span class="dot">●</span></button>
         <button class="chat-target" data-name="Raven — Alice">Raven — Alice <span class="dot">●</span></button>
         <h4>REGIONAL</h4>
         <button class="chat-target" data-name="Southeast Alaska">✓ Southeast Alaska</button>
@@ -228,7 +228,7 @@ button{cursor:pointer}
         <div class="chathead"><div><b id="chatTitle"># Ketchikan</b> <span style="color:#58b6ec;font-size:10px">REGISTERED</span></div><span>6 active stations</span></div>
         <div class="chatnotice">ALL OCHAT IS PUBLIC RADIO TRAFFIC.</div>
         <div class="chatlog" id="chatLog">
-          <div class="chatmsg"><time>13:42</time><b>Partner Vessel</b><span>Anyone know whether the fuel dock is open?</span></div>
+          <div class="chatmsg"><time>13:42</time><b>Northern Star</b><span>Anyone know whether the fuel dock is open?</span></div>
           <div class="chatmsg"><time>13:43</time><b>Example Vessel</b><span>Yes, until 1700.</span></div>
           <div class="chatmsg"><time>13:43</time><b>Raven</b><span>@ExampleVessel thanks</span></div>
         </div>
@@ -246,7 +246,7 @@ button{cursor:pointer}
   <div id="view-calendar" class="view cardsview hidden">
     <div style="display:flex;justify-content:space-between;align-items:center"><h2>Calendar</h2><button id="newEventBtn">New Event</button></div>
     <div class="calendar">
-      <div class="day"><b>Mon 1</b></div><div class="day"><b>Tue 2</b><div class="event">Dinner — Partner Vessel<br><small>◐ Pending sync</small></div></div>
+      <div class="day"><b>Mon 1</b></div><div class="day"><b>Tue 2</b><div class="event">Dinner — Northern Star<br><small>◐ Pending sync</small></div></div>
       <div class="day"><b>Wed 3</b></div><div class="day"><b>Thu 4</b><div class="event">Fuel dock<br><small>Synced</small></div></div>
       <div class="day"><b>Fri 5</b></div><div class="day"><b>Sat 6</b><div class="event">Troller Fleet meeting</div></div><div class="day"><b>Sun 7</b></div>
     </div>
@@ -329,7 +329,7 @@ button{cursor:pointer}
     <button class="closex" data-close>×</button>
     <h2 id="composeTitle">New OMail</h2>
     <div class="formrow"><label>From</label><select id="composeFrom"><option>Alex</option><option>Example Vessel</option></select></div>
-    <div class="formrow"><label>To</label><input id="composeTo" value="Partner Vessel"></div>
+    <div class="formrow"><label>To</label><input id="composeTo" value="Northern Star"></div>
     <div class="formrow"><label>Class</label><select id="composeClass"><option>Normal</option><option>Priority (2× quota)</option></select></div>
     <div class="formrow"><label>Subject</label><input id="composeSubject" value="Arrival tomorrow"></div>
     <textarea id="composeBody">We should reach Ketchikan around noon.</textarea>
@@ -370,14 +370,14 @@ button{cursor:pointer}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let currentView='mail';
 const messages=[
- {from:'Partner Vessel',subject:'Engine parts',size:'1.2 KB',received:'09:31',status:'LOCAL',tag:'tlocal',body:'The spare impeller arrived yesterday. We’ll bring it with us when we cross your path tomorrow.\\n\\n— Pat'},
+ {from:'Northern Star',subject:'Engine parts',size:'1.2 KB',received:'09:31',status:'LOCAL',tag:'tlocal',body:'The spare impeller arrived yesterday. We’ll bring it with us when we cross your path tomorrow.\\n\\n— Bob'},
  {from:'Harbor Office',subject:'Arrival tomorrow',size:'312 B',received:'08:14',status:'LOCAL',tag:'tlocal',body:'Your transient berth is confirmed for tomorrow afternoon.'},
  {from:'Casey',subject:'Weather update',size:'2.1 KB',received:'07:42',status:'PRIORITY',tag:'tpriority',body:'Weather is turning earlier than forecast. Check conditions before departing.'},
  {from:'Example Vessel',subject:'Fuel report',size:'782 B',received:'Yesterday',status:'LOCAL',tag:'tlocal',body:'Fuel log update recorded locally.'},
  {from:'Troller Fleet',subject:'Meeting Saturday',size:'612 B',received:'Yesterday',status:'GROUP',tag:'tgroup',body:'Fleet meeting Saturday 0900. Location pending final confirmation.'},
- {from:'Partner Vessel',subject:'Re: Arrival tomorrow',size:'420 B',received:'Yesterday',status:'LOCAL',tag:'tlocal',body:'Copy. We should already be alongside.'},
+ {from:'Northern Star',subject:'Re: Arrival tomorrow',size:'420 B',received:'Yesterday',status:'LOCAL',tag:'tlocal',body:'Copy. We should already be alongside.'},
  {from:'Casey',subject:'Photos from trip',size:'1.8 KB',received:'—',status:'AVAILABLE',tag:'tavailable',body:'Not downloaded yet.'},
- {from:'Partner Vessel',subject:'Charts update',size:'3.2 KB',received:'—',status:'AVAILABLE',tag:'tavailable',body:'Not downloaded yet.'}
+ {from:'Northern Star',subject:'Charts update',size:'3.2 KB',received:'—',status:'AVAILABLE',tag:'tavailable',body:'Not downloaded yet.'}
 ];
 let selected=0;
 const sent=[
@@ -443,7 +443,7 @@ $('#replyBtn').onclick=()=>openCompose('Reply: '+messages[selected].subject,mess
 $('#forwardBtn').onclick=()=>openCompose('Fwd: '+messages[selected].subject,'','');
 $('#deleteBtn').onclick=()=>generic('<h2>Moved to Trash</h2><p>The message is hidden from Inbox and remains in local Trash until server reconciliation.</p><button onclick="closeGeneric()">OK</button>');
 
-function openCompose(subject='Arrival tomorrow',to='Partner Vessel',body='We should reach Ketchikan around noon.'){
+function openCompose(subject='Arrival tomorrow',to='Northern Star',body='We should reach Ketchikan around noon.'){
  $('#composeSubject').value=subject; $('#composeTo').value=to; $('#composeBody').value=body; $('#composeModal').classList.remove('hidden');
 }
 $('#composeOpen').onclick=()=>openCompose();
@@ -454,15 +454,15 @@ $$('.manifest-btn').forEach(b=>b.onclick=()=>{
  const mode=b.dataset.mode;
  const htmls={
   priority:'<h4>Priority messages</h4><p>2 from Casey · 1 from Harbor Office</p>',
-  first4:'<h4>First 4</h4><p>Casey: Weather update<br>Partner Vessel: Engine room photo<br>Harbor Office: Berth update<br>Casey: Grocery list</p>',
+  first4:'<h4>First 4</h4><p>Casey: Weather update<br>Northern Star: Engine room photo<br>Harbor Office: Berth update<br>Casey: Grocery list</p>',
   all:'<h4>Expanded manifest</h4><p>All 49 headers would now be shown. Prototype does not render the full list.</p>'
  };
  $('#manifestResult').innerHTML=htmls[mode];
 });
 $$('.dir').forEach(b=>b.onclick=()=>{
  $$('.dir').forEach(x=>x.classList.remove('active')); b.classList.add('active');
- if(b.dataset.dir==='in'){ $('#dirTitle').textContent='INCOMING'; $('#activeLabel').textContent='RECEIVING'; $('#activeTransfer').textContent='Charts update ← Partner Vessel'; }
- else { $('#dirTitle').textContent='OUTGOING'; $('#activeLabel').textContent='TRANSMITTING'; $('#activeTransfer').textContent='Engine parts → Partner Vessel'; }
+ if(b.dataset.dir==='in'){ $('#dirTitle').textContent='INCOMING'; $('#activeLabel').textContent='RECEIVING'; $('#activeTransfer').textContent='Charts update ← Northern Star'; }
+ else { $('#dirTitle').textContent='OUTGOING'; $('#activeLabel').textContent='TRANSMITTING'; $('#activeTransfer').textContent='Engine parts → Northern Star'; }
 });
 function swapItem(btn,delta){
  const item=btn.closest('.qitem'), parent=item.parentElement, items=[...parent.querySelectorAll('.qitem')], idx=items.indexOf(item), target=items[idx+delta];
@@ -478,7 +478,7 @@ $('#queueChat').onclick=()=>{
 };
 
 const contacts=[
- ['Partner Vessel','Pat Doe','Seen 7m ago','OMail + OChat available'],
+ ['Northern Star','Bob Smith','Seen 7m ago','OMail + OChat available'],
  ['Raven','Alice','Seen 12m ago','Contact edits pending sync'],
  ['Aurora','','Seen 8m ago','Recently seen']
 ];
@@ -487,7 +487,7 @@ renderContacts();
 $('#addContactBtn').onclick=()=>generic('<h2>Add Contact</h2><div class="formrow"><label>Name</label><input id="newContactName"></div><div class="actions"><button onclick="closeGeneric()">Cancel</button><button class="primary" onclick="addContact()">Add</button></div>');
 window.addContact=()=>{const n=$('#newContactName').value||'New Contact'; contacts.push([n,'','Local','Pending sync']); renderContacts(); closeGeneric();};
 
-$('#newEventBtn').onclick=()=>generic('<h2>New Calendar Event</h2><div class="formrow"><label>Title</label><input value="Dinner"></div><div class="formrow"><label>Invite</label><input value="Partner Vessel"></div><div class="notice">Calendar invite response will remain Pending until a compact acceptance/decline receipt arrives.</div><div class="actions"><button onclick="closeGeneric()">Cancel</button><button class="primary" onclick="closeGeneric()">Save Event</button></div>');
+$('#newEventBtn').onclick=()=>generic('<h2>New Calendar Event</h2><div class="formrow"><label>Title</label><input value="Dinner"></div><div class="formrow"><label>Invite</label><input value="Northern Star"></div><div class="notice">Calendar invite response will remain Pending until a compact acceptance/decline receipt arrives.</div><div class="actions"><button onclick="closeGeneric()">Cancel</button><button class="primary" onclick="closeGeneric()">Save Event</button></div>');
 
 $('[data-station-detail="grid"]').onclick=()=>generic('<h2>Grid Detail</h2><p>1-hop vessels: 2<br>2-hop vessels: 14<br>4-hop vessels: 37</p><p>Estimated server path: Good · 4.8 kbps</p><button onclick="closeGeneric()">Close</button>');
 $('[data-station-detail="radio"]').onclick=()=>generic('<h2>Radio Detail</h2><p>PACTOR · Listening<br>Trusted time: GPS · 4s old</p><p>Recent airtime remains below configured Station limits.</p><button onclick="closeGeneric()">Close</button>');
@@ -514,7 +514,7 @@ const settings={
  station:`<h2>Station</h2><div class="settings-section"><h3>Identity</h3><p>Example Vessel Station</p><label>Trusted time source <select><option>Automatic (GPS / Internet)</option></select></label></div><div class="settings-section"><h3>Transmit policy</h3><p>OMail transmission is opportunistic whenever the Station is operating and budget/policy permits.</p></div>`,
  relay:`<h2>Relay & Gateway</h2><div class="settings-section"><label><input type="radio" name="rr" checked> Eager Relay</label><label><input type="radio" name="rr"> Reluctant Relay</label><hr><label><input type="radio" name="gg"> Full Gateway</label><label><input type="radio" name="gg" checked> Emergency-only Gateway</label><label><input type="radio" name="gg"> Gateway Disabled</label><p class="notice warn">Gateway service is best effort and does not guarantee emergency delivery.</p></div>`,
  accessibility:`<h2>Accessibility</h2><div class="settings-section"><h3>Vision</h3><label><input type="checkbox"> High contrast</label><label>Color vision profile <select><option>Default</option><option>Deuteranopia</option><option>Protanopia</option><option>Tritanopia</option></select></label><label>Text size <select><option>100%</option><option>125%</option><option>150%</option></select></label><label><input type="checkbox"> Dyslexia-friendly presentation</label><label><input type="checkbox"> Increased line and paragraph spacing</label></div><div class="settings-section"><h3>Interaction</h3><label><input type="checkbox"> Enhanced keyboard shortcuts</label><label><input type="checkbox"> Queue move-up/down hotkeys</label><label><input type="checkbox"> Larger controls</label><label><input type="checkbox"> Reduced motion</label></div><div class="settings-section"><h3>Screen reader</h3><label><input type="checkbox"> Enhanced status announcements</label><label><input type="checkbox"> Announce Grid-state changes</label><label><input type="checkbox"> Announce transfer completion</label></div>`,
- devices:`<h2>Devices</h2><div class="settings-section"><p>✓ Example Vessel Station · authorized</p><p>✓ Alex’s phone · authorized</p><p>○ Old iPad · authorized but inactive</p><button onclick="generic('<h2>Deauthorize other devices?</h2><p>A signed revocation will be recorded by the server. Grid propagation can use compact revocation notices; full reconciliation can wait for Internet.</p><button onclick=&quot;closeGeneric()&quot;>Confirm</button>')">Deauthorize Other Devices</button></div>`,
+ devices:`<h2>Devices</h2><div class="settings-section"><p>✓ Example Vessel Station · authorized</p><p>✓ Alex’s iPhone · authorized</p><p>○ Old iPad · authorized but inactive</p><button onclick="generic('<h2>Deauthorize other devices?</h2><p>A signed revocation will be recorded by the server. Grid propagation can use compact revocation notices; full reconciliation can wait for Internet.</p><button onclick=&quot;closeGeneric()&quot;>Confirm</button>')">Deauthorize Other Devices</button></div>`,
  backups:`<h2>Backup & Restore</h2><div class="settings-section"><button>Create Password-Protected Backup</button><button style="margin-left:6px">Restore Backup</button><p>Restore requires authorization from an authorized account.</p></div><div class="settings-section"><h3>Online Backup</h3><label><input type="checkbox"> Enable purchased server backup space</label><label>Retention <select><option>30 days</option><option>90 days</option><option>1 year</option></select></label></div>`
 };
 function renderSettings(key){ $('#settingsContent').innerHTML=settings[key]; }

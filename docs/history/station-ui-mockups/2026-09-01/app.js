@@ -14,7 +14,7 @@ qs('#transfersBtn').onclick=()=>{qs('#inboxView').classList.add('hidden');qs('#a
 qsa('.seg').forEach(b=>b.onclick=()=>{
  qsa('.seg').forEach(x=>x.classList.remove('active'));b.classList.add('active');
  qs('#transferDirection').textContent=b.dataset.dir.toUpperCase();
- document.querySelector('.transfer-title').textContent=b.dataset.dir==='incoming'?'Charts update ← Partner Vessel':'Engine parts → Partner Vessel';
+ document.querySelector('.transfer-title').textContent=b.dataset.dir==='incoming'?'Charts update ← Northern Star':'Engine parts → Northern Star';
 });
 qs('#composeBtn').onclick=()=>qs('#composeModal').classList.remove('hidden');
 qs('#emergencyBtn').onclick=()=>qs('#emergencyModal').classList.remove('hidden');
