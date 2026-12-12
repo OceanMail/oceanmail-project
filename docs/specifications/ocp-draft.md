@@ -262,6 +262,53 @@ caller    → CUSTODY(r)+t, BYE+t
 - Broadcast authentication (ADR-026 "Consequences").
 - The Server-signed key directory (ADR-016, server #21): lab keys stand in for it with no wire change (ADR-026 §7).
 
+### 9.7 Test vectors
+
+Four whole 0.3 sessions with fixed keys, so another implementation can check its handshake (§9.3) and tags (§9.4) byte for byte. They are **Future** until station issue #338 merges; the files will then be `ocp/tests/vectors/ocp-0.3-*.hex` in `oceanmail-station`, and the station test that writes them also checks that the Rust caller and responder reproduce them.
+
+Keys and items, the same in every case:
+
+| Value | How it is made |
+|---|---|
+| N0 (caller) link key secret | SHA-256 of the ASCII text `ocp-0.3 vector N0 static`; public `500bee38024898d6daecd0d03493392d740f83570005dc5e1126130a42efec41`, `key_id` `lab-e205a2686c1b4bbb` |
+| N1 (responder) link key secret | SHA-256 of `ocp-0.3 vector N1 static`; public `c0119d633eb9107f23ffc6a53c22302b8310d7d72ba1634b2b8d65b22c7ca419`, `key_id` `lab-6613614e037d0618` |
+| Caller ephemeral secret | SHA-256 of `ocp-0.3 vector N0 ephemeral` |
+| Responder ephemeral secret | SHA-256 of `ocp-0.3 vector N1 ephemeral` (`replayed-msg1`: of `ocp-0.3 vector N1 ephemeral 2`) |
+| Caller items | three band-1 items of 600, 0 and 40 bytes; byte `i` of the item with seed `s` is `(31 * i + s) mod 256`, seeds 1, 2, 3 |
+| Responder return item | 100 bytes, same rule, seed 4 |
+
+X25519 clamps each secret as RFC 7748 says. Both Stations speak versions 0.1, 0.2 and 0.3 and band 1, without sealing.
+
+File format: plain text. `#` lines are comments; `case`, `*_station`, `*_secret` and `expect` lines give the case, the keys (hex) and the expected outcome; each `C> ` or `R> ` line is one message the caller or responder sent, in hex, as framed on the link (type, len, body, and the §9.4 tag where there is one).
+
+| Case | Caller stream | Expected |
+|---|---|---|
+| `clean` | as recorded | Both sides end complete and authenticated; the responder gives 3 custody records, the caller 1. Each side's output, given the other side's messages as input, equals its own lines. |
+| `bad-tag` | `clean`, with the last bit of the first tagged message's tag flipped | The responder sends its HELLO, WANT and OFFER as in `clean`, then ERROR 5; unauthenticated; no custody record. |
+| `reordered` | `clean`, with the first two tagged messages (WANT(r), then the first ITEM(c)) swapped | As `bad-tag`: the ITEM arrives with counter 1 where 0 is due. |
+| `replayed-msg1` | `clean`, unchanged, to a responder with a new ephemeral | Message 1 verifies (Noise §7.7: no replay protection), the responder answers with a new HELLO, and the caller's first tagged message fails: ERROR 5, the OFFER is never authenticated, and no custody record is given (§9.3). |
+
+The ERROR 5 text in the files is the Rust Station's; an implementation matches on the code, not the text.
+
+The `clean` transcript, in the order the messages crossed the link:
+
+```text
+C> 01554f43500300010002000300024e300100146c61622d6532303561323638366331623462626283f055c8dbf4b908bc35e88339a99bbfd1871975ce02778807bf193a4128e02f7b4f132d0a30ef345f0acf6c4983195d
+C> 023b03a1b7a2d10406a79f5e1b678b1c1a74e1d8040100e3b0c44298fc1c149afbf4c8996fb924000100aaf54d800b84ac85c3a7277b3f8c92b6280100
+R> 01554f43500300010002000300024e310100146c61622d36363133363134653033376430363138e9d96804b885f402dbf690aa3998de1f9a88c7c84f92f9dc389f5465bbdb4c124e1b134bab58a0e9884f9b9c46be7b20
+R> 0309020001000002010000714439aa6cd8472eabe9a524d3304c5a
+R> 02140182711f82eb3eabbd8e599ba96c26154a64010029d1e521f0c8f38b15e76e4e7cb8fa4d
+C> 030501000100006385167981bea562be98f0d9fc490b67
+C> 04da04000001203f5e7d9cbbdaf91837567594b3d2f1102f4e6d8cabcae90827466584a3c2e1001f3e5d7c9bbad9f81736557493b2d1f00f2e4d6c8baac9e80726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f9ebddcfb1a39587796b5d4f31231506f8eadcceb0a29486786a5c4e30221405f7e9dbcdbfa1938577695b4d3f211304f6e8daccbea0928476685a4c3e201203f5e7d9cbbdaf91837567594b3d2f1102f4e6d8cabcae90827466584a3c2e1001f3e5d7c9bbad9f81736557493b2d1f00f2e4d6c8baac9e80726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8aa9c8e70625446382a1c0dffe1d3c5b7a99b8d7f61534537291b0cfee0d2c4b6a89a8c7e60524436281a0bfdefd1c3b5a7998b7d6f51433527190afceed0c2b4a6988a7c6e504234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f9ebddcfb1a39587796b5d4f31231506f8eadcceb0a29486786a5c4e30221405f7e9dbcdbfa1938577695b4d3f211304f6e8daccbea0928476685a4c3e201203f5e7d9cbbdaf91837567594b3d2f1102f4e6d8cabcae90827466584a3c2e1001f3e5d7c9bbad9f81736557493b2d1f00f2e4d6c8baac9e80726456483a2c1e0ff1e3d5c7b9ab9d8f71635547392b1d0ef0e2d4c6b8a97c0540ae316b02d5f1bac7cc4a9746e
+C> 042a0200032241607f9ebddcfb1a39587796b5d4f31231506f8eadcceb0a29486786a5c4e30221405f7e9dbc199e7a8c6c29e9dffb41782c45153098
+C> 05009fdf43d98d8c20db4cd933a575ba17d0
+R> 0607030100000002006f57c13740228e1889a5a5ac916a0d9e
+R> 0466000004234261809fbeddfc1b3a597897b6d5f4133251708faecdec0b2a496887a6c5e4032241607f9ebddcfb1a39587796b5d4f31231506f8eadcceb0a29486786a5c4e30221405f7e9dbcdbfa1938577695b4d3f211304f6e8daccbea0928476685a4c3e2014124635293a03426ef4e6281ad5bdcd5
+R> 0500e2437b135d132b5d1956ebc01fab3644
+C> 0603010000b2b9f2913f68df516df7fcb9a50d6df8
+C> 070028140cebe62225ce64feb9f9f62fde1b
+```
+
 ## Station references (`oceanmail-station` `main` @ `039c74c`)
 
 [wire-types]: https://github.com/OceanMail/oceanmail-station/blob/039c74c66414313c05826239287fa31526b48a79/ocp/src/wire.rs#L13-L29
