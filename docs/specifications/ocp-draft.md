@@ -294,7 +294,7 @@ Analogy: a broadcast item is a jigsaw cut into K numbered pieces, plus as many s
 - **Shard size T** is even and at least 2. The codec requires an even size.
 - **Original shards:** the item's bytes, exactly as the fingerprint covers them (after compression, §2), cut into K = ceil(size / T) shards of T bytes. The last one is padded with zero bytes. Original shard i is bytes [i × T, (i + 1) × T) of the padded item.
 - **Repair shards:** repair shard j (j = 0, 1, 2, …) is recovery shard j of a `LowRateEncoder` with original count K, shard size T and any recovery count R > j that the codec accepts.
-- **Limits:** 1 ≤ K ≤ 32768, and j < 65536 − next_power_of_two(K). That is the codec's own limit, `next_power_of_two(K) + R ≤ 65536`. For K = 456 it allows 65 024 repair shards, about 140 passes of 456 new repair shards each.
+- **Limits:** 1 ≤ K ≤ 32768, and j < 65536 − next_power_of_two(K). That is the codec's own limit, `next_power_of_two(K) + R ≤ 65536`. For K = 456 it allows 65 024 repair shards. A receiver takes far fewer than that, to bound its memory (the repair window, §10.4 rule 10).
 - **Library pin:** `reed-solomon-simd` `=3.1.x`. The crate promises shard compatibility across versions only for shard sizes that are multiples of 64, and T here is not (36 on DATAC4). So the test vectors (§10.6) are the guard: a crate upgrade is taken only if they still pass. Switching to the fallback `reed-solomon-novelpoly`, or any other library, is allowed only if it reproduces the vectors byte for byte. Otherwise it needs a new `fmt` value (§10.3).
 
 ### 10.3 Shard frame
@@ -340,12 +340,21 @@ All integers are big-endian (network order), fixed width. The frame is 18 bytes 
    - **The item is used only if the first 8 bytes of `fp` equal `tag`.** It then goes on with its full 16-byte `fp`, the same fingerprint an addressed session would give it.
 8. If the fingerprint doesn't match, the rebuilt bytes are thrown away and never used. A receiver that holds more than K shards for the key may rebuild again from a different set of K. Otherwise it keeps the shards and waits for more. A bad shard can't be found by the decoder, only by this check, so a receiver should bound its retries.
 9. An item the receiver already holds complete (same `fp`) needs no more shards. Its later shards are ignored.
+10. **Memory bound (station #459).** A receiver bounds the memory one item can cost by its item cap, before it stores anything:
+    - A frame whose T is larger than the cap is dropped, because one shard would hold more than an item.
+    - A repair index j at or past the **repair window** W(K, T, cap) is dropped. The low-rate decoder's work area grows with the highest repair index it holds, and without this bound one high-index frame could cost megabytes.
+    - W is the largest number of repair indices whose decoder work area fits 8 × cap. With P the largest power of two that is at most floor(8 × cap / max(64, T rounded up to a multiple of 64)), W = min(P − next_power_of_two(K), 65536 − next_power_of_two(K)), or 0 if that is negative. With W = 0 the item rebuilds from its original shards only.
+    - W depends only on `size`, T and the cap, so a sender can compute it (§10.5). At the Band 0 cap (16 KiB) W is 1536 for K = 456 at T = 36, 768 for K = 152 at T = 108, 192 for K = 34 at T = 492 and 2047 for a one-shard item at T = 36. At T = 2, a near-cap item (K = 8192) has W = 0.
+    - With W = 0, one forged original shard (with a correct `check`) makes the key impossible to rebuild until the partial expires, because no new index can arrive to replace it (rule 8). That was already so before the window, and memory stays bounded. Senders avoid it by not using tiny T (§10.5).
+    - The figure 8 × cap is the Station receiver's choice (`DECODE_WORK_PER_CAP`), not a wire rule. With it, one partial item holds at most 2 × cap + 4 KiB and a rebuild's work area at most 8 × cap.
 
 Local limits, not wire rules: a receiver caps how many partial items it keeps and how long it keeps them, and expires the oldest. Buffered partials, not the codec, set its RAM use: about K × T bytes per partial, so 100 partial 16 KiB items take under 2 MB (Tyrol).
 
 ### 10.5 Sender rules, item cap and airtime
 
 - A sender sends the original shards first, then repair shards. A later pass sends repair indices that earlier passes didn't use. How many repair shards each pass sends is the band's pass policy, which is out of scope.
+- **Repair window:** a sender that wants every listener with the band's cap to use its repairs keeps each repair index j below W(K, T, cap) (§10.4 rule 10), with the cap of the band it sends on (`BROADCAST_ITEM_MAX_BAND0` on Band 0). That gives K + W distinct shards per item: about four disjoint sets of K for a near-cap item at T = 36, and six at T = 492. When a carousel has sent every index below W, later passes send the same indices again. A listener ignores a shard it already holds (rule 6), and one that missed it the first time can use it. Receivers drop repairs past W, so sending them only costs airtime.
+- A sender doesn't use a T so small that W is 0 for the item (for example T = 2 near the cap). Every Mercury broadcast mode in §10.3 gives T of 36 or more.
 - All shards of an item in one pass use one mode, so one T. A sender that changes mode re-cuts the item for the new T, which makes a new item key (§10.4 rule 6).
 - **Broadcast item cap:** a named, tunable default, `BROADCAST_ITEM_MAX_BAND0 = 16384` bytes of compressed item on Band 0 (owner, 2026-12-11 18:37Z). It is a configuration default, not a wire limit. The wire allows `size` up to 16 777 215 and K up to 32768. Caps for Bands 1 and 3 are set with the band policy. The cap doesn't apply to addressed sessions.
 - **Airtime of a capped 16 KiB item**, from the frame times in codec2's data-mode table (DATAC4 5.17 s per frame, about 87 bit/s; DATAC3 3.19 s, about 321 bit/s; DATAC1 4.18 s). These leave out Mercury's preamble, sync and guard times, so real airtime is longer. DATAC17 isn't in codec2's table, so its row uses Mercury's 5.9 s burst time (Tyrol, `mercury-timing.md`) as an estimate.
