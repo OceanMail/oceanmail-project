@@ -16,10 +16,10 @@ Per ADR-014 (versioning) and ADR-020 (decision 4: OCP stays a 0.x prototype unti
 |---|---|---|---|
 | 0.1 | Prototype | One-way caller-to-responder exchange (§3, §4) | Rust ([wire.rs:281-293][wire-versions]); Python S0 prototype, 0.1 only ([ocp.py:36][py-versions]) |
 | 0.2 | Prototype | Two-way exchange in one session, PROGRESS (§7) | Rust only ([wire.rs:281-293][wire-versions]) |
-| 0.3 | Draft | Broadcast FEC wire format (§9). The 0.3 session changes for peer authentication are in ADR-026 and come into this document with station #341. | None for broadcast FEC |
 | 1.0 | Reserved | First version the owner declares finished | None |
 
 - A session runs at the highest version both HELLOs list; a 0.2 side meeting a 0.1-only peer runs a 0.1 session ([wire.rs:290-293][wire-versions], [session.rs:457-469][sess-hello]).
+- OCP 0.3 broadcast FEC (§10) is a frame format for broadcast, not a session version: no HELLO negotiates it. The 0.3 session layout for peer authentication is §9 (project PR #123).
 - The Rust crate's package version (`oceanmail-ocp` `0.1.0`, [ocp/Cargo.toml:1-6][cargo-ocp]) is a build version, not the protocol version.
 - Implementation home (ADR-020): the workspace crate `ocp/` in the Station repository, a default workspace member ([Cargo.toml:8-10][cargo-ws]), re-exported as `oceanmail_station::ocp` ([src/lib.rs:33][reexport]). Per ADR-025 the Server does not depend on it.
 
@@ -172,27 +172,27 @@ Implementations should write ITEM bytes to durable storage as they arrive rather
 | Approve before transit | **Future**, station #118 | Selection hook exists; mail path wants everything (§7.2). |
 | Station OMail object store | **Future** (project #38) | Mail-shaped items handed to Postfix (§1 rule 3). |
 | OCP on RF bearers other than HF | **Future** (ADR-025) | Mercury TNC only. |
-| Broadcast FEC (OCP 0.3) | **Future**, wire format in §9 | Only the codec dependency: `reed-solomon-simd` pinned `=3.1.x`, tested on aarch64 in CI (station PR #433). The encoder and decoder are station #372. |
+| Broadcast FEC (OCP 0.3) | **Future**, wire format in §10 | The codec dependency (station PR #433) and the `ocp::fec` encoder, decoder and vectors (station PR #447). Nothing sends broadcast frames over Mercury yet. |
 
-## 9. OCP 0.3 broadcast FEC (draft)
+## 10. OCP 0.3 broadcast FEC (draft)
 
-Status: **Future**. This is the wire format for broadcast erasure coding, written before any code (station #370). Nothing here is built. The only piece on station `main` is the codec dependency, `reed-solomon-simd` pinned to `=3.1.x` with its tests run on aarch64 in CI (station #371, PR #433). The encoder and decoder task (station #372) builds against this section.
+Status: **Future**. This is the wire format for broadcast erasure coding, written before any code (station #370). On station `main`: the codec dependency, `reed-solomon-simd` pinned to `=3.1.x` with its tests run on aarch64 in CI (station #371, PR #433), and the encoder, decoder and test vectors in `ocp::fec` (station #372, PR #447), built against this section. Nothing sends or receives broadcast frames over Mercury yet.
 
 Source: squad-ops `situation-room/proposals/fec-raptorq-replacement.md`, owner decisions of 2026-12-11: 18:36Z (drop RaptorQ, use `reed-solomon-simd` with the low-rate codec, pinned, with `reed-solomon-novelpoly` as the named fallback) and 18:37Z (16 KiB compressed item cap on Band 0; every defined size can be tuned later from practice). The Squad notes are `lockers/{Anders,Cain,Tyrol}/notes/fec-eval.md` and Tyrol's `mercury-timing.md` §5 on their squad-ops timesheet branches.
 
 Analogy: a broadcast item is a jigsaw cut into K numbered pieces, plus as many spare pieces as the sender likes to send. Any K different pieces rebuild the picture, whichever ones a listener happened to catch.
 
-### 9.1 Scope
+### 10.1 Scope
 
 - **In scope:** broadcast items on Bands 0, 1 and 3, where no receiver can ask for a resend. A receiver rebuilds an item from any K of its shards.
 - **Not in scope:**
   - Addressed sessions (§4, §7). They keep ARQ through WANT and Mercury and get no FEC (proposal decision 3).
-  - Broadcast authentication (gate AUTH-7). It is held for the broadcast design, so nothing in this section makes a broadcast item authentic (§9.5).
+  - Broadcast authentication (gate AUTH-7). It is held for the broadcast design, so nothing in this section makes a broadcast item authentic (§10.5).
   - Band choice, Mercury mode choice, pass scheduling and repair rate per band.
   - How a rebuilt item enters the Station's item store or mail path.
 - **Not compatible** with HERMES broadcast or with Mercury's built-in file carousel (`bcast_file.c`). Both use RaptorQ, and the carousel also requires a fixed symbol size of 41 bytes. Neither decodes OCP broadcast shards, and OCP decodes neither of them. This wire format is OCP's own.
 
-### 9.2 Codec
+### 10.2 Codec
 
 - **Systematic Reed-Solomon over GF(2^16)**, using the **low-rate codec** of `reed-solomon-simd` 3.1.x (`rate::LowRateEncoder` and `rate::LowRateDecoder`), not the default `ReedSolomonEncoder`.
   - With the low-rate codec, repair shard j is the same bytes whatever total repair count the encoder was built with. So no repair count R has to be agreed on the wire, and every later pass can send new repair indices.
@@ -202,9 +202,9 @@ Analogy: a broadcast item is a jigsaw cut into K numbered pieces, plus as many s
 - **Original shards:** the item's bytes, exactly as the fingerprint covers them (after compression, §2), cut into K = ceil(size / T) shards of T bytes. The last one is padded with zero bytes. Original shard i is bytes [i × T, (i + 1) × T) of the padded item.
 - **Repair shards:** repair shard j (j = 0, 1, 2, …) is recovery shard j of a `LowRateEncoder` with original count K, shard size T and any recovery count R > j that the codec accepts.
 - **Limits:** 1 ≤ K ≤ 32768, and j < 65536 − next_power_of_two(K). That is the codec's own limit, `next_power_of_two(K) + R ≤ 65536`. For K = 456 it allows 65 024 repair shards, about 140 passes of 456 new repair shards each.
-- **Library pin:** `reed-solomon-simd` `=3.1.x`. The crate promises shard compatibility across versions only for shard sizes that are multiples of 64, and T here is not (36 on DATAC4). So the test vectors (§9.6) are the guard: a crate upgrade is taken only if they still pass. Switching to the fallback `reed-solomon-novelpoly`, or any other library, is allowed only if it reproduces the vectors byte for byte. Otherwise it needs a new `fmt` value (§9.3).
+- **Library pin:** `reed-solomon-simd` `=3.1.x`. The crate promises shard compatibility across versions only for shard sizes that are multiples of 64, and T here is not (36 on DATAC4). So the test vectors (§10.6) are the guard: a crate upgrade is taken only if they still pass. Switching to the fallback `reed-solomon-novelpoly`, or any other library, is allowed only if it reproduces the vectors byte for byte. Otherwise it needs a new `fmt` value (§10.3).
 
-### 9.3 Shard frame
+### 10.3 Shard frame
 
 One shard travels in one Mercury broadcast frame. The frame is the client payload of one KISS `CMD_MODEM_FRAME` on Mercury's broadcast port (8100), and Mercury requires that payload to be exactly the frame size F of the configured mode (Tyrol, `mercury-timing.md` §5). One shard per frame keeps one lost frame equal to one lost shard, which is what an erasure code handles best.
 
@@ -230,15 +230,15 @@ All integers are big-endian (network order), fixed width. The frame is 18 bytes 
 
   DATAC15 (30 B) and DATAC16 (14 B) can't carry Mercury broadcast frames (Tyrol, `mercury-timing.md` §5). The frame sizes are from Mercury's source at the pinned version, as Tyrol read it.
 - **Not the 41-byte layout.** Station #370 first asked for a shard of one 41-byte frame (Tyrol's `fec-eval.md` item 3). Tyrol's later source check showed that 41 bytes is Mercury's fixed RaptorQ symbol size inside a frame, not the frame. A frame is the mode's whole frame (54 B on DATAC4). This section sizes the shard from the real frame instead. The RS verdict doesn't change.
-- **`tag`** is 8 bytes, not the full 16-byte fingerprint, to save airtime on DATAC4. Two concurrent items collide with probability about n² / 2^65 for n items, which is negligible on HF. The rebuilt item's full fingerprint is computed and checked by the receiver (§9.4 rule 7).
-- **`check`** catches a frame that isn't ours or that a bug damaged. Mercury already drops frames that fail its own CRC, so the FEC sees erasures only. Reed-Solomon here is an erasure code and doesn't correct errors. **CRC-32C is not authentication** (§9.5).
+- **`tag`** is 8 bytes, not the full 16-byte fingerprint, to save airtime on DATAC4. Two concurrent items collide with probability about n² / 2^65 for n items, which is negligible on HF. The rebuilt item's full fingerprint is computed and checked by the receiver (§10.4 rule 7).
+- **`check`** catches a frame that isn't ours or that a bug damaged. Mercury already drops frames that fail its own CRC, so the FEC sees erasures only. Reed-Solomon here is an erasure code and doesn't correct errors. **CRC-32C is not authentication** (§10.5).
 
-### 9.4 Receiver rules
+### 10.4 Receiver rules
 
 1. A frame whose length F is below 20, or whose F − 18 is odd, is dropped.
 2. A frame whose `fmt` is not `0xB1` is not an OCP broadcast shard of this format and is ignored.
 3. A frame whose `check` doesn't match is dropped.
-4. `size` 0 is dropped. Otherwise K = ceil(`size` / T). A frame with K > 32768 is dropped. So is a frame whose `size` is above the receiver's configured cap for broadcast items (§9.5); its shards are not stored.
+4. `size` 0 is dropped. Otherwise K = ceil(`size` / T). A frame with K > 32768 is dropped. So is a frame whose `size` is above the receiver's configured cap for broadcast items (§10.5); its shards are not stored.
 5. A repair index j (`index` ≥ K) with j ≥ 65536 − next_power_of_two(K) is dropped.
 6. Shards are collected per **item key** (`tag`, `size`, T). Shards with different T belong to different keys and are never mixed. A shard whose key and `index` the receiver already holds is a **duplicate** and is ignored; the first copy is kept.
 7. Once the receiver holds K distinct indices for a key, it rebuilds the item:
@@ -250,38 +250,42 @@ All integers are big-endian (network order), fixed width. The frame is 18 bytes 
 
 Local limits, not wire rules: a receiver caps how many partial items it keeps and how long it keeps them, and expires the oldest. Buffered partials, not the codec, set its RAM use: about K × T bytes per partial, so 100 partial 16 KiB items take under 2 MB (Tyrol).
 
-### 9.5 Sender rules, item cap and airtime
+### 10.5 Sender rules, item cap and airtime
 
 - A sender sends the original shards first, then repair shards. A later pass sends repair indices that earlier passes didn't use. How many repair shards each pass sends is the band's pass policy, which is out of scope.
-- All shards of an item in one pass use one mode, so one T. A sender that changes mode re-cuts the item for the new T, which makes a new item key (§9.4 rule 6).
+- All shards of an item in one pass use one mode, so one T. A sender that changes mode re-cuts the item for the new T, which makes a new item key (§10.4 rule 6).
 - **Broadcast item cap:** a named, tunable default, `BROADCAST_ITEM_MAX_BAND0 = 16384` bytes of compressed item on Band 0 (owner, 2026-12-11 18:37Z). It is a configuration default, not a wire limit. The wire allows `size` up to 16 777 215 and K up to 32768. Caps for Bands 1 and 3 are set with the band policy. The cap doesn't apply to addressed sessions.
-- **Airtime of a capped item at 300 bit/s on DATAC4:** one 54-byte frame is 432 bits, 1.44 s. These figures leave out Mercury's preamble, sync and guard times, so they are a lower bound on real airtime.
+- **Airtime of a capped 16 KiB item**, from the frame times in codec2's data-mode table (DATAC4 5.17 s per frame, about 87 bit/s; DATAC3 3.19 s, about 321 bit/s; DATAC1 4.18 s). These leave out Mercury's preamble, sync and guard times, so real airtime is longer. DATAC17 isn't in codec2's table, so its row uses Mercury's 5.9 s burst time (Tyrol, `mercury-timing.md`) as an estimate.
 
-  | 16 KiB item, DATAC4 (K = 456, T = 36) | Frames | Airtime |
-  |---|---|---|
-  | No repair (no loss) | 456 | 10.9 min |
-  | +50% repair | 684 | 16.4 min |
-  | +100% repair | 912 | 21.9 min |
+  | Mode | K | Frame time | No repair (no loss) | +50% repair | +100% repair |
+  |---|---|---|---|---|---|
+  | DATAC4 | 456 | 5.17 s | 39 min | 59 min | 79 min |
+  | DATAC3 | 152 | 3.19 s | 8.1 min | 12.1 min | 16.2 min |
+  | DATAC1 | 34 | 4.18 s | 2.4 min | 3.6 min | 4.7 min |
+  | DATAC17 | 15 | about 5.9 s | about 1.5 min | about 2.3 min | about 3.0 min |
 
-- **Authentication:** none in this section. A forged shard with a correct CRC-32C can spoil a rebuild. The fingerprint check (§9.4 rules 7 and 8) then catches the bad item, but the receiver can't tell which shard was bad. Making a broadcast item authentic is AUTH-7, held for the broadcast design. The 8-byte `tag` check only guards against accidents.
+  The owner set the 16 KiB cap against about 11 minutes of airtime at a 300 bit/s planning rate. That holds on DATAC3. On DATAC4, the most robust mode, the same item takes about 39 minutes before any repair (§10.7).
 
-### 9.6 Test vectors
+- **Authentication:** none in this section. A forged shard with a correct CRC-32C can spoil a rebuild. The fingerprint check (§10.4 rules 7 and 8) then catches the bad item, but the receiver can't tell which shard was bad. Making a broadcast item authentic is AUTH-7, held for the broadcast design. The 8-byte `tag` check only guards against accidents.
 
-**Placeholder.** The encoder and decoder task (station #372) adds these, as hex, with a conformance test for each in the Station repository:
+### 10.6 Test vectors
+
+Station #372 (PR #447) added them: `ocp/tests/vectors/ocp-0.3-broadcast-fec.hex` in `oceanmail-station`, first on `main` at `11e0c94`. Each vector has a conformance test there, and a test regenerates the file and compares it. The vectors use T = 36 (DATAC4):
 
 | Vector | What it pins |
 |---|---|
-| V1 | A 1-byte item at T = 36 (K = 1): the frame for original shard 0 and for repair shards 0 and 1. |
-| V2 | A 700-byte item at T = 36 (K = 20): every original frame and repair frames 0 to 9. The repair shards are the same whatever recovery count encoded them (§9.2). |
+| V1 | A 1-byte item (K = 1): the frame for original shard 0 and for repair shards 0 and 1. |
+| V2 | A 700-byte item (K = 20): every original frame and repair frames 0 to 9. The repair shards are the same whatever recovery count encoded them (§10.2). |
 | V3 | V2 rebuilt from repair shards 10 to 29 only, with a decoder built with recovery count 30. |
-| V4 | A V2 frame with one bit changed in `shard`, which `check` must reject (§9.4 rule 3). |
-| V5 | V2 rebuilt from 20 shards, one of them forged with a correct `check`: the fingerprint check rejects the item (§9.4 rules 7 and 8). |
+| V4 | A V2 frame with one bit changed in `shard`, which `check` must reject (§10.4 rule 3). |
+| V5 | V2 rebuilt from 20 shards, one of them forged with a correct `check`: the fingerprint check rejects the item (§10.4 rules 7 and 8). |
 
-### 9.7 Open
+### 10.7 Open
 
 - Band and mode choice per pass, the repair rate per band, and the carousel order when several items share a band.
 - Broadcast authenticity (AUTH-7), including whether a signature travels in the item or per pass.
 - How a rebuilt broadcast item enters the Station's store and what evidence record it leaves. Broadcast takes no custody: there is no CUSTODY message, because there is no session (§1 rule 7 is about addressed custody).
+- **The 16 KiB Band 0 cap on DATAC4** (owner decision, 2026-12-11 18:37Z): it is about 39 minutes of airtime there, against the 11 minutes it was set for (§10.5). It is a tunable default, so no wire change follows. It should be revisited with the band policy.
 - The airtime figures need S1 or S2 measurements with Mercury's real frame timing (ADR-014).
 
 ## Station references (`oceanmail-station` `main` @ `039c74c`)
