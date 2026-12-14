@@ -26,7 +26,7 @@ Per ADR-014 (versioning) and ADR-020 (decision 4: OCP stays a 0.x prototype unti
 
 ## 1. Rules carried from ADR-014 (these hold for every version)
 
-1. No retransmission, fragmentation, windowing or per-message acknowledgement. In-session reliability is the link's (Mercury ARQ today) ([session.rs:33-34][sess-bearer]).
+1. No retransmission, fragmentation, windowing or per-message acknowledgement. In-session reliability is the link's (Mercury ARQ today) ([session.rs:33-36][sess-bearer]).
 2. Version negotiation in the hello: the session runs at the highest version both sides list ([wire.rs:331-361][wire-versions]).
 3. Items are identified on the wire by a content fingerprint ([wire.rs:72-78][wire-fp]). The OMail logical identity (ADR-005) travels inside the item, sealed where Band 2 sealing applies. The item is opaque to OCP. The accepted target is a full OMail object, unpacked and delivered by a Station OMail object store (**Future**); today the Station mail path carries a mail-shaped item (`OCEANMAIL-MAIL 1` header plus the RFC 5322 message) and hands it to local Postfix ([oceanmail-ocp.rs:47-103][bin-mailpath]) (owner 2026-12-07, project #38; see `DECISIONS.md`). Neither changes the wire format.
 4. Wants are byte ranges. The Rust receiver asks only "from offset to end" (whole item = from 0) ([session.rs:881-912][sess-plan]); later versions can ask for any ranges in the same message shape.
@@ -77,9 +77,9 @@ caller    → BYE, then Mercury DISCONNECT
 
 - Both sides compute the highest common version (compared as major, then minor) from the two HELLOs. If there is none, or the sealing flags differ, the side that sees it sends ERROR and closes ([session.rs:714-728][sess-hello]).
 - The responder lists in WANT only bytes it does not already hold durably. For a partial item it asks from the first byte it has not stored. For an item it already holds complete, it returns CUSTODY 0 straight away (this repairs a custody slip lost in a broken session) and does not ask for it ([session.rs:881-912][sess-plan]).
-- The responder writes item bytes to durable storage as they arrive (each write fsynced), verifies the fingerprint when an item is complete, renames it into place and fsyncs the directory, and only then reports CUSTODY 0. A partial item survives a broken session and is resumed from its stored length next time ([store.rs:5-10][store-durable], [store.rs:345-368][store-write], [store.rs:370-421][store-finish]).
+- The responder writes item bytes to durable storage as they arrive (each write fsynced), verifies the fingerprint when an item is complete, renames it into place and fsyncs the directory, and only then reports CUSTODY 0. A partial item survives a broken session and is resumed from its stored length next time ([store.rs:4-10][store-durable], [store.rs:345-368][store-write], [store.rs:370-421][store-finish]).
 - The caller records custody per item as received. An item without CUSTODY 0 stays queued and is offered again next session ([oceanmail-ocp.rs:11-13][bin-send-custody]).
-- Guard timers only end a stuck session; they never cause a resend inside the session. Default guard: 900 s ([session.rs:84-88][sess-guard]).
+- Guard timers only end a stuck session; they never cause a resend inside the session. Default guard: 900 s ([session.rs:84-85][sess-guard]).
 - Mail in the other direction (responder to caller) is not carried in 0.1. OCP 0.2 adds it (§7).
 
 ### 4.1 Receiver rules (0.1 and later)
@@ -92,13 +92,13 @@ Both implementations (Python prototype, Rust Station) follow these rules (projec
 4. The same fingerprint twice in one OFFER is wanted once, and every index that carries it gets the same custody record. Two entries with the same fingerprint but different size, band or flags: the later one gets CUSTODY 2 ([session.rs:851-858][sess-dup]; Rust; not checked against the prototype).
 5. A zero-length item is never wanted. It is settled in the receiver's first reply: CUSTODY 0 only if its fingerprint is that of the empty byte string (`e3b0c44298fc1c149afbf4c8996fb924`), stored durably like any item; otherwise CUSTODY 1 ([session.rs:866-880][sess-empty]).
 6. Each of these is ERROR 4 and closes the session: an ITEM with no bytes ([session.rs:1057-1059][sess-item-empty]); an ITEM for an index that was not wanted or is already complete; an ITEM at an offset other than the next expected byte, or running past the item size; trailing bytes after any OFFER, WANT, CUSTODY or PROGRESS body ([wire.rs:231-237][wire-trailing]); a message type the negotiated version does not define.
-7. A WANT range with start equal to the item size (an empty tail) is allowed. A WANT index outside the OFFER, the same index twice, a range past the item size, or overlapping ranges is ERROR 4 before any ITEM is sent ([session.rs:1112-1142][sess-want-check]).
+7. A WANT range with start equal to the item size (an empty tail) is allowed. A WANT index outside the OFFER, the same index twice, a range past the item size, or overlapping ranges is ERROR 4 before any ITEM is sent ([session.rs:1106-1142][sess-want-check]).
 8. In a sealing deployment an unsealed Band 2 entry gets CUSTODY 2 and is not wanted (ADR-009; [session.rs:860-864][sess-unsealed]; Rust only, the Python prototype has no per-item sealing check). A sender in a sealing deployment never offers one ([session.rs:1767-1779][sess-caller-band]).
 9. An item larger than the receiver's configured store limit gets CUSTODY 2 and is not wanted ([session.rs:881-912][sess-plan]). Rust only; no limit is set by default.
 
 ## 5. Multi-hop
 
-OCP has no routing and no per-hop wrapper. A relay that took custody becomes the caller toward its next hop (GRID/CONTROL chooses which); the item and its fingerprint are unchanged end to end. A relay that hands an item on keeps its own copy: handing on is never deletion ([oceanmail-ocp.rs:396-399][bin-relay]).
+OCP has no routing and no per-hop wrapper. A relay that took custody becomes the caller toward its next hop (GRID/CONTROL chooses which); the item and its fingerprint are unchanged end to end. A relay that hands an item on keeps its own copy: handing on is never deletion ([oceanmail-ocp.rs:397-399][bin-relay]).
 
 - **Future (owner 2026-12-08):** a relay deletes its copy 7 days after onward custody, and an undeliverable item expires after 30 days with a failure notice to the sender's Station. Not built: station `main` has no retention or expiry step in the OCP path. The ADR record of this answer is pending in project PR #87.
 - **Future:** end-to-end delivery evidence is an ordinary OMail receipt object travelling back the same way (ADR-005), not an OCP message. Receipt objects are not built; today the Station logs only custody and the hand-off to Postfix ([oceanmail-ocp.rs:47-103][bin-mailpath]).
@@ -146,17 +146,17 @@ caller    → CUSTODY(r), BYE, then Mercury DISCONNECT
 - The responder's OFFER(r) is always sent, possibly empty, so every call pulls the inbound manifest ([session.rs:1566-1580][sess-offer-r]). The caller's WANT(r) is always sent, possibly empty. ITEM/END and the final CUSTODY are always sent, possibly empty, for both directions ([session.rs:1630-1639][sess-custody-always]).
 - OFFER(r) carries only items in the session band (the caller's HELLO band) that may travel under the deployment's sealing rule; other items wait for a call in their band ([session.rs:1566-1580][sess-offer-r]). A caller refuses an OFFER(r) entry outside the session band with ERROR 3 ([session.rs:1979-1991][sess-caller-offer-r]).
 - Every CUSTODY and every WANT a side receives refers to its own OFFER (indices into the OFFER it sent); every CUSTODY and WANT a side sends refers to the peer's OFFER. There is no ambiguity about direction.
-- Wanting is selective on both sides: the receiver chooses per item, and an item it does not want now gets no WANT and no CUSTODY record and stays offered for a later call ([session.rs:736-747][sess-select]). Items already held complete still get CUSTODY 0 (repairing a lost custody slip, no bytes moved). Today the Station mail path wants every offered item that passes its receiver limits (station #187, PR #298) ([oceanmail-ocp.rs:2728-2729][bin-inbox-station]); the lab `recv` command wants every offered item ([oceanmail-ocp.rs:689][bin-inbox-recv]).
+- Wanting is selective on both sides: the receiver chooses per item, and an item it does not want now gets no WANT and no CUSTODY record and stays offered for a later call ([session.rs:737-747][sess-select]). Items already held complete still get CUSTODY 0 (repairing a lost custody slip, no bytes moved). Today the Station mail path wants every offered item that passes its receiver limits (station #187, PR #298) ([oceanmail-ocp.rs:2728-2729][bin-inbox-station]); the lab `recv` command wants every offered item ([oceanmail-ocp.rs:689][bin-inbox-recv]).
 - **Future (owner 2026-12-08, station #118; ADR-016):** approve before transit. A recipient's Station wants an item only after it is approved. The auto-approve rules and per-item approval states exist on station `main` ([delivery_approval.rs:1-26][approval]) but are not yet connected to OCP's want selection.
 - All §4 rules hold in both directions: durable writes as bytes arrive, fingerprint check before CUSTODY 0, partial items resumed from their stored length, guards end a stuck session and never resend.
 
 ### 7.3 PROGRESS timing
 
-A receiver sends PROGRESS for the item it is receiving when a progress interval has passed since it last sent anything ([session.rs:1078-1082][sess-progress-tx]). Prototype default: 300 s, one third of the 900 s guard, so a healthy slow transfer refreshes the sender's guard at least twice per guard period ([session.rs:731-734][sess-progress-every], [session.rs:84-88][sess-guard]). On Mercury each PROGRESS costs a short reverse turn; measured cost is part of the 0.2 S0 runs.
+A receiver sends PROGRESS for the item it is receiving when a progress interval has passed since it last sent anything ([session.rs:1078-1082][sess-progress-tx]). Prototype default: 300 s, one third of the 900 s guard, so a healthy slow transfer refreshes the sender's guard at least twice per guard period ([session.rs:732-735][sess-progress-every], [session.rs:84-85][sess-guard]). On Mercury each PROGRESS costs a short reverse turn; measured cost is part of the 0.2 S0 runs.
 
 ### 7.4 Receiver-side streaming (not a wire change)
 
-Implementations should write ITEM bytes to durable storage as they arrive rather than per whole ITEM message, so a link that drops mid-ITEM keeps every byte that arrived and the next WANT starts from there. The Rust implementation does this for 0.1 and 0.2 sessions ([session.rs:28-31][sess-stream-doc], [session.rs:1060-1076][sess-item-stream]).
+Implementations should write ITEM bytes to durable storage as they arrive rather than per whole ITEM message, so a link that drops mid-ITEM keeps every byte that arrived and the next WANT starts from there. The Rust implementation does this for 0.1 and 0.2 sessions ([session.rs:28-31][sess-stream-doc], [session.rs:1061-1076][sess-item-stream]).
 
 ### 7.5 Open for later versions
 
@@ -170,7 +170,7 @@ Implementations should write ITEM bytes to durable storage as they arrive rather
 | Band 2 sealing | **Future**, pending owner discussion | The sealing flag is negotiated and enforced ([session.rs:714-728][sess-hello], [session.rs:860-864][sess-unsealed]), but the mail path queues every item unsealed ([oceanmail-ocp.rs:608-614][bin-queue-unsealed]) and nothing produces sealed items. |
 | Destination receipts | **Future** (ADR-005) | Not built; custody and the Postfix hand-off are the only records ([oceanmail-ocp.rs:47-103][bin-mailpath]). |
 | Per-item band, band windows | **Future**, deferred by the owner 2026-12-08 | One band per Station ([oceanmail-ocp.rs:2250-2262][bin-station-band]). |
-| Relay retention 7 d, expiry 30 d | **Future**, decided by the owner 2026-12-08 | Relays keep items; no deletion or expiry step ([oceanmail-ocp.rs:396-399][bin-relay]). |
+| Relay retention 7 d, expiry 30 d | **Future**, decided by the owner 2026-12-08 | Relays keep items; no deletion or expiry step ([oceanmail-ocp.rs:397-399][bin-relay]). |
 | Approve before transit | **Future**, station #118 | Selection hook exists; the mail path wants every item within its receiver limits (§7.2). |
 | Station OMail object store | **Future** (project #38) | Mail-shaped items handed to Postfix (§1 rule 3). |
 | OCP on RF bearers other than HF | **Future** (ADR-025) | Mercury TNC only. |
@@ -415,19 +415,19 @@ Station #372 (PR #447) added them: `ocp/tests/vectors/ocp-0.3-broadcast-fec.hex`
 [sess-0.1]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L3-L12
 [sess-0.2]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L14-L26
 [sess-stream-doc]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L28-L31
-[sess-bearer]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L33-L34
-[sess-guard]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L84-L88
+[sess-bearer]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L33-L36
+[sess-guard]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L84-L85
 [sess-hello]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L714-L728
-[sess-progress-every]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L731-L734
-[sess-select]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L736-L747
+[sess-progress-every]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L732-L735
+[sess-select]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L737-L747
 [sess-dup]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L851-L858
 [sess-unsealed]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L860-L864
 [sess-empty]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L866-L880
 [sess-plan]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L881-L912
 [sess-item-empty]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1057-L1059
-[sess-item-stream]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1060-L1076
+[sess-item-stream]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1061-L1076
 [sess-progress-tx]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1078-L1082
-[sess-want-check]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1112-L1142
+[sess-want-check]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1106-L1142
 [sess-progress-rx]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1241-L1254
 [sess-band-hello]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1483-L1484
 [sess-band-offer]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1511-L1517
@@ -435,13 +435,13 @@ Station #372 (PR #447) added them: `ocp/tests/vectors/ocp-0.3-broadcast-fec.hex`
 [sess-custody-always]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1630-L1639
 [sess-caller-band]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1767-L1779
 [sess-caller-offer-r]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1979-L1991
-[store-durable]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/store.rs#L5-L10
+[store-durable]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/store.rs#L4-L10
 [store-write]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/store.rs#L345-L368
 [store-finish]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/store.rs#L370-L421
 [lib-head]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/lib.rs#L1-L21
 [lib-off]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/lib.rs#L45-L54
 [bin-mailpath]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L47-L103
-[bin-relay]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L396-L399
+[bin-relay]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L397-L399
 [bin-queue]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L577-L578
 [bin-queue-unsealed]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L608-L614
 [bin-inbox-recv]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L689
