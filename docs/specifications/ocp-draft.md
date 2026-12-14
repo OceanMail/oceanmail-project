@@ -177,7 +177,7 @@ Implementations should write ITEM bytes to durable storage as they arrive rather
 
 ## 9. OCP 0.3 (peer authentication)
 
-Status: prototype. Design: ADR-026 (accepted, owner Q23 option B). This section is the normative byte layout (Primary's ruling (a) on squad-ops #24, comment 7608195815): station code and tests follow it. It is not on station `main` yet; the first implementation is the station PR for issue #310.
+Status: prototype. Design: ADR-026 (accepted, owner Q23 option B). This section is the normative byte layout (Primary's ruling (a) on squad-ops #24, comment 7608195815): station code and tests follow it. It is on station `main` since station #310 and the later ADR-026 slices: the handshake and tags in `ocp/src/auth.rs` ([auth.rs][auth-transport]), the HELLO fields in `wire.rs` ([wire.rs][wire-hello-auth]) and the 0.3 session path in `session.rs`, with vectors in `ocp/tests/vectors/ocp-0.3-*.hex`. Citations in this section are to station `main` at `ec758ef`; the rest of the document still cites `039c74c` until the document-wide refresh (station #341).
 
 0.3 is 0.2 plus peer authentication. No message type is added and every 0.2 body keeps its encoding. Two things change on the wire: the HELLO gains three fields, and after the HELLOs every message except ERROR is followed by a 16-byte tag. Messages stay readable on air (ADR-009): nothing is encrypted.
 
@@ -187,7 +187,10 @@ Analogy: today a boat answering the radio says its name. In 0.3 it answers with 
 
 - A side lists 0.3 in its HELLO only when it can authenticate: `peer_auth` is `prefer` or `require` (ADR-026 §4) and it holds link keys. A caller also needs a valid link key for the Station it calls, because KK needs it before the first message.
 - A HELLO that lists 0.3 carries the §9.2 fields. If both HELLOs list 0.3 and one has no §9.2 fields, the side that sees it sends ERROR 5 and closes.
-- A side that cannot authenticate lists at most 0.2; a 0.3 side meeting it runs a 0.2 session, marked unauthenticated, under `prefer`. Under `require` that is ERROR 1 (ADR-026 §4: only `require` prevents a downgrade).
+- A side that cannot authenticate lists at most 0.2. What a 0.3 side does when the session would run below 0.3:
+  - Under `require`: ERROR 1, nothing moves (ADR-026 §4; [session.rs:216-221][sess3-require]).
+  - Under `prefer`, **holding a valid link key for the peer** (key-pinned, owner Q40 option B, 2026-12-12): ERROR 1 as under `require`, on every band. This closes the downgrade where 0.3 is stripped from both HELLOs. The wire reason is the generic `peer_auth prefer: peer must authenticate (0.3)`, which says nothing about which keys are held ([session.rs:228-245][sess3-pinned]; responder [session.rs:1437-1447][sess3-pinned-resp], caller [session.rs:1919-1924][sess3-pinned-call]).
+  - Under `prefer` with **no valid link key** for the peer: a 0.2 session, marked unauthenticated.
 
 ### 9.2 HELLO (0.3)
 
@@ -239,8 +242,8 @@ tag = ChaCha20-Poly1305(key = this direction's Split() key, nonce = this directi
 
 | Code | Meaning |
 |---|---|
-| 5 | Authentication failed: a HELLO that lists 0.3 without the §9.2 fields, a handshake or message tag that does not verify, or a low-order key |
-| 6 | Unknown peer key: no link key for the peer's station and `key_id`, or the key has expired (ADR-026 §5). The item stays queued. |
+| 5 | Authentication failed: a HELLO that lists 0.3 without the §9.2 fields, a handshake or message tag that does not verify, a low-order key, or a direction's message counter reaching its reserved last value 2^64 − 1 (unreachable in practice; [auth.rs:68][auth-nonce], [session.rs:467-476][sess3-seal]) |
+| 6 | Unknown peer key: no link key for the peer's station and `key_id`, or the key has expired (ADR-026 §5). Also: a responder that knows which Station it serves gets a HELLO naming another ([session.rs:1463-1468][sess3-resp-station]); a caller gets a responder HELLO naming a Station other than the one called, or a `key_id` other than the one it looked up ([session.rs:1937-1942][sess3-call-key]). The item stays queued. |
 
 ### 9.5 Session (0.3)
 
@@ -256,7 +259,7 @@ caller    → CUSTODY(r)+t, BYE+t
 
 - The caller's first tagged message (CUSTODY(r) or WANT(r)) is the one that authenticates the OFFER (§9.3). It always comes before any ITEM(c).
 - A receiver checks an ITEM's tag before any of its bytes reach durable storage, so in 0.3 an ITEM is read whole rather than streamed byte by byte (§7.4 still applies across ITEM messages).
-- Same five radio turnarounds as 0.2. Byte cost: 48 bytes plus `key_id` per HELLO, 16 bytes per later message (ADR-026, "Byte cost on HF"); the S0 run (station #312) measures it.
+- Same five radio turnarounds as 0.2. Byte cost: 48 bytes plus `key_id` and its length byte per HELLO (69 bytes with a 20-character lab `key_id`), 16 bytes per later message (ADR-026, "Byte cost on HF"); the S0 run (station #312) measures it.
 - Custody records name the peer as `authenticated(<key_id>)` or `unauthenticated` (ADR-026 §6).
 
 ### 9.6 Not in 0.3
@@ -378,7 +381,22 @@ Station #372 (PR #447) added them: `ocp/tests/vectors/ocp-0.3-broadcast-fec.hex`
 - **The 16 KiB Band 0 cap on DATAC4** (owner decision, 2026-12-11 18:37Z): it is about 39 minutes of airtime there, against the 11 minutes it was set for (§10.5). It is a tunable default, so no wire change follows. It should be revisited with the band policy.
 - The airtime figures need S1 or S2 measurements with Mercury's real frame timing (ADR-014).
 
-## Station references (`oceanmail-station` `main` @ `039c74c`)
+## Station references (`oceanmail-station` `main`)
+
+§9 (OCP 0.3 peer authentication) cites `main` @ `ec758ef`:
+
+[auth-transport]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/auth.rs#L303-L334
+[auth-nonce]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/auth.rs#L68
+[wire-hello-auth]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/wire.rs#L460-L476
+[sess3-require]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/session.rs#L216-L221
+[sess3-pinned]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/session.rs#L228-L245
+[sess3-pinned-resp]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/session.rs#L1437-L1447
+[sess3-pinned-call]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/session.rs#L1919-L1924
+[sess3-seal]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/session.rs#L467-L476
+[sess3-resp-station]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/session.rs#L1463-L1468
+[sess3-call-key]: https://github.com/OceanMail/oceanmail-station/blob/ec758ef/ocp/src/session.rs#L1937-L1942
+
+The rest of the document cites `main` @ `039c74c`:
 
 [wire-types]: https://github.com/OceanMail/oceanmail-station/blob/039c74c66414313c05826239287fa31526b48a79/ocp/src/wire.rs#L13-L29
 [wire-limits]: https://github.com/OceanMail/oceanmail-station/blob/039c74c66414313c05826239287fa31526b48a79/ocp/src/wire.rs#L31-L39
