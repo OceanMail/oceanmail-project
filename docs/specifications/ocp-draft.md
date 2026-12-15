@@ -87,7 +87,7 @@ caller    → BYE, then Mercury DISCONNECT
 Both implementations (Python prototype, Rust Station) follow these rules (project #43). A third implementation must too. Citations are to the Rust implementation.
 
 1. A HELLO band outside 0–3 is ERROR 4 (malformed), not ERROR 3 ([wire.rs:439-441][wire-hello-band]).
-2. HELLO checks run in this order: version (ERROR 1), sealing (ERROR 2) ([session.rs:714-728][sess-hello]), band (ERROR 3) ([session.rs:1483-1484][sess-band-hello]).
+2. HELLO checks run in this order: version (ERROR 1), sealing (ERROR 2) ([session.rs:714-728][sess-hello]), band (ERROR 3) ([session.rs:1483-1484][sess-band-hello]). The responder runs all three on the caller's HELLO. The caller runs only version and sealing on the responder's HELLO ([session.rs:1912-1915][sess-caller-hello]; [ocp.py:500-504][py-caller-hello]): it chose the session band, and it does not refuse a responder HELLO in another band. The conformance tests pin this for the caller ([conformance.rs:1653-1675][conf-rule2-caller]).
 3. An OFFER entry whose band differs from the HELLO band, or that the responder does not accept, refuses the whole session with ERROR 3. It is not answered per item with CUSTODY 2 ([session.rs:1511-1517][sess-band-offer]).
 4. The same fingerprint twice in one OFFER is wanted once, and every index that carries it gets the same custody record. Two entries with the same fingerprint but different size, band or flags: the later one gets CUSTODY 2 ([session.rs:851-858][sess-dup]; Rust; not checked against the prototype).
 5. A zero-length item is never wanted. It is settled in the receiver's first reply: CUSTODY 0 only if its fingerprint is that of the empty byte string (`e3b0c44298fc1c149afbf4c8996fb924`), stored durably like any item; otherwise CUSTODY 1 ([session.rs:866-880][sess-empty]).
@@ -430,6 +430,9 @@ Station #372 (PR #447) added them: `ocp/tests/vectors/ocp-0.3-broadcast-fec.hex`
 [sess-want-check]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1106-L1142
 [sess-progress-rx]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1241-L1254
 [sess-band-hello]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1483-L1484
+[sess-caller-hello]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1912-L1915
+[py-caller-hello]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/lab/s0-sim/ocp.py#L500-L504
+[conf-rule2-caller]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/conformance.rs#L1653-L1675
 [sess-band-offer]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1511-L1517
 [sess-offer-r]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1566-L1580
 [sess-custody-always]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1630-L1639
