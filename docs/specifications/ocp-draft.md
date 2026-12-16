@@ -268,6 +268,10 @@ caller    → CUSTODY(r)+t, BYE+t
 - Broadcast authentication (ADR-026 "Consequences").
 - The Server-signed key directory (ADR-016, server #21): lab keys stand in for it with no wire change (ADR-026 §7).
 
+### 9.7 Accepted limits
+
+ADR-026 option B accepts two limits (station #376, from the review of station #367). First, ERROR carries no tag (§9.4), so anyone who can transmit on the channel can end a 0.3 session with a forged ERROR. Nothing durable follows: no custody is recorded from an ERROR, and items without CUSTODY 0 stay queued for the next call. A jammer can end a session just as well. Second, a replayed caller HELLO and OFFER passes message 1 (§9.3), so the responder answers with its first flight: HELLO, CUSTODY for items it already holds, refusals, WANT and OFFER(r). That reveals only metadata already readable on air (ADR-009). No ITEM moves and nothing is recorded until the caller's first tagged message verifies, which a replayer cannot produce. Holding the OFFER for one more turnaround would close this, but ADR-026 §2 rejected it for its cost on HF.
+
 ## 10. OCP 0.3 broadcast FEC (draft)
 
 Status: **Future**. This is the wire format for broadcast erasure coding, written before any code (station #370). On station `main`: the codec dependency, `reed-solomon-simd` pinned to `=3.1.x` with its tests run on aarch64 in CI (station #371, PR #433), and the encoder, decoder and test vectors in `ocp::fec` (station #372, PR #447), built against this section. Nothing sends or receives broadcast frames over Mercury yet.
