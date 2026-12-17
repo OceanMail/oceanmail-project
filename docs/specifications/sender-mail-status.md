@@ -24,9 +24,13 @@ Owner defined the labels 2026-12-17 07:42 AKST. One label per message, from the 
 | Sent | In transit to the Server: a next hop (relay or gateway Station, or the Wharf) holds a verified durable copy. | `ocp_custody_received_by_next_hop`; Wharf accept (no recorder yet). | The destination has it. A message can stay Sent for days; that is unknown, not failed. |
 | Delivered to Mailbox | The recipient's mailbox on the Server has it (ADR-015 mail home), proven by a returned receipt. If the recipient's Station receives it first, this step is recorded silently and the sender sees Received. | `remote_mailbox_receipt_observed` / `returned_remote_receipt_observed` (no recorders yet). Internet recipient: see Q48. | Anyone read it. |
 | Received | The recipient's Station has received it (ADR-016 approval and transit), proven by a returned receipt. OceanMail recipients only; never shown for Internet recipients. | Destination Station receipt item (no recorder yet). | Read. |
-| Rejected (code) | Explicit final negative evidence from an authoritative party. No automatic retry. | Postfix/mailcow 5.x.x bounce or DSN; Station or Server policy refusal. Recipient decline: Q47. | — |
+| Rejected (code) | Explicit final negative evidence from an authoritative party. No automatic retry. | Postfix/mailcow 5.x.x bounce or DSN; Station or Server policy refusal. Never a recipient refusal (see below). | — |
 
 Ordering: a label never moves backwards, and a later label is never inferred from an earlier one. "Delivered to Mailbox" being silent when Received arrives first is a display rule only; both receipts are kept as evidence.
+
+## Recipient refusal
+
+Owner 2026-12-17 07:43 AKST: no notice to the sender when the recipient refuses a message (ADR-016 decline). The sender's status stays at the strongest delivery label it reached; refusal is never shown as Rejected.
 
 ## Read receipts
 
@@ -50,7 +54,6 @@ Show a plain-language reason, with the raw code in the detail line. The code is 
 | Refused by the recipient's server (policy/spam) | SMTP 5.7.x |
 | Too large | SMTP 5.3.4; OceanMail item over the radio maximum (256 KiB, Q38) or the hard attachment maximum (Q4) |
 | Gave up after retrying | Postfix queue lifetime expired; OceanMail repair limit (ADR-005 rule 6) |
-| Declined by the recipient | ADR-016 decline (only if Q47 = show) |
 | Refused by your Station or OceanMail | Quota, budget, or policy refusal at submission |
 
 Temporary failures (4.x.x, link down, budget exhausted) never become Rejected by themselves. They stay In progress with the reason, until a final bounce or the repair limit.

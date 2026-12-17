@@ -8,7 +8,9 @@
 
 **Owner answers 2026-12-17 07:42 AKST:** labels are Queued (my local Station has it), In progress (transmitting to next hop/gateway), Sent (in transit to the Server), Delivered to Mailbox (recipient's Server mailbox has it; silent if the recipient's Station gets it first), Received (recipient's Station has it). Read receipts: sender may request one, warned it costs budget; the sender pays the full transit cost; recipients can set "reject all read receipts" in Desktop or Station settings. Rejection codes as proposed are a good start.
 
-**Not decided here:** whether a recipient decline is shown (Q47), the Internet recipient wording (Q48), and the budget metric for receipts and transit (Q49: bytes plus airtime, relay compensation).
+No notice to the sender when the recipient refuses a message (07:43 AKST).
+
+**Not decided here:** the Internet recipient wording (Q48), and the budget metric for receipts and transit (Q49: bytes plus airtime, relay compensation).
 
 **Affected components:** Station (recorders, receipts, bounce path), Wharf/mailcow (delivery results and DSNs back to Stations), Desktop and phone clients (Sent status).
 
