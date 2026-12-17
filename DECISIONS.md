@@ -1,5 +1,17 @@
 # OceanMail Decisions
 
+## 2026-12-16 — Sender mail status (requirement)
+
+**Decision:** Owner requirement (2026-12-16 16:56 AKST): senders see a per-message status for mail they sent: Queued, In progress, Sent, Delivered, Received, Rejected with a reason code (for example mailbox full, refused by recipient).
+
+**Meaning:** Each label is shown only from recorded evidence under ADR-005 and the Station evidence trail. Proposed mapping, rejection codes and missing recorders: [`docs/specifications/sender-mail-status.md`](docs/specifications/sender-mail-status.md).
+
+**Not decided here:** the meaning of Received, read receipts, whether a recipient decline is shown, and the Internet Delivered wording (owner questions Q45-Q48).
+
+**Affected components:** Station (recorders, receipts, bounce path), Wharf/mailcow (delivery results and DSNs back to Stations), Desktop and phone clients (Sent status).
+
+**Status:** REQUIREMENT ACCEPTED; mapping PROPOSED.
+
 ## 2026-12-07 — OCP custody hand-off to mail delivery: full OMail object, staged through a lab item
 
 **Decision:** Owner accepted the recommendation on [#38](https://github.com/OceanMail/oceanmail-project/issues/38#issuecomment-7501362998) (2026-12-07 16:00 AKST): **option B is the target**, staged through **option C in the lab**.
