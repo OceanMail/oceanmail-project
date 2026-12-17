@@ -22,6 +22,18 @@
 
 **Status:** ACCEPTED. Record: [`docs/history/squad-ops-record.md`](docs/history/squad-ops-record.md), first posted on squad-ops #2.
 
+## 2026-12-09 — Restoring a departed account before purge (owner answer Q21, station #173)
+
+**Decision:** Owner answer Q21 (2026-12-09 04:33Z, relayed by Primary on [station #173](https://github.com/OceanMail/oceanmail-station/issues/173#issuecomment-7540459100)): options **(b) and (c)**. The account holder, with their mail credential, and the Station admin may restore an account's access **any time before purge**. Every restore is logged in `device_events`. There is no minimum lead time on setting a departure.
+
+**Context:** ADR-015 §5 lets a departure be changed or cancelled only before it passes, and says nothing about undoing one that has passed (a wrong date, or a crew member who stays after all). The options were: (a) nobody, so the account waits for purge and is granted again; (b) the account holder, with their mail credential; (c) the admin, within an undo window.
+
+**Meaning:** "Before purge" means before the end of grace (`grace_ends_at_unix`), when the purge is due. A restore removes the departure, so the account's grants, which stay until purge, authorize again. The holder needs the mail credential, not a grant, because a departed account's grants authorize nothing (ADR-013 §4: the credential is the authority).
+
+**Affected components:** Station (`src/account_grants.rs`, station #173).
+
+**Status:** ACCEPTED. Not yet in ADR-015's text; this entry is the record.
+
 ## 2026-12-07 — OCP custody hand-off to mail delivery: full OMail object, staged through a lab item
 
 **Decision:** Owner accepted the recommendation on [#38](https://github.com/OceanMail/oceanmail-project/issues/38#issuecomment-7501362998) (2026-12-07 16:00 AKST): **option B is the target**, staged through **option C in the lab**.
