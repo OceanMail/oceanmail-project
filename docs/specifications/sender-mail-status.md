@@ -1,6 +1,6 @@
 # Sender mail status
 
-Status: **PROPOSED** (owner requirement 2026-12-16 16:56 AKST; labels and mapping not yet accepted).
+Status: **ACCEPTED labels** (owner 2026-12-17 07:42 AKST); evidence mapping and rejection codes PROPOSED ("a good start").
 
 ## Requirement
 
@@ -15,18 +15,29 @@ Jurgen, 2026-12-16: senders should see the status of mail they have sent: queued
 
 ## Labels and the evidence each needs
 
-One label per message, from the strongest evidence held. Each label has a detail line saying what was proven, by whom, and when.
+Owner defined the labels 2026-12-17 07:42 AKST. One label per message, from the strongest evidence held. Each label has a detail line saying what was proven, by whom, and when.
 
-| Label | Shown when | Evidence (recorder) | Does not mean |
+| Label | Owner definition | Evidence (recorder) | Does not mean |
 | --- | --- | --- | --- |
-| Queued | The sender's Station holds the message durably and is waiting for a link or schedule. | `accepted_into_station_postfix` (later: OMail object store accept). | It has left the boat. |
-| In progress | Work has started but no next hop holds a copy yet: link session open, notice offered, bytes moving, or a temporary failure being retried. Detail shows which, and the retry reason/code for temporary failures (4.x.x). | Link attempt records; OCP offer/want. `left_postfix_queue` alone counts here, never as Sent. | Anything reached the next hop. |
-| Sent | The next hop holds a verified durable copy: another Station (OCP custody) or the Wharf over the encrypted gateway leg. | `ocp_custody_received_by_next_hop`; Wharf accept (no recorder yet). | The destination has it. A message can stay Sent for days; that is unknown, not failed. |
-| Delivered | The authoritative destination for the recipient holds it. OceanMail recipient: the recipient's mail home (Server mailbox, ADR-015) stored it and returned a receipt. Internet recipient: the recipient's mail server accepted it (SMTP 250 to the final MX, reported back from mailcow). | `remote_mailbox_receipt_observed` / `returned_remote_receipt_observed` (no recorders yet); mailcow delivery result (no path yet). | Internet: the recipient's server may still filter or forward it. Nobody read it. |
-| Received | OceanMail recipients only: the message reached the recipient's own Station or device (approved and transferred, ADR-016 transit), proven by a returned receipt. Never shown for Internet recipients: there is no evidence for it. | Destination Station receipt item (no recorder yet). | Read. See owner question Q46. |
-| Rejected (code) | Explicit negative evidence from an authoritative party. Final; no automatic retry. | Postfix/mailcow 5.x.x bounce or DSN; Station or Server policy refusal; recipient decline (pending Q47). | — |
+| Queued | My local Station has it. | `accepted_into_station_postfix` (later: OMail object store accept). | It has left the boat. |
+| In progress | Transmitting to the next hop or gateway. Temporary failures (4.x.x, link down, budget) stay here with the reason shown. | Link attempt records; OCP offer/want. `left_postfix_queue` alone counts here, never as Sent. | Anything reached the next hop. |
+| Sent | In transit to the Server: a next hop (relay or gateway Station, or the Wharf) holds a verified durable copy. | `ocp_custody_received_by_next_hop`; Wharf accept (no recorder yet). | The destination has it. A message can stay Sent for days; that is unknown, not failed. |
+| Delivered to Mailbox | The recipient's mailbox on the Server has it (ADR-015 mail home), proven by a returned receipt. If the recipient's Station receives it first, this step is recorded silently and the sender sees Received. | `remote_mailbox_receipt_observed` / `returned_remote_receipt_observed` (no recorders yet). Internet recipient: see Q48. | Anyone read it. |
+| Received | The recipient's Station has received it (ADR-016 approval and transit), proven by a returned receipt. OceanMail recipients only; never shown for Internet recipients. | Destination Station receipt item (no recorder yet). | Read. |
+| Rejected (code) | Explicit final negative evidence from an authoritative party. No automatic retry. | Postfix/mailcow 5.x.x bounce or DSN; Station or Server policy refusal. Recipient decline: Q47. | — |
 
-"Read" is not a sender status in this proposal (owner question Q46).
+Ordering: a label never moves backwards, and a later label is never inferred from an earlier one. "Delivered to Mailbox" being silent when Received arrives first is a display rule only; both receipts are kept as evidence.
+
+## Read receipts
+
+Owner decision 2026-12-17:
+
+- The sender may request a read receipt per message. Compose shows a notice that it costs part of the sender's budget.
+- The sender of the original mail pays the full transit cost of the read receipt. The recipient pays nothing.
+- Recipients can set "reject all read receipts" in Desktop or Station settings. A rejected request returns nothing; the sender's status stays at the strongest delivery label.
+- A read receipt is shown as a separate "Read" line, not as a delivery label.
+
+Open: the budget metric. Owner: cost needs a full metric, not bytes alone; likely airtime too, because relays spend their airtime and need compensation, such as extra airtime allowance. This is its own discussion (Q49) and belongs with the grid accounting spec (`grid-accounting-metering-and-service-policy.md`).
 
 ## Rejection codes
 

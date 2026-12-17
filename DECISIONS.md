@@ -6,11 +6,13 @@
 
 **Meaning:** Each label is shown only from recorded evidence under ADR-005 and the Station evidence trail. Proposed mapping, rejection codes and missing recorders: [`docs/specifications/sender-mail-status.md`](docs/specifications/sender-mail-status.md).
 
-**Not decided here:** the meaning of Received, read receipts, whether a recipient decline is shown, and the Internet Delivered wording (owner questions Q45-Q48).
+**Owner answers 2026-12-17 07:42 AKST:** labels are Queued (my local Station has it), In progress (transmitting to next hop/gateway), Sent (in transit to the Server), Delivered to Mailbox (recipient's Server mailbox has it; silent if the recipient's Station gets it first), Received (recipient's Station has it). Read receipts: sender may request one, warned it costs budget; the sender pays the full transit cost; recipients can set "reject all read receipts" in Desktop or Station settings. Rejection codes as proposed are a good start.
+
+**Not decided here:** whether a recipient decline is shown (Q47), the Internet recipient wording (Q48), and the budget metric for receipts and transit (Q49: bytes plus airtime, relay compensation).
 
 **Affected components:** Station (recorders, receipts, bounce path), Wharf/mailcow (delivery results and DSNs back to Stations), Desktop and phone clients (Sent status).
 
-**Status:** REQUIREMENT ACCEPTED; mapping PROPOSED.
+**Status:** ACCEPTED (labels, read receipts); evidence mapping PROPOSED.
 
 ## 2026-12-07 — OCP custody hand-off to mail delivery: full OMail object, staged through a lab item
 
