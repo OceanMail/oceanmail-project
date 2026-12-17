@@ -1,8 +1,8 @@
 # ADR-028 — Dependency and third-party code policy
 
-Status: **ACCEPTED** 2026-12-11 (owner answer Q39, 17:45Z, relayed by Primary on squad-ops #2, comment 7629348512). Proposed 2026-12-11.
+Status: **ACCEPTED** 2026-12-11 (owner answer Q39, 17:45Z, relayed by Primary on squad-ops #2, comment 7629348512; text in [`docs/history/squad-ops-record.md`](../history/squad-ops-record.md) R4). Proposed 2026-12-11.
 Date: 2026-12-11
-Related: owner task of 2026-12-11 06:20Z, given to the drafter on squad-ops #24 (a private operations repository; comments 7612017328 and 7612019118); [`LICENSING.md`](../../LICENSING.md); [patent register](../research/patent-risk-and-design-around-register.md); [oceanmail-research #13](https://github.com/OceanMail/oceanmail-research/issues/13) (HERMES broadcast and compression brief); project issue [#97](https://github.com/OceanMail/oceanmail-project/issues/97) (RaptorQ review trigger).
+Related: owner task of 2026-12-11 06:20Z, given to the drafter on squad-ops #24 (a private operations repository, now retired; comments 7612017328 and 7612019118, text in [`docs/history/squad-ops-record.md`](../history/squad-ops-record.md) R5); [`LICENSING.md`](../../LICENSING.md); [patent register](../research/patent-risk-and-design-around-register.md); [oceanmail-research #13](https://github.com/OceanMail/oceanmail-research/issues/13) (HERMES broadcast and compression brief); project issue [#97](https://github.com/OceanMail/oceanmail-project/issues/97) (RaptorQ review trigger).
 Builds on: ADR-002 (HERMES/Mercury upstream-first), ADR-012 (Linux, Windows and macOS gate), ADR-014 (OCP on Mercury ARQ), ADR-020 (Rust OCP crate in Station), ADR-022 (sealed-object cryptography).
 
 ## Context

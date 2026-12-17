@@ -87,7 +87,7 @@ caller    → BYE, then Mercury DISCONNECT
 Both implementations (Python prototype, Rust Station) follow these rules (project #43). A third implementation must too. Citations are to the Rust implementation.
 
 1. A HELLO band outside 0–3 is ERROR 4 (malformed), not ERROR 3 ([wire.rs:439-441][wire-hello-band]).
-2. HELLO checks run in this order: version (ERROR 1), sealing (ERROR 2) ([session.rs:714-728][sess-hello]), band (ERROR 3) ([session.rs:1483-1484][sess-band-hello]).
+2. HELLO checks run in this order: version (ERROR 1), sealing (ERROR 2) ([session.rs:714-728][sess-hello]), band (ERROR 3) ([session.rs:1483-1484][sess-band-hello]). The responder runs all three on the caller's HELLO. The caller runs only version and sealing on the responder's HELLO ([session.rs:1912-1915][sess-caller-hello]; [ocp.py:500-504][py-caller-hello]): it chose the session band, and it does not refuse a responder HELLO in another band. The conformance tests pin this for the caller ([conformance.rs:1653-1675][conf-rule2-caller]).
 3. An OFFER entry whose band differs from the HELLO band, or that the responder does not accept, refuses the whole session with ERROR 3. It is not answered per item with CUSTODY 2 ([session.rs:1511-1517][sess-band-offer]).
 4. The same fingerprint twice in one OFFER is wanted once, and every index that carries it gets the same custody record. Two entries with the same fingerprint but different size, band or flags: the later one gets CUSTODY 2 ([session.rs:851-858][sess-dup]; prototype: oceanmail-station #369; an entry in another band is refused first, ERROR 3).
 5. A zero-length item is never wanted. It is settled in the receiver's first reply: CUSTODY 0 only if its fingerprint is that of the empty byte string (`e3b0c44298fc1c149afbf4c8996fb924`), stored durably like any item; otherwise CUSTODY 1 ([session.rs:866-880][sess-empty]).
@@ -106,9 +106,9 @@ OCP has no routing and no per-hop wrapper. A relay that took custody becomes the
 ## 6. What runs today
 
 - **S0 prototype (Python, 0.1 only):** caller-to-responder transfer, version negotiation, whole-item and from-offset wants, durable partial storage and resume, custody records, and relays for the multi-hop chain, over Mercury's TCP TNC interface, in `oceanmail-station` `lab/s0-sim/` ([ocp.py:36][py-versions]). Simulator results only.
-- **Station mail path (Rust, 0.2 on air today):** the packaged `oceanmail-ocp.service` runs `oceanmail-ocp station`, the Station's one TNC client ([oceanmail-ocp.service:21][unit]). Postfix queues outbound mail as OCP items per peer; the service answers calls from known peers and calls a peer when it has queued mail or a pull is due; every session is a two-way exchange; pulled items are handed to Postfix with sendmail ([oceanmail-ocp.rs:47-103][bin-mailpath]). The mail path offers 0.3 only when it holds link keys, and it refuses lab link keys, which are for lab mode only ([oceanmail-ocp.rs:2250-2262][bin-station-band]). Until a non-lab key source exists (the Server-signed key directory, ADR-016, server #21) its sessions run at 0.2. The lab commands `send`, `recv` and `listen` run 0.3 with `--lab-keys` (station #381, PR #408).
+- **Station mail path (Rust; 0.2, lab mode only since station #472):** the packaged `oceanmail-ocp.service` runs `oceanmail-ocp station`, the Station's one TNC client ([oceanmail-ocp.service:21][unit]). Postfix queues outbound mail as OCP items per peer; the service answers calls from known peers and calls a peer when it has queued mail or a pull is due; every session is a two-way exchange; pulled items are handed to Postfix with sendmail ([oceanmail-ocp.rs:47-103][bin-mailpath]). The mail path offers 0.3 only when it holds link keys, and it refuses lab link keys, which are for lab mode only ([oceanmail-ocp.rs:2250-2262][bin-station-band]). Outside lab mode the packaged service starts only with `peer_auth = require` ([oceanmail-ocp.rs:2270-2278][bin-station-require]; [oceanmail-ocp.service:21][unit-peer-auth]), and with no non-lab key source yet (the Server-signed key directory, ADR-016, server #21) `require` refuses every session: a packaged Station outside lab mode moves no OCP mail. Its sessions run at 0.2 only in lab mode (`OCEANMAIL_LAB_MODE=1`, with `prefer` or `off`). The lab commands `send`, `recv` and `listen` run 0.3 with `--lab-keys` (station #381, PR #408).
 - **One band per Station:** the Station runs every session in one configured band (default 1), used for both the responder and the caller side ([oceanmail-ocp.rs:2250-2262][bin-station-band]), and queued items all carry that band ([oceanmail-ocp.rs:577-578][bin-queue]). Owner 2026-12-08: per-item band and band-window scheduling are deferred (**Future**).
-- **Merged since the last refresh** (station PRs): the 0.3 handshake module and vectors (#309), `peer_auth` policy, lab link keys and `peer_auth` in custody records (#315), 0.3 HELLO and per-message tags (#367), the key-pinned `prefer` refusal (Q40, §9.1), 0.3 by default when link keys are present (#408), the daemon refusing `peer_auth` other than `require` outside lab mode (#435), the store crash-point tests (#302, #456), inbound spool limits answered with CUSTODY 2 (#298), and the broadcast FEC encoder, decoder, vectors and memory bound (§10; #433, #447, #463).
+- **Merged since the last refresh** (station PRs): the 0.3 handshake module and vectors (#309), `peer_auth` policy, lab link keys and `peer_auth` in custody records (#315), 0.3 HELLO and per-message tags (#367), the key-pinned `prefer` refusal (Q40, §9.1), 0.3 by default when link keys are present (#408), the daemon refusing `peer_auth` other than `require` outside lab mode (#435) and the Station mail path doing the same (#472), the store crash-point tests (#302, #456), inbound spool limits answered with CUSTODY 2 (#298), and the broadcast FEC encoder, decoder, vectors and memory bound (§10; #433, #447, #463).
 - **In-daemon responder:** a lab switch, off by default; mail does not go through it ([lib.rs:45-54][lib-off]).
 - Evidence level: integration and simulator. On-air claims need S1/S2 measurements (ADR-014).
 
@@ -160,7 +160,7 @@ Implementations should write ITEM bytes to durable storage as they arrive rather
 
 ### 7.5 Open for later versions
 
-- Item metadata in the manifest (sender, subject, notice class) so a user can approve from the OFFER alone: today the OFFER carries only fingerprint, size, band and flags, and notices are their own OMail objects (ADR-016).
+- Item metadata in the manifest: **decided** (owner answer Q37, 2026-12-11, [`DECISIONS.md`](../../DECISIONS.md)): option C, an 8-byte notice reference per OFFER entry, with no cleartext sender or subject on air. The sealed notice (ADR-016) stays the carrier of metadata. The OFFER layout above does not have the field yet (station #343).
 - Speculative resume (sending from a remembered offset without waiting for WANT) to save a turnaround after a drop: not done, needs measurement.
 
 ## 8. Not built yet
@@ -178,7 +178,7 @@ Implementations should write ITEM bytes to durable storage as they arrive rather
 
 ## 9. OCP 0.3 (peer authentication)
 
-Status: prototype. Design: ADR-026 (accepted, owner Q23 option B). This section is the normative byte layout (Primary's ruling (a) on squad-ops #24, comment 7608195815): station code and tests follow it. It is on station `main` since station #310 and the later ADR-026 slices: the handshake and tags in `ocp/src/auth.rs` ([auth.rs][auth-transport]), the HELLO fields in `wire.rs` ([wire.rs][wire-hello-auth]) and the 0.3 session path in `session.rs`, with vectors in `ocp/tests/vectors/ocp-0.3-*.hex`.
+Status: prototype. Design: ADR-026 (accepted, owner Q23 option B). This section is the normative byte layout (Primary's ruling (a) on squad-ops #24, comment 7608195815; text in [`docs/history/squad-ops-record.md`](../history/squad-ops-record.md) R6): station code and tests follow it. It is on station `main` since station #310 and the later ADR-026 slices: the handshake and tags in `ocp/src/auth.rs` ([auth.rs][auth-transport]), the HELLO fields in `wire.rs` ([wire.rs][wire-hello-auth]) and the 0.3 session path in `session.rs`, with vectors in `ocp/tests/vectors/ocp-0.3-*.hex`.
 
 0.3 is 0.2 plus peer authentication. No message type is added and every 0.2 body keeps its encoding. Two things change on the wire: the HELLO gains three fields, and after the HELLOs every message except ERROR is followed by a 16-byte tag. Messages stay readable on air (ADR-009): nothing is encrypted.
 
@@ -221,7 +221,7 @@ Split() -> c1 tags caller-to-responder messages, c2 responder-to-caller
 ```
 
 - `MixHash(OFFER)` covers the caller's whole OFFER message as framed: `type`, `len` and body.
-- The caller's HELLO and OFFER and the responder's HELLO are the only messages without a trailing tag. The OFFER is covered by the message-1 payload tag instead.
+- The caller's HELLO and OFFER, the responder's HELLO, and ERROR (§9.4) are the only messages without a trailing tag. The OFFER is covered by the message-1 payload tag instead. ERROR is covered by nothing: it can come before a side has `Split()` keys, and it only ends the session.
 - The responder answers the caller's HELLO only after message 1 verifies. A responder that knows which Station the call is from (the Station: the caller's callsign, which picks the outbox and records it serves) gives ERROR 6 to a HELLO that names another Station, so authentication is bound to the peer it serves. The caller accepts the responder only if its HELLO names the Station it called with the `key_id` it looked up, and message 2 verifies.
 - The OFFER is **not authenticated** when message 1 verifies: message 1 can be replayed (Noise §7.7). The responder treats it as authenticated only when the caller's first tagged message (§9.5) verifies, and records `authenticated` only then (ADR-026 §2). Until then it makes no durable change for the OFFER, and keeps no custody record of its first reply: a session that ends first leaves none. Its first reply may still carry CUSTODY for items it already holds complete, where answering needs no write, and refusals. An item it could settle only by writing is not wanted and gets its record in the responder's final CUSTODY, not in its first reply. That covers every byte held but not yet verified, a zero-length item (§4.1 rule 5), and a held item whose band and flags are not yet recorded.
 - A low-order public key (an all-zero Diffie-Hellman result) fails the handshake.
@@ -268,11 +268,15 @@ caller    → CUSTODY(r)+t, BYE+t
 - Broadcast authentication (ADR-026 "Consequences").
 - The Server-signed key directory (ADR-016, server #21): lab keys stand in for it with no wire change (ADR-026 §7).
 
+### 9.7 Accepted limits
+
+ADR-026 option B accepts two limits (station #376, from the review of station #367). First, ERROR carries no tag (§9.4), so anyone who can transmit on the channel can end a 0.3 session with a forged ERROR. Nothing durable follows: no custody is recorded from an ERROR, and items without CUSTODY 0 stay queued for the next call. A jammer can end a session just as well. Second, a replayed caller HELLO and OFFER passes message 1 (§9.3), so the responder answers with its first flight: HELLO, CUSTODY for items it already holds, refusals, WANT and OFFER(r). That reveals only metadata already readable on air (ADR-009). No ITEM moves and nothing is recorded until the caller's first tagged message verifies, which a replayer cannot produce. Holding the OFFER for one more turnaround would close this, but ADR-026 §2 rejected it for its cost on HF.
+
 ## 10. OCP 0.3 broadcast FEC (draft)
 
 Status: **Future**. This is the wire format for broadcast erasure coding, written before any code (station #370). On station `main`: the codec dependency, `reed-solomon-simd` pinned to `=3.1.x` with its tests run on aarch64 in CI (station #371, PR #433), and the encoder, decoder and test vectors in `ocp::fec` (station #372, PR #447), built against this section. Nothing sends or receives broadcast frames over Mercury yet.
 
-Source: squad-ops `situation-room/proposals/fec-raptorq-replacement.md`, owner decisions of 2026-12-11: 18:36Z (drop RaptorQ, use `reed-solomon-simd` with the low-rate codec, pinned, with `reed-solomon-novelpoly` as the named fallback) and 18:37Z (16 KiB compressed item cap on Band 0; every defined size can be tuned later from practice). The Squad notes are `lockers/{Anders,Cain,Tyrol}/notes/fec-eval.md` and Tyrol's `mercury-timing.md` §5 on their squad-ops timesheet branches.
+Source: [`docs/proposals/2026-12-11-fec-raptorq-replacement.md`](../proposals/2026-12-11-fec-raptorq-replacement.md) (moved from squad-ops), owner decisions of 2026-12-11: 18:36Z (drop RaptorQ, use `reed-solomon-simd` with the low-rate codec, pinned, with `reed-solomon-novelpoly` as the named fallback) and 18:37Z (16 KiB compressed item cap on Band 0; every defined size can be tuned later from practice). The Squad notes, including Tyrol's `mercury-timing.md` §5, are in [`docs/research/fec-evaluation-2026-12/`](../research/fec-evaluation-2026-12/README.md).
 
 Analogy: a broadcast item is a jigsaw cut into K numbered pieces, plus as many spare pieces as the sender likes to send. Any K different pieces rebuild the picture, whichever ones a listener happened to catch.
 
@@ -430,6 +434,9 @@ Station #372 (PR #447) added them: `ocp/tests/vectors/ocp-0.3-broadcast-fec.hex`
 [sess-want-check]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1106-L1142
 [sess-progress-rx]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1241-L1254
 [sess-band-hello]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1483-L1484
+[sess-caller-hello]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1912-L1915
+[py-caller-hello]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/lab/s0-sim/ocp.py#L500-L504
+[conf-rule2-caller]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/conformance.rs#L1653-L1675
 [sess-band-offer]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1511-L1517
 [sess-offer-r]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1566-L1580
 [sess-custody-always]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/session.rs#L1630-L1639
@@ -448,6 +455,8 @@ Station #372 (PR #447) added them: `ocp/tests/vectors/ocp-0.3-broadcast-fec.hex`
 [bin-station-band]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L2250-L2262
 [bin-inbox-station]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L2728-L2729
 [unit]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/packaging/debian/units/oceanmail-ocp.service#L21
+[unit-peer-auth]: https://github.com/OceanMail/oceanmail-station/blob/4969ebf1243cf7520dd5170ec7edb01bed8e9f41/packaging/debian/units/oceanmail-ocp.service#L21
+[bin-station-require]: https://github.com/OceanMail/oceanmail-station/blob/4969ebf1243cf7520dd5170ec7edb01bed8e9f41/src/bin/oceanmail-ocp.rs#L2270-L2278
 [cargo-ws]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/Cargo.toml#L8-L10
 [cargo-ocp]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/Cargo.toml#L1-L6
 [reexport]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/lib.rs#L34
