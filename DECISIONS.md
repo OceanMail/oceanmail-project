@@ -1,5 +1,27 @@
 # OceanMail Decisions
 
+## 2026-12-11 — OCP item size tiers (owner answer Q38)
+
+**Decision:** Owner answer Q38 (2026-12-11 17:57Z, station #344): the default operational limit for an OCP item is **64 KiB after compression**. Items of **64 to 256 KiB** may go over radio, with a warning to the user that delivery may take several days. **256 KiB is the absolute radio maximum.** Anything larger stays Internet-only.
+
+**Alternative to design, not ordered to build:** the Server compresses large files and splits them into 64 KiB chunks, and the user is told this uses a large share of their budget and that completion is not guaranteed.
+
+**Relation to other limits:** every defined size is a tunable default, revised from practice (owner, 2026-12-11 18:37Z). The Band 0 broadcast cap of 16 KiB (`ocp-draft` §10.5) is a separate, smaller limit for broadcast items. The ADR-016 auto-approve size limits are also separate.
+
+**Affected components:** Station (`OCEANMAIL_OCP_MAX_ITEM_BYTES` has no default yet; station #344 implements the tiers), Station web and Desktop (the warning).
+
+**Status:** ACCEPTED. Record: [`docs/history/squad-ops-record.md`](docs/history/squad-ops-record.md), first posted on squad-ops #2.
+
+## 2026-12-11 — OCP OFFER metadata: notice reference only (owner answer Q37)
+
+**Decision:** Owner answer Q37 (2026-12-11 17:58Z, station #343): option C. Each OFFER entry carries an **8-byte notice reference**. No cleartext sender or subject goes on air. The sealed notice (ADR-016) stays the carrier of message metadata.
+
+**Rejected:** sender, subject or notice class in cleartext in the OFFER (`ocp-draft` §7.5 listed this as open).
+
+**Affected components:** Station `ocp/` (OFFER entry format, station #343), `ocp-draft` §7.
+
+**Status:** ACCEPTED. Record: [`docs/history/squad-ops-record.md`](docs/history/squad-ops-record.md), first posted on squad-ops #2.
+
 ## 2026-12-07 — OCP custody hand-off to mail delivery: full OMail object, staged through a lab item
 
 **Decision:** Owner accepted the recommendation on [#38](https://github.com/OceanMail/oceanmail-project/issues/38#issuecomment-7501362998) (2026-12-07 16:00 AKST): **option B is the target**, staged through **option C in the lab**.
