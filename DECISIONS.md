@@ -1,5 +1,23 @@
 # OceanMail Decisions
 
+## 2026-12-18 — Sender mail status
+
+**Decision:** Owner requirement (2026-12-16) with labels set 2026-12-18 09:55 AKST. Senders see a per-message status.
+
+- **Grid recipients** (OceanMail accounts): Queued (waiting on my local Station for airtime), Transmitting (to the next hop or gateway), In Transit (left my Station, en route to the Server), Delivered to Outbox (the Server has it), Left Outbox (the Server filed it in the recipient's mailbox), Received (the recipient's Station has it).
+- **Internet recipients** (addresses outside the grid): the same labels up to Left Outbox, which here means it left our mail server for the Internet. No status claims the recipient's server accepted it.
+- No separate Rejected status. Problems are a status amendment shown on hover, for example "no confirmation of transmission to recipient" on Delivered to Outbox.
+- The Wharf confirms Delivered to Outbox to the sender by any route, not necessarily the gateway that carried the mail. The recipient's Station notifies the Server it received the mail, and the Server tells the sender in its next manifest delivery.
+- Read receipts: sender may request one, off by default, warned of the budget cost, sender pays all transit. Recipients can set "reject all read receipts" in Desktop or Station settings.
+- No notice to the sender when the recipient refuses a message.
+- Budgets: users have byte budgets. Each Station manages its own airtime as a separate budget (legal voice and distress listening limits), plus a Station byte budget. Relays earn no extra airtime. Dedicated OceanMail radios along the path are not calculated.
+
+**Spec:** [`docs/specifications/sender-mail-status.md`](docs/specifications/sender-mail-status.md).
+
+**Affected components:** Station (labels, receipts, airtime budget), Wharf (outbox confirmation, manifest notices), Desktop and phone clients (Sent status).
+
+**Status:** ACCEPTED (labels, receipts, budgets direction); amendment wording and receipt format open.
+
 ## 2026-12-11 — OCP item size tiers (owner answer Q38)
 
 **Decision:** Owner answer Q38 (2026-12-11 17:57Z, station #344): the default operational limit for an OCP item is **64 KiB after compression**. Items of **64 to 256 KiB** may go over radio, with a warning to the user that delivery may take several days. **256 KiB is the absolute radio maximum.** Anything larger stays Internet-only.
