@@ -1,70 +1,81 @@
 # Sender mail status
 
-Status: **ACCEPTED labels** (owner 2026-12-17 07:42 AKST); evidence mapping and rejection codes PROPOSED ("a good start").
+Status: **ACCEPTED labels** (owner 2026-12-18 09:55 AKST; earlier answers 2026-12-17). Evidence mapping and amendment wording PROPOSED.
 
 ## Requirement
 
-Jurgen, 2026-12-16: senders should see the status of mail they have sent: queued, in progress, sent, delivered, received, or rejected with a code (for example mailbox full, or refused by recipient).
+Senders see the status of each message they sent. The full status from start to end is for grid-to-grid mail. For Internet recipients the sender only needs to know the mail left our mail server.
 
 ## Rules this must keep
 
-- ADR-005: an intermediate hand-off is not delivery. "Delivered" needs returned evidence from the authoritative destination. Missing evidence means unknown, not failed. Reading is separate.
-- Station status API (`oceanmail-station` `docs/STATION_STATUS_API.md`): a later step never fills an earlier empty one. The label shown is driven by the strongest recorded step only.
-- ADR-016: boat-to-boat delivery is notice, then approval, then transit. Each is its own step.
-- DECISIONS 2026-09-11: no user-facing Outbox. Status lives on the Sent message.
+- ADR-005: an intermediate hand-off is not delivery. Missing evidence means unknown, not failed.
+- Station status API (`oceanmail-station` `docs/STATION_STATUS_API.md`): a later step never fills an earlier empty one.
+- ADR-016: boat-to-boat delivery is notice, then approval, then transit.
+- No user-facing Outbox folder on the client (DECISIONS 2026-09-11). "Outbox" in these labels means the Server's outgoing stage, not a client folder.
 
-## Labels and the evidence each needs
+## Labels
 
-Owner defined the labels 2026-12-17 07:42 AKST. One label per message, from the strongest evidence held. Each label has a detail line saying what was proven, by whom, and when.
+One label per message, from the strongest evidence held. A label never moves backwards.
 
-| Label | Owner definition | Evidence (recorder) | Does not mean |
-| --- | --- | --- | --- |
-| Queued | My local Station has it. | `accepted_into_station_postfix` (later: OMail object store accept). | It has left the boat. |
-| In progress | Transmitting to the next hop or gateway. Temporary failures (4.x.x, link down, budget) stay here with the reason shown. | Link attempt records; OCP offer/want. `left_postfix_queue` alone counts here, never as Sent. | Anything reached the next hop. |
-| Sent | In transit to the Server: a next hop (relay or gateway Station, or the Wharf) holds a verified durable copy. | `ocp_custody_received_by_next_hop`; Wharf accept (no recorder yet). | The destination has it. A message can stay Sent for days; that is unknown, not failed. |
-| Delivered to Mailbox | The recipient's mailbox on the Server has it (ADR-015 mail home), proven by a returned receipt. If the recipient's Station receives it first, this step is recorded silently and the sender sees Received. | `remote_mailbox_receipt_observed` / `returned_remote_receipt_observed` (no recorders yet). Internet recipient: see Q48. | Anyone read it. |
-| Received | The recipient's Station has received it (ADR-016 approval and transit), proven by a returned receipt. OceanMail recipients only; never shown for Internet recipients. | Destination Station receipt item (no recorder yet). | Read. |
-| Rejected (code) | Explicit final negative evidence from an authoritative party. No automatic retry. | Postfix/mailcow 5.x.x bounce or DSN; Station or Server policy refusal. Never a recipient refusal (see below). | — |
+| Label | Meaning | Evidence |
+| --- | --- | --- |
+| Queued | Waiting on my local Station for airtime. | Station accepted the message (`accepted_into_station_postfix`; later the OMail object store). |
+| Transmitting | Being transmitted to the next hop or gateway. | Link session / OCP offer-want for this item. |
+| In Transit | Has left my Station and is en route to the Server. | `ocp_custody_received_by_next_hop` (next hop holds a verified copy). |
+| Delivered to Outbox | The Server has it. | Wharf receipt to the sender (see Return path). |
+| Left Outbox | Grid recipient: the Server filed it in the recipient's mailbox. Internet recipient: it left our mail server for the Internet. Shown in a different color from Delivered to Outbox. | Wharf notice (mailcow filed it, or mailcow handed it off to the Internet). |
+| Received | Grid recipients only: the recipient's Station has it. | Recipient's Station notifies the Server; the Server tells the sender in its next manifest delivery. |
 
-Ordering: a label never moves backwards, and a later label is never inferred from an earlier one. "Delivered to Mailbox" being silent when Received arrives first is a display rule only; both receipts are kept as evidence.
+Internet recipients stop at Left Outbox. There is no status for "accepted by the recipient's mail server": many servers send nothing back.
 
-## Recipient refusal
+The Server's two outbox steps are silent work: it either places the mail in the recipient's mailbox (grid user) or sends it on to the Internet (email user). If the recipient's Station receives the mail before the sender hears Left Outbox, the sender's status goes straight to Received.
 
-Owner 2026-12-17 07:43 AKST: no notice to the sender when the recipient refuses a message (ADR-016 decline). The sender's status stays at the strongest delivery label it reached; refusal is never shown as Rejected.
+## Status amendments (no Rejected status)
+
+There is no separate Rejected label. A problem is shown as an amendment on the current label, visible on hover. Examples:
+
+- Delivered to Outbox: "no confirmation of transmission to recipient".
+- Left Outbox (Internet): "returned by recipient's server: mailbox full (5.2.2)" when a bounce does come back.
+- Queued or Transmitting: "retrying: no link" or "waiting: budget".
+
+Proposed amendment reasons, plain words first, code in the detail:
+
+| Reason | Source and code |
+| --- | --- |
+| Recipient's mailbox is full | SMTP 5.2.2 (4.2.2 = still retrying) |
+| No such recipient | SMTP 5.1.1; OceanMail directory: unknown address |
+| Refused by recipient's server (policy/spam) | SMTP 5.7.x |
+| Too large | SMTP 5.3.4; over the radio maximum (256 KiB) or the hard attachment maximum |
+| Gave up after retrying | Mail server queue lifetime expired; OceanMail repair limit (ADR-005 rule 6) |
+| Refused by your Station or OceanMail | Quota, budget or policy refusal at submission |
+
+A recipient's refusal of a message (ADR-016 decline) is never shown to the sender.
 
 ## Read receipts
 
-Owner decision 2026-12-17:
+- Off by default. The sender may request one per message; compose warns that it costs part of the sender's budget.
+- The sender of the original mail pays the full transit cost of the receipt; the recipient pays nothing.
+- Recipients can set "reject all read receipts" in Desktop or Station settings. Then nothing comes back and the sender's status is unchanged.
+- A read receipt is a separate "Read" line, not a delivery label.
 
-- The sender may request a read receipt per message. Compose shows a notice that it costs part of the sender's budget.
-- The sender of the original mail pays the full transit cost of the read receipt. The recipient pays nothing.
-- Recipients can set "reject all read receipts" in Desktop or Station settings. A rejected request returns nothing; the sender's status stays at the strongest delivery label.
-- A read receipt is shown as a separate "Read" line, not as a delivery label.
+## Return path
 
-Open: the budget metric. Owner: cost needs a full metric, not bytes alone; likely airtime too, because relays spend their airtime and need compensation, such as extra airtime allowance. This is its own discussion (Q49) and belongs with the grid accounting spec (`grid-accounting-metering-and-service-policy.md`).
+- The Wharf confirms Delivered to Outbox and Left Outbox to the sender by any route, not necessarily through the gateway that carried the mail in. The gateway keeps no separate "Wharf accepted" record.
+- The recipient's Station notifies the Server that it received the mail. The Server tells the sender in its next manifest delivery.
+- Bounces that mailcow receives become amendments through the same Wharf notice path.
 
-## Rejection codes
+## Budgets
 
-Show a plain-language reason, with the raw code in the detail line. The code is the enhanced status code (RFC 3463) when one exists, otherwise an OceanMail code.
+- Users have byte budgets. Receipts and read receipts are charged as bytes to the user who caused them.
+- Each Station manages its airtime as its own budget, separate from users' budgets. A Station sharing its radio with voice and distress listening may only spend so much time per hour on data, as the law requires. A Station with a radio dedicated to OceanMail is the exception.
+- Each Station also has a Station byte budget (relay and housekeeping traffic).
+- Relays do not earn extra airtime for relay work: that would push shared radios toward the legal limit.
+- Nobody calculates which Stations along a path have dedicated radios.
 
-| Reason shown | Typical source and code |
-| --- | --- |
-| Recipient's mailbox is full | SMTP 5.2.2 (4.2.2 is temporary: In progress, retrying) |
-| No such recipient | SMTP 5.1.1; OceanMail directory: unknown address |
-| Refused by the recipient's server (policy/spam) | SMTP 5.7.x |
-| Too large | SMTP 5.3.4; OceanMail item over the radio maximum (256 KiB, Q38) or the hard attachment maximum (Q4) |
-| Gave up after retrying | Postfix queue lifetime expired; OceanMail repair limit (ADR-005 rule 6) |
-| Refused by your Station or OceanMail | Quota, budget, or policy refusal at submission |
-
-Temporary failures (4.x.x, link down, budget exhausted) never become Rejected by themselves. They stay In progress with the reason, until a final bounce or the repair limit.
+Details belong in `grid-accounting-metering-and-service-policy.md`.
 
 ## What is missing today
 
-- No recorder for `sent_over_link`, the Wharf accept, the mailbox receipt, the returned receipt, or the destination Station receipt.
-- No path for mailcow delivery results and DSNs to travel back to the sender's Station (Wharf → gateway Station → OCP item to the sender's Station).
-- No receipt item format (ADR-005 compact receipt; the OMail object format is not decided).
-- Desktop Sent column (mockup `DesktopSent`) reads `strongest_recorded_step` from `/api/v1/accounts/{account_id}/sent`; it needs the label mapping above.
-
-## Cost
-
-Receipts and bounces are small control items and suppress retransmission (ADR-005), so they ride as high-value microtraffic. Each label above Sent costs at least one return item per message over radio. Whether every message gets a Delivered receipt over HF, or only on request, is not decided here.
+- No recorder or item for: the Wharf receipt to the sender, the Left Outbox notice, the recipient Station's receipt to the Server, the manifest notice to the sender, or bounce amendments.
+- No item format for receipts and notices (waits on the OMail object format).
+- Desktop Sent column reads `strongest_recorded_step` from `/api/v1/accounts/{account_id}/sent`; it needs these labels.

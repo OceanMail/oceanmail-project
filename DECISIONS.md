@@ -1,20 +1,56 @@
 # OceanMail Decisions
 
-## 2026-12-16 — Sender mail status (requirement)
+## 2026-12-18 — Sender mail status
 
-**Decision:** Owner requirement (2026-12-16 16:56 AKST): senders see a per-message status for mail they sent: Queued, In progress, Sent, Delivered, Received, Rejected with a reason code (for example mailbox full, refused by recipient).
+**Decision:** Owner requirement (2026-12-16) with labels set 2026-12-18 09:55 AKST. Senders see a per-message status.
 
-**Meaning:** Each label is shown only from recorded evidence under ADR-005 and the Station evidence trail. Proposed mapping, rejection codes and missing recorders: [`docs/specifications/sender-mail-status.md`](docs/specifications/sender-mail-status.md).
+- **Grid recipients** (OceanMail accounts): Queued (waiting on my local Station for airtime), Transmitting (to the next hop or gateway), In Transit (left my Station, en route to the Server), Delivered to Outbox (the Server has it), Left Outbox (the Server filed it in the recipient's mailbox), Received (the recipient's Station has it).
+- **Internet recipients** (addresses outside the grid): the same labels up to Left Outbox, which here means it left our mail server for the Internet. No status claims the recipient's server accepted it.
+- No separate Rejected status. Problems are a status amendment shown on hover, for example "no confirmation of transmission to recipient" on Delivered to Outbox.
+- The Wharf confirms Delivered to Outbox to the sender by any route, not necessarily the gateway that carried the mail. The recipient's Station notifies the Server it received the mail, and the Server tells the sender in its next manifest delivery.
+- Read receipts: sender may request one, off by default, warned of the budget cost, sender pays all transit. Recipients can set "reject all read receipts" in Desktop or Station settings.
+- No notice to the sender when the recipient refuses a message.
+- Budgets: users have byte budgets. Each Station manages its own airtime as a separate budget (legal voice and distress listening limits), plus a Station byte budget. Relays earn no extra airtime. Dedicated OceanMail radios along the path are not calculated.
 
-**Owner answers 2026-12-17 07:42 AKST:** labels are Queued (my local Station has it), In progress (transmitting to next hop/gateway), Sent (in transit to the Server), Delivered to Mailbox (recipient's Server mailbox has it; silent if the recipient's Station gets it first), Received (recipient's Station has it). Read receipts: sender may request one, warned it costs budget; the sender pays the full transit cost; recipients can set "reject all read receipts" in Desktop or Station settings. Rejection codes as proposed are a good start.
+**Spec:** [`docs/specifications/sender-mail-status.md`](docs/specifications/sender-mail-status.md).
 
-No notice to the sender when the recipient refuses a message (07:43 AKST).
+**Affected components:** Station (labels, receipts, airtime budget), Wharf (outbox confirmation, manifest notices), Desktop and phone clients (Sent status).
 
-**Not decided here:** the Internet recipient wording (Q48), and the budget metric for receipts and transit (Q49: bytes plus airtime, relay compensation).
+**Status:** ACCEPTED (labels, receipts, budgets direction); amendment wording and receipt format open.
 
-**Affected components:** Station (recorders, receipts, bounce path), Wharf/mailcow (delivery results and DSNs back to Stations), Desktop and phone clients (Sent status).
+## 2026-12-11 — OCP item size tiers (owner answer Q38)
 
-**Status:** ACCEPTED (labels, read receipts); evidence mapping PROPOSED.
+**Decision:** Owner answer Q38 (2026-12-11 17:57Z, station #344): the default operational limit for an OCP item is **64 KiB after compression**. Items of **64 to 256 KiB** may go over radio, with a warning to the user that delivery may take several days. **256 KiB is the absolute radio maximum.** Anything larger stays Internet-only.
+
+**Alternative to design, not ordered to build:** the Server compresses large files and splits them into 64 KiB chunks, and the user is told this uses a large share of their budget and that completion is not guaranteed.
+
+**Relation to other limits:** every defined size is a tunable default, revised from practice (owner, 2026-12-11 18:37Z). The Band 0 broadcast cap of 16 KiB (`ocp-draft` §10.5) is a separate, smaller limit for broadcast items. The ADR-016 auto-approve size limits are also separate.
+
+**Affected components:** Station (`OCEANMAIL_OCP_MAX_ITEM_BYTES` has no default yet; station #344 implements the tiers), Station web and Desktop (the warning).
+
+**Status:** ACCEPTED. Record: [`docs/history/squad-ops-record.md`](docs/history/squad-ops-record.md), first posted on squad-ops #2.
+
+## 2026-12-11 — OCP OFFER metadata: notice reference only (owner answer Q37)
+
+**Decision:** Owner answer Q37 (2026-12-11 17:58Z, station #343): option C. Each OFFER entry carries an **8-byte notice reference**. No cleartext sender or subject goes on air. The sealed notice (ADR-016) stays the carrier of message metadata.
+
+**Rejected:** sender, subject or notice class in cleartext in the OFFER (`ocp-draft` §7.5 listed this as open).
+
+**Affected components:** Station `ocp/` (OFFER entry format, station #343), `ocp-draft` §7.
+
+**Status:** ACCEPTED. Record: [`docs/history/squad-ops-record.md`](docs/history/squad-ops-record.md), first posted on squad-ops #2.
+
+## 2026-12-09 — Restoring a departed account before purge (owner answer Q21, station #173)
+
+**Decision:** Owner answer Q21 (2026-12-09 04:33Z, relayed by Primary on [station #173](https://github.com/OceanMail/oceanmail-station/issues/173#issuecomment-7540459100)): options **(b) and (c)**. The account holder, with their mail credential, and the Station admin may restore an account's access **any time before purge**. Every restore is logged in `device_events`. There is no minimum lead time on setting a departure.
+
+**Context:** ADR-015 §5 lets a departure be changed or cancelled only before it passes, and says nothing about undoing one that has passed (a wrong date, or a crew member who stays after all). The options were: (a) nobody, so the account waits for purge and is granted again; (b) the account holder, with their mail credential; (c) the admin, within an undo window.
+
+**Meaning:** "Before purge" means before the end of grace (`grace_ends_at_unix`), when the purge is due. A restore removes the departure, so the account's grants, which stay until purge, authorize again. The holder needs the mail credential, not a grant, because a departed account's grants authorize nothing (ADR-013 §4: the credential is the authority).
+
+**Affected components:** Station (`src/account_grants.rs`, station #173).
+
+**Status:** ACCEPTED. Not yet in ADR-015's text; this entry is the record.
 
 ## 2026-12-07 — OCP custody hand-off to mail delivery: full OMail object, staged through a lab item
 
