@@ -1,4 +1,4 @@
-# Sender mail status
+# Mail status: outbound (sender) and inbound (recipient)
 
 Status: **ACCEPTED labels** (owner 2026-12-18 09:55 AKST; earlier answers 2026-12-17). Evidence mapping and amendment wording PROPOSED.
 
@@ -13,7 +13,9 @@ Senders see the status of each message they sent. The full status from start to 
 - ADR-016: boat-to-boat delivery is notice, then approval, then transit.
 - No user-facing Outbox folder on the client (DECISIONS 2026-09-11). "Outbox" in these labels means the Server's outgoing stage, not a client folder.
 
-## Labels
+## Outbound labels (sender)
+
+These labels are for outbound mail only. "Outbox" is a status of outbound mail, not a folder in Desktop.
 
 One label per message, from the strongest evidence held. A label never moves backwards.
 
@@ -29,6 +31,18 @@ One label per message, from the strongest evidence held. A label never moves bac
 Internet recipients stop at Left Outbox. There is no status for "accepted by the recipient's mail server": many servers send nothing back.
 
 The Server's two outbox steps are silent work: it either places the mail in the recipient's mailbox (grid user) or sends it on to the Internet (email user). If the recipient's Station receives the mail before the sender hears Left Outbox, the sender's status goes straight to Received.
+
+## Inbound labels (recipient)
+
+Inbound mail has its own statuses. The user gets a manifest listing the mail waiting for them and chooses what to download and in what order (ADR-016 notice, approval, transit; auto-approve rules may pre-select).
+
+| Label | Meaning |
+| --- | --- |
+| Queued | The user chose to download it; waiting its turn. |
+| Downloading | Being transferred to the user's Station. |
+| Received | The user's Station has it. |
+
+Mail from Internet senders gets these same inbound statuses; the outbound labels never apply to inbound mail.
 
 ## Status amendments (no Rejected status)
 
@@ -60,7 +74,7 @@ A recipient's refusal of a message (ADR-016 decline) is never shown to the sende
 
 ## Return path
 
-- The Wharf confirms Delivered to Outbox and Left Outbox to the sender by any route, not necessarily through the gateway that carried the mail in. The gateway keeps no separate "Wharf accepted" record.
+- The Wharf confirms Delivered to Outbox and Left Outbox to the sender by any route, not necessarily through the gateway that carried the mail in. The gateway logs its own work but does not notify the sender of its own accord.
 - The recipient's Station notifies the Server that it received the mail. The Server tells the sender in its next manifest delivery.
 - Bounces that mailcow receives become amendments through the same Wharf notice path.
 

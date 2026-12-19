@@ -6,8 +6,9 @@
 
 - **Grid recipients** (OceanMail accounts): Queued (waiting on my local Station for airtime), Transmitting (to the next hop or gateway), In Transit (left my Station, en route to the Server), Delivered to Outbox (the Server has it), Left Outbox (the Server filed it in the recipient's mailbox), Received (the recipient's Station has it).
 - **Internet recipients** (addresses outside the grid): the same labels up to Left Outbox, which here means it left our mail server for the Internet. No status claims the recipient's server accepted it.
+- These labels are for outbound mail only; "Outbox" is a status, not a Desktop folder. Inbound mail: the user gets a manifest, chooses what to download and in what order, and sees Queued, Downloading, Received.
 - No separate Rejected status. Problems are a status amendment shown on hover, for example "no confirmation of transmission to recipient" on Delivered to Outbox.
-- The Wharf confirms Delivered to Outbox to the sender by any route, not necessarily the gateway that carried the mail. The recipient's Station notifies the Server it received the mail, and the Server tells the sender in its next manifest delivery.
+- The Wharf confirms Delivered to Outbox to the sender by any route, not necessarily the gateway that carried the mail. The gateway logs its own work but does not notify the sender. The recipient's Station notifies the Server it received the mail, and the Server tells the sender in its next manifest delivery.
 - Read receipts: sender may request one, off by default, warned of the budget cost, sender pays all transit. Recipients can set "reject all read receipts" in Desktop or Station settings.
 - No notice to the sender when the recipient refuses a message.
 - Budgets: users have byte budgets. Each Station manages its own airtime as a separate budget (legal voice and distress listening limits), plus a Station byte budget. Relays earn no extra airtime. Dedicated OceanMail radios along the path are not calculated.
