@@ -14,6 +14,8 @@
 
 **Cost accepted:** pickup latency depends on the IMAP trigger (question 1) instead of being immediate on intake. Mail to boats waits for radio windows measured in minutes to hours, so a poll delay of seconds to a minute does not matter.
 
+**Deployment (owner, 2026-12-20 19:54Z):** the Wharf and mailcow start on the same server. The design keeps them separable: the Wharf reaches mailcow only over IMAP (TLS whenever the connection leaves the host, decision 6), so the Wharf can later move to its own hardware or VPS without a design change. Nothing may assume a shared host, filesystem or socket.
+
 **Rejected:** intake only (breaks decision 5); intake and IMAP both (two copies to reconcile and deduplicate for no gain).
 
 **Amends:** ADR-027's working design line "mailcow → Wharf (grid-bound mail) by a Postfix transport to the Wharf mail intake" for user mail. Decision 4 and decision 5 are unchanged.
