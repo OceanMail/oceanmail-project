@@ -39,7 +39,7 @@ This ADR records that split and the owner decisions made with it, including wher
 
 ## Decided (owner, 2026-12-20)
 
-7. **Client access ashore goes through the Wharf, with OceanMail's own apps only.** (Owner Q30, 2026-12-11 18:07Z to 18:11Z; reconciled here 2026-12-20.) Users with Internet access reach their mailcow mailbox through the Wharf, the same way they reach mail through a Station on the Grid. No generic mail apps, no mailcow webmail, no per-device login. The Wharf reuses the Station's client-facing mail-access code, so clients speak one interface to either endpoint, and the custom client handshake lives there (it deters generic apps; it is not a security control). Any future webmail to mailcow also goes through the Wharf. Option A (dual IMAP, direct mailcow access) is not taken. The detailed design is still under discussion and gets its own ADR.
+7. **Client access ashore goes through the Wharf, with OceanMail's own apps only.** (Owner Q30, 2026-12-11 18:07Z to 18:11Z; reconciled here 2026-12-20.) Users with Internet access reach their mailcow mailbox through the Wharf, the same way they reach mail through a Station on the Grid. No generic mail apps, no mailcow webmail, no per-device login. The Wharf reuses the Station's client-facing mail-access code, so clients speak one interface to either endpoint, and the custom client handshake lives there (it deters generic apps; it is not a security control). Any future webmail to mailcow also goes through the Wharf. Option A (dual IMAP, direct mailcow access) is not taken. **Amended by ADR-029 (2026-12-20):** clients talk only to Stations; users ashore use an Internet Station, which reaches mailcow through the Wharf.
 8. **Wharf to mailcow for Internet-bound mail is authenticated SMTP submission.** (Owner 2026-12-20 22:05Z.) The Wharf submits as a dedicated relay account. Internet-bound mail is the simplest path: the Wharf's only job there is to turn OMail into standards-compliant email; mailcow does the rest.
 9. **HSM custody is deferred to Server version 0.5.** (Owner 2026-12-20 22:05Z.) Decision 3 (keys on disk, lab only) stands until then.
 10. **The Dovecot master user stays.** (Owner 2026-12-20 22:05Z.) Per-user Wharf authentication is no longer scheduled for Wharf 1.0; it is revisited only if a need appears. This replaces the "revisit near Wharf 1.0" note in decision 6.
@@ -47,7 +47,7 @@ This ADR records that split and the owner decisions made with it, including wher
 ## Other open points (listed, not decided)
 
 - **Content scrubbing scope.** Which content mailcow scrubs (for example active content, macros, remote content, attachment types). The Q26c findings note that mailcow scores, rejects, quarantines or tags mail but does not strip or rewrite content, so real scrubbing would need a Wharf-side step or an added filter. Also to settle: which direction of mail is filtered where, since mail the Wharf submits as an authenticated account gets weaker checks.
-- **Client access design.** How the shore door in decision 7 works (interface, handshake, authentication, webmail). Under discussion; its own ADR.
+- **Client access design.** Settled by ADR-029 (Internet Station).
 - **Web server scope**, including whether a public (web) key directory endpoint is needed beside the Wharf's Station-facing one, and which component would own it.
 - The owner's delete and tombstone rules from project #112 (06:24Z to 06:36Z) are not restated here; recording them where they belong is follow-up work.
 
