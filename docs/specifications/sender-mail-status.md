@@ -32,6 +32,16 @@ Internet recipients stop at Left Outbox. There is no status for "accepted by the
 
 The Server's two outbox steps are silent work: it either places the mail in the recipient's mailbox (grid user) or sends it on to the Internet (email user). If the recipient's Station receives the mail before the sender hears Left Outbox, the sender's status goes straight to Received.
 
+## Sent folder layout (Desktop)
+
+Owner 2026-12-20 10:18 AKST: the Sent folder is dual purpose, like a game launcher's download view.
+
+- **Queue section (top):** the user's outbound mail that has not left their Station (Queued, Transmitting). The user can reorder it: drag, or "send next". Reordering only changes the order within the user's own queue, never ahead of other users' mail (no sender Priority, DECISIONS 2026-09-06); Emergency mail and Station scheduling rules still apply.
+- **Sent section (below):** once a message has left the Station (In Transit onward), it moves here, like a completed-downloads list.
+- Both sections show each message's status and its hover amendment.
+- This is still one Sent folder, not an Outbox folder (DECISIONS 2026-09-11 stands).
+- Proposed: an opened sent message shows the same status line in its header, with a link to the full evidence trail.
+
 ## Inbound labels (recipient)
 
 Inbound mail has its own statuses. The user gets a manifest listing the mail waiting for them and chooses what to download and in what order (ADR-016 notice, approval, transit; auto-approve rules may pre-select).
