@@ -1,6 +1,6 @@
 # ADR-027 — Server split: mailcow, the Wharf, web server and database
 
-Status: **PROPOSED** 2026-12-09. Six items below are owner decisions; no owner questions remain open. Nothing here is accepted as a whole until the owner accepts this ADR.
+Status: **PROPOSED** 2026-12-09. Ten items below are owner decisions (1 to 6 on 2026-12-09, 7 to 10 on 2026-12-20). Nothing here is accepted as a whole until the owner accepts this ADR.
 Date: 2026-12-09
 Related: project issue [#112](https://github.com/OceanMail/oceanmail-project/issues/112) (owner direction and answers 2026-12-09, Q26c findings), owner question Q25 (Server keys on disk), project issue [#35](https://github.com/OceanMail/oceanmail-project/issues/35) (Station–Server contract, decided in ADR-023), oceanmail-server issues #20 to #28.
 Owner record: decisions 1 to 4 are recorded on project #112. Decisions 5 and 6 and the per-user auth note were given to the coordinator after #112 and were first posted on the squad-ops owner log (squad-ops #2, a private operations repository, now retired). Their text is kept in [`docs/history/squad-ops-record.md`](../history/squad-ops-record.md): decision 5 (R1), decision 6 (R2), per-user auth note (R3).
@@ -34,13 +34,20 @@ This ADR records that split and the owner decisions made with it, including wher
    - mailcow is used **unmodified** as a component. OceanMail settings go only in update-safe override files, not in mailcow's tracked files.
    - **Wharf message access** is Dovecot master-user IMAP, with TLS whenever it crosses hosts. This replaces the earlier proposal (05:59Z) of "no IMAP between them", and one master-user credential is used rather than per-user app passwords.
    - The master-user credential is a Server key under decision 3 (Q25): lab-only on disk until the HSM custody decision.
-   - **Per-user auth is to be revisited near Wharf 1.0.** (Owner 21:56Z, recorded by the coordinator on squad-ops #2; [`docs/history/squad-ops-record.md`](../history/squad-ops-record.md) R3, with the questions to bring back.) The master user is the decided access method for now; whether the Wharf should instead authenticate per user is to be revisited near Wharf 1.0 and is not decided here.
-   - Working design under this decision, for review rather than separately decided: mailcow → Wharf (grid-bound mail) by a Postfix transport to the Wharf mail intake (LMTP on the same host and private network, SMTP with TLS across hosts), after mailcow's filtering (decision 4); Wharf → mailcow (mail to the Internet) by authenticated SMTP submission with a dedicated relay account; the mailcow REST API for provisioning only (accounts, mailboxes, transports, spam scores).
+   - **Per-user auth: revisit only if needed (decision 10, 2026-12-20).** Earlier note: (Owner 21:56Z, recorded by the coordinator on squad-ops #2; [`docs/history/squad-ops-record.md`](../history/squad-ops-record.md) R3, with the questions to bring back.) The master user is the decided access method for now; whether the Wharf should instead authenticate per user is to be revisited near Wharf 1.0 and is not decided here.
+   - Working design under this decision, for review rather than separately decided: the mailcow REST API for provisioning only (accounts, mailboxes, transports, spam scores). Mail paths between mailcow and the Wharf are now settled by decision 8 and the 2026-12-17 ruling in `DECISIONS.md` (new mail reaches the Wharf only over IMAP after mailcow files it; the LMTP intake carries no user mail in production).
+
+## Decided (owner, 2026-12-20)
+
+7. **Client access ashore goes through the Wharf, with OceanMail's own apps only.** (Owner Q30, 2026-12-11 18:07Z to 18:11Z; reconciled here 2026-12-20.) Users with Internet access reach their mailcow mailbox through the Wharf, the same way they reach mail through a Station on the Grid. No generic mail apps, no mailcow webmail, no per-device login. The Wharf reuses the Station's client-facing mail-access code, so clients speak one interface to either endpoint, and the custom client handshake lives there (it deters generic apps; it is not a security control). Any future webmail to mailcow also goes through the Wharf. Option A (dual IMAP, direct mailcow access) is not taken. The detailed design is still under discussion and gets its own ADR.
+8. **Wharf to mailcow for Internet-bound mail is authenticated SMTP submission.** (Owner 2026-12-20 22:05Z.) The Wharf submits as a dedicated relay account. Internet-bound mail is the simplest path: the Wharf's only job there is to turn OMail into standards-compliant email; mailcow does the rest.
+9. **HSM custody is deferred to Server version 0.5.** (Owner 2026-12-20 22:05Z.) Decision 3 (keys on disk, lab only) stands until then.
+10. **The Dovecot master user stays.** (Owner 2026-12-20 22:05Z.) Per-user Wharf authentication is no longer scheduled for Wharf 1.0; it is revisited only if a need appears. This replaces the "revisit near Wharf 1.0" note in decision 6.
 
 ## Other open points (listed, not decided)
 
 - **Content scrubbing scope.** Which content mailcow scrubs (for example active content, macros, remote content, attachment types). The Q26c findings note that mailcow scores, rejects, quarantines or tags mail but does not strip or rewrite content, so real scrubbing would need a Wharf-side step or an added filter. Also to settle: which direction of mail is filtered where, since mail the Wharf submits as an authenticated account gets weaker checks.
-- **Client access.** Whether users with occasional Internet access reach their mailbox directly in mailcow or through the Wharf, and the owner's client access options (A dual IMAP; B via Station or Wharf, with B.1 the Wharf holding all mail or B.2 the Wharf as a conduit to mailcow) from project #112 (06:24Z).
+- **Client access design.** How the shore door in decision 7 works (interface, handshake, authentication, webmail). Under discussion; its own ADR.
 - **Web server scope**, including whether a public (web) key directory endpoint is needed beside the Wharf's Station-facing one, and which component would own it.
 - The owner's delete and tombstone rules from project #112 (06:24Z to 06:36Z) are not restated here; recording them where they belong is follow-up work.
 
