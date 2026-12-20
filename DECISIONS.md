@@ -18,6 +18,32 @@
 
 **Status:** ACCEPTED (labels, receipts, budgets direction); amendment wording and receipt format open.
 
+## 2026-12-17 — New mail reaches the Wharf over IMAP after mailcow files it (SYNC.md open question 3)
+
+**Decision:** Commodore product ruling (OceanMail Primary, under the owner's 2026-12-16 delegation of product rulings). Answers `oceanmail-server` `docs/SYNC.md` open question 3 ("LMTP intake, IMAP, or both").
+
+- **IMAP only, after filing.** New user mail reaches the Wharf only by reading the user's mailcow mailbox over IMAP (master user, ADR-027 decision 6) after Dovecot has filed it. The Wharf fills `station_delivery_queue` only from what it reads there.
+- **The LMTP intake is not a path for user mail.** Production mailcow config does not BCC or transport user mail to the Wharf intake. The BCC map in `oceanmail-server` `examples/mailcow/` is lab-only and must say so; the intake code may stay until a separate issue retires or repurposes it, but nothing fills the delivery queue from it.
+- **No reconciliation needed.** With one path there are no two copies to keep in agreement, which is the second half of question 3.
+- **Queue rows from IMAP pickup carry the mailcow reference** (account, folder, `UIDVALIDITY`, UID) so a row can be re-read from mailcow. Whether `mailbox_messages` stays as the transient copy is still open question 7.
+- **Trigger:** open question 1 stays open. IMAP pickup may start with a per-account poll whose interval is a named, tunable default; IDLE/NOTIFY can replace it later without changing this ruling.
+
+**Reason:** ADR-027 decision 5 requires the mailbox copy to exist for every message. The intake path cannot guarantee that: mailcow's BCC is sent by Rspamd during the milter scan, independent of Dovecot delivery, so a full quota, a Sieve discard or a later failure leaves the intake copy as the only one. Reading after filing makes "in the mailbox" a precondition of "queued for a Station". Analogy: the harbour office only loads cargo that has already been logged in the warehouse ledger, so nothing ships that the ledger does not show. mailcow's strict filtering (ADR-027 decision 4) still happens before filing, so it still happens before the Wharf.
+
+**Cost accepted:** pickup latency depends on the IMAP trigger (question 1) instead of being immediate on intake. Mail to boats waits for radio windows measured in minutes to hours, so a poll delay of seconds to a minute does not matter.
+
+**Deployment (owner, 2026-12-20 19:54Z):** the Wharf and mailcow start on the same server. The design keeps them separable: the Wharf reaches mailcow only over IMAP (TLS whenever the connection leaves the host, decision 6), so the Wharf can later move to its own hardware or VPS without a design change. Nothing may assume a shared host, filesystem or socket.
+
+**Rejected:** intake only (breaks decision 5); intake and IMAP both (two copies to reconcile and deduplicate for no gain).
+
+**Amends:** ADR-027's working design line "mailcow → Wharf (grid-bound mail) by a Postfix transport to the Wharf mail intake" for user mail. Decision 4 and decision 5 are unchanged.
+
+**Affected components:** Server (Wharf IMAP pickup, delivery queue keys, mailcow example config), `oceanmail-server` `docs/SYNC.md`.
+
+**Unblocks:** Server IMAP pickup into the delivery queue (Forgejo server #14) and the items waiting on it (Forgejo server #15, #23). Raised on SevenSeasWindward/fleet#14.
+
+**Status:** ACCEPTED (Commodore product ruling). The owner can overrule.
+
 ## 2026-12-11 — OCP item size tiers (owner answer Q38)
 
 **Decision:** Owner answer Q38 (2026-12-11 17:57Z, station #344): the default operational limit for an OCP item is **64 KiB after compression**. Items of **64 to 256 KiB** may go over radio, with a warning to the user that delivery may take several days. **256 KiB is the absolute radio maximum.** Anything larger stays Internet-only.
