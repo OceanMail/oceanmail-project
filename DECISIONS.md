@@ -8,6 +8,7 @@
 - **Internet recipients** (addresses outside the grid): the same labels up to Left Outbox, which here means it left our mail server for the Internet. No status claims the recipient's server accepted it.
 - These labels are for outbound mail only; "Outbox" is a status, not a Desktop folder. Inbound mail: the user gets a manifest, chooses what to download and in what order, and sees Queued, Downloading, Received.
 - Desktop Sent folder is dual purpose (owner 2026-12-20): a reorderable queue section for mail not yet off the Station (own queue only), then a sent section from In Transit onward; both show status.
+- Recipient mailbox full (owner 2026-12-20, Q50): Wharf holds grid mail per recipient outside quota (100 messages / 50 MB / 14 days, tunable), sender can cancel, recipient gets one notice; Internet mail to a full box gets temporary 4.2.2 so the sending server holds it.
 - No separate Rejected status. Problems are a status amendment shown on hover, for example "no confirmation of transmission to recipient" on Delivered to Outbox.
 - The Wharf confirms Delivered to Outbox to the sender by any route, not necessarily the gateway that carried the mail. The gateway logs its own work but does not notify the sender. The recipient's Station notifies the Server it received the mail, and the Server tells the sender in its next manifest delivery.
 - Read receipts: sender may request one, off by default, warned of the budget cost, sender pays all transit. Recipients can set "reject all read receipts" in Desktop or Station settings.

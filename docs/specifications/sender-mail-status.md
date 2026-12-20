@@ -75,6 +75,17 @@ Proposed amendment reasons, plain words first, code in the detail:
 
 A recipient's refusal of a message (ADR-016 decline) is never shown to the sender.
 
+## Recipient mailbox full
+
+Owner 2026-12-20 10:37 AKST (Q50). All limits are tunable named defaults.
+
+- **Grid mail at the Wharf for a full OceanMail mailbox:** held by the Wharf in a per-recipient hold outside the recipient's quota (airtime is already spent; holding costs only disk). Cap: 100 messages or 50 MB per recipient; each message held at most 14 days. Delivered when space opens.
+- Sender sees Delivered to Outbox with the amendment "recipient's mailbox is full, held until <date>" and can cancel the send.
+- Recipient gets one manifest notice "N messages held, mailbox full", not one per message, plus quota warnings at 80% and 95%.
+- Hold full: new mail is refused with the final amendment "mailbox full (5.2.2)". A held message reaching 14 days gets the same final amendment. Older held mail is never dropped to make room.
+- **Internet mail to a full OceanMail mailbox:** mailcow answers temporary 4.2.2; the sending server keeps and retries it (its usual ~5 days). OceanMail stores none of it.
+- **OceanMail mail to a full Internet mailbox:** standard retry on 4.2.2, stop on 5.2.2; shown as an amendment on Left Outbox.
+
 ## Read receipts
 
 - Off by default. The sender may request one per message; compose warns that it costs part of the sender's budget.
