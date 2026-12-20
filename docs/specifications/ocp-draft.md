@@ -89,7 +89,7 @@ Both implementations (Python prototype, Rust Station) follow these rules (projec
 1. A HELLO band outside 0–3 is ERROR 4 (malformed), not ERROR 3 ([wire.rs:439-441][wire-hello-band]).
 2. HELLO checks run in this order: version (ERROR 1), sealing (ERROR 2) ([session.rs:714-728][sess-hello]), band (ERROR 3) ([session.rs:1483-1484][sess-band-hello]). The responder runs all three on the caller's HELLO. The caller runs only version and sealing on the responder's HELLO ([session.rs:1912-1915][sess-caller-hello]; [ocp.py:500-504][py-caller-hello]): it chose the session band, and it does not refuse a responder HELLO in another band. The conformance tests pin this for the caller ([conformance.rs:1653-1675][conf-rule2-caller]).
 3. An OFFER entry whose band differs from the HELLO band, or that the responder does not accept, refuses the whole session with ERROR 3. It is not answered per item with CUSTODY 2 ([session.rs:1511-1517][sess-band-offer]).
-4. The same fingerprint twice in one OFFER is wanted once, and every index that carries it gets the same custody record. Two entries with the same fingerprint but different size, band or flags: the later one gets CUSTODY 2 ([session.rs:851-858][sess-dup]; Rust; not checked against the prototype).
+4. The same fingerprint twice in one OFFER is wanted once, and every index that carries it gets the same custody record. Two entries with the same fingerprint but different size, band or flags: the later one gets CUSTODY 2 ([session.rs:851-858][sess-dup]; prototype: oceanmail-station #369; an entry in another band is refused first, ERROR 3).
 5. A zero-length item is never wanted. It is settled in the receiver's first reply: CUSTODY 0 only if its fingerprint is that of the empty byte string (`e3b0c44298fc1c149afbf4c8996fb924`), stored durably like any item; otherwise CUSTODY 1 ([session.rs:866-880][sess-empty]).
 6. Each of these is ERROR 4 and closes the session: an ITEM with no bytes ([session.rs:1057-1059][sess-item-empty]); an ITEM for an index that was not wanted or is already complete; an ITEM at an offset other than the next expected byte, or running past the item size; trailing bytes after any OFFER, WANT, CUSTODY or PROGRESS body ([wire.rs:231-237][wire-trailing]); a message type the negotiated version does not define.
 7. A WANT range with start equal to the item size (an empty tail) is allowed. A WANT index outside the OFFER, the same index twice, a range past the item size, or overlapping ranges is ERROR 4 before any ITEM is sent ([session.rs:1106-1142][sess-want-check]).
@@ -160,7 +160,7 @@ Implementations should write ITEM bytes to durable storage as they arrive rather
 
 ### 7.5 Open for later versions
 
-- Item metadata in the manifest (sender, subject, notice class) so a user can approve from the OFFER alone: today the OFFER carries only fingerprint, size, band and flags, and notices are their own OMail objects (ADR-016).
+- Item metadata in the manifest: **decided** (owner answer Q37, 2026-12-11, [`DECISIONS.md`](../../DECISIONS.md)): option C, an 8-byte notice reference per OFFER entry, with no cleartext sender or subject on air. The sealed notice (ADR-016) stays the carrier of metadata. The OFFER layout above does not have the field yet (station #343).
 - Speculative resume (sending from a remembered offset without waiting for WANT) to save a turnaround after a drop: not done, needs measurement.
 
 ## 8. Not built yet
@@ -178,7 +178,7 @@ Implementations should write ITEM bytes to durable storage as they arrive rather
 
 ## 9. OCP 0.3 (peer authentication)
 
-Status: prototype. Design: ADR-026 (accepted, owner Q23 option B). This section is the normative byte layout (Primary's ruling (a) on squad-ops #24, comment 7608195815): station code and tests follow it. It is on station `main` since station #310 and the later ADR-026 slices: the handshake and tags in `ocp/src/auth.rs` ([auth.rs][auth-transport]), the HELLO fields in `wire.rs` ([wire.rs][wire-hello-auth]) and the 0.3 session path in `session.rs`, with vectors in `ocp/tests/vectors/ocp-0.3-*.hex`.
+Status: prototype. Design: ADR-026 (accepted, owner Q23 option B). This section is the normative byte layout (Primary's ruling (a) on squad-ops #24, comment 7608195815; text in [`docs/history/squad-ops-record.md`](../history/squad-ops-record.md) R6): station code and tests follow it. It is on station `main` since station #310 and the later ADR-026 slices: the handshake and tags in `ocp/src/auth.rs` ([auth.rs][auth-transport]), the HELLO fields in `wire.rs` ([wire.rs][wire-hello-auth]) and the 0.3 session path in `session.rs`, with vectors in `ocp/tests/vectors/ocp-0.3-*.hex`.
 
 0.3 is 0.2 plus peer authentication. No message type is added and every 0.2 body keeps its encoding. Two things change on the wire: the HELLO gains three fields, and after the HELLOs every message except ERROR is followed by a 16-byte tag. Messages stay readable on air (ADR-009): nothing is encrypted.
 
@@ -276,7 +276,7 @@ ADR-026 option B accepts two limits (station #376, from the review of station #3
 
 Status: **Future**. This is the wire format for broadcast erasure coding, written before any code (station #370). On station `main`: the codec dependency, `reed-solomon-simd` pinned to `=3.1.x` with its tests run on aarch64 in CI (station #371, PR #433), and the encoder, decoder and test vectors in `ocp::fec` (station #372, PR #447), built against this section. Nothing sends or receives broadcast frames over Mercury yet.
 
-Source: squad-ops `situation-room/proposals/fec-raptorq-replacement.md`, owner decisions of 2026-12-11: 18:36Z (drop RaptorQ, use `reed-solomon-simd` with the low-rate codec, pinned, with `reed-solomon-novelpoly` as the named fallback) and 18:37Z (16 KiB compressed item cap on Band 0; every defined size can be tuned later from practice). The Squad notes are `lockers/{Anders,Cain,Tyrol}/notes/fec-eval.md` and Tyrol's `mercury-timing.md` §5 on their squad-ops timesheet branches.
+Source: [`docs/proposals/2026-12-11-fec-raptorq-replacement.md`](../proposals/2026-12-11-fec-raptorq-replacement.md) (moved from squad-ops), owner decisions of 2026-12-11: 18:36Z (drop RaptorQ, use `reed-solomon-simd` with the low-rate codec, pinned, with `reed-solomon-novelpoly` as the named fallback) and 18:37Z (16 KiB compressed item cap on Band 0; every defined size can be tuned later from practice). The Squad notes, including Tyrol's `mercury-timing.md` §5, are in [`docs/research/fec-evaluation-2026-12/`](../research/fec-evaluation-2026-12/README.md).
 
 Analogy: a broadcast item is a jigsaw cut into K numbered pieces, plus as many spare pieces as the sender likes to send. Any K different pieces rebuild the picture, whichever ones a listener happened to catch.
 
