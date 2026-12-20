@@ -54,6 +54,25 @@ Inbound mail has its own statuses. The user gets a manifest listing the mail wai
 
 Mail from Internet senders gets these same inbound statuses; the outbound labels never apply to inbound mail.
 
+## Trash folder (Desktop)
+
+Owner 2026-12-20 10:45 AKST. Amends DECISIONS 2026-09-11 (Trash as a normal IMAP `\Trash` folder): the user cannot empty the Trash.
+
+- Deleting a message moves it to Trash and queues a delete notice (or tombstone) on the user's Station. In Trash it looks like a normal message.
+- While the delete notice is still on the Station, the user can pull the message back out; that cancels the notice.
+- Once the notice has left the Station, the message is **locked** in Trash: shown light gray / partly transparent with a lock mark, and it can no longer be restored.
+- When the Server confirms the deletion (or that it received the tombstone), the message disappears from Trash.
+- Each Trash item shows a status like Sent and Inbox:
+
+| Label | Meaning | Restorable |
+| --- | --- | --- |
+| In Trash | Delete notice queued on my Station, waiting for airtime. | Yes |
+| Deleting | Delete notice being transmitted. | Yes, until it has left the Station |
+| Locked | Notice has left my Station, waiting for the Server's confirmation. | No |
+| (gone) | Server confirmed deletion or tombstone. | — |
+
+Consistent with "the Server never deletes a user's mail until the user flags it": the delete notice is that flag. A delete that reaches the Wharf before the mail does deletes the Sent copy only (owner 2026-12-09).
+
 ## Status amendments (no Rejected status)
 
 There is no separate Rejected label. A problem is shown as an amendment on the current label, visible on hover. Examples:
