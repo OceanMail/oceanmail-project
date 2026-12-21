@@ -1,6 +1,6 @@
 # ADR-029: Internet Station, Harbormaster, and the Wharf as middle man and translator
 
-Status: **PROPOSED** 2026-12-20. All points below are owner decisions made 2026-12-20 in the project thread "Discuss the Wharf design" (2026-12-20 21:05Z to 2026-12-21 04:07Z). The ADR as a whole is accepted when the owner accepts it.
+Status: **PROPOSED** 2026-12-20. All points below are owner decisions made 2026-12-20 in the project thread "Discuss the Wharf design" (2026-12-20 21:05Z to 2026-12-21 05:22Z). The ADR as a whole is accepted when the owner accepts it.
 
 ## Context
 
@@ -42,6 +42,23 @@ Analogy: mailcow is the warehouse, the Wharf is the loading dock, Stations are t
     - Laptop and self-built Stations: key in the device's TPM if present, same claim flow, marked "not our hardware" and approved by an operator by hand (ADR-023). Factory units may be approved automatically.
     - Transfer and theft: the owner releases a Station in Harbormaster for the next owner to claim. A stolen Station is revoked in the directory and refused by the Wharf.
     - Limit: root on a running Station can still use its key (ADR-024). This stops fakes and clones, not a fully compromised Station. It depends on the hardware-root requirement, still open until hardware is chosen.
+16. **Owner answers 2026-12-21 (04:42Z to 05:22Z, cards Q1 to Q16).** All limits are tunable named defaults.
+    1. *Trimming:* telegram-strict. Plain text, signatures up to 4 lines, images about 640 px / 30 KB as their own items, minimal headers. **No quoted text in replies at all:** a reply is a new message threaded by `In-Reply-To`/`References`, and only forwards carry quoted text. The Wharf also strips quoted text from replies arriving from the Internet; the Original keeps it.
+    2. *Views in 1.0:* Inbox, Sent, Trash; no user folders. The Inbox has an Available section on top (see the mail-status spec, project PR #148). Over radio nothing is folder-synced. Inbox and Sent sync with mailcow only when the client or the Station has Internet.
+    3. *Write-back:* delete notices ride the manifest exchange by radio (Trash rules); read/star flags wait for the next Internet sync. The Wharf files Station-sent mail in the user's mailcow Sent folder.
+    4. *Logs:* transport and contact logs 1 year, Station-position logs 90 days (longer only for an open safety case). Users see their own; staff only through logged access.
+    5. *Over budget:* new mail waits in Queued ("budget used up"); inbound stays Available; mail to safety and emergency addresses always goes; warnings at 80/95%.
+    6. *Wharf unreachable:* gateways and Stations queue locally, ship-to-ship mail continues, users see "Server unreachable" after 1 hour. A standby Wharf comes later.
+    7. *Grid spam:* per-user rate limits and budget cost; mailcow's filter also scans grid mail the Wharf hands it; a "report spam" button feeds strikes in Harbormaster, repeat strikes suspend.
+    8. *Accounts:* every person has a portable personal account; a vessel is its own account (role addresses, captain admin). A vessel or a person can sponsor other accounts' budgets; family and fleet plans are sponsor groups.
+    9. *Usernames:* free handle, 3 to 32 characters (letters, digits, dot, dash), `Firstname.Lastname` suggested first; call-sign shapes reserved for vessels (ADR-011); after a rename the old address keeps working for 1 year.
+    10. *Harbormaster login:* passkey or TOTP required, 10 recovery codes at signup; total loss follows the ADR-024 identity proof with a 72-hour delay. Station login stays local, so a lost phone never blocks mail aboard.
+    11. *Closure:* on close, an mbox export is offered and the mail is deleted after 30 days. On non-payment, receive-only for 90 days, then suspended, mail kept 1 year with notices, then deleted. GDPR erasure on request.
+    12. *Staff console:* Support, Operator and Admin roles; no role browses mail. Lawful orders: Admin-only legal-process export of one account for a date range, with the legal document attached, logged permanently, the user notified unless the order forbids it.
+    13. *User dashboard:* budget used versus limit, my Stations (status, last contact), sponsor links, blocks, address book backup, security, billing. No message status (that lives in Desktop and Station).
+    14. *Internal APIs:* versioned HTTPS + JSON (MAJOR.MINOR, ADR-020) with mutual TLS between Harbormaster, Wharf and Internet Station; changes pushed through local retry queues.
+    15. *Backups:* nightly encrypted restic to a second provider and location, plus a periodic copy pulled to HAL-9000 at home; a restore test monthly; backup keys kept offline too.
+    16. *Versions:* 0.1 = the gateway mail path (IMAP pickup, SMTP out, queues, manifests, basic trimming) plus Harbormaster accounts, second factor and Station claim. 0.2 = Internet Station and directory deltas. 0.3 = budgets, dashboard, billing. 0.5 = HSM.
 
 ## Consequences
 
