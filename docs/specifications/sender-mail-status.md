@@ -1,4 +1,4 @@
-# Sender mail status
+# Mail status: outbound (sender) and inbound (recipient)
 
 Status: **ACCEPTED labels** (owner 2026-12-18 09:55 AKST; earlier answers 2026-12-17). Evidence mapping and amendment wording PROPOSED.
 
@@ -13,7 +13,9 @@ Senders see the status of each message they sent. The full status from start to 
 - ADR-016: boat-to-boat delivery is notice, then approval, then transit.
 - No user-facing Outbox folder on the client (DECISIONS 2026-09-11). "Outbox" in these labels means the Server's outgoing stage, not a client folder.
 
-## Labels
+## Outbound labels (sender)
+
+These labels are for outbound mail only. "Outbox" is a status of outbound mail, not a folder in Desktop.
 
 One label per message, from the strongest evidence held. A label never moves backwards.
 
@@ -29,6 +31,59 @@ One label per message, from the strongest evidence held. A label never moves bac
 Internet recipients stop at Left Outbox. There is no status for "accepted by the recipient's mail server": many servers send nothing back.
 
 The Server's two outbox steps are silent work: it either places the mail in the recipient's mailbox (grid user) or sends it on to the Internet (email user). If the recipient's Station receives the mail before the sender hears Left Outbox, the sender's status goes straight to Received.
+
+## Sent folder layout (Desktop)
+
+Owner 2026-12-20 10:18 AKST: the Sent folder is dual purpose, like a game launcher's download view.
+
+- **Queue section (top):** the user's outbound mail that has not left their Station (Queued, Transmitting). The user can reorder it: drag, or "send next". Reordering only changes the order within the user's own queue, never ahead of other users' mail (no sender Priority, DECISIONS 2026-09-06); Emergency mail and Station scheduling rules still apply.
+- **Sent section (below):** once a message has left the Station (In Transit onward), it moves here, like a completed-downloads list.
+- Both sections show each message's status and its hover amendment.
+- This is still one Sent folder, not an Outbox folder (DECISIONS 2026-09-11 stands).
+- Proposed: an opened sent message shows the same status line in its header, with a link to the full evidence trail.
+
+## Inbound labels (recipient)
+
+Inbound mail has its own statuses. The user gets a manifest listing the mail waiting for them and chooses what to download and in what order (ADR-016 notice, approval, transit; auto-approve rules may pre-select).
+
+| Label | Meaning |
+| --- | --- |
+| Available | Listed in the manifest, not yet chosen. Can be deferred (not now, for example not over radio) or hidden; neither is a refusal. |
+| Queued | The user chose to download it; waiting its turn. |
+| Downloading | Being transferred to the user's Station. |
+| Received | The user's Station has it. |
+
+Mail from Internet senders gets these same inbound statuses; the outbound labels never apply to inbound mail.
+
+## Inbox layout (Desktop)
+
+Owner 2026-12-20 20:02 AKST: the Inbox mirrors the Sent layout. This replaces the separate "Available Mail" view of the earlier UI design (`USER-INTERFACE-DESIGN.md`, traceability UI-31; ADR-017's Available view becomes this section).
+
+- **Available section (top):** every manifest item not yet downloaded. Each row shows sender, subject, the sizes of both versions (OMail and Original, ADR-029) and status (Available, Queued, Downloading). Actions: download, choose the version, reorder (drag or "get next"), **defer**, **hide**, refuse, block sender. Auto-approved mail goes straight to Queued.
+- **Defer** is not a refusal, block or delete: it declines the download for now, for example "not over radio, fetch when on Internet". The item stays Available.
+- **Hide** removes an item from the Available list without refusing it; "unhide" shows all hidden items again.
+- **Condensed:** the section collapses to a summary line ("12 waiting, 340 KB") when it is empty or long, so it does not push received mail off the screen.
+- **Received section (below):** downloaded mail, threaded as usual. A trimmed message shows that the Original is available, for a later upgrade.
+- Desktop 1.0 views: Inbox, Sent, Trash. No user folders in 1.0.
+
+## Trash folder (Desktop)
+
+Owner 2026-12-20 10:45 AKST. Amends DECISIONS 2026-09-11 (Trash as a normal IMAP `\Trash` folder): the user cannot empty the Trash.
+
+- Deleting a message moves it to Trash and queues a delete notice (or tombstone) on the user's Station. In Trash it looks like a normal message.
+- While the delete notice is still on the Station, the user can pull the message back out; that cancels the notice.
+- Once the notice has left the Station, the message is **locked** in Trash: shown light gray / partly transparent with a lock mark, and it can no longer be restored.
+- When the Server confirms the deletion (or that it received the tombstone), the message disappears from Trash.
+- Each Trash item shows a status like Sent and Inbox:
+
+| Label | Meaning | Restorable |
+| --- | --- | --- |
+| In Trash | Delete notice queued on my Station, waiting for airtime. | Yes |
+| Deleting | Delete notice being transmitted. | Yes, until it has left the Station |
+| Locked | Notice has left my Station, waiting for the Server's confirmation. | No |
+| (gone) | Server confirmed deletion or tombstone. | — |
+
+Consistent with "the Server never deletes a user's mail until the user flags it": the delete notice is that flag. A delete that reaches the Wharf before the mail does deletes the Sent copy only (owner 2026-12-09).
 
 ## Status amendments (no Rejected status)
 
@@ -51,6 +106,17 @@ Proposed amendment reasons, plain words first, code in the detail:
 
 A recipient's refusal of a message (ADR-016 decline) is never shown to the sender.
 
+## Recipient mailbox full
+
+Owner 2026-12-20 10:37 AKST (Q50), amended 2026-12-20 14:12 AKST (ADR-029 decision 10): the Wharf stores no mail, so there is no Wharf hold. All limits are tunable named defaults.
+
+- **Grid mail for a full OceanMail mailbox:** the Wharf hands it to mailcow like all mail. mailcow's own queue keeps it and retries (recommended Postfix default about 5 days), then returns "mailbox full (5.2.2)". The sender's copy stays in their mailcow Sent folder.
+- Sender sees Delivered to Outbox with the amendment "recipient's mailbox is full, retrying until <date>" (from mailcow's delay notice) and can cancel the send.
+- Recipient gets one manifest notice "mail waiting, mailbox full", not one per message, plus quota warnings at 80% and 95%.
+- Retry window over: final amendment "mailbox full (5.2.2)".
+- **Internet mail to a full OceanMail mailbox:** mailcow answers temporary 4.2.2; the sending server keeps and retries it (its usual ~5 days). OceanMail stores none of it.
+- **OceanMail mail to a full Internet mailbox:** standard retry on 4.2.2, stop on 5.2.2; shown as an amendment on Left Outbox.
+
 ## Read receipts
 
 - Off by default. The sender may request one per message; compose warns that it costs part of the sender's budget.
@@ -60,7 +126,7 @@ A recipient's refusal of a message (ADR-016 decline) is never shown to the sende
 
 ## Return path
 
-- The Wharf confirms Delivered to Outbox and Left Outbox to the sender by any route, not necessarily through the gateway that carried the mail in. The gateway keeps no separate "Wharf accepted" record.
+- The Wharf confirms Delivered to Outbox and Left Outbox to the sender by any route, not necessarily through the gateway that carried the mail in. The gateway logs its own work but does not notify the sender of its own accord.
 - The recipient's Station notifies the Server that it received the mail. The Server tells the sender in its next manifest delivery.
 - Bounces that mailcow receives become amendments through the same Wharf notice path.
 
