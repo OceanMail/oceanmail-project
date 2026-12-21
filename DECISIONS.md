@@ -1,5 +1,13 @@
 # OceanMail Decisions
 
+## 2026-12-20 — Internet Station and Wharf translator (ADR-029)
+
+**Decision:** Owner decisions in the project thread "Discuss the Wharf design" (2026-12-20 21:05Z to 2026-12-21 05:22Z): clients only talk to Stations; an Internet Station (always online, no radio, online mode, small cache) serves users ashore; the Wharf is the middle man to mailcow and translates email to and from OMail; each message has an Original and an OMail version, each its own item, and the Station picks one by item ID: through the encrypted gateway API on the Wharf leg (never OCP, ADR-025), by an OCP want on the radio leg between Stations. Further points cover the conflict rule, the full-mailbox rule (amends Q50), Harbormaster, billing, keys and Station provisioning.
+
+**Affected components:** Station, Server (Wharf, Harbormaster), Desktop and native apps.
+
+**Status:** PROPOSED; each point is an owner decision, the ADR as a whole is accepted when the owner accepts it. See [ADR-029](docs/decisions/ADR-029-internet-station-and-wharf-translator.md).
+
 ## 2026-12-18 — Sender mail status
 
 **Decision:** Owner requirement (2026-12-16) with labels set 2026-12-18 09:55 AKST. Senders see a per-message status.
@@ -49,6 +57,14 @@
 
 **Status:** ACCEPTED (Commodore product ruling). The owner can overrule.
 
+## 2026-12-11 — Dependency and third-party code policy (ADR-028)
+
+**Decision:** Owner answer Q39: AGPL-3.0-compatible licences only (also allowing `Unicode-3.0` and `CDLA-Permissive-2.0`), exact pins and committed lockfiles, patent screening for codec, crypto and FEC code, the HERMES ban list (`broadcast_daemon`, `bcast_aead`, `uuxcomp`), required `cargo-deny`, vendoring rules with `THIRD_PARTY`, approval routes and an open-source preference.
+
+**Affected components:** all code repositories.
+
+**Status:** ACCEPTED. See [ADR-028](docs/decisions/ADR-028-dependency-policy.md).
+
 ## 2026-12-11 — OCP item size tiers (owner answer Q38)
 
 **Decision:** Owner answer Q38 (2026-12-11 17:57Z, station #344): the default operational limit for an OCP item is **64 KiB after compression**. Items of **64 to 256 KiB** may go over radio, with a warning to the user that delivery may take several days. **256 KiB is the absolute radio maximum.** Anything larger stays Internet-only.
@@ -71,6 +87,22 @@
 
 **Status:** ACCEPTED. Record: [`docs/history/squad-ops-record.md`](docs/history/squad-ops-record.md), first posted on squad-ops #2.
 
+## 2026-12-09 — Server split: mailcow, Wharf, web server, database (ADR-027)
+
+**Decision:** Owner decisions 1 to 6 (2026-12-09) and 7 to 10 (2026-12-20): mailcow is the Internet mailbox for `oceanmail.fyi`, with strict filtering before the Wharf; the Wharf talks to the gateway Stations; Server keys on disk are lab only (Q25); the never-deleted copy lives in the mailcow mailbox; the Wharf reads mailcow over IMAP as a Dovecot master user and mailcow stays unmodified (Q26c); client access ashore uses OceanMail's own apps only (Q30; ADR-029 decision 1 now routes it through a Station, not the Wharf); the Wharf submits Internet-bound mail to mailcow by authenticated SMTP; HSM custody is deferred to Server 0.5; the Dovecot master user stays.
+
+**Affected components:** Server, Station (gateway leg).
+
+**Status:** PROPOSED; the listed points are owner decisions, the ADR as a whole is accepted when the owner accepts it. See [ADR-027](docs/decisions/ADR-027-server-split-mailcow-wharf-web-database.md).
+
+## 2026-12-09 — OCP peer Station authentication (ADR-026)
+
+**Decision:** Owner Q23 = option B: OCP peers prove their Station link key in a Noise-KK-style handshake; every frame carries a 16-byte integrity tag and frames stay readable; `peer_auth=require` before any non-lab mail. Owner-confirmed Q40 (2026-12-12): under `prefer`, a Station holding the peer's link key refuses a fallback below 0.3.
+
+**Affected components:** Station (`ocp/` crate), `docs/specifications/ocp-draft.md`.
+
+**Status:** ACCEPTED. See [ADR-026](docs/decisions/ADR-026-ocp-peer-station-authentication.md).
+
 ## 2026-12-09 — Restoring a departed account before purge (owner answer Q21, station #173)
 
 **Decision:** Owner answer Q21 (2026-12-09 04:33Z, relayed by Primary on [station #173](https://github.com/OceanMail/oceanmail-station/issues/173#issuecomment-7540459100)): options **(b) and (c)**. The account holder, with their mail credential, and the Station admin may restore an account's access **any time before purge**. Every restore is logged in `device_events`. There is no minimum lead time on setting a departure.
@@ -82,6 +114,22 @@
 **Affected components:** Station (`src/account_grants.rs`, station #173).
 
 **Status:** ACCEPTED. Not yet in ADR-015's text; this entry is the record.
+
+## 2026-12-08 — OCP scope: Station-to-Station over any RF link; encrypted gateway-to-Server leg (ADR-025)
+
+**Decision:** Owner (project chat, 2026-12-08 16:33–16:34 UTC): OCP is Station-to-Station over any RF link, not HF only; it stops at the gateway Station, and the Server never speaks OCP or depends on the `ocp/` crate; every gateway-to-Server connection is encrypted and uses a standard Internet protocol. Amends ADR-014 (scope), ADR-020 (Server use of the crate) and ADR-023 decision 2 (item channel to the Server).
+
+**Affected components:** Station, Server, `docs/specifications/ocp-draft.md`.
+
+**Status:** ACCEPTED. See [ADR-025](docs/decisions/ADR-025-ocp-scope-rf-only-and-encrypted-gateway-server-leg.md).
+
+## 2026-12-08 — Station hardware UID and name lock (ADR-024)
+
+**Decision:** Owner (2026-12-07 20:01–20:08 AKST): a hardware-bound Station UID; the Station name is locked after registration; renames need a 16-character, phone-readable, single-use unlock code that the Station checks offline; an operator issues it only after identity proof. The hardware root requirement (TPM or secure element) stays open until the ARM Station hardware is chosen.
+
+**Affected components:** Station, Server.
+
+**Status:** ACCEPTED. See [ADR-024](docs/decisions/ADR-024-station-hardware-uid-and-name-lock.md).
 
 ## 2026-12-07 — OCP custody hand-off to mail delivery: full OMail object, staged through a lab item
 
@@ -111,7 +159,7 @@
 
 ## 2026-12-07 — Station–Server contract and crew sign-in (ADR-023)
 
-**Decision:** Owner chose A on #35 (mutual TLS, Server-issued Station certificate, OCP for items, HTTPS control API, operator-approved registration) and, on #37, crew authenticate against the Server, which sets up a persistent, cancellable (possibly rotating) trust on the Station; a user on a second Station makes it their only Station or keeps both at a quota cost; no crew passwords typed on the Station as the normal path.
+**Decision:** Owner chose A on #35 (mutual TLS, Server-issued Station certificate, OCP for items (amended by ADR-025: items go over a standard Internet protocol, not OCP), HTTPS control API, operator-approved registration) and, on #37, crew authenticate against the Server, which sets up a persistent, cancellable (possibly rotating) trust on the Station; a user on a second Station makes it their only Station or keeps both at a quota cost; no crew passwords typed on the Station as the normal path.
 
 **Affected components:** Station, Server, Desktop and native apps.
 
