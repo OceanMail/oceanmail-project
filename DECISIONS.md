@@ -2,7 +2,7 @@
 
 ## 2026-12-20 — Internet Station and Wharf translator (ADR-029)
 
-**Decision:** Owner decisions in the project thread "Discuss the Wharf design" (2026-12-20 21:05Z to 2026-12-21 05:22Z): clients only talk to Stations; an Internet Station (always online, no radio, online mode, small cache) serves users ashore; the Wharf is the middle man to mailcow and translates email to and from OMail; each message has an Original and an OMail version, and the Station picks by OCP want. Further points cover the conflict rule, the full-mailbox rule (amends Q50), Harbormaster, billing, keys and Station provisioning.
+**Decision:** Owner decisions in the project thread "Discuss the Wharf design" (2026-12-20 21:05Z to 2026-12-21 05:22Z): clients only talk to Stations; an Internet Station (always online, no radio, online mode, small cache) serves users ashore; the Wharf is the middle man to mailcow and translates email to and from OMail; each message has an Original and an OMail version, each its own item, and the Station picks one by item ID: through the encrypted gateway API on the Wharf leg (never OCP, ADR-025), by an OCP want on the radio leg between Stations. Further points cover the conflict rule, the full-mailbox rule (amends Q50), Harbormaster, billing, keys and Station provisioning.
 
 **Affected components:** Station, Server (Wharf, Harbormaster), Desktop and native apps.
 
