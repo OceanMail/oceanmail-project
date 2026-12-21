@@ -54,6 +54,17 @@ Inbound mail has its own statuses. The user gets a manifest listing the mail wai
 
 Mail from Internet senders gets these same inbound statuses; the outbound labels never apply to inbound mail.
 
+## Inbox layout (Desktop)
+
+Owner 2026-12-20 20:02 AKST: the Inbox mirrors the Sent layout. This replaces the separate "Available Mail" view of the earlier UI design (`USER-INTERFACE-DESIGN.md`, traceability UI-31; ADR-017's Available view becomes this section).
+
+- **Available section (top):** every manifest item not yet downloaded. Each row shows sender, subject, the sizes of both versions (OMail and Original, ADR-029) and status (Available, Queued, Downloading). Actions: download, choose the version, reorder (drag or "get next"), **defer**, **hide**, refuse, block sender. Auto-approved mail goes straight to Queued.
+- **Defer** is not a refusal, block or delete: it declines the download for now, for example "not over radio, fetch when on Internet". The item stays Available.
+- **Hide** removes an item from the Available list without refusing it; "unhide" shows all hidden items again.
+- **Condensed:** the section collapses to a summary line ("12 waiting, 340 KB") when it is empty or long, so it does not push received mail off the screen.
+- **Received section (below):** downloaded mail, threaded as usual. A trimmed message shows that the Original is available, for a later upgrade.
+- Desktop 1.0 views: Inbox, Sent, Trash. No user folders in 1.0.
+
 ## Trash folder (Desktop)
 
 Owner 2026-12-20 10:45 AKST. Amends DECISIONS 2026-09-11 (Trash as a normal IMAP `\Trash` folder): the user cannot empty the Trash.
