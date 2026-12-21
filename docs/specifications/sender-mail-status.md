@@ -48,6 +48,7 @@ Inbound mail has its own statuses. The user gets a manifest listing the mail wai
 
 | Label | Meaning |
 | --- | --- |
+| Available | Listed in the manifest, not yet chosen. Can be deferred (not now, for example not over radio) or hidden; neither is a refusal. |
 | Queued | The user chose to download it; waiting its turn. |
 | Downloading | Being transferred to the user's Station. |
 | Received | The user's Station has it. |
@@ -107,12 +108,12 @@ A recipient's refusal of a message (ADR-016 decline) is never shown to the sende
 
 ## Recipient mailbox full
 
-Owner 2026-12-20 10:37 AKST (Q50). All limits are tunable named defaults.
+Owner 2026-12-20 10:37 AKST (Q50), amended 2026-12-20 14:12 AKST (ADR-029 decision 10): the Wharf stores no mail, so there is no Wharf hold. All limits are tunable named defaults.
 
-- **Grid mail at the Wharf for a full OceanMail mailbox:** held by the Wharf in a per-recipient hold outside the recipient's quota (airtime is already spent; holding costs only disk). Cap: 100 messages or 50 MB per recipient; each message held at most 14 days. Delivered when space opens.
-- Sender sees Delivered to Outbox with the amendment "recipient's mailbox is full, held until <date>" and can cancel the send.
-- Recipient gets one manifest notice "N messages held, mailbox full", not one per message, plus quota warnings at 80% and 95%.
-- Hold full: new mail is refused with the final amendment "mailbox full (5.2.2)". A held message reaching 14 days gets the same final amendment. Older held mail is never dropped to make room.
+- **Grid mail for a full OceanMail mailbox:** the Wharf hands it to mailcow like all mail. mailcow's own queue keeps it and retries (recommended Postfix default about 5 days), then returns "mailbox full (5.2.2)". The sender's copy stays in their mailcow Sent folder.
+- Sender sees Delivered to Outbox with the amendment "recipient's mailbox is full, retrying until <date>" (from mailcow's delay notice) and can cancel the send.
+- Recipient gets one manifest notice "mail waiting, mailbox full", not one per message, plus quota warnings at 80% and 95%.
+- Retry window over: final amendment "mailbox full (5.2.2)".
 - **Internet mail to a full OceanMail mailbox:** mailcow answers temporary 4.2.2; the sending server keeps and retries it (its usual ~5 days). OceanMail stores none of it.
 - **OceanMail mail to a full Internet mailbox:** standard retry on 4.2.2, stop on 5.2.2; shown as an amendment on Left Outbox.
 
