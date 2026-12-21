@@ -1,6 +1,6 @@
 # ADR-029: Internet Station, Harbormaster, and the Wharf as middle man and translator
 
-Status: **PROPOSED** 2026-12-20. All points below are owner decisions made 2026-12-20 in the project thread "Discuss the Wharf design" (2026-12-20 21:05Z to 2026-12-21 05:22Z). The ADR as a whole is accepted when the owner accepts it.
+Status: **ACCEPTED** 2026-12-21 (owner, 05:03 AKST). All points below are owner decisions made 2026-12-20/21 in the project thread "Discuss the Wharf design".
 
 ## Context
 
