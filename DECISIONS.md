@@ -89,7 +89,7 @@
 
 ## 2026-12-09 — Server split: mailcow, Wharf, web server, database (ADR-027)
 
-**Decision:** Owner decisions 1 to 6 (2026-12-09) and 7 to 10 (2026-12-20): mailcow is the Internet mailbox for `oceanmail.fyi`, with strict filtering before the Wharf; the Wharf talks to the gateway Stations; Server keys on disk are lab only (Q25); the never-deleted copy lives in the mailcow mailbox; the Wharf reads mailcow over IMAP as a Dovecot master user and mailcow stays unmodified (Q26c).
+**Decision:** Owner decisions 1 to 6 (2026-12-09) and 7 to 10 (2026-12-20): mailcow is the Internet mailbox for `oceanmail.fyi`, with strict filtering before the Wharf; the Wharf talks to the gateway Stations; Server keys on disk are lab only (Q25); the never-deleted copy lives in the mailcow mailbox; the Wharf reads mailcow over IMAP as a Dovecot master user and mailcow stays unmodified (Q26c); client access ashore uses OceanMail's own apps only (Q30; ADR-029 decision 1 now routes it through a Station, not the Wharf); the Wharf submits Internet-bound mail to mailcow by authenticated SMTP; HSM custody is deferred to Server 0.5; the Dovecot master user stays.
 
 **Affected components:** Server, Station (gateway leg).
 
