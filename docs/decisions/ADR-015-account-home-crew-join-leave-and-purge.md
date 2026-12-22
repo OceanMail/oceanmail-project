@@ -17,7 +17,7 @@ Owner statements, 2026-12-05:
 - A user who leaves one crew and joins another should not need a mailbox migration.
 - The Station admin may set an expiry for when a departed user is purged from the Station.
 
-Analogy: the Server is the person's home address. The Station is the post office at the marina where they are staying. The post office holds mail while they are in town and forwards what they send. When they leave town, the post office keeps their box for a month in case something straggles in, then empties it. The postmaster can set the closing date but cannot open the letters.
+Analogy: the Server is the person's home address. The Station is the post office at the marina where they are staying. The post office holds mail while they are in town and forwards what they send. When they leave town, the post office keeps what is already in their box for a week in case they come back, puts nothing new in it, then empties it. New letters wait at the home address. The postmaster can set the closing date but cannot open the letters.
 
 ## Proposed decision
 
@@ -54,10 +54,12 @@ Analogy: the Server is the person's home address. The Station is the post office
   - the user's devices lose access to that account through this Station;
   - the user keeps access through the Server and their own device copies;
   - the Station stops accepting new outbound mail for the account.
-- **Grace period.** The default is 30 days, configurable per Station. During grace, the Station:
-  - keeps the working copy;
+- **Grace period.** The default is 7 days, configurable per Station (owner, 2026-12-22; it was 30 days). Its purpose is a reversal window. During grace, the Station:
+  - keeps the working copy it already has;
   - keeps draining unsent outbound mail and unsynced inbound mail toward the Server, as ordinary traffic;
-  - accepts straggling inbound mail for the account and forwards it toward the Server instead of holding it for local devices.
+  - takes no new inbound mail aboard for the account, from a gateway, the Internet or another boat. An item whose transfer had not finished at departure counts as new. That mail waits in the account's Server mailbox (section 1), and the Station does not forward it.
+- **Relay traffic is not affected.** Mail this Station carries onward for other Stations follows relay rules, even when it is addressed to a departed account.
+- **Reversal.** Until the purge is due, the account holder (with their mail credential) or the Station admin can restore the account (owner answer Q21, `DECISIONS.md` 2026-12-09). The held mail and the device grants work again at once. The Station reports the return as a new join, which the account holder confirms with their Server login (ADR-023 decision 7). The Server then queues the mail that waited, within that Station's fill window.
 - **Purge.** At the end of grace, the Station deletes the account's working copy, its content keys, its account grants, and its device-to-account links. The admin may schedule the purge; the admin may not read anything in order to do it. Purge is idempotent and resumable, so a power cut mid-purge finishes on restart.
 - **Purge record.** The Station keeps one non-content audit event: an account reference, departure date, purge time, item counts, and how many items were still unsynced. Evidence stays truthful: a purge record says the copy was deleted, not that the mail was delivered.
 
@@ -69,8 +71,8 @@ Analogy: the Server is the person's home address. The Station is the post office
 
 ## Owner answers (2026-12-05 17:39 AKST)
 
-1. **Grace length and floor.** Agreed: 30 days default. The admin may shorten grace, but not below 7 days without the departing user's own confirmation.
-2. **Mail still unsynced at the end of grace.** Purge anyway. The user can still get the items from the Server. Warn the user's devices and the admin from 7 days before purge, and record the unsynced count in the purge record.
+1. **Grace length and floor.** Agreed: 30 days default (changed to 7 days on 2026-12-22, see "Owner amendments"). The admin may shorten grace, but not below 7 days without the departing user's own confirmation.
+2. **Mail still unsynced at the end of grace.** Purge anyway. The user can still get the items from the Server. Warn the user's devices and the admin from 7 days before purge (with the 7-day default, from the departure itself), and record the unsynced count in the purge record.
 3. **Transport evidence after purge.** Agreed: keep vessel-level transport evidence and strip the account binding at purge. The owner adds a wider requirement. Stations need long-retention logs that outlive the data they describe:
    - a transport log;
    - a transaction log;
@@ -98,3 +100,19 @@ Analogy: the Server is the person's home address. The Station is the post office
 This adds relay retention rules to answer 5 above, which left relay copies to "relay rules".
 
 Source: the owner's exact wording is not in the repository or in [issue #77](https://github.com/OceanMail/oceanmail-project/issues/77); the quote above is the issue's own statement of the answer. Station issue: [station #117](https://github.com/OceanMail/oceanmail-station/issues/117). This note does not change this ADR's status, and nothing in it is implemented.
+
+## Owner amendments (2026-12-22 18:04Z)
+
+**Q75** (owner, 2026-12-22 18:04Z): after the leave date, existing mail is held for 7 days and no new email is received, "just so there is a reversal window".
+
+What this changes in section 5:
+
+- The default grace period is 7 days instead of 30. It stays configurable per Station. The floor in answer 1 is unchanged: less than 7 days needs the departing user's own confirmation.
+- The Station no longer accepts straggling inbound mail during grace and forwards it to the Server. It takes none aboard.
+
+What the owner's words do not say, and how this ADR reads it from rules already accepted:
+
+- **Mail that arrives during the 7 days** waits in the Server mailbox. The Server never deletes a user's mail until the user flags it (section 1), and it delivers only to Stations where the user has an active grant (answer 4). Nothing is lost or bounced because of the departure.
+- **Unsent outbound mail** keeps draining, as section 5 already said.
+
+Station `main` still has the 30-day default. It has no rule yet for inbound mail to a departed account.
