@@ -1,5 +1,17 @@
 # OceanMail Decisions
 
+## 2026-12-22 — Open pairing, guests and per-person permissions (amends ADR-013 and ADR-029)
+
+**Decision:** Owner (2026-12-22 19:15Z): the Station admin chooses whether pairing needs approval or is open to anyone aboard. Open pairing works while the Station has Internet and times out after 24 hours. Every pairing gets email and the dashboard views of its own accounts by default, and the admin can adjust each one. Accounts still sign in themselves. The admin must approve a person before they can send Emergency notices or any traffic beyond personal OMail and email.
+
+**Replaces:** "none until an admin grants them" and "an admin always starts pairing" (ADR-013 owner answers 2 and 4), and "boat Stations check logins locally" for an account's first sign-in (ADR-029 decision 13). That sign-in goes through the Wharf, which asks Harbormaster.
+
+**Open:** Q79, whether guest pairings end with the open window.
+
+**Affected components:** Station, Server (Wharf, Harbormaster), Desktop and phone clients.
+
+**Status:** ACCEPTED for the owner's words. Points marked *(reading)* in the ADR are proposed and take effect when the owner merges this change. See [ADR-013](docs/decisions/ADR-013-station-lan-api-authentication.md), "Owner amendments (2026-12-22 19:15Z)".
+
 ## 2026-12-20 — Internet Station and Wharf translator (ADR-029)
 
 **Decision:** Owner decisions in the project thread "Discuss the Wharf design" (2026-12-20 21:05Z to 2026-12-21 05:22Z): clients only talk to Stations; an Internet Station (always online, no radio, online mode, small cache) serves users ashore; the Wharf is the middle man to mailcow and translates email to and from OMail; each message has an Original and an OMail version, each its own item, and the Station picks one by item ID: through the encrypted gateway API on the Wharf leg (never OCP, ADR-025), by an OCP want on the radio leg between Stations. Further points cover the conflict rule, the full-mailbox rule (amends Q50), Harbormaster, billing, keys and Station provisioning.
