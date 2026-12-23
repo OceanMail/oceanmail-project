@@ -1,5 +1,17 @@
 # OceanMail Decisions
 
+## 2026-12-22 — Crew leave date: mail held 7 days, no new mail aboard (owner Q75, amends ADR-015)
+
+**Decision:** Owner (2026-12-22 18:04Z): after an account's leave date the Station holds the mail it already has for 7 days and takes no new mail aboard for that account, so the leave can be reversed. Then it purges.
+
+**Replaces:** the 30-day default grace period, and accepting straggling inbound mail during grace to forward it to the Server (ADR-015 section 5).
+
+**Meaning:** Mail that arrives during the 7 days waits in the account's Server mailbox, which is never emptied by a departure. Who may reverse a leave is unchanged (owner answer Q21, 2026-12-09 entry below). The grace period stays configurable per Station, and less than 7 days still needs the departing user's own confirmation.
+
+**Affected components:** Station (`src/account_grants.rs`, inbound delivery). No Server change: it already cancels a departed account's queue and refills it when a grant is confirmed.
+
+**Status:** ACCEPTED. See [ADR-015](docs/decisions/ADR-015-account-home-crew-join-leave-and-purge.md) section 5 and its 2026-12-22 amendment.
+
 ## 2026-12-22 — Code pairing, guest mode and per-person permissions (amends ADR-013 and ADR-029)
 
 **Decision:** Owner (2026-12-22 19:15Z, 2026-12-23 17:52Z and 18:05Z):
@@ -137,7 +149,7 @@
 
 **Affected components:** Station (`src/account_grants.rs`, station #173).
 
-**Status:** ACCEPTED. Not yet in ADR-015's text; this entry is the record.
+**Status:** ACCEPTED. In ADR-015 section 5 ("Reversal") since 2026-12-22.
 
 ## 2026-12-08 — OCP scope: Station-to-Station over any RF link; encrypted gateway-to-Server leg (ADR-025)
 
