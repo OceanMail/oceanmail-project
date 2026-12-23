@@ -57,7 +57,7 @@ Analogy: the Server is the person's home address. The Station is the post office
 - **Grace period.** The default is 7 days, configurable per Station (owner, 2026-12-22; it was 30 days). Its purpose is a reversal window. During grace, the Station:
   - keeps the working copy it already has;
   - keeps draining unsent outbound mail and unsynced inbound mail toward the Server, as ordinary traffic;
-  - takes no new inbound mail aboard for the account, from a gateway, the Internet or another boat. An item whose transfer had not finished at departure counts as new. That mail waits in the account's Server mailbox (section 1), and the Station does not forward it.
+  - takes no new inbound mail aboard for the account, from a gateway, the Internet, another boat or someone aboard the same boat. An item whose transfer had not finished at departure counts as new. That mail waits in the account's Server mailbox (section 1), and the Station does not forward it.
 - **Relay traffic is not affected.** Mail this Station carries onward for other Stations follows relay rules, even when it is addressed to a departed account.
 - **Reversal.** Until the purge is due, the account holder (with their mail credential) or the Station admin can restore the account (owner answer Q21, `DECISIONS.md` 2026-12-09). The held mail and the device grants work again at once. The Station reports the return as a new join, which the account holder confirms with their Server login (ADR-023 decision 7). The Server then queues the mail that waited, within that Station's fill window.
 - **Purge.** At the end of grace, the Station deletes the account's working copy, its content keys, its account grants, and its device-to-account links. The admin may schedule the purge; the admin may not read anything in order to do it. Purge is idempotent and resumable, so a power cut mid-purge finishes on restart.
@@ -113,6 +113,7 @@ What this changes in section 5:
 What the owner's words do not say, and how this ADR reads it from rules already accepted:
 
 - **Mail that arrives during the 7 days** waits in the Server mailbox. The Server never deletes a user's mail until the user flags it (section 1), and it delivers only to Stations where the user has an active grant (answer 4). Nothing is lost or bounced because of the departure.
+- **Mail from someone aboard the same boat** is new mail too. It is not delivered on the Station. It reaches the departed person through the full copy that every Station-originated message sends to the Wharf (OMail object spec D2). The sender's status must not claim local delivery.
 - **Unsent outbound mail** keeps draining, as section 5 already said.
 
 Station `main` still has the 30-day default. It has no rule yet for inbound mail to a departed account.
