@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **and the Alaska rules** (section 9). Canada follows in a separate pull request.
+Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9) **and Canada** (section 10).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -152,3 +152,74 @@ The free routes in section 7 apply unchanged.
 - Alaska Statutes chapter 30.07 could not be opened (section 9.1).
 - 80.371(b) has a column headed "ALS" that the page does not define; it was not used.
 - 80.385 (AMTS) lists an Alaska area, but the fetched text was garbled; AMTS is public-coast automated service and not an OceanMail model.
+
+## 10. Canada
+
+### 10.1 Sources, and what could not be opened
+
+**The binding Canadian texts could not be opened.** The Radiocommunication Act (R.S.C. 1985, c. R-2), the Radiocommunication Regulations (SOR/96-484), the Ship Station (Radio) Regulations, 1999 (SOR/2000-260) and the Navigation Safety Regulations, 2020 (SOR/2020-216) are published on Justice Laws (laws-lois.justice.gc.ca), which refused automated reading (robots rule), as did the CanLII copies. This network also refuses direct downloads from both. Nothing below relies on a summary of those texts. Where an ISED page restates one of them, the page is cited, not the law.
+
+What was read, on 2026-12-23:
+
+- ISED **RIC-22**, General Radio Operating Procedures, Issue 4, January 2008 ([PDF](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/sites/default/files/attachments/2022/ric22e.pdf)). Its preface says the circulars "have no status in law"; it describes procedure, mostly for voice.
+- ISED **RBR-2**, Technical Requirements for the Operation of Mobile Stations in the Maritime Service, Issue 1, September 2007 ([page](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/official-publications/information/regulations-reference-rbr/rbr-2-technical-requirements-operation-mobile-stations-maritime-service)). Only part of the page was readable and the PDF failed; schedule items marked *(partial)* rest on the part that was not read verbatim.
+- ISED [Maritime service](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/radio-authorizations/maritime-service), [Exemptions](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/exemptions) and ["M — Maritime" licence conditions](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/conditions-licence-appendices/land-mobile-aeronautical-maritime/m-maritime).
+- ISED [Developmental service](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/radio-authorizations/developmental-service) and [Developmental Licence Playbook](https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/developmental-licence-playbook).
+- Canadian Coast Guard, [Radio Aids to Marine Navigation 2026, Part 4](https://www.canada.ca/en/canadian-coast-guard/corporate/publications/radio-aids-marine-navigation/general.html) (issued 2026-03-18). Its later sections were only partly readable and are not relied on.
+- RSS-181 (HF coast and ship equipment) could not be opened.
+
+### 10.2 Where Canada differs from the United States
+
+| Point | Canada (source) | United States |
+|---|---|---|
+| Licence for a boat | The ISED Exemptions page, citing section 15 of the Radiocommunication Regulations, says no licence is needed if the vessel is "operated only in the sovereign waters of Canada" and its radio can work only on maritime mobile or marine navigation frequencies. A radio operator certificate is still required. A Canadian boat going abroad, or with a radio that also covers other bands, needs a licence. | A ship-station licence is needed for HF data (80.13). |
+| Licence for a shore gateway | "Maritime Base or Coast Station is defined as a fixed station that operates on land in the maritime service"; "You require a licence for a Maritime Base station" (Maritime service page). The "M — Maritime" condition limits it to frequencies on its licence and in RBR-2. No Canadian equivalent of the US private/public coast split was found in the pages read. | Private or public coast station. |
+| Calls to all stations | RIC-22 4.10 describes an "All Station General Call" ("ALL STATIONS", "THIS IS", call sign), and a message that needs no reply ends with "OUT". The Coast Guard guide (Table 4-2) gives the same form. Messages to "ALL STATIONS" are outside the secrecy duty (RIC-22 3.2). | Voice calls not addressed to a particular station are forbidden except distress, urgency, safety and tests (80.89(d)). |
+| Limits on traffic | RIC-22 3.4: traffic must be "restricted to those necessary" for the licence holder's business; only higher-priority traffic may interrupt. | Radioprinter traffic limited to "business and operational needs of the ship" (80.1155(b)(3)). |
+| Frequencies | Ship stations operate "only on the designated radio frequencies" in the RBR-2 schedules (RBR-2 7.1). The schedules list voice intership channels (for example 2083.9 kHz in all Canadian maritime areas) and NBDP distress channels (2174.5, 4177.5 kHz) *(partial)*. No HF data working channel for ships was found in the part read. | 80.361, 80.373. |
+| Automatic or unattended operation | Nothing found in the pages read. | Only the cases in 80.179. |
+| Trials | A developmental licence gives "temporary access to wireless spectrum for the purpose of testing and validating solutions", is "time limited", "issued on a no-interference, no-protection basis", and "must not be used for commercial trials that involve financial cost recovery from users". The pages describe terrestrial systems and do not mention maritime. | Part 5 experimental licence or STA. |
+
+### 10.3 Canada: table of transmission kinds
+
+Because the Act and Regulations could not be read, no cell can be "not allowed": nothing forbidding was read. "Unclear" below often means "the binding text was not available".
+
+| # | Transmission | Boat Station | Shore gateway (licensed maritime base station) | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Voice: a recognized procedure** (RIC-22 4.10), within the business-need limit (RIC-22 3.4). **Data: unclear**: no data working channel for ships was found in RBR-2, and the Regulations were not read. | **Voice: recognized procedure** (RIC-22 4.10). **Data: unclear**, limited to licensed frequencies ("M — Maritime"). | **Unclear.** No rule found either way. |
+| 2 | Automatic answers | **Unclear.** RIC-22 is a voice procedure and says nothing on automatic replies. | **Unclear.** | **Unclear.** |
+| 3 | Grid status to all | **Voice: an informational "ALL STATIONS" call needing no reply is a recognized form** (RIC-22 4.10); whether network status is "necessary" traffic (RIC-22 3.4) is unclear. **Data: unclear.** | Same as boat. | **Unclear.** |
+| 4a | Emergency to all: distress | **Allowed in procedure**: the distress call "shall not be addressed to a particular station" (RIC-22 5.2), and the Coast Guard guide says it "should not be addressed to a particular coast radio station or ship" (4.1.2.3). RR No. 4.9 (any means, section 6) applies as Canada is bound by the Radio Regulations. The Canadian legal text was not read. | As boat for a station relaying or supporting; a shore station is not itself in distress. | **Unclear.** |
+| 4a | Emergency to all: urgency or safety | **Recognized in procedure**: urgency "PAN PAN" only on the master's authority (Coast Guard 4.1.3); safety "SÉCURITÉ" followed by "ALL STATIONS" (4.1.4; RIC-22 7). Both are described for voice; data is unclear. | Same. | **Unclear.** |
+| 4b | Relays | **Recognized for voice**: "MAYDAY RELAY" (RIC-22 5.2.14; Coast Guard 4.1.2.4, used when a station "is not in a position to render assistance"). An automatic data relay is **unclear**. | Same. | **Unclear.** |
+| 5 | Tests | **Voice radio checks allowed in procedure**: no more than 10 seconds, with the call sign (RIC-22 4.15). A data trial: **unclear**; a developmental licence is the nearest route (10.2). | Same. | **Unclear.** |
+
+### 10.4 Distress, urgency and safety exceptions in Canada (AC3)
+
+The procedures (RIC-22 sections 5 to 7; Coast Guard Part 4) give distress, urgency and safety absolute priority (RIC-22 3.1), require all interfering transmissions to stop during distress traffic (RIC-22 5.2.3, 5.2.15), and exempt "ALL STATIONS", distress, urgency and safety messages from the privacy rule (RIC-22 3.2). An unofficial system can use them on the same basis as in section 6: for a genuine distress, any means (RR 4.9), on the master's authority, never routinely. Whether the Radiocommunication Act or Regulations add a rule (for example on false distress, which the Coast Guard guide says is penalized) could not be checked.
+
+### 10.5 Nearest allowed alternatives in Canada (AC5)
+
+No row is "not allowed" on the texts read, so there is no alternative to replace a prohibition. Two steps reduce the uncertainty:
+
+| Unclear point | Alternative | Technical question for Helios (station#765) |
+|---|---|---|
+| Unaddressed data on maritime HF in Canada. | Use addressed sessions with known Stations, as in the US alternatives (section 5), until the Regulations and RBR-2 schedules are read. | Same as US question 1. |
+| On-air trial in Canada. | A developmental licence (Letter of Intent online; up to one year, renewable; no commercial cost recovery). Whether ISED grants one for maritime HF is not stated. | None. |
+
+### 10.6 What to ask ISED or a lawyer before an on-air test in Canada (AC6)
+
+1. Does any provision of the Radiocommunication Regulations or RBR-2 limit ship or maritime base stations to addressed traffic for data, or is an informational "ALL STATIONS" transmission (RIC-22 4.10) acceptable as data too?
+2. Which RBR-2 frequencies, if any, may carry J2D data ship-to-ship and ship-to-shore, and with what bandwidth?
+3. Is automatic or unattended transmission by a ship or maritime base station permitted, and under which condition of licence?
+4. Does a boat with an SSB radio that also covers non-maritime bands lose the section 15 licence exemption?
+5. Would ISED issue a developmental licence for a maritime HF trial, and on which frequencies?
+6. How do US-licensed boats and gateways operating in Canadian waters fit (foreign ship licences, cross-border coordination)? Not researched in this version.
+
+Free routes: questions to the ISED regional or district office (the Developmental Licence Playbook points to RIC-66 for contacts); the developmental Letter of Intent form; "No fees currently apply to developmental spectrum licences" (Playbook), although developmental **radio** licence fees are set in the Radiocommunication Regulations, which were not read. Law clinics: none identified or contacted. Any outside contact needs the owner's decision first.
+
+### 10.7 Gaps for Canada
+
+- Radiocommunication Act, Radiocommunication Regulations, Ship Station (Radio) Regulations, 1999 and Navigation Safety Regulations, 2020: not opened (Justice Laws and CanLII refuse automated reading; direct download refused by this network).
+- RBR-2 PDF and the later part of its schedules; RSS-181; ISED fee schedule; CPC-2-3-07.
+- Coast Guard Part 4 sections after 4.1 (DSC, relays by ships, false alerts) were only partly readable and are not used.

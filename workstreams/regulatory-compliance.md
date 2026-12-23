@@ -222,6 +222,8 @@ United States findings (2026-12-23, eCFR current to 2026-12-21):
 
 Alaska findings (2026-12-23): no Alaska rule grants one-to-many traffic. 5167.5 kHz is "available to any station for emergency communications in the State of Alaska" at 150 W PEP (80.369(c)); whether data may use it is unclear. Alaska-private fixed stations may talk to ships only by radiotelephony (80.373(i)), and private coast and private fixed stations may not talk to each other (80.387(c)(1)). 2309 kHz is an Alaska business channel for private coast stations and ships with J2D allowed (80.373(c)(3)).
 
+Canada findings (2026-12-23, partial): the binding Act and Regulations could not be opened. ISED procedure (RIC-22 4.10, no status in law) recognizes a voice "ALL STATIONS" general call for information, which the US forbids outside distress, urgency, safety and tests. Data, automatic and unattended transmission: unclear. A boat used only in Canadian waters with a maritime-only radio needs no licence but its operator needs a certificate; shore stations need a licence.
+
 ## Ownership and boundaries
 
 This is organization-level regulatory work because its conclusions may constrain Station, Infrastructure, Server/gateway operation, supported transports, hardware, and field testing. Component-specific implementation changes belong in the owning repository after the regulatory constraint is settled.
