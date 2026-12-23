@@ -110,10 +110,11 @@ What this changes in section 5:
 - The default grace period is 7 days instead of 30. It stays configurable per Station. The floor in answer 1 is unchanged: less than 7 days needs the departing user's own confirmation.
 - The Station no longer accepts straggling inbound mail during grace and forwards it to the Server. It takes none aboard.
 
-What the owner's words do not say, and how this ADR reads it from rules already accepted:
+**Same-boat mail** (owner, 2026-12-23 20:33Z): "if a person leaves the boat, the mail goes to the server". After the leave date, new mail for that person goes to their Server mailbox, including mail written by someone aboard the same Station. It is not delivered on the Station. It travels as the full copy that every Station-originated message sends to the Wharf (OMail object spec D2), and the sender's status must not claim local delivery.
+
+What the owner's words of 2026-12-22 did not say, and how this ADR reads it from rules already accepted:
 
 - **Mail that arrives during the 7 days** waits in the Server mailbox. The Server never deletes a user's mail until the user flags it (section 1), and it delivers only to Stations where the user has an active grant (answer 4). Nothing is lost or bounced because of the departure.
-- **Mail from someone aboard the same boat** is new mail too. It is not delivered on the Station. It reaches the departed person through the full copy that every Station-originated message sends to the Wharf (OMail object spec D2). The sender's status must not claim local delivery.
 - **Unsent outbound mail** keeps draining, as section 5 already said.
 
 Station `main` still has the 30-day default. It has no rule yet for inbound mail to a departed account.
