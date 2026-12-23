@@ -60,7 +60,7 @@ The Station may borrow the shared SSB only under these rules. Each must be enfor
 
 1. **Voice-busy check.** Before a window, check for recent activity on the crew's channel (receive-audio energy and the radio's busy/DCD indication where the control protocol provides it). Recent activity postpones the window.
 2. **Crew override wins.** Record the frequency/mode the Station found. If it has changed since the Station last saw it, the crew is using the radio: skip the window. If it changes during a window, abort safely, release, and do not retune until the next window.
-3. **Quiet calendar.** Owner-entered net and weather-broadcast times are never borrowed.
+3. **Quiet calendar.** Owner-entered net and weather-broadcast times are never borrowed. *Amended 2026-12-23 by [ADR-030](ADR-030-oceanmail-emergency-separate-app.md) decision 15: Emergency traffic may use them, but not while the radio is in voice use.*
 4. **Listen before transmit** on the data channel (Mercury busy detection), per ADR-008.
 5. **Restore** the recorded frequency and mode at the end of every window, including after aborts and errors.
 6. **No radio power control.** The Station never powers the radio on or off. If the radio is off or not answering, the window is deferred and the UI says why.

@@ -12,6 +12,30 @@
 
 **Status:** ACCEPTED. See [ADR-015](docs/decisions/ADR-015-account-home-crew-join-leave-and-purge.md) section 5 and its 2026-12-22 amendment.
 
+## 2026-12-22 — Code pairing, guest mode and per-person permissions (amends ADR-013 and ADR-029)
+
+**Decision:** Owner (2026-12-22 19:15Z, 2026-12-23 17:52Z and 18:05Z):
+
+- **Every pairing needs a code** and the Station admin's approval. The Station's tablet or screen shows it beside the device's name until pairing completes.
+- **Guest mode is tabled for version 2.0.** The next two points record its design and are not to be built before then.
+- **Guest mode (2.0)** keeps pairing open on Wi-Fi or Bluetooth while the Station has Internet, for up to 24 hours, with no approval for each device. Guests still enter a code.
+- **Turning guest mode off (2.0)** freezes new pairings. The admin then picks Add to crew, Extend pairing (4 hours, 24 hours, 7 days, custom) or Disconnect user for each guest.
+- **Permissions:** every pairing gets email and the dashboard views of its own accounts by default, and the admin can adjust each one. Accounts still sign in themselves. The admin must approve a person before they can send any traffic beyond personal OMail and email. Emergency is enabled per device instead (ADR-030, version 2.0).
+
+**Replaces:** "none until an admin grants them" and "an admin always starts pairing" (ADR-013 owner answers 2 and 4), and "boat Stations check logins locally" for an account's first sign-in (ADR-029 decision 13). That sign-in goes through the Wharf, which asks Harbormaster.
+
+**Affected components:** Station, Server (Wharf, Harbormaster), Desktop and phone clients.
+
+**Status:** ACCEPTED for the owner's words. Points marked *(reading)* in the ADR are proposed and take effect when the owner merges this change. See [ADR-013](docs/decisions/ADR-013-station-lan-api-authentication.md), "Owner amendments (2026-12-22 19:15Z and 2026-12-23 17:52Z)".
+
+## 2026-12-23 — OceanMail Emergency is a separate app (ADR-030)
+
+**Decision:** Emergency leaves Desktop, webmail and the phone clients. It returns in 2.0 as the separate OceanMail Emergency app or web link, which the Station admin enables per device. 1.0 Stations already carry the message format and forwarding, and show a notice at the helm, so they can take part once 2.0 boats send emergencies.
+
+**Affected components:** Station, Server (Wharf), Desktop and phone clients.
+
+**Status:** ACCEPTED by the owner. See [ADR-030](docs/decisions/ADR-030-oceanmail-emergency-separate-app.md).
+
 ## 2026-12-20 — Internet Station and Wharf translator (ADR-029)
 
 **Decision:** Owner decisions in the project thread "Discuss the Wharf design" (2026-12-20 21:05Z to 2026-12-21 05:22Z): clients only talk to Stations; an Internet Station (always online, no radio, online mode, small cache) serves users ashore; the Wharf is the middle man to mailcow and translates email to and from OMail; each message has an Original and an OMail version, each its own item, and the Station picks one by item ID: through the encrypted gateway API on the Wharf leg (never OCP, ADR-025), by an OCP want on the radio leg between Stations. Further points cover the conflict rule, the full-mailbox rule (amends Q50), Harbormaster, billing, keys and Station provisioning.
