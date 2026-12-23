@@ -149,14 +149,15 @@ This replaces owner answer 2 of 2026-12-05 ("none until an admin grants them").
 | --- | --- | --- |
 | Mail | Read and send personal OMail and email on the user's own signed-in accounts | Sending as the vessel or a role address |
 | Dashboard | Views about the user's own accounts: own queue, own budget, own Sent evidence | Vessel-wide views (`station_status_read`, `outbound_evidence_read`) |
-| Other traffic | None | Emergency notices, and every other kind of non-personal traffic, present or future |
+| Other traffic | None | Every kind of non-personal traffic, present or future |
+| Emergency (version 2.0) | None | The Emergency checkbox on that device's pairing (ADR-030) |
 | Administration | None | `station_admin` |
 
 1. The admin can change the permissions of each pairing at any time, including removing a default. Changes apply on the next request (section 3).
-2. Sending rights beyond personal mail belong to the **person's account on this Station**, not to the device. The Station checks them at submission, whichever device is used *(reading: submission authenticates the account, not the device)*.
+2. Mail and other sending rights beyond personal mail belong to the **person's account on this Station**, not to the device. Emergency is the exception: it is set per device (point 5). The Station checks them at submission, whichever device is used *(reading: submission authenticates the account, not the device)*.
 3. A new kind of traffic is refused until the admin grants it: the Station denies any kind it has no grant for *(reading)*.
 4. The admin still cannot read anyone's mail or sign in for them (section 4, ADR-015 section 6).
-5. New people start with Emergency locked until the admin approves them (owner answer Q80). "Person overboard" still works for them (Q82). The rules are in Desktop `docs/design/emergency-behavior.md` ([desktop #331](https://github.com/OceanMail/oceanmail-desktop/pull/331)).
+5. **Emergency follows [ADR-030](ADR-030-oceanmail-emergency-separate-app.md)** (owner, 2026-12-23), which replaces the owner's 2026-12-22 words above on approving each person. Emergency is a separate app in version 2.0. The admin enables it per device, through its own pairing or a checkbox on an existing pairing, and there is no "person overboard" exception for other devices.
 
 ### E. Guest mode (tabled for version 2.0, not to be built before then)
 
