@@ -2,11 +2,12 @@
 
 ## 2026-12-22 — Code pairing, guest mode and per-person permissions (amends ADR-013 and ADR-029)
 
-**Decision:** Owner (2026-12-22 19:15Z and 2026-12-23 17:52Z):
+**Decision:** Owner (2026-12-22 19:15Z, 2026-12-23 17:52Z and 18:05Z):
 
-- **Every pairing needs a code**, guests included. The Station's tablet or screen shows it beside the device's name until pairing completes.
-- **Guest mode** keeps pairing open on Wi-Fi or Bluetooth while the Station has Internet, for up to 24 hours. Otherwise the Station admin approves each attempt.
-- **Turning guest mode off** freezes new pairings. The admin then picks Add to crew, Extend pairing (4 hours, 24 hours, 7 days, custom) or Disconnect user for each guest.
+- **Every pairing needs a code** and the Station admin's approval. The Station's tablet or screen shows it beside the device's name until pairing completes.
+- **Guest mode is tabled for version 2.0.** The next two points record its design and are not to be built before then.
+- **Guest mode (2.0)** keeps pairing open on Wi-Fi or Bluetooth while the Station has Internet, for up to 24 hours, with no approval for each device. Guests still enter a code.
+- **Turning guest mode off (2.0)** freezes new pairings. The admin then picks Add to crew, Extend pairing (4 hours, 24 hours, 7 days, custom) or Disconnect user for each guest.
 - **Permissions:** every pairing gets email and the dashboard views of its own accounts by default, and the admin can adjust each one. Accounts still sign in themselves. The admin must approve a person before they can send Emergency notices or any traffic beyond personal OMail and email.
 
 **Replaces:** "none until an admin grants them" and "an admin always starts pairing" (ADR-013 owner answers 2 and 4), and "boat Stations check logins locally" for an account's first sign-in (ADR-029 decision 13). That sign-in goes through the Wharf, which asks Harbormaster.
