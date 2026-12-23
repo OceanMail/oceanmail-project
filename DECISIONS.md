@@ -1,5 +1,13 @@
 # OceanMail Decisions
 
+## 2026-12-23 — OceanMail Emergency is a separate app (ADR-030)
+
+**Decision:** Emergency leaves Desktop, webmail and the phone clients. It returns in 2.0 as the separate OceanMail Emergency app or web link, which the Station admin enables per device. 1.0 Stations already carry the message format and forwarding, and show a notice at the helm, so they can take part once 2.0 boats send emergencies.
+
+**Affected components:** Station, Server (Wharf), Desktop and phone clients.
+
+**Status:** ACCEPTED by the owner. See [ADR-030](docs/decisions/ADR-030-oceanmail-emergency-separate-app.md).
+
 ## 2026-12-20 — Internet Station and Wharf translator (ADR-029)
 
 **Decision:** Owner decisions in the project thread "Discuss the Wharf design" (2026-12-20 21:05Z to 2026-12-21 05:22Z): clients only talk to Stations; an Internet Station (always online, no radio, online mode, small cache) serves users ashore; the Wharf is the middle man to mailcow and translates email to and from OMail; each message has an Original and an OMail version, each its own item, and the Station picks one by item ID: through the encrypted gateway API on the Wharf leg (never OCP, ADR-025), by an OCP want on the radio leg between Stations. Further points cover the conflict rule, the full-mailbox rule (amends Q50), Harbormaster, billing, keys and Station provisioning.
