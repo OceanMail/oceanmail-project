@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States**, read with the ITU Radio Regulations as far as they could be opened. Alaska and Canada follow in separate pull requests.
+Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **and the Alaska rules** (section 9). Canada follows in a separate pull request.
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -93,5 +93,62 @@ Any outside contact needs the owner's decision first.
 
 - ITU RR Articles 15 (unnecessary transmissions, tests), 18 (licences), 19 (identification), 23 (broadcasting from ships), 30 to 33 (distress, urgency, safety) and 51 to 57 (maritime procedures, calls to all stations, NB-DP collective calls) could not be opened. Reaching them needs either the itu.int host allowed on this network or another way to read the full Volume 1 PDF.
 - Part 80 radioprinter identification rules were not re-read for data; 80.519 (private coast identification) is *prior research*.
-- 80.707 and 80.711 (Alaska fixed stations) were not opened; they belong to the Alaska pull request.
 - Part 5 fees, and any Part 5 rule against communications to the public under a conventional licence, were not found in the sections read.
+
+## 9. Alaska rules
+
+Alaska is United States territory, so everything in sections 3 to 7 applies. This section records only where Part 80 treats Alaska differently. All sections were read on eCFR on 2026-12-23 ("up to date as of 12/21/2026").
+
+### 9.1 What is different in Alaska
+
+| Rule | What it says | Effect on one-to-many |
+|---|---|---|
+| [80.5](https://www.ecfr.gov/current/title-47/section-80.5), [80.701](https://www.ecfr.gov/current/title-47/section-80.701) | A second land-station class exists only in Alaska. An Alaska-private fixed station is "for radio communication within Alaska and with associated ship stations, on single frequency channels"; it may talk "with other Alaska private fixed stations or with ship stations" on simplex, must not charge, and may carry third-party traffic. Alaska-public fixed stations are common carriers. | A shore gateway in an Alaska village could in principle hold this class instead of a private coast licence. Neither class has a one-to-many grant; 80.109 names public coast stations only. |
+| [80.373(i)](https://www.ecfr.gov/current/title-47/section-80.373) | The Alaska simplex list (1619 to 5167.5 kHz) is for private fixed stations "for radiotelephony communications with ship stations", and for ships talking to them. | **Voice only.** Mercury data between an Alaska-private fixed station and ships has no frequency in this list. |
+| [80.387](https://www.ecfr.gov/current/title-47/section-80.387) | Frequencies for Alaska fixed stations: (b) simplex between private fixed stations, (d) duplex pairs with public fixed stations. Footnote 2 says "Teleprinter use is authorized" on some of them (for example 6948.5, 7368.5, 11437.0 kHz). (c)(1): "Communications between private coast and private fixed stations are prohibited." (f): stations on the (d) pairs "must communicate with public fixed stations only." | Data is allowed station-to-station between fixed stations on the marked frequencies, but these are not ship frequencies. A gateway licensed as a **private coast** station may not talk to an Alaska-private fixed Station at all. |
+| [80.373(c)(3)](https://www.ecfr.gov/current/title-47/section-80.373) | Business and operational simplex frequencies for private coast stations and authorized ships include, "in the Alaska region, 2309 kHz"; the (c) list allows J3E or J2D emission. | An Alaska channel where a private coast gateway and ships may exchange **addressed data**. It adds no one-to-many permission. |
+| [80.369(c)](https://www.ecfr.gov/current/title-47/section-80.369) | "The frequency 5167.5 kHz is available to any station for emergency communications in the State of Alaska", at most 150 W PEP. Alaska-private fixed stations may call and listen on it only to set up communication. 80.373(i) and 80.387 footnotes repeat this. No emission class is stated for it in the text read. | The only Alaska frequency open to **any station** for emergencies. See row 4a below. |
+| [80.215(b)(3)](https://www.ecfr.gov/current/title-47/section-80.215), (f)(3) | Coast stations in Alaska, public and private, and Alaska-private fixed stations: 150 W on 1605 to 12000 kHz. Ship stations have no Alaska-specific limit. | Shore gateways in Alaska (the first three planned sites) reach fewer boats per transmission than elsewhere. No effect on legality. |
+| [80.387](https://www.ecfr.gov/current/title-47/section-80.387) footnote 4 | On 5134.5 and 5137.5 kHz, licensees "must cease all communications" when the State of Alaska notifies them of an emergency or disaster. | A rule OceanMail must honour if it ever uses those pairs. |
+| [80.703](https://www.ecfr.gov/current/title-47/section-80.703), [80.705](https://www.ecfr.gov/current/title-47/section-80.705), [80.387(a)](https://www.ecfr.gov/current/title-47/section-80.387) | Alaska fixed stations sharing maritime frequencies "must always give priority on such frequencies to maritime distress, urgency and safety communications"; an Alaska-public station must not close before finishing emergency traffic. | Same priority duty as section 6, stated again for Alaska fixed stations. |
+| [80.707](https://www.ecfr.gov/current/title-47/section-80.707), [80.711](https://www.ecfr.gov/current/title-47/section-80.711) | Alaska-private fixed channels are shared, with a duty to cooperate; Alaska-public stations may be authorized on Government frequencies. | No effect on one-to-many. |
+| [80.469](https://www.ecfr.gov/current/title-47/section-80.469) | VHF repeaters in Alaska extend public (or, secondarily, private) coast stations; each must "Deactivate automatically within 5 seconds" after control signals stop, and within 20 minutes when no control point is manned. | VHF only, so not an HF Station basis. It shows the FCC writes explicit time limits when it allows automatic operation. |
+| [80.133](https://www.ecfr.gov/current/title-47/section-80.133) | Alaska private coast stations may use facsimile "with associated ship stations and other private coast stations" (156.425 MHz). | Station-to-station; no one-to-many wording. |
+
+**State law.** Searched for Alaska statutes on marine radio. Alaska Statutes chapter 30.07 (Marine Radiotelephone Installation) could not be opened: the Alaska Legislature site and two unofficial copies all refused the request. Its content is unknown and not relied on. AS 05.15.640 uses the word "broadcasting" but concerns charitable gaming only. No other state rule on radio transmissions was found.
+
+### 9.2 Alaska: table of transmission kinds
+
+Only cells that differ from section 4 are filled in; "as US" means the section 4 cell applies unchanged.
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | As US. | As US if licensed as a private coast station. As an Alaska-private fixed station: **not allowed for data** on ship frequencies, because 80.373(i) is for radiotelephony and voice must be addressed (80.89(d)). | As US. |
+| 2 | Automatic answers | As US. Addressed data with a private coast gateway may use 2309 kHz (80.373(c)(3)). | As US for a private coast gateway. An Alaska-private fixed gateway has no ship data frequency (80.373(i)). A private coast gateway may not answer an Alaska-private fixed Station (80.387(c)(1)). | As US. |
+| 3 | Grid status to all | As US. | As US. Same limits for either class: no one-to-many grant. | As US. |
+| 4a | Emergency message to all (real distress, urgency or safety) | **Allowed**, as US, and Alaska adds 5167.5 kHz, "available to any station for emergency communications", at 150 W PEP or less (80.369(c)). Whether a data emission is acceptable there is **unclear**: the text read states no emission class, and the rule was written in a voice context. | **Allowed**, as US (80.105), plus 5167.5 kHz. | As US: not allowed on the present reading. 80.369(c) names a frequency, not an unattended-operation case. |
+| 4b | Relays | As US (unclear). | As US. | As US. |
+| 5 | Tests | As US. Do not use 5167.5 kHz for tests; it is for emergency communications. | As US. | As US. |
+
+### 9.3 Nearest allowed alternatives in Alaska
+
+| Not allowed / leaning not allowed | Alternative | Rule | Technical question for Helios (station#765) |
+|---|---|---|---|
+| Data between an Alaska-private fixed gateway and boats. | License the gateway as a private coast station and exchange addressed data with boats on 2309 kHz (J2D), or on frequencies assigned to that station. | 80.373(c)(3), 80.1155(c)(2) | Does Mercury at 2300 Hz fit 2309 kHz as a J2D signal next to 2312 kHz traffic, at 150 W? |
+| A private coast gateway talking to an Alaska-private fixed Station (for example a village Station). | None found within Part 80: 80.387(c)(1) forbids it. The village Station would have to be a ship-associated private coast partner, or the link would go over the internet. | 80.387(c)(1) | None. |
+| Emergency on a shared frequency when no one-to-many basis exists. | Send it on 5167.5 kHz at 150 W PEP or less, with a person present, once the emission question below is settled. | 80.369(c) | How long does a 2 KiB Emergency message take at the Mercury mode that fits a 3 kHz voice channel, and would a voice user on 5167.5 kHz hear it as interference? |
+
+### 9.4 Questions to add for the FCC or a lawyer (Alaska)
+
+1. Does "available to any station for emergency communications" on 5167.5 kHz (80.369(c)) include a J2D data emission, and an unaddressed Emergency message from an unofficial system?
+2. May an Alaska-private fixed station exchange data with ship stations on any frequency, given that 80.373(i) says radiotelephony?
+3. May OceanMail traffic between a private coast gateway and boats use 2309 kHz under 80.373(c)(3), and is it "business and operational" traffic within 80.1155(b)(3)?
+4. Is there any way for a private coast gateway to serve an Alaska-private fixed Station, given 80.387(c)(1)?
+
+The free routes in section 7 apply unchanged.
+
+### 9.5 Gaps for Alaska
+
+- Alaska Statutes chapter 30.07 could not be opened (section 9.1).
+- 80.371(b) has a column headed "ALS" that the page does not define; it was not used.
+- 80.385 (AMTS) lists an Alaska area, but the fetched text was garbled; AMTS is public-coast automated service and not an OceanMail model.
