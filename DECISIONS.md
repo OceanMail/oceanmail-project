@@ -6,7 +6,7 @@
 
 **Replaces:** the 30-day default grace period, and accepting straggling inbound mail during grace to forward it to the Server (ADR-015 section 5).
 
-**Meaning:** Mail that arrives during the 7 days waits in the account's Server mailbox, which is never emptied by a departure. Who may reverse a leave is unchanged (owner answer Q21, 2026-12-09 entry below). The grace period stays configurable per Station, and less than 7 days still needs the departing user's own confirmation.
+**Meaning:** Mail that arrives during the 7 days goes to the account's Server mailbox, which is never emptied by a departure. That includes mail from someone aboard the same Station (owner, 2026-12-23 20:33Z: "if a person leaves the boat, the mail goes to the server"). Who may reverse a leave is unchanged (owner answer Q21, 2026-12-09 entry below). The grace period stays configurable per Station, and less than 7 days still needs the departing user's own confirmation.
 
 **Affected components:** Station (`src/account_grants.rs`, inbound delivery). No Server change: it already cancels a departed account's queue and refills it when a grant is confirmed.
 
