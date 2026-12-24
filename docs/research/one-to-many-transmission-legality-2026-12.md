@@ -245,9 +245,11 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | New Zealand | Mostly not found (11.3). | Radio Spectrum Management pages read in part; NZ Gazette notice 2024-go4056 (maritime general user radio licence) and legislation.govt.nz (Radiocommunications Act 1989, Regulations 2001) refused the request. |
 | Mexico | Current law not found (11.4). | Reglamento de Telecomunicaciones (DOF 29 October 1990) and the 1998 national frequency allocation table read in part; neither shown to be in force; the 2025 telecommunications law not located; one DOF page refused (robots rule). |
 | Chile | Partly answered (11.6). | Decreto 392 (2001), Reglamento General de Radiocomunicaciones del Servicio Móvil Marítimo, DGTM copy TM-011 (revised May 2020) read; the official Ley Chile page returned no text. |
-| Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama, Colombia, Ecuador, Peru | Not yet searched. | |
+| Peru | Not found (11.7). | Decreto Supremo 015-2014-DE, Reglamento del Decreto Legislativo 1147 (El Peruano, 28 November 2014), first third read; its communications and coast-station articles (138 to 158, 185 to 188) were not readable; the DICAPI resolutions list needs JavaScript. |
+| Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama, Colombia, Ecuador | Not yet searched. | |
 | Japan | Partly answered (11.5). | e-Gov law-data API: Radio Act (電波法) arts. 2, 4, 52, 105, 106; Radio Station Operation Regulations (無線局運用規則) arts. 10 to 43, 59, 75, 76, 89, 91, 94-2. Relay and safety articles (77 to 88, 95) hit a rate limit and were not read. |
-| Russia, South Korea, North Korea, China, Taiwan, Philippines, Vietnam, Cambodia, Thailand, Malaysia, Singapore, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
+| Philippines | Not found (11.8). | NTC memorandum circulars 4-09-88 (ship station equipment, domestic routes), 06-07-2004 (public coast stations) and 03-06-2016: all three refused the request. |
+| Russia, South Korea, North Korea, China, Taiwan, Vietnam, Cambodia, Thailand, Malaysia, Singapore, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
 | Fiji, Samoa, Tonga, Vanuatu, Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
 
 ### 11.2 Australia
@@ -316,3 +318,12 @@ Read: Decreto 392 (2001), Reglamento General de Radiocomunicaciones del Servicio
 | 5 | Tests | **Allowed with limits** (arts. 65 to 69); unauthorized tests prohibited (art. 64). | Same. | **Unclear.** |
 
 Non-commercial recreational boats: not covered by Decreto 392; rules not found.
+
+### 11.7 Peru
+
+- The Reglamento del Decreto Legislativo 1147 (Decreto Supremo 015-2014-DE, 792 articles) is the maritime authority's general regulation. Its index lists "Seguridad y comunicaciones" (arts. 138 to 158) and "Estaciones costeras" (arts. 185 to 188), and its definitions cite SOLAS 74. Those articles could not be read: the official PDF was returned only in part.
+- **Points 1 to 3: not found.** Who licenses a ship radio station (the transport ministry or DICAPI) was not shown either.
+
+### 11.8 Philippines
+
+- **Points 1 to 3: not found.** The three NTC memorandum circulars found for ship and coast stations (MC 4-09-88, MC 06-07-2004, MC 03-06-2016) refused the request, and no other primary source was read.
