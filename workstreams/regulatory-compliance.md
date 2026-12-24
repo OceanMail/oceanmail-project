@@ -220,6 +220,8 @@ United States findings (2026-12-23, eCFR current to 2026-12-21):
 - A genuine distress message may use any means on the master's authority (80.311, 80.312, RR 4.9), so an unaddressed Emergency message fits when it is real distress. Automatic relays and unattended sending do not.
 - ITU RR Articles 15, 18, 19, 23, 30 to 33 and 51 to 57 could not be opened from this environment and remain a gap.
 
+Alaska findings (2026-12-23): no Alaska rule grants one-to-many traffic. 5167.5 kHz is "available to any station for emergency communications in the State of Alaska" at 150 W PEP (80.369(c)); whether data may use it is unclear. Alaska-private fixed stations may talk to ships only by radiotelephony (80.373(i)), and private coast and private fixed stations may not talk to each other (80.387(c)(1)). 2309 kHz is an Alaska business channel for private coast stations and ships with J2D allowed (80.373(c)(3)).
+
 ## Ownership and boundaries
 
 This is organization-level regulatory work because its conclusions may constrain Station, Infrastructure, Server/gateway operation, supported transports, hardware, and field testing. Component-specific implementation changes belong in the owning repository after the regulatory constraint is settled.
