@@ -246,10 +246,12 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Mexico | Current law not found (11.4). | Reglamento de Telecomunicaciones (DOF 29 October 1990) and the 1998 national frequency allocation table read in part; neither shown to be in force; the 2025 telecommunications law not located; one DOF page refused (robots rule). |
 | Chile | Partly answered (11.6). | Decreto 392 (2001), Reglamento General de Radiocomunicaciones del Servicio Móvil Marítimo, DGTM copy TM-011 (revised May 2020) read; the official Ley Chile page returned no text. |
 | Peru | Not found (11.7). | Decreto Supremo 015-2014-DE, Reglamento del Decreto Legislativo 1147 (El Peruano, 28 November 2014), first third read; its communications and coast-station articles (138 to 158, 185 to 188) were not readable; the DICAPI resolutions list needs JavaScript. |
-| Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama, Colombia, Ecuador | Not yet searched. | |
+| Colombia | Partly answered (11.9). | Decreto 2061 de 1996 (servicio móvil marítimo), MinTIC normograma, articles 1 to 20 read; articles 21 to 44 not readable; no in-force analysis on the page. |
+| Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama, Ecuador | Not yet searched. | |
 | Japan | Partly answered (11.5). | e-Gov law-data API: Radio Act (電波法) arts. 2, 4, 52, 105, 106; Radio Station Operation Regulations (無線局運用規則) arts. 10 to 43, 59, 75, 76, 89, 91, 94-2. Relay and safety articles (77 to 88, 95) hit a rate limit and were not read. |
 | Philippines | Not found (11.8). | NTC memorandum circulars 4-09-88 (ship station equipment, domestic routes), 06-07-2004 (public coast stations) and 03-06-2016: all three refused the request. |
-| Russia, South Korea, North Korea, China, Taiwan, Vietnam, Cambodia, Thailand, Malaysia, Singapore, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
+| South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; the operating articles (21 onward) were not readable; no current text read. |
+| Russia, North Korea, China, Taiwan, Vietnam, Cambodia, Thailand, Malaysia, Singapore, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
 | Fiji, Samoa, Tonga, Vanuatu, Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
 
 ### 11.2 Australia
@@ -327,3 +329,26 @@ Non-commercial recreational boats: not covered by Decreto 392; rules not found.
 ### 11.8 Philippines
 
 - **Points 1 to 3: not found.** The three NTC memorandum circulars found for ship and coast stations (MC 4-09-88, MC 06-07-2004, MC 03-06-2016) refused the request, and no other primary source was read.
+
+### 11.9 Colombia
+
+Read: [Decreto 2061 de 1996](https://normograma.mintic.gov.co/mintic/compilacion/docs/decreto_2061_1996.htm), "Por el cual se reglamentan las telecomunicaciones del servicio móvil marítimo", articles 1 to 20 (the rest of the page was not readable). The page says it "no incluye análisis de vigencia"; articles 1 to 9 are marked as compiled into Decreto 1078 de 2015 and articles 10 to 20 as not compiled.
+
+- **Licence and scope.** The Ministry of Communications (now MinTIC) licenses use of the maritime mobile bands (art. 5), and only persons doing maritime, port or river operations recognised by the competent authority may apply (art. 4). The licence does not authorise providing telecommunications services or letting third parties use the bands (art. 5, parágrafo). Public correspondence is excluded from the ship-movement and port-operations services (art. 2), and public correspondence to third parties through coast stations needs a long-distance operator (art. 9). No licence class for recreational craft was found.
+- **Prohibited to all stations** (art. 7 i): "Las transmisiones inútiles", "La transmisión de señales y de correspondencia superfluas", false or misleading signals, signals without identification except as the ITU Radio Regulations allow, and use of channels for advertising, religious or political topics. Transmissions must be short and concise.
+- **Calls to all stations, automatic or unattended operation, data:** not found in articles 1 to 20.
+- **Distress and safety.** Safety-of-life traffic, such as distress, has "derecho absoluto a la transmisión" and "prioridad absoluta sobre todas las demás telecomunicaciones" (art. 7 a). No "any means" rule, relay rule or test rule was found in the part read.
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear, leaning not allowed**: useless or superfluous transmissions are prohibited (art. 7 i). | Same; a licence carries no third-party traffic (art. 5). | **Unclear.** |
+| 2 | Automatic answers | **Unclear.** | **Unclear.** | **Unclear.** |
+| 3 | Grid status to all | **Unclear, leaning not allowed** (art. 7 i). | Same. | **Unclear.** |
+| 4a | Emergency to all | **Allowed for distress**, with absolute priority (art. 7 a). | Same. | **Unclear.** |
+| 4b | Relays | **Not found.** | Not found. | Not found. |
+| 5 | Tests | **Not found.** | Not found. | Not found. |
+
+### 11.10 South Korea
+
+- The only text read is KLRI's English translation of the Radio Waves Act as amended to December 2000, which the site calls "for reference only". It requires permission to open a wireless station (art. 19(1)) and delegates detail to a presidential decree and ministerial decrees. The articles on operating within the permitted purpose, distress traffic and operating methods (21 onward) were not readable, and the current act was not read.
+- **Points 1 to 3: not found.**
