@@ -256,11 +256,13 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Philippines | Not found (11.8). | NTC memorandum circulars 4-09-88 (ship station equipment, domestic routes), 06-07-2004 (public coast stations) and 03-06-2016: all three refused the request. |
 | South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; the operating articles (21 onward) were not readable; no current text read. |
 | Taiwan | Not found (11.14). | Administrative Regulations on the Ship Radio Station (law.moj.gov.tw, pcode K0070041): the site refused the request (robots rule). |
-| Russia, North Korea, China, Vietnam, Cambodia, Thailand, Malaysia, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
+| Russia | Not found (11.20). | Rules of radiocommunication of the maritime mobile service (order 137/190/291 of 4 November 2000): the official portal (pravo.gov.ru) and Garant refused the request, as did Garant's page on a 2022 draft of new rules. |
+| North Korea, China, Vietnam, Cambodia, Thailand, Malaysia, Brunei, Indonesia, Timor-Leste | Not yet searched. | |
 | Singapore | Not found (11.15). | Telecommunications (Radio-communication) Regulations on Singapore Statutes Online refused the request; IMDA ship station licence page returned headings only. |
 | Fiji | Partly answered (11.16). | Maritime Radio Regulations 2014 (Legal Notice 100, Maritime Transport Decree 2013) read in full; Telecommunications Authority of Fiji maritime station licence page read. |
 | Tonga | Partly answered (11.18). | Radiocommunication Act, Cap. 35.04, 2016 revised edition (last amended 2010), read in full. |
 | Vanuatu | Not found (11.19). | Maritime (Radio) Regulations [Cap 131] on FAOLEX refused the request. |
+| Papua New Guinea | Not found (11.21). | NICTA radio-communications licence and licensing-category pages refused the request. |
 | Samoa, Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
 
 ### 11.2 Australia
@@ -415,3 +417,11 @@ Read: [Radiocommunication Act](https://ago.gov.to/cms/images/LEGISLATION/PRINCIP
 ### 11.19 Vanuatu
 
 - **Points 1 to 3: not found.** The Maritime (Radio) Regulations could not be opened.
+
+### 11.20 Russia
+
+- **Points 1 to 3: not found.** The 2000 maritime radio rules exist, and a 2022 draft of replacement rules was published, but none of the copies could be opened, so neither their content nor which rules are in force was shown.
+
+### 11.21 Papua New Guinea
+
+- **Points 1 to 3: not found.** NICTA's licensing pages could not be opened.
