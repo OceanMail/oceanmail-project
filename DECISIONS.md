@@ -30,7 +30,7 @@
 
 ## 2026-12-23 — OceanMail Emergency is a separate app (ADR-030)
 
-**Decision:** Emergency leaves Desktop, webmail and the phone clients. It returns in 2.0 as the separate OceanMail Emergency app or web link, which the Station admin enables per device. 1.0 Stations already carry the message format and forwarding, and show a notice at the helm, so they can take part once 2.0 boats send emergencies.
+**Decision:** Emergency leaves Desktop, webmail and the phone clients. It returns in 2.0 as the separate OceanMail Emergency app or web link, which the Station admin enables per device. 1.0 Stations already carry the message format and forwarding, and show a notice at the helm, so they can take part once 2.0 boats send emergencies. That notice appears on the Station, a helm tablet or a connected NMEA device, never in Desktop (owner, 2026-12-24).
 
 **Affected components:** Station, Server (Wharf), Desktop and phone clients.
 
