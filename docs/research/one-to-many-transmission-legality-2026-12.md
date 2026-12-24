@@ -250,7 +250,8 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Ecuador | Not found (11.11). | ARCOTEL pages on maritime mobile titles (2018); Reglamento de Radiocomunicaciones (Resolución 556-21-CONATEL-2000), articles 1 to 47 read, current status not shown. |
 | Panama | Not found (11.12). | ASEP service classification (Resolución JD-025 of 1996, as amended), service 213; ASEP 2026 public consultation on the frequency plan (allocation only, partly read). |
 | Costa Rica | Not found (11.13). | Reglamento a la Ley General de Telecomunicaciones (Decreto 34765-MINAE, MICITT copy), articles 1 to 19 read; the permit articles for maritime bands were not readable. |
-| Guatemala, El Salvador, Honduras, Nicaragua | Not yet searched. | |
+| Guatemala | Not found (11.17). | Ley General de Telecomunicaciones (Decreto 94-96): SIT and WIPO copies refused the request (robots rule). |
+| El Salvador, Honduras, Nicaragua | Not yet searched. | |
 | Japan | Partly answered (11.5). | e-Gov law-data API: Radio Act (電波法) arts. 2, 4, 52, 105, 106; Radio Station Operation Regulations (無線局運用規則) arts. 10 to 43, 59, 75, 76, 89, 91, 94-2. Relay and safety articles (77 to 88, 95) hit a rate limit and were not read. |
 | Philippines | Not found (11.8). | NTC memorandum circulars 4-09-88 (ship station equipment, domestic routes), 06-07-2004 (public coast stations) and 03-06-2016: all three refused the request. |
 | South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; the operating articles (21 onward) were not readable; no current text read. |
@@ -258,7 +259,9 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Russia, North Korea, China, Vietnam, Cambodia, Thailand, Malaysia, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
 | Singapore | Not found (11.15). | Telecommunications (Radio-communication) Regulations on Singapore Statutes Online refused the request; IMDA ship station licence page returned headings only. |
 | Fiji | Partly answered (11.16). | Maritime Radio Regulations 2014 (Legal Notice 100, Maritime Transport Decree 2013) read in full; Telecommunications Authority of Fiji maritime station licence page read. |
-| Samoa, Tonga, Vanuatu, Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
+| Tonga | Partly answered (11.18). | Radiocommunication Act, Cap. 35.04, 2016 revised edition (last amended 2010), read in full. |
+| Vanuatu | Not found (11.19). | Maritime (Radio) Regulations [Cap 131] on FAOLEX refused the request. |
+| Samoa, Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
 
 ### 11.2 Australia
 
@@ -394,3 +397,21 @@ Read: [Maritime Radio Regulations 2014](https://msaf.com.fj/wp-content/uploads/2
 - **Tests.** DSC tested daily "without radiation of signals" and weekly "by means of a test call" to a coast station (Schedule 1); a weekly two-way radiotelephone call (Schedule 2).
 - **Distress:** a person is designated for distress communications (reg 6(2)) and distress, urgency and safety traffic is logged (reg 13); no priority, "any means" or relay rule was found.
 - **Points 1 to 3: mostly not found.** The operating rules would be in the TAF licence conditions, which were not read.
+
+### 11.17 Guatemala
+
+- **Points 1 to 3: not found.** Both copies of the general telecommunications law refused the request; no maritime rule was found.
+
+### 11.18 Tonga
+
+Read: [Radiocommunication Act](https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1930/1930-0006/RadiocommunicationAct_2.pdf), Cap. 35.04, 2016 revised edition.
+
+- **Licence.** Nobody may install or work radio apparatus on a ship registered in Tonga except under a licence from the Minister (s 4(1)), who sets its purpose, terms and restrictions (s 4(2)); the schedule lists ship stations in commercial and private vessels and a "Limited Coast station". Licences follow any spectrum plan under the Communications Act (s 15). Radio-telegrams are a ministerial privilege unless licensed (s 7).
+- **Ships in harbour.** Apparatus on a merchant ship in a harbour or bay may not be used "except with the special or general permission of the Minister" (First Schedule, reg 3).
+- **Calls to all stations, automatic operation, data, HF:** not addressed.
+- **Distress.** The operating rules "shall not apply to the use of radiocommunication for the purpose of making or answering signals of distress" (First Schedule, reg 7).
+- **Points 1 and 2:** depend on licence conditions, which were not read: **unclear**. **Point 3:** distress is outside the rules; urgency and safety are not addressed.
+
+### 11.19 Vanuatu
+
+- **Points 1 to 3: not found.** The Maritime (Radio) Regulations could not be opened.
