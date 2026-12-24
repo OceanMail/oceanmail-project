@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9) **and Canada** (section 10).
+Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries done so far** (section 11).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -223,3 +223,41 @@ Free routes: questions to the ISED regional or district office (the Developmenta
 - Radiocommunication Act, Radiocommunication Regulations, Ship Station (Radio) Regulations, 1999 and Navigation Safety Regulations, 2020: not opened (Justice Laws and CanLII refuse automated reading; direct download refused by this network).
 - RBR-2 PDF and the later part of its schedules; RSS-181; ISED fee schedule; CPC-2-3-07.
 - Coast Guard Part 4 sections after 4.1 (DSC, relays by ships, false alerts) were only partly readable and are not used.
+
+## 11. Pacific countries (in progress)
+
+For these regions the issue asks for points 1 to 3 per country. Each country is covered once. France's Pacific territories are left to France under coastal Europe. "Not found" lists what was searched. **Not yet searched** means no search has been made yet; it is not a finding.
+
+### 11.1 Status by country
+
+| Country | Status | Sources searched |
+|---|---|---|
+| Australia | Partly answered (11.2). | Federal Register of Legislation (class licence 2025 read; the 2015 ship and coast licence-condition determinations read in part and marked "No longer in force"; their 2025 successors not identified); ACMA pages refused the request. |
+| New Zealand | Mostly not found (11.3). | Radio Spectrum Management pages read in part; NZ Gazette notice 2024-go4056 (maritime general user radio licence) and legislation.govt.nz (Radiocommunications Act 1989, Regulations 2001) refused the request. |
+| Mexico | Current law not found (11.4). | Reglamento de Telecomunicaciones (DOF 29 October 1990) and the 1998 national frequency allocation table read in part; neither shown to be in force; the 2025 telecommunications law not located; one DOF page refused (robots rule). |
+| Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama, Colombia, Ecuador, Peru, Chile | Not yet searched. | |
+| Russia, Japan, South Korea, North Korea, China, Taiwan, Philippines, Vietnam, Cambodia, Thailand, Malaysia, Singapore, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
+| Fiji, Samoa, Tonga, Vanuatu, Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
+
+### 11.2 Australia
+
+Read: [Radiocommunications (Maritime Ship Station) Class Licence 2025](https://www.legislation.gov.au/F2025L01131/asmade/2025-09-22/text/original/epub/OEBPS/document_1/document_1.html) (F2025L01131, made 18 September 2025, in force from 1 October 2025).
+
+- **Scope.** The class licence lets "a person to operate a maritime ship station on board an Australian ship" (s 7) on listed frequencies only. Its HF channels are all near 27 MHz (for example 27,860 and 27,880 kHz for distress, urgency, safety and calling, "AM or compatible SSB mode only"); it lists no 2 to 26 MHz maritime HF channel and no HF data, NBDP or J2D use. Data appears only on VHF (AIS, VDES, ASM). A boat using Mercury on maritime HF would therefore need an apparatus licence (the maritime ship licence), whose current conditions were not found.
+- **Point 1 and 2 (transmission kinds).** No express rule on transmissions not addressed to a station, on beacons or on automatic operation was found in the class licence; use is limited by the purpose and recipient columns of each schedule. Identification is required "at the start of each transmission, or of each series of transmissions" (s 13). Beyond the territorial sea a station must comply with the Radio Regulations (s 12). Every cell for a boat on 2 to 26 MHz HF, a shore gateway and an unattended Station is **unclear**: the instruments that govern them (maritime ship and maritime coast licence conditions, 2025) were not found.
+- **Shore gateway (older text).** The Maritime Coast Licence Determination 2015 (no longer in force) limited a "limited coast non-assigned" station to distress, urgency, safety and calling plus commercial, non-commercial, port and fishing operations, each "using radiotelephony", and barred public correspondence. Whether its 2025 successor keeps this is unknown; it is recorded only to show what to check.
+- **Point 3 (distress, urgency, safety).** The class licence defines distress, urgency and safety communications by reference to the Radio Regulations and allows them only on its Schedule 1 frequencies (s 14). No "any means" exception was found in the class licence. The 2015 coast determination pointed to section 49(1) of the Radiocommunications Act 1992 for emergencies in which a device may be operated without breaching the Act; that section was not read.
+
+### 11.3 New Zealand
+
+Read: Radio Spectrum Management pages on the [maritime general user radio licence](https://www.rsm.govt.nz/licensing/frequencies-for-anyone/maritime-purposes), the [voluntary ship licence](https://www.rsm.govt.nz/licensing/licences-you-must-pay-for/maritime-ship-licences/ship-licence-voluntary) and the [maritime coast station licence](https://www.rsm.govt.nz/licensing/licences-you-must-pay-for/maritime-ship-licences/maritime-coast-station-licence), in part.
+
+- Users of the maritime general user radio licence need a maritime radio operator certificate and a callsign; frequencies are shared on a non-interference basis. The frequency list is in the Gazette notice, which could not be opened.
+- A maritime coast station licence covers MF/HF land stations communicating with vessels in New Zealand waters; VHF-only coast stations fall under the general licence. A voluntary ship licence is needed for vessels going abroad.
+- **Points 1 to 3: not found.** Nothing on calls to all stations, broadcasts, automatic operation, data or distress exceptions was found in the parts read.
+
+### 11.4 Mexico
+
+- The Reglamento de Telecomunicaciones (DOF 29 October 1990) defines a mobile service that "Puede ser terrestre, marítimo o aeronáutico", requires a concession or permit to operate, and requires holders to "dar curso preferente a los mensajes o avisos que soliciten auxilio" (art. 11). Terms it does not define follow the ITU regulations in force (art. 2). Nothing on calls to all stations, unaddressed transmissions or automatic operation was found in the part read. Whether it is still in force was not shown.
+- The 1998 Cuadro Nacional de Atribución de Frecuencias (COFETEL) allocates maritime mobile bands and marks distress and calling frequencies; its footnotes were not readable and it sets no operating rules.
+- **Points 1 to 3: current law not found.** The 2025 telecommunications law and any current maritime rules were not located.
