@@ -235,8 +235,10 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Australia | Partly answered (11.2). | Federal Register of Legislation (class licence 2025 read; the 2015 ship and coast licence-condition determinations read in part and marked "No longer in force"; their 2025 successors not identified); ACMA pages refused the request. |
 | New Zealand | Mostly not found (11.3). | Radio Spectrum Management pages read in part; NZ Gazette notice 2024-go4056 (maritime general user radio licence) and legislation.govt.nz (Radiocommunications Act 1989, Regulations 2001) refused the request. |
 | Mexico | Current law not found (11.4). | Reglamento de Telecomunicaciones (DOF 29 October 1990) and the 1998 national frequency allocation table read in part; neither shown to be in force; the 2025 telecommunications law not located; one DOF page refused (robots rule). |
-| Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama, Colombia, Ecuador, Peru, Chile | Not yet searched. | |
-| Russia, Japan, South Korea, North Korea, China, Taiwan, Philippines, Vietnam, Cambodia, Thailand, Malaysia, Singapore, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
+| Chile | Partly answered (11.6). | Decreto 392 (2001), Reglamento General de Radiocomunicaciones del Servicio Móvil Marítimo, DGTM copy TM-011 (revised May 2020) read; the official Ley Chile page returned no text. |
+| Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama, Colombia, Ecuador, Peru | Not yet searched. | |
+| Japan | Partly answered (11.5). | e-Gov law-data API: Radio Act (電波法) arts. 2, 4, 52, 105, 106; Radio Station Operation Regulations (無線局運用規則) arts. 10 to 43, 59, 75, 76, 89, 91, 94-2. Relay and safety articles (77 to 88, 95) hit a rate limit and were not read. |
+| Russia, South Korea, North Korea, China, Taiwan, Philippines, Vietnam, Cambodia, Thailand, Malaysia, Singapore, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
 | Fiji, Samoa, Tonga, Vanuatu, Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
 
 ### 11.2 Australia
@@ -261,3 +263,47 @@ Read: Radio Spectrum Management pages on the [maritime general user radio licenc
 - The Reglamento de Telecomunicaciones (DOF 29 October 1990) defines a mobile service that "Puede ser terrestre, marítimo o aeronáutico", requires a concession or permit to operate, and requires holders to "dar curso preferente a los mensajes o avisos que soliciten auxilio" (art. 11). Terms it does not define follow the ITU regulations in force (art. 2). Nothing on calls to all stations, unaddressed transmissions or automatic operation was found in the part read. Whether it is still in force was not shown.
 - The 1998 Cuadro Nacional de Atribución de Frecuencias (COFETEL) allocates maritime mobile bands and marks distress and calling frequencies; its footnotes were not readable and it sets no operating rules.
 - **Points 1 to 3: current law not found.** The 2025 telecommunications law and any current maritime rules were not located.
+
+### 11.5 Japan
+
+Read through e-Gov's official law-data API (the HTML viewer needs JavaScript). No revision date is shown in the data.
+
+- **Licence and scope.** A radio station needs a licence (電波法 art. 4). A station "must not operate beyond the purpose, the counterparts or the matters of communication recorded in its licence" (art. 52, paraphrase of 「免許記録に記録されている目的又は通信の相手方若しくは通信事項…の範囲を超えて運用してはならない」), except for 遭難通信 (distress), 緊急通信 (urgency), 安全通信 (safety), 非常通信 (emergency communications) and others set by ministry ordinance ([art. 52](https://laws.e-gov.go.jp/api/1/articles;lawId=325AC0000000131;article=52)).
+- **Calls to all stations.** The operation regulations give a form for "a message to all stations within range" (「通信可能の範囲内にあるすべての無線局にあてる通報」): 「ＣＱ」 up to three times, 「ＤＥ」, own call sign, type of message, message ([無線局運用規則 art. 59](https://laws.e-gov.go.jp/api/1/articles;lawId=325M50080000017;article=59)). Unnecessary radio communications are forbidden (art. 10), and every transmission carries the station's identification (art. 10(3)).
+- **Tests.** Listen first, send 「ＥＸ」 three times, 「ＤＥ」, own call sign, listen one minute; a test must not exceed ten seconds in the maritime services (art. 39).
+- **Distress, urgency, safety.** The distress call 「遭難呼出しは、特定の無線局にあててはならない」 (must not be addressed to a particular station) ([art. 76(2)](https://laws.e-gov.go.jp/api/1/articles;lawId=325M50080000017;article=76)). Ending distress traffic and resuming normal traffic are announced to 「各局」 (all stations) (art. 89). Urgency uses 「パン　パン」 (art. 91), safety 「セキュリテ」 (art. 94-2). A false distress message is punishable by three months to ten years' imprisonment ([電波法 art. 106(2)](https://laws.e-gov.go.jp/api/1/articles;lawId=325AC0000000131;article=106)).
+- **Automatic or unattended operation:** not found in the articles read.
+
+| # | Transmission | Boat Station (ship station) | Shore gateway (coast station) | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear.** A "CQ" form exists (art. 59), but use is limited to the purpose and counterparts in the licence record (art. 52). | **Unclear**, same reason. | **Unclear.** No rule found. |
+| 2 | Automatic answers | **Unclear.** | **Unclear.** | **Unclear.** |
+| 3 | Grid status to all | **Unclear.** Art. 59 is the form; whether such messages are within the licensed purpose (art. 52) depends on the licence. | **Unclear.** | **Unclear.** |
+| 4a | Emergency to all | **Allowed** for distress, urgency and safety: they are outside the art. 52 limits, and the distress call is unaddressed (art. 76(2)). | Same, for urgency and safety. | **Unclear.** |
+| 4b | Relays | **Not read** (articles 77 to 88 not retrieved). | Not read. | Not read. |
+| 5 | Tests | **Allowed in procedure** (art. 39). | Same. | **Unclear.** |
+
+Point 3: Japan's art. 52 is the clearest statement found so far that distress, urgency and safety traffic may go beyond a station's licensed purpose and counterparts; it does not depend on the system being official. The heavy penalty for false distress (art. 106(2)) means an automatic sender must never send distress without a person's decision.
+
+### 11.6 Chile
+
+Read: Decreto 392 (2001), Reglamento General de Radiocomunicaciones del Servicio Móvil Marítimo, published 20 February 2002, [DGTM copy TM-011](https://www.directemar.cl/directemar/site/docs/20220526/20220526083646/c_7_reglamento_general_de_radiocomunicaciones_del_servicio_movil_maritimo.pdf) ("Última revisión mayo 2020"; no amendments listed). The official Ley Chile page returned no text, so this copy was not checked against it.
+
+- **Scope.** The regulation covers ship and coast stations but excludes warships, naval units and **non-commercial recreational craft**; the maritime authority may regulate small craft by resolution (art. 1). Those resolutions were not searched. A recreational OceanMail boat in Chile is therefore outside this regulation, and its rules are **not found**.
+- **Licences.** A DGTM licence is required for a ship station, a coast station or a base station (art. 56); a base station is a private coast station open only to one company's traffic (art. 2(11)).
+- **Prohibited:** useless transmissions, superfluous signals or correspondence, unauthorized tests, false distress alerts, unassigned frequencies or emission types, and interference on distress and safety frequencies (art. 64). False identification is "absolutamente" prohibited (art. 55).
+- **Calls to all stations:** no routine general-call procedure; "a todas las estaciones" / CQ appears only in the end-of-distress message (Anexo I.9).
+- **Tests:** maximum precautions, no more than ten seconds, with the spoken call sign; prior consent of nearby coast stations where interference is possible (arts. 65 to 69).
+- **Distress:** nothing prevents a ship, survival craft or person in danger from using "todos los medios de que disponga para lograr que se le preste atención" (Anexo A.1). A station not in distress may relay an alert only if the distressed unit cannot send it, or its master judges more help is needed, and must say it is not itself in distress (Anexo E). Urgency only on the master's order (Anexo L.7).
+- **Automatic or unattended operation:** no general rule found.
+
+| # | Transmission | Boat Station (commercial ship) | Shore gateway (coast or base station) | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear, leaning not allowed**: no general-call procedure, and useless or superfluous transmissions are prohibited (art. 64). | Same. A base station carries one company's traffic only. | **Unclear.** |
+| 2 | Automatic answers | **Unclear.** | **Unclear.** | **Unclear.** |
+| 3 | Grid status to all | **Unclear, leaning not allowed** (art. 64). | Same. | **Unclear.** |
+| 4a | Emergency to all: distress | **Allowed**: any means (Anexo A.1). | A coast station relays alerts to all ships (Anexo D). | **Unclear.** |
+| 4b | Relays | **Allowed only in the Anexo E cases**, stating the relaying station is not in distress. | Same. | **Unclear**; Anexo E presumes a master's judgement. |
+| 5 | Tests | **Allowed with limits** (arts. 65 to 69); unauthorized tests prohibited (art. 64). | Same. | **Unclear.** |
+
+Non-commercial recreational boats: not covered by Decreto 392; rules not found.
