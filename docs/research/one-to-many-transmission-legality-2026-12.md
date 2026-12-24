@@ -145,11 +145,13 @@ Only cells that differ from section 4 are filled in; "as US" means the section 4
 | A private coast gateway talking to an Alaska-private fixed Station (for example a village Station). | None found within Part 80: 80.387(c)(1) forbids it. The village Station would have to be a ship-associated private coast partner, or the link would go over the internet. | 80.387(c)(1) | None. |
 | Emergency on a shared frequency when no one-to-many basis exists. | Send it on 5167.5 kHz at 150 W PEP or less, with a person present, once the emission question below is settled. | 80.369(c) | How long does a 2 KiB Emergency message take at the Mercury mode that fits a 3 kHz voice channel, and would a voice user on 5167.5 kHz hear it as interference? |
 
+**Helios's answers (simulator only, station PR #781):** at BW2300 Mercury occupies 375 to 2562 Hz of audio, about 2.2 kHz inside a 3 kHz SSB channel (J2D), so it does not overlap traffic 3 kHz away; splatter at 150 W depends on drive and linearity and needs a transmitter measurement. Whether 2309 kHz is the carrier or the channel centre decides where the signal lands: the rule text read lists the frequency but this research did not establish which, so it is added to the questions below. A 2 KiB Emergency message in a 3 kHz channel took 40 to 56 seconds in one session on a good channel (177 to 188 seconds at 0 dB with fading), or 115 seconds as one-to-many FEC.
+
 ### 9.4 Questions to add for the FCC or a lawyer (Alaska)
 
 1. Does "available to any station for emergency communications" on 5167.5 kHz (80.369(c)) include a J2D data emission, and an unaddressed Emergency message from an unofficial system?
 2. May an Alaska-private fixed station exchange data with ship stations on any frequency, given that 80.373(i) says radiotelephony?
-3. May OceanMail traffic between a private coast gateway and boats use 2309 kHz under 80.373(c)(3), and is it "business and operational" traffic within 80.1155(b)(3)?
+3. May OceanMail traffic between a private coast gateway and boats use 2309 kHz under 80.373(c)(3), and is it "business and operational" traffic within 80.1155(b)(3)? Is 2309 kHz the carrier (suppressed) frequency or the assigned (centre) frequency?
 4. Is there any way for a private coast gateway to serve an Alaska-private fixed Station, given 80.387(c)(1)?
 
 The free routes in section 7 apply unchanged.
