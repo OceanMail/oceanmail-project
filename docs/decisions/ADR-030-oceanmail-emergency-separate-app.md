@@ -41,7 +41,7 @@ Analogy: the fire alarm is a red box on the wall, not a feature of the telephone
 
 ### Receiving
 
-16. **Audible and visual alarm at the helm,** when it is appropriate for the kind of emergency and the distance. *(agreed, may change)* The Station compares its estimated arrival time with a limit for that kind. If nobody responds, the limit widens. Straight-line distance ignores land, so arrival times are shown as estimates.
+16. **Audible and visual alarm at the helm,** when it is appropriate for the kind of emergency and the distance. *(agreed, may change)* The Station compares its estimated arrival time with a limit for that kind. If nobody responds, the limit widens. Straight-line distance ignores land, so arrival times are shown as estimates. The alarm appears on the Station itself, on a helm tablet, or on an NMEA device the Station is connected to. OceanMail Desktop shows no notice of it (owner, 2026-12-24).
 17. **Responses (2.0).** The helm offers "I am responding to your location" and a way to silence the alarm. *(agreed, may change)* Responding sends position, speed and arrival time and can be withdrawn. A third button, "I have contacted the Coast Guard", records a call by VHF, DSC or phone, because the Coast Guard does not take distress reports by email.
 18. **Ashore, the Wharf phones and texts the boat's emergency contacts** as soon as the message arrives, with a recorded message telling them to call the Coast Guard. They also get follow-up notices, such as a false alarm or confirmed contact.
 
@@ -69,7 +69,7 @@ Analogy: the fire alarm is a red box on the wall, not a feature of the telephone
 - The Station scheduler already hands Emergency work priority over all other bands (`src/classify.rs`, `src/lease.rs`).
 - There is no Emergency message format, sender, forwarding rule or helm notice.
 - OCP 0.1 and 0.2 treat an unknown message type as an error ([ocp-draft.md](../specifications/ocp-draft.md) section 2), so a new type added in 2.0 would be refused by a 1.0 Station.
-- The Desktop Emergency view is a local draft that sends nothing. It is to be removed.
+- The Desktop Emergency view is a local draft that sends nothing. It is to be removed, along with the code that lets an Emergency notice interrupt in Desktop.
 
 ## Simulator evidence
 
@@ -93,6 +93,7 @@ The last row covers relays that do and do not hear each other, at good and weak 
 - **One band per Station.** The Station mail path runs every session in one configured band today, so Band 0 sessions need the deferred per-item band work.
 - **Listening.** A Station on another channel, or not listening, hears nothing. See `oceanmail-station` issue #20.
 - **Forged emergencies.** Messages are readable by anyone, but should still be signed by the sending Station *(agreed, may change)*. What a receiver does with one it cannot verify is undecided.
+- How the alarm reaches an NMEA device (NMEA 0183 or 2000, and which alert messages), and whether that is in 1.0.
 - Alarm limits by kind, forwarding wait times, repeat rates and how far each kind travels.
 - How a boat gets on the misuse list, and its minimum time between messages.
 - Details of the voice rule in decision 15, and how a crew stops the radio during an emergency.

@@ -104,7 +104,7 @@ So the loopback listener does not make diagnostic routes open: they need the `St
 
 Source: the owner's exact wording is not in the repository or in [issue #77](https://github.com/OceanMail/oceanmail-project/issues/77); the quote above is the issue's own statement of the answer. Station issue: [station #116](https://github.com/OceanMail/oceanmail-station/issues/116). This note does not change this ADR's status, and nothing in it is implemented.
 
-## Owner amendments (2026-12-22 19:15Z and 2026-12-23 17:52Z): code pairing, guest mode and per-person permissions
+## Owner amendments (2026-12-22 19:15Z, 2026-12-23 17:52Z and 21:12Z): code pairing, guest mode and per-person permissions
 
 Owner's words: "Station admin has the ability to set whether their station allows open pairing from anyone onboard or if pairing attempts need approval. and can adjust each pair permissions, but by default any pairing gets email and only dashboard views related to their accounts. user accounts still need to be authenticated [...] Station admin needs to approve a users ability to send emergency notices or any kind of traffic beyond personal omail/email".
 
@@ -112,22 +112,26 @@ His example: the captain is throwing a party with Starlink on. The captain allow
 
 On 2026-12-23 he ruled out pairing without a code: "no code-free pairing. code entry still needed even for guests". The Station's tablet or screen shows the code and the name of the device that is trying to pair "until pairing completes, then code vanishes". Two devices pairing at once show two codes. Open pairing is the admin turning on "available for pairing", on Wi-Fi or Bluetooth, as **guest mode**, "which keeps the pairing window open". Turning it off freezes new pairings and makes the admin decide on each guest (section E).
 
-Analogy: every guest gets a key at the front desk by reading a number off the board behind it. Guest mode means the desk stays open. Closing it means going through the guest list first. A guest inside can open only their own mailbox.
+On 2026-12-23 21:12Z he set the order, correcting an earlier version of this section that put the approval first: "a user should be able to walk over to the helm tablet or wherever, tap pair device/s and then a code pops up. they enter it in their client device is now paired with station but then an admin needs to approve and set permissions and access levels." The device "has requested all the user wants access to and then the admin can just log in once to check boxes."
 
-**Guest mode is tabled for version 2.0** (owner, 2026-12-23 18:05Z). Section E and every guest rule below are kept as the design to start from then. They are not to be built before 2.0. Until then every pairing needs the admin's approval and a code, and there is no time-limited or guest pairing. Sections A to D otherwise apply now.
+Analogy: you collect a key card at the front desk by reading a number off the board behind it, and fill in a form with the rooms you want. The card opens nothing until the manager ticks the form. Guest mode means the desk stays open. Closing it means going through the guest list first. A guest inside can open only their own mailbox.
+
+**Guest mode is tabled for version 2.0** (owner, 2026-12-23 18:05Z). Section E and every guest rule below are kept as the design to start from then. They are not to be built before 2.0. Until then every pairing needs a code and then the admin's approval, and there is no time-limited or guest pairing. Sections A to D otherwise apply now.
 
 Points marked *(reading)* are not in the owner's words. They follow from rules already accepted, or are proposed here to make the ruling safe to build.
 
 ### A. Every pairing uses a code
 
-1. **The code is shown at the Station and typed on the device.** When a device tries to pair, the Station's tablet or screen shows a one-time code next to that device's name. The user types it on their device. This holds for everyone, and for guests when guest mode arrives.
-2. The code vanishes when pairing completes. It also vanishes if the attempt is cancelled or times out (5 minutes, the present code lifetime, tunable) *(reading)*.
-3. Each attempt has its own code. Two devices pairing at once show two codes, each with its device name. A code works only for the attempt it was made for *(reading)*. The number shown at once and the rate of attempts are capped by tunable named defaults, so nobody can flood the screen *(reading)*.
-4. The device chooses its own name, so the name helps people pick the right code but proves nothing. The Station shows it as plain text, shortened if long *(reading)*.
-5. **Normal pairing:** an attempt is shown to the admin first, and the code appears only after the admin approves it.
-6. **Guest mode (version 2.0):** the code appears at once, with no approval for each device.
-7. **A Station with no screen** shows the codes on a paired admin device, or on the Station console for the first admin device *(reading, from owner answer 4)*. A tablet becomes the Station's display only when the admin sets it as one. The Station never sends a code to the device that is trying to pair *(reading)*.
-8. Pairing never gives `station_admin`. That is always a separate admin grant, except for the first admin device, which is set up from the console *(reading)*.
+1. **Ask at the Station.** Anyone aboard taps "Pair device" on the Station's tablet or screen. A one-time code appears. No admin is needed for this step.
+2. **Type it on the device.** The user enters the code in their client, and the device is paired. The screen shows the device's name with its code from the moment the device connects *(reading: the Station can't know the name before that)*. The code vanishes when pairing completes.
+3. **The device asks for access.** The client sends one request listing everything the user wants, such as their mail accounts, vessel-wide views or vessel sending.
+4. **The admin approves afterward.** The admin sees the waiting devices with their names and requests, ticks what each one may have, and approves or refuses it. One sign-in can handle every waiting device. The section D defaults are ticked in advance *(reading)*.
+5. **Until approval, a paired device can do nothing** except see that it is waiting, change its request or cancel. It reaches no mail, no dashboard and no account sign-in *(reading)*. Refusing it removes the pairing. A device still waiting after 7 days (tunable) is removed *(reading)*.
+6. Each tap makes its own code. Two devices pairing at once show two codes, and each code pairs one device. A code also vanishes if it is cancelled, times out (5 minutes, the present code lifetime, tunable) or is entered wrongly too often *(reading)*. The number of codes shown, the number of waiting devices and the rate of attempts are capped by tunable named defaults *(reading)*.
+7. The device chooses its own name, so the name helps the admin but proves nothing. The Station shows it as plain text, shortened if long *(reading)*.
+8. **A Station with no screen** shows "Pair device" and its codes on a paired admin device or on the Station console *(reading, from owner answer 4)*. A tablet becomes the Station's display only when the admin sets it as one. The Station never sends a code to the device that is trying to pair *(reading)*.
+9. **The first admin device** has no admin to approve it, so it is set up and approved from the Station console. After that, `station_admin` is given only when an admin ticks it, and it is never ticked in advance *(reading)*.
+10. **Guest mode (version 2.0):** the code works the same way, and no approval is needed for each device.
 
 ### B. The code must protect both sides *(reading)*
 
@@ -135,17 +139,17 @@ A short code sent as plain data proves the device to the Station, but not the St
 
 ### C. Pairing connects the device; accounts still sign in
 
-1. Pairing gives no access to any mail account. Each account in the client signs in on its own.
+1. Neither pairing nor the admin's approval opens a mail account. Once the device is approved, each account in the client signs in on its own.
 2. The check goes **Station, then Wharf, then Harbormaster**. Harbormaster holds the accounts, and Stations and clients never contact it directly (ADR-029 decision 13). The client still talks only to the Station (ADR-029 decision 1).
 3. This amends ADR-029 decision 13, "Boat Stations check logins locally". An account's **first** sign-in on a boat Station goes through the Wharf. After that the Station checks it locally and offline until the user or Harbormaster revokes it (owner answer Q66). Guests (version 2.0) are the exception in section E.
-4. Without Internet, a device can still pair with the admin's approval, but an account new to that Station shows "waiting to sign in" until the Wharf can be reached *(reading)*.
+4. Without Internet, a device can still pair and be approved, but an account new to that Station shows "waiting to sign in" until the Wharf can be reached *(reading)*.
 5. The Station must not receive a reusable password or second-factor secret (ADR-023 decision 6). The exact exchange belongs in the Station-Wharf and Wharf-Harbormaster API specifications (server #2). The local IMAP password check in Station `main` remains for lab and bootstrap use only.
 
-### D. What a new pairing gets
+### D. What an approved pairing gets
 
-This replaces owner answer 2 of 2026-12-05 ("none until an admin grants them").
+This replaces owner answer 2 of 2026-12-05 ("none until an admin grants them"). A device gets these when the admin approves it, not when it pairs.
 
-| | By default | Needs the Station admin's approval |
+| | Ticked by default at approval | Only if the admin ticks it |
 | --- | --- | --- |
 | Mail | Read and send personal OMail and email on the user's own signed-in accounts | Sending as the vessel or a role address |
 | Dashboard | Views about the user's own accounts: own queue, own budget, own Sent evidence | Vessel-wide views (`station_status_read`, `outbound_evidence_read`) |
@@ -153,7 +157,7 @@ This replaces owner answer 2 of 2026-12-05 ("none until an admin grants them").
 | Emergency (version 2.0) | None | The Emergency checkbox on that device's pairing (ADR-030) |
 | Administration | None | `station_admin` |
 
-1. The admin can change the permissions of each pairing at any time, including removing a default. Changes apply on the next request (section 3).
+1. The admin can untick a default at approval, and can change the permissions of each pairing at any time. Changes apply on the next request (section 3).
 2. Mail and other sending rights beyond personal mail belong to the **person's account on this Station**, not to the device. Emergency is the exception: it is set per device (point 5). The Station checks them at submission, whichever device is used *(reading: submission authenticates the account, not the device)*.
 3. A new kind of traffic is refused until the admin grants it: the Station denies any kind it has no grant for *(reading)*.
 4. The admin still cannot read anyone's mail or sign in for them (section 4, ADR-015 section 6).
@@ -192,9 +196,9 @@ This replaces owner answer 2 of 2026-12-05 ("none until an admin grants them").
 
 ### What this needs built
 
-- **Station:** per-attempt codes on a Station display, the two-way code exchange, admin approval of attempts, the default permission set, per-account sending rights, own-account dashboard routes (today's status summary is vessel-wide), first sign-in through the Wharf.
+- **Station:** "Pair device" and its codes on a Station display, the two-way code exchange, access requests, the waiting list and the admin approval screen, the default permission set, per-account sending rights, own-account dashboard routes (today's status summary is vessel-wide), first sign-in through the Wharf.
 - **Wharf and Harbormaster:** the sign-in check for boat Stations.
-- **Desktop and phone clients:** find a Station, ask to pair, enter the code, show "waiting for approval" and "waiting to sign in".
+- **Desktop and phone clients:** find a Station, enter the code, choose what access to request, show "waiting for approval" and "waiting to sign in".
 - **Version 2.0 only:** guest mode with its limits, the turn-off list and extensions, Bluetooth pairing, and guest grants at the Wharf with an end time and no delivery queue.
 
 Station `main` today has only the admin-started code, sent as plain data over TLS, and gives a new device no permissions unless the code names them.
