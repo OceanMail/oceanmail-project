@@ -247,7 +247,9 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Chile | Partly answered (11.6). | Decreto 392 (2001), Reglamento General de Radiocomunicaciones del Servicio Móvil Marítimo, DGTM copy TM-011 (revised May 2020) read; the official Ley Chile page returned no text. |
 | Peru | Not found (11.7). | Decreto Supremo 015-2014-DE, Reglamento del Decreto Legislativo 1147 (El Peruano, 28 November 2014), first third read; its communications and coast-station articles (138 to 158, 185 to 188) were not readable; the DICAPI resolutions list needs JavaScript. |
 | Colombia | Partly answered (11.9). | Decreto 2061 de 1996 (servicio móvil marítimo), MinTIC normograma, articles 1 to 20 read; articles 21 to 44 not readable; no in-force analysis on the page. |
-| Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica, Panama, Ecuador | Not yet searched. | |
+| Ecuador | Not found (11.11). | ARCOTEL pages on maritime mobile titles (2018); Reglamento de Radiocomunicaciones (Resolución 556-21-CONATEL-2000), articles 1 to 47 read, current status not shown. |
+| Panama | Not found (11.12). | ASEP service classification (Resolución JD-025 of 1996, as amended), service 213; ASEP 2026 public consultation on the frequency plan (allocation only, partly read). |
+| Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica | Not yet searched. | |
 | Japan | Partly answered (11.5). | e-Gov law-data API: Radio Act (電波法) arts. 2, 4, 52, 105, 106; Radio Station Operation Regulations (無線局運用規則) arts. 10 to 43, 59, 75, 76, 89, 91, 94-2. Relay and safety articles (77 to 88, 95) hit a rate limit and were not read. |
 | Philippines | Not found (11.8). | NTC memorandum circulars 4-09-88 (ship station equipment, domestic routes), 06-07-2004 (public coast stations) and 03-06-2016: all three refused the request. |
 | South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; the operating articles (21 onward) were not readable; no current text read. |
@@ -352,3 +354,15 @@ Read: [Decreto 2061 de 1996](https://normograma.mintic.gov.co/mintic/compilacion
 
 - The only text read is KLRI's English translation of the Radio Waves Act as amended to December 2000, which the site calls "for reference only". It requires permission to open a wireless station (art. 19(1)) and delegates detail to a presidential decree and ministerial decrees. The articles on operating within the permitted purpose, distress traffic and operating methods (21 onward) were not readable, and the current act was not read.
 - **Points 1 to 3: not found.**
+
+### 11.11 Ecuador
+
+- Since 19 March 2018 maritime mobile frequency titles (concession or authorisation) are handled by ARCOTEL, which controls "únicamente el uso de las frecuencias" and not the vessels; an applicant first registers a private network ([ARCOTEL](https://www.arcotel.gob.ec/titulos-habilitantes-para-el-servicio-movil-maritimo-deben-ser-tramitados-en-arcotel/)).
+- The general Reglamento de Radiocomunicaciones (Resolución 556-21-CONATEL-2000, amended 2004; current status not shown) makes private systems "para uso exclusivo del usuario", forbids renting them to third parties (art. 7), and forbids codes or keys not authorised by the regulator (art. 32 c) and devices that make communications unintelligible without authorisation (art. 32 a). Stations must identify with call signs (art. 31 p).
+- **Points 1 to 3: not found.** No maritime operating rule (calls to all stations, automatic operation, distress, tests) was found in the parts read. Art. 32 c may matter for compressed or binary frames; whether it reaches them is unclear.
+
+### 11.12 Panama
+
+- ASEP's classification lists "213 Servicio de comunicación móvil marítima", "Servicio móvil entre terminales a bordo de embarcaciones o entre éstas y otros puntos", as a Type B service offered under a telecommunications concession ([ASEP services](https://asep.gob.pa/direcciones/telecomunicaciones/servicios/)). No traffic or counterpart limit for service 213 is stated there.
+- A 2026 ASEP public consultation on the frequency plan touches HF and VHF maritime segments but is an allocation table, not operating rules.
+- **Points 1 to 3: not found.** Maritime operating rules (Autoridad Marítima de Panamá or ASEP) were not located.
