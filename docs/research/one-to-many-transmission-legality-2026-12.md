@@ -255,8 +255,10 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Philippines | Not found (11.8). | NTC memorandum circulars 4-09-88 (ship station equipment, domestic routes), 06-07-2004 (public coast stations) and 03-06-2016: all three refused the request. |
 | South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; the operating articles (21 onward) were not readable; no current text read. |
 | Taiwan | Not found (11.14). | Administrative Regulations on the Ship Radio Station (law.moj.gov.tw, pcode K0070041): the site refused the request (robots rule). |
-| Russia, North Korea, China, Vietnam, Cambodia, Thailand, Malaysia, Singapore, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
-| Fiji, Samoa, Tonga, Vanuatu, Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
+| Russia, North Korea, China, Vietnam, Cambodia, Thailand, Malaysia, Brunei, Indonesia, Timor-Leste, Papua New Guinea | Not yet searched. | |
+| Singapore | Not found (11.15). | Telecommunications (Radio-communication) Regulations on Singapore Statutes Online refused the request; IMDA ship station licence page returned headings only. |
+| Fiji | Partly answered (11.16). | Maritime Radio Regulations 2014 (Legal Notice 100, Maritime Transport Decree 2013) read in full; Telecommunications Authority of Fiji maritime station licence page read. |
+| Samoa, Tonga, Vanuatu, Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
 
 ### 11.2 Australia
 
@@ -377,3 +379,18 @@ Read: [Decreto 2061 de 1996](https://normograma.mintic.gov.co/mintic/compilacion
 ### 11.14 Taiwan
 
 - **Points 1 to 3: not found.** The Administrative Regulations on the Ship Radio Station exist in the official English database, but the site refused the request.
+
+### 11.15 Singapore
+
+- **Points 1 to 3: not found.** The radio-communication regulations could not be opened, and IMDA's ship station licence page returned only its headings.
+
+### 11.16 Fiji
+
+Read: [Maritime Radio Regulations 2014](https://msaf.com.fj/wp-content/uploads/2020/12/21.-Maritime_Radio_Regulations_2014_1-min.pdf) (Legal Notice 100, made 14 December 2014) and the Telecommunications Authority of Fiji (TAF) [maritime station licence page](https://taf.org.fj/maritime-station-license/).
+
+- **Scope and licence.** The regulations apply to every Fiji ship "required by any maritime Regulations to carry radio communication equipment" (reg 4(1)); they set carriage, watch, logging and test duties under the Maritime Safety Authority, not operating rules. A maritime station licence from TAF is needed for a vessel operating in Fiji; its conditions were not shown.
+- **Calls to all stations, automatic operation, purpose limits:** not found. HF narrow-band direct printing and DSC appear only as carriage equipment (reg 17).
+- **Silence period:** on 2182 kHz "no transmission other than for distress may be made" during the silence periods (reg 2).
+- **Tests.** DSC tested daily "without radiation of signals" and weekly "by means of a test call" to a coast station (Schedule 1); a weekly two-way radiotelephone call (Schedule 2).
+- **Distress:** a person is designated for distress communications (reg 6(2)) and distress, urgency and safety traffic is logged (reg 13); no priority, "any means" or relay rule was found.
+- **Points 1 to 3: mostly not found.** The operating rules would be in the TAF licence conditions, which were not read.
