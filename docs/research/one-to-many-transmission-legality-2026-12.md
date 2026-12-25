@@ -257,13 +257,14 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; the operating articles (21 onward) were not readable; no current text read. |
 | Taiwan | Not found (11.14). | Administrative Regulations on the Ship Radio Station (law.moj.gov.tw, pcode K0070041): the site refused the request (robots rule). |
 | Russia | Not found (11.20). | Rules of radiocommunication of the maritime mobile service (order 137/190/291 of 4 November 2000): the official portal (pravo.gov.ru) and Garant refused the request, as did Garant's page on a 2022 draft of new rules. |
-| North Korea, China, Vietnam, Cambodia, Thailand, Brunei, Indonesia, Timor-Leste | Not yet searched. | |
+| North Korea, China, Vietnam, Cambodia, Thailand, Brunei, Timor-Leste | Not yet searched. | |
 | Singapore | Not found (11.15). | Telecommunications (Radio-communication) Regulations on Singapore Statutes Online refused the request; IMDA ship station licence page returned headings only. |
 | Fiji | Partly answered (11.16). | Maritime Radio Regulations 2014 (Legal Notice 100, Maritime Transport Decree 2013) read in full; Telecommunications Authority of Fiji maritime station licence page read. |
 | Tonga | Partly answered (11.18). | Radiocommunication Act, Cap. 35.04, 2016 revised edition (last amended 2010), read in full. |
 | Vanuatu | Not found (11.19). | Maritime (Radio) Regulations [Cap 131] on FAOLEX refused the request. |
 | Papua New Guinea | Not found (11.21). | NICTA radio-communications licence and licensing-category pages refused the request. |
 | Malaysia | Not found (11.22). | MCMC Class Assignment No. 1 of 2025 and the apparatus assignment guidelines refused the request. |
+| Indonesia | Partly answered (11.24). | Permenkominfo 10/2022 (maritime service frequency allocation, in force) read in full; Permenhub PM 4/2023 (maritime telecommunications and VTS) read to Pasal 33; its ship-station chapter (Pasal 40 onward) was not readable. |
 | Samoa | Not found (11.23). | Telecommunications Act 2005 (to s 22) and the National Spectrum Management Plan (2011) read; the Radio Spectrum Regulations, where operating rules would be, were not searched. |
 | Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
 
@@ -436,3 +437,21 @@ Read: [Radiocommunication Act](https://ago.gov.to/cms/images/LEGISLATION/PRINCIP
 
 - The Telecommunications Act 2005 has the Regulator issue radio spectrum licences (s 22) and allows exemption orders; the National Spectrum Management Plan defines the maritime mobile service but sets no ship-station rule and says spectrum use must be consistent with applicable international treaties (Plan 3.2(2)(d)).
 - **Points 1 to 3: not found.** Operating rules would be in the Radio Spectrum Regulations, which were not read.
+
+### 11.24 Indonesia
+
+Read: [Permenkominfo 10/2022](https://jdih.komdigi.go.id/produk_hukum/view/id/831/t/peraturan+menteri+komunikasi+dan+informatika+nomor+10+tahun+2022) on frequency allocation for the maritime service (enacted 1 September 2022, marked in force), in full; [Permenhub PM 4/2023](https://peraturan.bpk.go.id/Download/311035/2023pmkemenhub004-compressed.pdf) on maritime telecommunications and vessel traffic services, to Pasal 33.
+
+- **Licence.** "Setiap penggunaan Spektrum Frekuensi Radio untuk keperluan dinas maritim wajib terlebih dahulu mendapatkan Izin Stasiun Radio" (Permenkominfo 10/2022, Pasal 2(1)); no exemption for small or pleasure craft was found. Use must fit its assigned purpose (Pasal 2(2)). Ships sailing in international waters are registered with the ITU (Pasal 6(1)(a)).
+- **Coast stations.** A coast station needs its own licence (PM 4/2023, Pasal 13). Coast stations carry ship-to-shore and ship-to-ship messages, public correspondence, position reports and distress, urgency and safety traffic (Pasal 27); GMDSS coast stations broadcast distress and safety information and keep a 24-hour watch (Pasal 21(3)). Coast stations may be operated remotely under conditions (Pasal 25).
+- **Calls to all stations, automatic ship stations, HF data:** not found in the parts read.
+- **Distress.** Stations keep watch on VHF channel 16 and "wajib memberikan pertolongan pada saat terjadi marabahaya" (must assist in distress) (Permenkominfo 10/2022, Pasal 9). Priority, relays and tests were in the unread part of PM 4/2023.
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear.** Licensed use must fit its purpose (Pasal 2(2)). | **Unclear.** | **Unclear.** |
+| 2 | Automatic answers | **Unclear.** | **Unclear**; remote coast-station operation is allowed under conditions (PM 4/2023 Pasal 25). | **Unclear.** |
+| 3 | Grid status to all | **Unclear.** | **Unclear.** Coast-station broadcasts named are distress, safety and time signals (Pasal 21(3)). | **Unclear.** |
+| 4a | Emergency to all | **Unclear**; duty to assist (Pasal 9(3)). | Coast stations broadcast distress and safety information (Pasal 21(3)). | **Unclear.** |
+| 4b | Relays | **Not found.** | Not found. | Not found. |
+| 5 | Tests | **Not found.** | Not found. | Not found. |
