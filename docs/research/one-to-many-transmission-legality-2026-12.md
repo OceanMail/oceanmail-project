@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found).
+Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **and coastal Europe so far** (section 12).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -641,4 +641,50 @@ Searched: the Ministry of Transport [domestic maritime legislation list](https:/
 
 Searched: the Niue Radio Regulations 1972 (SR 1972/128). The Niue Trade Portal copy is a scan with no readable text, and the New Zealand legislation site that also holds them refuses requests (see 11.3).
 
+- **Points 1 to 3: not found.**
+
+## 12. Coastal Europe (in progress)
+
+Points 1 to 3 per country, as for the Pacific. To cover each country once across the remaining regions, this section takes the Atlantic and Baltic coasts of Europe. Belgium, the Netherlands and Norway are left to the North Sea, Iceland and the Faroe Islands to the North Atlantic, and the Mediterranean coasts to the Mediterranean. France is covered here, including its Pacific territories. "Not found" lists what was searched; **Not yet searched** means no search has been made yet. A draft rule is reported as a draft and never as law.
+
+### 12.1 Status by country
+
+| Country | Status | Sources searched |
+|---|---|---|
+| United Kingdom | Partly answered (12.2). | Ofcom terms and conditions for the Ship Radio and Ship Portable Radio Licence (version 1, published 18 May 2021), clauses 1 to 16 and schedules 1 to 3 read; version 2 (licences issued from 13 November 2022) not read; Wireless Telegraphy Act 2006 not read. |
+| Ireland | Not found (12.3). | Wireless Telegraphy (Ship Station Radio Licence) Regulations 2006 (S.I. 414/2006) on the Irish Statute Book: the site refused the request. |
+| France (with its Pacific territories) | Mostly not found (12.4). | ANFR licence and MMSI page read; the ship safety rules (arrêté of 23 November 1987, division 221, chapter 221-IV) on Légifrance refused the request. French Polynesia, New Caledonia and Wallis and Futuna not searched separately. |
+| Spain, Portugal, Germany, Poland, Denmark, Sweden, Finland, Estonia, Latvia, Lithuania | Not yet searched. | |
+
+### 12.2 United Kingdom
+
+Read: Ofcom, [Ship Radio Licence and Ship Portable Radio Licence terms and conditions](https://www.ofcom.org.uk/siteassets/resources/documents/manage-your-licence/ships/emf-ship-licence-terms-and-conditions.pdf?v=325993), version 1 (published 18 May 2021), clauses 1 to 16 and schedules 1 to 3; schedule 4 came back only as a summary and is not used. Ofcom's [terms page](https://www.ofcom.org.uk/spectrum/radio-equipment/terms-conditions) says version 2 applies to all licences issued from 13 November 2022; version 2 was not read, so what follows may not match a current licence.
+
+- **Licence.** The terms form part of "each Ship Radio Licence or Ship Portable Radio Licence" issued by Ofcom under the Wireless Telegraphy Act 2006 (clauses 1 and 2). The duty to hold a licence is in the Act, which was not read.
+- **Permitted uses (a closed list).** A ship radio may be used "to send messages to other ship stations, coast stations, aircraft stations" and satellite stations; to receive from them; to send to and receive from "any radio station" any message "necessary for the safety" of life or for navigational safety; and for public correspondence through stations linked to a public telecommunication system (schedule 1, para 1). A ship portable radio has a shorter list and works only within UK, Channel Islands or Isle of Man territorial seas (schedule 2, paras 1 and 2).
+- **Calls to all stations, broadcasts, automatic operation, data:** not addressed. DSC and AIS appear only as permitted equipment and bands (schedule 1, para 11; schedule 2, para 3(e)).
+- **Identification.** Every transmission is identified by call sign, MMSI, hovercraft mark or vessel name (schedule 1, para 6), and "None of the information referred to in clause 6 shall be sent in code" (para 7).
+- **Emergency.** "In the event of an emergency where there is a risk to life, the radio equipment may be used by any person to summon assistance" (clause 12), and may then be used anywhere (schedule 1, para 2). Relays and tests were not found.
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear.** Messages "to other ship stations" are permitted (sched. 1, para 1(a)); messages to "any radio station" only for safety (para 1(c)). | **Not covered**; a shore station needs a different licence, not read. | **Not covered**; not read. |
+| 2 | Automatic answers | **Not found.** | Not covered. | Not covered. |
+| 3 | Grid status to all | **Likely not allowed** unless it is a safety or navigational message; it is not in the permitted list (sched. 1, para 1). | Not covered. | Not covered. |
+| 4a | Emergency to all | **Allowed**: safety messages to any station (para 1(c)) and use by anyone to summon help (clause 12). | Not covered. | Not covered. |
+| 4b | Relays | **Not found.** | Not covered. | Not covered. |
+| 5 | Tests | **Not found.** | Not covered. | Not covered. |
+
+### 12.3 Ireland
+
+Searched: the Wireless Telegraphy (Ship Station Radio Licence) Regulations 2006 (S.I. 414/2006) on the Irish Statute Book; the site refused the request. ComReg's licence guidelines were found but not read.
+
+- **Points 1 to 3: not found.**
+
+### 12.4 France
+
+Read: the ANFR [licence and MMSI page](https://www.anfr.fr/gerer/radiomaritime/licence-mmsi). The ship safety rules (arrêté of 23 November 1987, chapter 221-IV on radiocommunications) on Légifrance refused the request. The rules for French Polynesia, New Caledonia and Wallis and Futuna were not searched separately.
+
+- **Licence.** To use a fixed or portable VHF, with or without DSC, a Cospas-Sarsat beacon "ou tout autre équipement radioélectrique à bord d'un navire", "une autorisation administrative est exigée, celle-ci est appelée « licence »". It is free and renewed yearly. ANFR manages ship station licences by delegation from the Direction des Affaires Maritimes. No exemption was found.
+- **Identification.** The MMSI "devra être codé sur tous les équipements concernés" and may not be reused on another vessel.
 - **Points 1 to 3: not found.**
