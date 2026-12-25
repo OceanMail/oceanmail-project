@@ -251,7 +251,9 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Panama | Not found (11.12). | ASEP service classification (Resolución JD-025 of 1996, as amended), service 213; ASEP 2026 public consultation on the frequency plan (allocation only, partly read). |
 | Costa Rica | Not found (11.13). | Reglamento a la Ley General de Telecomunicaciones (Decreto 34765-MINAE, MICITT copy), articles 1 to 19 read; the permit articles for maritime bands were not readable. |
 | Guatemala | Not found (11.17). | Ley General de Telecomunicaciones (Decreto 94-96): SIT and WIPO copies refused the request (robots rule). |
-| El Salvador, Honduras, Nicaragua | Not yet searched. | |
+| El Salvador | Not found (11.25). | Ley de Telecomunicaciones (Decreto 142, Asamblea Legislativa copy): articles 1 to 9-C read; no maritime rule there; the rest of the text (including the frequency table) was not readable. No SIGET maritime rule located. |
+| Honduras | Not found (11.26). | DGMM circular "Comunicado CONATEL Licencias de Servicio Móvil Marítimo" (page has no text; its PDF is a scan with no readable text); CONATEL resolution NR003-22 refused the request. |
+| Nicaragua | Not found (11.27). | Reglamento General de Radio-comunicaciones on the Asamblea Nacional legislation database: the site refused the request (robots rule). |
 | Japan | Partly answered (11.5). | e-Gov law-data API: Radio Act (電波法) arts. 2, 4, 52, 105, 106; Radio Station Operation Regulations (無線局運用規則) arts. 10 to 43, 59, 75, 76, 89, 91, 94-2. Relay and safety articles (77 to 88, 95) hit a rate limit and were not read. |
 | Philippines | Not found (11.8). | NTC memorandum circulars 4-09-88 (ship station equipment, domestic routes), 06-07-2004 (public coast stations) and 03-06-2016: all three refused the request. |
 | South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; the operating articles (21 onward) were not readable; no current text read. |
@@ -455,3 +457,22 @@ Read: [Permenkominfo 10/2022](https://jdih.komdigi.go.id/produk_hukum/view/id/83
 | 4a | Emergency to all | **Unclear**; duty to assist (Pasal 9(3)). | Coast stations broadcast distress and safety information (Pasal 21(3)). | **Unclear.** |
 | 4b | Relays | **Not found.** | Not found. | Not found. |
 | 5 | Tests | **Not found.** | Not found. | Not found. |
+
+### 11.25 El Salvador
+
+Read: [Ley de Telecomunicaciones, Decreto 142](https://www.asamblea.gob.sv/sites/default/files/documents/decretos/171117_072910940_archivo_documento_legislativo.pdf) (Asamblea Legislativa copy, with amendment markers), articles 1 to 9-C only.
+
+- **Licence.** In the part read, spectrum "uso regulado" is "aquel que requiere de una concesión", and SIGET issues the rules for each category. No maritime service, ship station or coast station appears in that part.
+- **Points 1 to 3: not found.** The rest of the law (including its frequency table) was not readable, and no SIGET maritime operating rule was located.
+
+### 11.26 Honduras
+
+Searched: the Dirección General de la Marina Mercante circular "Comunicado CONATEL Licencias de Servicio Móvil Marítimo" (2023); the page has no text and its PDF is a scan with no readable text. CONATEL resolution [NR003-22](https://www.conatel.gob.hn/doc/Regulacion/resoluciones/2022/NR003-22.pdf) refused the request.
+
+- **Points 1 to 3: not found.** The circular's title shows that CONATEL licenses the maritime mobile service, but its terms were not read.
+
+### 11.27 Nicaragua
+
+Searched: the Reglamento General de Radio-comunicaciones on the Asamblea Nacional legislation database (legislacion.asamblea.gob.ni); the site refused the request (robots rule). No TELCOR maritime rule was located.
+
+- **Points 1 to 3: not found.**
