@@ -261,7 +261,10 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Russia | Not found (11.20). | Rules of radiocommunication of the maritime mobile service (order 137/190/291 of 4 November 2000): the official portal (pravo.gov.ru) and Garant refused the request, as did Garant's page on a 2022 draft of new rules. |
 | China | Mostly not found (11.28); a 2021 draft is described but is not law. | MOT 船舶无线电台执照核发办法 ((89)交无委字75号, 1989), arts. 1 to 9 read (licensing only; current status not shown); MOT draft 水上无线电管理规定 (征求意见稿, comment period July to August 2021), arts. 1 to 78 read. |
 | Thailand | Partly answered (11.29). | NBTC notification on criteria for using frequencies in the maritime mobile service (30 November 2020, in force 6 July 2021), Marine Department copy with English translation, read in full; the Thai PDF was not read. |
-| North Korea, Vietnam, Cambodia, Brunei, Timor-Leste | Not yet searched. | |
+| Vietnam | Mostly not found (11.30). | Văn bản hợp nhất 20/2026/VBHN-NĐ-BKHCN (consolidated Nghị định 63/2023/NĐ-CP on the Radio Frequency Law, as amended to Nghị định 15/2026), Official Gazette 505-VBHN (9 September 2026), articles 1 to about 34 read; articles 35 onward not readable. |
+| Brunei | Partly answered (11.31). | Telecommunications (Radio-communication) Regulations 2013 (S 86/2013), AGC copy, read in full; the 2020 amendment (S 43/2020, schedule only) and sections 3 and 36 of the Telecommunications Order 2001 were not read; Radio Spectrum Plan 2014/2015, first third read. |
+| Cambodia | Not found (11.32). | Telecommunication Regulator of Cambodia prakas list, page 2 of 3 (no maritime prakas listed); pages 1 and 3 not read. |
+| North Korea, Timor-Leste | Not yet searched. | |
 | Singapore | Not found (11.15). | Telecommunications (Radio-communication) Regulations on Singapore Statutes Online refused the request; IMDA ship station licence page returned headings only. |
 | Fiji | Partly answered (11.16). | Maritime Radio Regulations 2014 (Legal Notice 100, Maritime Transport Decree 2013) read in full; Telecommunications Authority of Fiji maritime station licence page read. |
 | Tonga | Partly answered (11.18). | Radiocommunication Act, Cap. 35.04, 2016 revised edition (last amended 2010), read in full. |
@@ -504,3 +507,35 @@ Read: [NBTC notification on criteria for using frequencies in the maritime mobil
 | 4a | Emergency to all | **Likely allowed** as an emergency purpose (clause 5(3)). | **Likely allowed** (clause 5(3)). | **Unclear.** |
 | 4b | Relays | **Not found.** | Not found. | Not found. |
 | 5 | Tests | **Not found.** | Not found. | Not found. |
+
+### 11.30 Vietnam
+
+Read: [Văn bản hợp nhất 20/2026/VBHN-NĐ-BKHCN](https://congbao.chinhphu.vn/cong-bao/cong-bao-so-505-vbhn-ngay-09-09-2026-47461.htm) (7 September 2026; consolidates Nghị định 63/2023/NĐ-CP detailing the Radio Frequency Law 42/2009/QH12, as amended by Nghị định 163/2024, 229/2025 and 15/2026), Official Gazette 505-VBHN, articles 1 to about 34. The rest, including any operating articles, was not readable.
+
+- **Licence.** "Đài tàu là đài di động đặt trên tàu thuyền, các phương tiện nổi" (a ship station is a mobile station on a vessel or floating craft) (art. 3.3); its licence is issued by the Cục Tần số vô tuyến điện through its regional centres (art. 5.2). No exemption was found in the part read.
+- **Points 1 to 3: not found** in the part read. Calls to all stations, automatic stations, data, distress priority, relays and tests were not reached.
+
+### 11.31 Brunei
+
+Read: [Telecommunications (Radio-communication) Regulations, 2013](https://www.agc.gov.bn/wp-content/uploads/2026/07/S-86-2013-TELECOMMUNICATIONS-RADIO-COMMUNICATION-REGULATIONS-2013.pdf) (S 86/2013, made 4 December 2013 under the Telecommunications Order 2001), in full. Not read: the 2020 amendment (S 43/2020, which the AITI list says amends the schedule only) and sections 3 and 36 of the Order, which reg. 24(1) names as privileges and exemptions.
+
+- **Licence.** Radio equipment may not be operated "otherwise than as authorised by" an apparatus, spectrum or class licence (reg. 24(1)). A "Ship Apparatus licence" (reg. 30(1)(g)) "may be granted by the Authority" (reg. 51(1)) for a vessel registered or licensed in Brunei (reg. 52). Pleasure vessels are exempt only from the operator-certificate condition (reg. 51(1)(b)), not from the licence.
+- **Purpose and use.** Unless the Authority permits, use outside the licence is not authorised (reg. 15(2)); licence particulars may not be changed without approval (reg. 32(2)). "The transmission of superfluous signals by a radio-communication equipment is prohibited" (reg. 80(1)). Ship equipment may be used in territorial waters "for the purposes of safety of navigation, life or property" (reg. 55(2)(a)).
+- **Calls to all stations, automatic operation, HF data, relays:** not found for ship stations. The limits on calling, plain language and operator presence in reg. 46 and 48 apply to amateur licensees only.
+- **Tests.** "No test, trial or practical transmission shall be permitted except in such circumstances" as the regulation sets (reg. 80(2)); without prior approval tests must use a dummy load (reg. 80(3)).
+- **Distress.** No priority scheme was found; false or misleading messages likely to endanger safety are banned (reg. 80(4)(d)).
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear.** Must fit the licence (reg. 15(2)); no rule on calls to all. | **Unclear.** | **Unclear.** |
+| 2 | Automatic answers | **Not found.** | Not found. | Not found. |
+| 3 | Grid status to all | **Unclear**; superfluous signals are banned (reg. 80(1)). | **Unclear.** | **Unclear.** |
+| 4a | Emergency to all | **Likely allowed** for safety of life or property in territorial waters (reg. 55(2)(a)). | **Unclear.** | **Unclear.** |
+| 4b | Relays | **Not found.** | Not found. | Not found. |
+| 5 | Tests | **Restricted**: on a dummy load unless approved (reg. 80(2) to (3)). | Same. | Same. |
+
+### 11.32 Cambodia
+
+Searched: the Telecommunication Regulator of Cambodia [prakas list](https://www.trc.gov.kh/en/laws-and-regulations/prakas/2/), page 2 of 3. It lists a 2010 prakas on type approval of radiocommunication equipment and a 2010 delegation of radiocommunication services, but no maritime prakas. Pages 1 and 3 were not read.
+
+- **Points 1 to 3: not found.**
