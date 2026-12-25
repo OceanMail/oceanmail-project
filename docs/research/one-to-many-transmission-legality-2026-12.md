@@ -275,7 +275,10 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Indonesia | Partly answered (11.24). | Permenkominfo 10/2022 (maritime service frequency allocation, in force) read in full; Permenhub PM 4/2023 (maritime telecommunications and VTS) read to Pasal 33; its ship-station chapter (Pasal 40 onward) was not readable. |
 | Samoa | Not found (11.23). | Telecommunications Act 2005 (to s 22) and the National Spectrum Management Plan (2011) read; the Radio Spectrum Regulations, where operating rules would be, were not searched. |
 | Solomon Islands | Not found (11.35). | Telecommunications Commission radio spectrum licensing page (last reviewed 19 September 2026) read; the Telecommunications Act 2009 and the National Radio Frequency Spectrum Plan were not read. |
-| Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
+| Kiribati | Not found (11.36). | Communications Commission of Kiribati "Radiocommunications Rule" page refused the request; the Communications Act 2013 was not read. |
+| Tuvalu | Partly answered (11.37). | Telecommunications (Radio) Regulations, Cap. 35.05.2 (made 19 March 1984, 2008 Revised Edition), Tuvalu Trade Portal copy, read in full; the Telecommunications Act itself and any later amendment were not read. |
+| Nauru | Mostly not found (11.38). | Communications and Broadcasting (Radio Spectrum Management) Regulations 2024 (SL 17 of 2024, commenced 9 May 2024), RONLAW copy, regs 1 to 24(1)(a) read; regs 24(1)(b) to 88 came back only as a summary and are not used. |
+| Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
 
 ### 11.2 Australia
 
@@ -560,3 +563,34 @@ Read: the Telecommunications Commission [radio spectrum licensing page](https://
 
 - **Licence.** "The Commission issues radio frequency spectrum licences" for services that include "Maritime radio services" (form TC001). No exemption was found.
 - **Points 1 to 3: not found.** The page sets no operating conditions.
+
+### 11.36 Kiribati
+
+Searched: the Communications Commission of Kiribati "Radiocommunications Rule" page (cck.ki), which refused the request. The Communications Act 2013 was not read.
+
+- **Points 1 to 3: not found.**
+
+### 11.37 Tuvalu
+
+Read: [Telecommunications (Radio) Regulations, Cap. 35.05.2](https://tuvalu.tradeportal.org/media/TelecommunicationsRadioRegulations_1.pdf) (made 19 March 1984; 2008 Revised Edition), Tuvalu Trade Portal copy, in full. Not read: the Telecommunications Act and any later amendment; whether this edition is still current was not confirmed.
+
+- **Licence.** Licence classes include "ship station licences" (reg. 3(1)(b)); "A licence authorizes the licensee to install and use a station of the class to which it relates" (reg. 3(2)). The Telecommunications Authority grants it (form 2). A ship station is a maritime mobile station on any vessel other than a permanently moored one or a survival raft (reg. 2). No exemption was found.
+- **Use.** "All stations shall be operated only in accordance with internationally accepted standards and on wave-lengths internationally assigned for the purpose" (reg. 7). This points to the ITU Radio Regulations without restating them.
+- **Calls to all stations, automatic operation, data, identification, relays:** not found.
+- **Distress and tests.** An emergency station licence (free) allows use only on an ITU emergency frequency, "in case of emergency or for the purpose of improving safety", and for tests "to the minimum extent necessary" (reg. 6(1)). It may be combined with another licence (reg. 6(2)).
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear**; must follow internationally accepted standards (reg. 7). | **Unclear.** | **Unclear.** |
+| 2 | Automatic answers | **Not found.** | Not found. | Not found. |
+| 3 | Grid status to all | **Unclear** (reg. 7). | **Unclear.** | **Unclear.** |
+| 4a | Emergency to all | **Allowed** on ITU emergency frequencies under an emergency station licence (reg. 6(1)). | **Unclear.** | **Unclear.** |
+| 4b | Relays | **Not found.** | Not found. | Not found. |
+| 5 | Tests | **Allowed** on an emergency station to the minimum extent necessary (reg. 6(1)(a)); otherwise not found. | Not found. | Not found. |
+
+### 11.38 Nauru
+
+Read: [Communications and Broadcasting (Radio Spectrum Management) Regulations 2024](https://ronlaw.gov.nr/assets/docs/laws/2024/Communications%20and%20Broadcasting%20(Radio%20Spectrum%20Management)%20Regulations%202024_serv6.pdf) (SL 17 of 2024, made under s. 144 of the Communications and Broadcasting Act 2018, commenced 9 May 2024), RONLAW copy, regs 1 to 24(1)(a). The rest (regs 24(1)(b) to 88, including the operating, test-licence and exemption rules) came back only as a summary and is not used.
+
+- **Licence.** "A person shall hold a valid radio spectrum licence issued by the Authority" to possess, install or use radio equipment (reg. 5(2)); doing so without one is an offence (reg. 5(3)). A "ship station licence" is a station licence the Authority may issue (reg. 18(1)(a)), where the ship has a valid Safety Radio Certificate (reg. 24(1)(a)). Licences are subject to the exemptions in Division 4 (reg. 9(4)), which was not read.
+- **Points 1 to 3: not found** in the part read.
