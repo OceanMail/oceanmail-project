@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries done so far** (section 11).
+Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -233,9 +233,9 @@ Free routes: questions to the ISED regional or district office (the Developmenta
 - RBR-2 PDF and the later part of its schedules; RSS-181; ISED fee schedule; CPC-2-3-07.
 - Coast Guard Part 4 sections after 4.1 (DSC, relays by ships, false alerts) were only partly readable and are not used.
 
-## 11. Pacific countries (in progress)
+## 11. Pacific countries
 
-For these regions the issue asks for points 1 to 3 per country. Each country is covered once. France's Pacific territories are left to France under coastal Europe. "Not found" lists what was searched. **Not yet searched** means no search has been made yet; it is not a finding.
+For these regions the issue asks for points 1 to 3 per country. Each country is covered once. France's Pacific territories are left to France under coastal Europe. "Not found" lists what was searched. A draft rule is reported as a draft and never as law.
 
 ### 11.1 Status by country
 
@@ -281,7 +281,8 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Marshall Islands | Mostly not found (11.39). | Radio Communication Act 1993 (40 MIRC Ch. 3, P.L. 1993-42, as revised 2003), Nitijela copy, read in full; the regulations made under s. 303 were not located. |
 | Federated States of Micronesia | Partly answered (11.40). | Chapter 5 "Authorized Radio Frequency Usage" of the radio regulations under the Radio Communications Act 1991 (FSM Code title 21), Department of Transportation, Communications and Infrastructure copy, ss. 5.0 to 5.14.2 read; the rest came back only as a summary and is not used; date and current status not shown; Annex C not read. |
 | Palau | Not found (11.41). | Radio Frequency Licensing Rules 2021 (draft for consultation, 15 September 2021), first half read; RPPL 10-17 (Telecommunications Regulatory Framework, 2017) is a scan with no readable text. |
-| Cook Islands, Niue | Not yet searched. | |
+| Cook Islands | Not found (11.42). | Ministry of Transport domestic maritime legislation list (5 Acts, 4 regulations, 19 rules): no radio instrument by title, none opened; PacLII table of acts refused the request. |
+| Niue | Not found (11.43). | Niue Radio Regulations 1972 (SR 1972/128): the Niue Trade Portal copy is a scan with no readable text, and the New Zealand legislation site refuses requests (11.3). |
 
 ### 11.2 Australia
 
@@ -629,3 +630,15 @@ Read: [Chapter 5, Authorized Radio Frequency Usage](https://www.tci.gov.fm/docum
 Searched: the [Radio Frequency Licensing Rules](https://www.palaugov.pw/wp-content/uploads/2022/06/Radio-Frequency-Licensing-Rules-Draft-for-APA-Rulemaking-2.pdf), marked "Draft for Consultation" (15 September 2021), first half read; and RPPL 10-17 (Telecommunications Regulatory Framework, 2017), whose PDF is a scan with no readable text. **The draft is not in force**: it would require a licence from the Bureau of Communications for any radio apparatus "on board any local vessel" operated in Palau. Its ship station and emergency rules were in the unread half.
 
 - **Points 1 to 3: not found** in force.
+
+### 11.42 Cook Islands
+
+Searched: the Ministry of Transport [domestic maritime legislation list](https://www.transport.gov.ck/legislation/maritime/domestic/) (Maritime Transport Act 2008, Ship Registration Act 2007, the Shipping Licence Ordinance 1963, and 2014 rules including SOLAS and non-convention ship rules). No title is about radio, and none was opened; the SOLAS Rules 2014 are the most likely place for radio carriage rules. The PacLII table of acts refused the request.
+
+- **Points 1 to 3: not found.**
+
+### 11.43 Niue
+
+Searched: the Niue Radio Regulations 1972 (SR 1972/128). The Niue Trade Portal copy is a scan with no readable text, and the New Zealand legislation site that also holds them refuses requests (see 11.3).
+
+- **Points 1 to 3: not found.**
