@@ -657,7 +657,10 @@ Points 1 to 3 per country, as for the Pacific. To cover each country once across
 | Germany | Partly answered (12.5). | Bundesnetzagentur general assignments Vfg. 52/2023 (mobile maritime and inland-waterway radio) and Vfg. 51/2023 (autonomous maritime radio devices), both valid to 31 December 2033, read in full; Seefunk page read in part; the TKG itself not read. |
 | Spain | Not found (12.6). | Real Decreto 1185/2006 (maritime radiocommunications on Spanish civil ships), BOE consolidated text: the site refused the request (robots rule). |
 | Portugal | Not found (12.7). | ANACOM maritime mobile service page: the site refused the request. |
-| Poland, Denmark, Sweden, Finland, Estonia, Latvia, Lithuania | Not yet searched. | |
+| Denmark | Partly answered (12.8); current status of the order not confirmed. | Bekendtgørelse nr. 2234 of 1 December 2021 on use of radio frequencies without a licence (in force 1 January 2022), retsinformation PDF, sections 1 to 22 and annex 1 read; the rest came back only as a summary and is not used; whether a later order has replaced it was not checked. |
+| Sweden | Mostly not found (12.9). | PTSFS 2025:1 on exemptions from the licence duty (decided 20 February 2025), read to chapter 3, section 223; the entry-into-force provision was cut off. |
+| Poland | Mostly not found (12.10). | UKE page on maritime and inland-waterway permits (18 December 2026) read in full; the Minister of Digital Affairs' regulation of 12 November 2026 (Dz. U. 2026 poz. 1500) not read. |
+| Finland, Estonia, Latvia, Lithuania | Not yet searched. | |
 
 ### 12.2 United Kingdom
 
@@ -723,3 +726,35 @@ Searched: Real Decreto 1185/2006, the regulation on maritime radiocommunications
 Searched: ANACOM's page on the maritime mobile and maritime mobile-satellite service; the site refused the request. Decreto-Lei 73/2007 was found but not read.
 
 - **Points 1 to 3: not found.**
+
+### 12.8 Denmark
+
+Read: [Bekendtgørelse nr. 2234 om anvendelse af radiofrekvenser uden tilladelse](https://www.retsinformation.dk/eli/lta/2021/2234/pdf) (Energistyrelsen, 1 December 2021; in force 1 January 2022), sections 1 to 22 and annex 1. The rest came back only as a summary and is not used. Whether a later order has replaced this one was not checked; the search results also list a 2022 order marked historic, so treat this as possibly out of date.
+
+- **Licence.** Frequencies for maritime services in annex 1 "må anvendes uden tilladelse i skibe" (s. 2(1)), on conditions that include certificates, call signs and identification numbers (s. 2(2)). The ship must hold a valid call sign and identification number from Søfartsstyrelsen (annex 1, item 2(2)); only a certificate holder, or someone under their supervision, may operate it (annex 1, item 3).
+- **Conditions.** Minimum power needed for a reliable link (item 2(4)). "Der må ikke foretages falske eller vildledende udsendelser", nor transmissions whose identity is missing or false (item 2(5)). In a Danish port, ship radio "må kun anvendes til nødkorrespondance", except VHF, satellite terminals and on-board communication (item 2(6)). Leisure-craft channels L1 and L2 are for "interskibskommunikation i lystfartøjer" in Scandinavian waters only (item 2(8)).
+- **Calls to all stations, broadcasts, automatic operation, data, relays, tests:** not found in the part read.
+- **Distress.** Secrecy does not apply to distress signals (s. 20(2)); 406 MHz beacons may not be used on land (annex 1, item 1.6.3).
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear**; must be identified and not misleading (item 2(5)). | **Not covered**; land stations get call signs on application (s. 6 to 8), not read further. | **Unclear.** |
+| 2 | Automatic answers | **Not found.** | Not covered. | Not found. |
+| 3 | Grid status to all | **Unclear.** | Not covered. | **Unclear.** |
+| 4a | Emergency to all | **Allowed**; distress correspondence is allowed even in port (item 2(6)). | Not covered. | **Unclear.** |
+| 4b | Relays | **Not found.** | Not covered. | Not found. |
+| 5 | Tests | **Not found.** | Not covered. | Not found. |
+
+### 12.9 Sweden
+
+Read: [PTSFS 2025:1](https://pts.se/contentassets/b05c8a7d01a64783aafc6a19e1b78590/ptsfs-2025-1-foreskrifter-om-undantag-fran-tillstandsplikt-for-anvandning-av-vissa-radiosandare.pdf), Post- och telestyrelsen's rules on exemptions from the licence duty under chapter 3, section 4 of the Electronic Communications Act (2022:482) (decided 20 February 2025), up to chapter 3, section 223.
+
+- **Licence.** Only "Radiosändare på utländskt fartyg inom svenskt inre vatten och svenskt territorialhav" are exempt on the maritime bands, if the flag state has issued a licence or equivalent (ch. 3, s. 3). No exemption was found for maritime VHF, DSC or AIS on Swedish ships, so they appear to need a PTS licence (PTS publishes a licence form for commercial vessels).
+- **Points 1 to 3: not found.** Use by foreign ships follows "internationella överenskommelser om maritim kommunikation" (ch. 3, s. 3), without further detail.
+
+### 12.10 Poland
+
+Read: UKE (Office of Electronic Communications) [page on maritime and inland-waterway permits](https://bip.uke.gov.pl/jak-uzyskac-rezerwacje--pozwolenie--zezwolenie-tresc/pozwolenia-morskie-i-zeglugi-srodladowej,4.html) (18 December 2026). The regulations it cites were not read.
+
+- **Licence.** A ship station needs a radio permit (form rm-s, valid up to 10 years); operating maritime transmitters "wymaga posiadania świadectwa operatora urządzeń radiowych". Since 17 November 2026, autonomous maritime radio devices (AMRD) may be used without a permit under a regulation of the Minister of Digital Affairs of 12 November 2026 (s. 3(1)(15) and annex 17; items 1 to 3 are man-overboard devices). No exemption for leisure craft was found.
+- **Points 1 to 3: not found.** Handheld radios are limited to the maritime and inland-waterway service in Polish waters.
