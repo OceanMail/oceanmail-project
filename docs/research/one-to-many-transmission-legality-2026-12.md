@@ -256,7 +256,7 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Nicaragua | Not found (11.27). | Reglamento General de Radio-comunicaciones on the Asamblea Nacional legislation database: the site refused the request (robots rule). |
 | Japan | Partly answered (11.5). | e-Gov law-data API: Radio Act (電波法) arts. 2, 4, 52, 105, 106; Radio Station Operation Regulations (無線局運用規則) arts. 10 to 43, 59, 75, 76, 89, 91, 94-2. Relay and safety articles (77 to 88, 95) hit a rate limit and were not read. |
 | Philippines | Not found (11.8). | NTC memorandum circulars 4-09-88 (ship station equipment, domestic routes), 06-07-2004 (public coast stations) and 03-06-2016: all three refused the request. |
-| South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; the operating articles (21 onward) were not readable; no current text read. |
+| South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; a later KLRI translation (as amended to Act 16019, 24 December 2018), articles 1 to 9-3 read; in neither were the operating articles readable; no current text read. |
 | Taiwan | Not found (11.14). | Administrative Regulations on the Ship Radio Station (law.moj.gov.tw, pcode K0070041): the site refused the request (robots rule). |
 | Russia | Not found (11.20). | Rules of radiocommunication of the maritime mobile service (order 137/190/291 of 4 November 2000): the official portal (pravo.gov.ru) and Garant refused the request, as did Garant's page on a 2022 draft of new rules. |
 | China | Mostly not found (11.28); a 2021 draft is described but is not law. | MOT 船舶无线电台执照核发办法 ((89)交无委字75号, 1989), arts. 1 to 9 read (licensing only; current status not shown); MOT draft 水上无线电管理规定 (征求意见稿, comment period July to August 2021), arts. 1 to 78 read. |
@@ -380,7 +380,7 @@ Read: [Decreto 2061 de 1996](https://normograma.mintic.gov.co/mintic/compilacion
 
 ### 11.10 South Korea
 
-- The only text read is KLRI's English translation of the Radio Waves Act as amended to December 2000, which the site calls "for reference only". It requires permission to open a wireless station (art. 19(1)) and delegates detail to a presidential decree and ministerial decrees. The articles on operating within the permitted purpose, distress traffic and operating methods (21 onward) were not readable, and the current act was not read.
+- The only text read is KLRI's English translation of the Radio Waves Act as amended to December 2000, which the site calls "for reference only". It requires permission to open a wireless station (art. 19(1)) and delegates detail to a presidential decree and ministerial decrees. The articles on operating within the permitted purpose, distress traffic and operating methods (21 onward) were not readable, and the current act was not read. A later KLRI translation, as amended to Act 16019 (24 December 2018), was also tried: only articles 1 to 9-3 were readable, and they hold no operating rule.
 - **Points 1 to 3: not found.**
 
 ### 11.11 Ecuador
