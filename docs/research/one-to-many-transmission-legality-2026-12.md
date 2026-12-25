@@ -654,7 +654,10 @@ Points 1 to 3 per country, as for the Pacific. To cover each country once across
 | United Kingdom | Partly answered (12.2). | Ofcom terms and conditions for the Ship Radio and Ship Portable Radio Licence (version 1, published 18 May 2021), clauses 1 to 16 and schedules 1 to 3 read; version 2 (licences issued from 13 November 2022) not read; Wireless Telegraphy Act 2006 not read. |
 | Ireland | Not found (12.3). | Wireless Telegraphy (Ship Station Radio Licence) Regulations 2006 (S.I. 414/2006) on the Irish Statute Book: the site refused the request. |
 | France (with its Pacific territories) | Mostly not found (12.4). | ANFR licence and MMSI page read; the ship safety rules (arrêté of 23 November 1987, division 221, chapter 221-IV) on Légifrance refused the request. French Polynesia, New Caledonia and Wallis and Futuna not searched separately. |
-| Spain, Portugal, Germany, Poland, Denmark, Sweden, Finland, Estonia, Latvia, Lithuania | Not yet searched. | |
+| Germany | Partly answered (12.5). | Bundesnetzagentur general assignments Vfg. 52/2023 (mobile maritime and inland-waterway radio) and Vfg. 51/2023 (autonomous maritime radio devices), both valid to 31 December 2033, read in full; Seefunk page read in part; the TKG itself not read. |
+| Spain | Not found (12.6). | Real Decreto 1185/2006 (maritime radiocommunications on Spanish civil ships), BOE consolidated text: the site refused the request (robots rule). |
+| Portugal | Not found (12.7). | ANACOM maritime mobile service page: the site refused the request. |
+| Poland, Denmark, Sweden, Finland, Estonia, Latvia, Lithuania | Not yet searched. | |
 
 ### 12.2 United Kingdom
 
@@ -687,4 +690,36 @@ Read: the ANFR [licence and MMSI page](https://www.anfr.fr/gerer/radiomaritime/l
 
 - **Licence.** To use a fixed or portable VHF, with or without DSC, a Cospas-Sarsat beacon "ou tout autre équipement radioélectrique à bord d'un navire", "une autorisation administrative est exigée, celle-ci est appelée « licence »". It is free and renewed yearly. ANFR manages ship station licences by delegation from the Direction des Affaires Maritimes. No exemption was found.
 - **Identification.** The MMSI "devra être codé sur tous les équipements concernés" and may not be reused on another vessel.
+- **Points 1 to 3: not found.**
+
+### 12.5 Germany
+
+Read: Bundesnetzagentur [Vfg. 52/2023](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/MobilfunkDectWlanCBFunk/vfg52_2023.pdf?__blob=publicationFile&v=2), general assignment of frequencies for mobile maritime and inland-waterway radio (under s. 91 TKG 2021; valid to 31 December 2033), in full; [Vfg. 51/2023](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/MobilfunkDectWlanCBFunk/vfg51_2023.pdf?__blob=publicationFile&v=2), general assignment for autonomous maritime radio devices (AMRD; valid to 31 December 2033), in full; and the [Seefunk page](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/SpezielleAnwendungen/Seefunk/artikel.html) in part. The quotes come from PDF text extraction and should be checked against the PDFs before legal use.
+
+- **Licence.** Mobile maritime frequencies are "allgemein zugeteilt" (generally assigned) since 1 June 2013, but use needs a prior number assignment (Seefunk page): "Die Nutzung der Frequenzen setzt eine vorherige Erteilung einer Ship Station Licence" voraus (Vfg. 52/2023, I.1). Fixed stations ("ortsfeste Funkstellen") need an individual frequency assignment (preamble), so a shore gateway is outside this general assignment.
+- **Purpose and content.** "Die Frequenznutzung ist nur im Zusammenhang mit der bestimmungsgemäßen Aussendung von Nutzsignalen gestattet." Continuous signals, transmissions without message content and "rundfunkähnliche Aussendungen" (broadcast-like transmissions) "sind nicht gestattet" (I.2). For aircraft using maritime radio, use is "nur zur Kommunikation mit Seefunkstellen oder Schiffsfunkstellen zulässig" (I.7). Further rules are in Article 52 of the Radio Regulations, which the assignment cites.
+- **Data.** HF data frequencies and VDES data channels are assigned (II.2.2, II.4.1.1); channel 70 is DSC only (II.4.1.2).
+- **Automatic devices.** Vfg. 51/2023 covers AMRD, "mobile Funkstellen auf See, die unabhängig von einer See- bzw. Küstenfunkstelle senden". Group A (man-overboard devices with DSC and AIS, mobile AtoN) may in open-loop mode send a "DSC-Alarmierung an alle Schiffe", first to the own ship and only then to all ships (II.1.1). Group B covers other devices, limited to AIS channel 160.900 MHz, 100 mW and an antenna 1 m above the water (I.5, II.2). Transmissions without message content are not allowed (I.7). This expressly allows a device to call all ships on its own, but only for a person overboard.
+- **Identification.** Inland-waterway radio may not transmit without its ATIS identity (Vfg. 52/2023); AMRD must carry a nine-digit ITU-R M.585 identity (Vfg. 51/2023, I.1).
+- **Distress.** Channel 16 for aircraft is "nur für Notverkehr, Dringlichkeits- und Sicherheitsanrufe" (II.4.1.4); GMDSS frequencies follow Appendix 15 of the Radio Regulations. Relays and tests were not found.
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear**; must be a purposeful signal with message content (I.2) under RR Article 52. | **Not covered**; needs an individual assignment. | **Not allowed as a broadcast**; AMRD rules cover only listed device types. |
+| 2 | Automatic answers | **Not found.** | Not covered. | **Not found** outside AMRD group A alarms. |
+| 3 | Grid status to all | **Not allowed** if broadcast-like ("rundfunkähnliche Aussendungen", I.2). | Not covered. | **Not allowed** (I.2; Vfg. 51/2023 I.7 for content-free transmissions). |
+| 4a | Emergency to all | **Allowed** through distress, urgency and safety calls under the Radio Regulations. | Not covered. | **Allowed only** for man-overboard devices: DSC alert to all ships after the own ship (Vfg. 51/2023, II.1.1). |
+| 4b | Relays | **Not found.** | Not covered. | Not found. |
+| 5 | Tests | **Not found.** | Not covered. | Not found. |
+
+### 12.6 Spain
+
+Searched: Real Decreto 1185/2006, the regulation on maritime radiocommunications on board Spanish civil ships, on the BOE consolidated text; the site refused the request (robots rule).
+
+- **Points 1 to 3: not found.**
+
+### 12.7 Portugal
+
+Searched: ANACOM's page on the maritime mobile and maritime mobile-satellite service; the site refused the request. Decreto-Lei 73/2007 was found but not read.
+
 - **Points 1 to 3: not found.**
