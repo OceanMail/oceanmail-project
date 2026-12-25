@@ -278,7 +278,10 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Kiribati | Not found (11.36). | Communications Commission of Kiribati "Radiocommunications Rule" page refused the request; the Communications Act 2013 was not read. |
 | Tuvalu | Partly answered (11.37). | Telecommunications (Radio) Regulations, Cap. 35.05.2 (made 19 March 1984, 2008 Revised Edition), Tuvalu Trade Portal copy, read in full; the Telecommunications Act itself and any later amendment were not read. |
 | Nauru | Mostly not found (11.38). | Communications and Broadcasting (Radio Spectrum Management) Regulations 2024 (SL 17 of 2024, commenced 9 May 2024), RONLAW copy, regs 1 to 24(1)(a) read; regs 24(1)(b) to 88 came back only as a summary and are not used. |
-| Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
+| Marshall Islands | Mostly not found (11.39). | Radio Communication Act 1993 (40 MIRC Ch. 3, P.L. 1993-42, as revised 2003), Nitijela copy, read in full; the regulations made under s. 303 were not located. |
+| Federated States of Micronesia | Partly answered (11.40). | Chapter 5 "Authorized Radio Frequency Usage" of the radio regulations under the Radio Communications Act 1991 (FSM Code title 21), Department of Transportation, Communications and Infrastructure copy, ss. 5.0 to 5.14.2 read; the rest came back only as a summary and is not used; date and current status not shown; Annex C not read. |
+| Palau | Not found (11.41). | Radio Frequency Licensing Rules 2021 (draft for consultation, 15 September 2021), first half read; RPPL 10-17 (Telecommunications Regulatory Framework, 2017) is a scan with no readable text. |
+| Cook Islands, Niue | Not yet searched. | |
 
 ### 11.2 Australia
 
@@ -594,3 +597,35 @@ Read: [Communications and Broadcasting (Radio Spectrum Management) Regulations 2
 
 - **Licence.** "A person shall hold a valid radio spectrum licence issued by the Authority" to possess, install or use radio equipment (reg. 5(2)); doing so without one is an offence (reg. 5(3)). A "ship station licence" is a station licence the Authority may issue (reg. 18(1)(a)), where the ship has a valid Safety Radio Certificate (reg. 24(1)(a)). Licences are subject to the exemptions in Division 4 (reg. 9(4)), which was not read.
 - **Points 1 to 3: not found** in the part read.
+
+### 11.39 Marshall Islands
+
+Read: [Radio Communication Act 1993](https://rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/1993/1993-0042/1993-0042_1.pdf) (40 MIRC Ch. 3; P.L. 1993-42, amended by P.L. 1994-99, revised 2003), in full. The regulations the Secretary of Transportation and Communication issues under s. 303 were not located.
+
+- **Licence.** A "ship station" is a maritime mobile station "on board a vessel which is not permanently moored" (s. 302(u)). Licensing of stations is left to the regulations (s. 304(3)(d)); "No person has a right to possess or use radio transmission equipment" that does not comply with the Act or the regulations (s. 309).
+- **Distress.** The secrecy rule in s. 305 does not apply to communications "relating to a ship in distress" (s. 305(5)).
+- **Points 1 to 3: otherwise not found.**
+
+### 11.40 Federated States of Micronesia
+
+Read: [Chapter 5, Authorized Radio Frequency Usage](https://www.tci.gov.fm/documents/communications/regulations/fsmc-title21-ch05.pdf), of the regulations made under the FSM Radio Communications Act of 1991 (Code title 21), ss. 5.0 to 5.14.2. The rest (including violations and penalties) came back only as a summary and is not used. No date or status is shown, and the regulations may predate the Telecommunications Act 2014.
+
+- **Licence.** In general a licence is needed before any emitter is turned on (s. 5.1). But shipborne MF, HF and VHF radios "do not require an individual radio license"; "Such authorizations are granted by regulation", provided the equipment meets Annex C (s. 5.3.5(1); Annex C not read). Coast stations need a business radio licence (s. 5.3.5(1)); other maritime stations need a licence (s. 5.3.5(2)).
+- **Use.** Use "shall be made only as authorized" by the Department (s. 5.0). A maritime mobile station "is subject to the applicable provisions" of the ITU Radio Regulations (s. 5.9.2).
+- **Automatic operation.** "Stations which are entirely automatic in their operation" are "exempt from these requirements" on identification (s. 5.9.2(9)); automatic Morse identification is allowed for radiotelephone stations (s. 5.9.2(8)). Otherwise each station sends its call sign "at least once an hour" (s. 5.9.2(2)). This assumes automatic stations exist; it does not authorise them.
+- **Emergency.** "In an emergency it is permissible to operate temporarily on regularly assigned frequencies", ending once conditions are "substantially normal" (s. 5.2). Calls to all stations, relays and tests were not found.
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear**; ITU Radio Regulations apply (s. 5.9.2). | **Unclear.** | **Unclear.** |
+| 2 | Automatic answers | **Unclear**; fully automatic stations are contemplated (s. 5.9.2(9)). | **Unclear.** | **Unclear**; same. |
+| 3 | Grid status to all | **Unclear.** | **Unclear.** | **Unclear.** |
+| 4a | Emergency to all | **Allowed** temporarily on assigned frequencies (s. 5.2). | **Allowed** (s. 5.2). | **Unclear.** |
+| 4b | Relays | **Not found.** | Not found. | Not found. |
+| 5 | Tests | **Not found.** | Not found. | Not found. |
+
+### 11.41 Palau
+
+Searched: the [Radio Frequency Licensing Rules](https://www.palaugov.pw/wp-content/uploads/2022/06/Radio-Frequency-Licensing-Rules-Draft-for-APA-Rulemaking-2.pdf), marked "Draft for Consultation" (15 September 2021), first half read; and RPPL 10-17 (Telecommunications Regulatory Framework, 2017), whose PDF is a scan with no readable text. **The draft is not in force**: it would require a licence from the Bureau of Communications for any radio apparatus "on board any local vessel" operated in Palau. Its ship station and emergency rules were in the unread half.
+
+- **Points 1 to 3: not found** in force.
