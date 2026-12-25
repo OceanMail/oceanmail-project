@@ -264,7 +264,8 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Vietnam | Mostly not found (11.30). | Văn bản hợp nhất 20/2026/VBHN-NĐ-BKHCN (consolidated Nghị định 63/2023/NĐ-CP on the Radio Frequency Law, as amended to Nghị định 15/2026), Official Gazette 505-VBHN (9 September 2026), articles 1 to about 34 read; articles 35 onward not readable. |
 | Brunei | Partly answered (11.31). | Telecommunications (Radio-communication) Regulations 2013 (S 86/2013), AGC copy, read in full; the 2020 amendment (S 43/2020, schedule only) and sections 3 and 36 of the Telecommunications Order 2001 were not read; Radio Spectrum Plan 2014/2015, first third read. |
 | Cambodia | Not found (11.32). | Telecommunication Regulator of Cambodia prakas list, page 2 of 3 (no maritime prakas listed); pages 1 and 3 not read. |
-| North Korea, Timor-Leste | Not yet searched. | |
+| North Korea | Not found (11.33). | No official text located; only an unofficial English translation of the Radio Wave Control Law (2023 revision) by a private research site was found, and it was not used. |
+| Timor-Leste | Not found (11.34). | Autoridade Nacional de Comunicações legislation list (Decreto-Lei 15/2012 on the telecommunications sector, its 2024 amendment, Decreto do Governo 9/2008): no radio or maritime instrument listed; the decrees themselves were not read. |
 | Singapore | Not found (11.15). | Telecommunications (Radio-communication) Regulations on Singapore Statutes Online refused the request; IMDA ship station licence page returned headings only. |
 | Fiji | Partly answered (11.16). | Maritime Radio Regulations 2014 (Legal Notice 100, Maritime Transport Decree 2013) read in full; Telecommunications Authority of Fiji maritime station licence page read. |
 | Tonga | Partly answered (11.18). | Radiocommunication Act, Cap. 35.04, 2016 revised edition (last amended 2010), read in full. |
@@ -273,7 +274,8 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | Malaysia | Not found (11.22). | MCMC Class Assignment No. 1 of 2025 and the apparatus assignment guidelines refused the request. |
 | Indonesia | Partly answered (11.24). | Permenkominfo 10/2022 (maritime service frequency allocation, in force) read in full; Permenhub PM 4/2023 (maritime telecommunications and VTS) read to Pasal 33; its ship-station chapter (Pasal 40 onward) was not readable. |
 | Samoa | Not found (11.23). | Telecommunications Act 2005 (to s 22) and the National Spectrum Management Plan (2011) read; the Radio Spectrum Regulations, where operating rules would be, were not searched. |
-| Solomon Islands, Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
+| Solomon Islands | Not found (11.35). | Telecommunications Commission radio spectrum licensing page (last reviewed 19 September 2026) read; the Telecommunications Act 2009 and the National Radio Frequency Spectrum Plan were not read. |
+| Kiribati, Tuvalu, Nauru, Marshall Islands, Federated States of Micronesia, Palau, Cook Islands, Niue | Not yet searched. | |
 
 ### 11.2 Australia
 
@@ -539,3 +541,22 @@ Read: [Telecommunications (Radio-communication) Regulations, 2013](https://www.a
 Searched: the Telecommunication Regulator of Cambodia [prakas list](https://www.trc.gov.kh/en/laws-and-regulations/prakas/2/), page 2 of 3. It lists a 2010 prakas on type approval of radiocommunication equipment and a 2010 delegation of radiocommunication services, but no maritime prakas. Pages 1 and 3 were not read.
 
 - **Points 1 to 3: not found.**
+
+### 11.33 North Korea
+
+Searched: no official text of the Radio Wave Control Law (전파관리법) was located. A private research site publishes an unofficial English translation of the 2023 revision; it is not a primary source and was not used.
+
+- **Points 1 to 3: not found.**
+
+### 11.34 Timor-Leste
+
+Searched: the [Autoridade Nacional de Comunicações legislation list](https://www.anc.tl/pt/legislation/). It lists Decreto-Lei 15/2012 (telecommunications sector rules), its first amendment Decreto-Lei 31/2024, and Decreto do Governo 9/2008 (mobile services). No radio or maritime instrument is listed, and the decrees themselves were not read.
+
+- **Points 1 to 3: not found.**
+
+### 11.35 Solomon Islands
+
+Read: the Telecommunications Commission [radio spectrum licensing page](https://www.tcsi.org.sb/index.php/resources/licensing/radio-spectrum) (last reviewed 19 September 2026). Not read: Part 7 of the Telecommunications Act 2009 and the National Radio Frequency Spectrum Plan, which the page cites.
+
+- **Licence.** "The Commission issues radio frequency spectrum licences" for services that include "Maritime radio services" (form TC001). No exemption was found.
+- **Points 1 to 3: not found.** The page sets no operating conditions.
