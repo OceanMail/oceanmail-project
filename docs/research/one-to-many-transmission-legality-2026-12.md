@@ -259,7 +259,9 @@ For these regions the issue asks for points 1 to 3 per country. Each country is 
 | South Korea | Not found (11.10). | KLRI English translation of the Radio Waves Act, as amended to December 2000 only, articles 1 to 20 read; the operating articles (21 onward) were not readable; no current text read. |
 | Taiwan | Not found (11.14). | Administrative Regulations on the Ship Radio Station (law.moj.gov.tw, pcode K0070041): the site refused the request (robots rule). |
 | Russia | Not found (11.20). | Rules of radiocommunication of the maritime mobile service (order 137/190/291 of 4 November 2000): the official portal (pravo.gov.ru) and Garant refused the request, as did Garant's page on a 2022 draft of new rules. |
-| North Korea, China, Vietnam, Cambodia, Thailand, Brunei, Timor-Leste | Not yet searched. | |
+| China | Mostly not found (11.28); a 2021 draft is described but is not law. | MOT 船舶无线电台执照核发办法 ((89)交无委字75号, 1989), arts. 1 to 9 read (licensing only; current status not shown); MOT draft 水上无线电管理规定 (征求意见稿, comment period July to August 2021), arts. 1 to 78 read. |
+| Thailand | Partly answered (11.29). | NBTC notification on criteria for using frequencies in the maritime mobile service (30 November 2020, in force 6 July 2021), Marine Department copy with English translation, read in full; the Thai PDF was not read. |
+| North Korea, Vietnam, Cambodia, Brunei, Timor-Leste | Not yet searched. | |
 | Singapore | Not found (11.15). | Telecommunications (Radio-communication) Regulations on Singapore Statutes Online refused the request; IMDA ship station licence page returned headings only. |
 | Fiji | Partly answered (11.16). | Maritime Radio Regulations 2014 (Legal Notice 100, Maritime Transport Decree 2013) read in full; Telecommunications Authority of Fiji maritime station licence page read. |
 | Tonga | Partly answered (11.18). | Radiocommunication Act, Cap. 35.04, 2016 revised edition (last amended 2010), read in full. |
@@ -476,3 +478,29 @@ Searched: the Dirección General de la Marina Mercante circular "Comunicado CONA
 Searched: the Reglamento General de Radio-comunicaciones on the Asamblea Nacional legislation database (legislacion.asamblea.gob.ni); the site refused the request (robots rule). No TELCOR maritime rule was located.
 
 - **Points 1 to 3: not found.**
+
+### 11.28 China
+
+Read: [船舶无线电台执照核发办法](https://xxgk.mot.gov.cn/2020/gz/202112/W020220809587141892370.pdf) (Ministry of Transport, (89)交无委字75号, in force from 10 February 1989; no amendment shown, current status not confirmed), all nine articles; [水上无线电管理规定（征求意见稿）](https://zqyj.chinalaw.gov.cn/readmore?id=4477&listType=2) (Ministry of Transport draft for comment, 2021), all 78 articles. **The draft is not in force** (its art. 78 leaves the start date blank); it is reported only to show the direction of travel.
+
+- **Licence (in force).** A ship's radio station "必须持有船舶无线电台执照，方准使用" (must hold a ship radio station licence before use) (1989 rules, art. 7). No exemption for small or pleasure craft was found.
+- **Points 1 to 3 in force: not found.** The 1989 rules cover licensing only.
+- **Draft only.** Use must follow the licence and "不得擅自扩大使用范围或者改变其用途" (art. 15); "核准频率以外的发射" and superfluous or unidentified transmissions are banned (art. 37). Calls that need a shore relay go through a licensed coast station or satellite gateway (art. 48). Distress has "绝对优先权" (art. 42), and in distress any necessary means may be used (arts. 45 to 46). Calls to all stations, ship broadcasts and tests were not found.
+
+### 11.29 Thailand
+
+Read: [NBTC notification on criteria for using frequencies in the maritime mobile service](https://laws.md.go.th/laws-implement/home/detail/222/?sID=222) (signed 30 November 2020, in force 6 July 2021; replaces the 2018 notification), Marine Department copy with an English translation, in full. The page says the Thai PDF is authoritative; it was not read.
+
+- **Licence.** Users must also hold the relevant radiocommunication licence (clause 10); NBTC assigns the call sign or MMSI (clause 8). Fishing vessels are exempt from the application fee only (clause 10). No small-craft exemption was found.
+- **Purpose.** Use "ต้องเป็นไปเพื่อวัตถุประสงค์อย่างหนึ่งอย่างใดดังต่อไปนี้" (must serve one of the listed purposes) (clause 5): ship movement and navigation safety data, ship-to-shore or ship-to-ship communication, emergency or search and rescue, and on-board communication. Voice users and MMSI equipment must identify themselves under RR Article 19 (clause 9).
+- **Calls to all stations, automatic operation, HF data, relays, tests:** not found. "Automatic" appears only in the name of AIS (appendix item 8).
+- **Distress.** Emergency and search and rescue are a permitted purpose (clause 5(3)); EPIRB and SART bands are listed (appendix items 6 and 7). Priority order was not found.
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear.** Ship-to-ship and ship-to-shore communication is a permitted purpose (clause 5(2)); calls to all are not addressed. | **Unclear.** | **Unclear.** |
+| 2 | Automatic answers | **Not found.** | Not found. | Not found. |
+| 3 | Grid status to all | **Unclear**; must fit a clause 5 purpose. | **Unclear.** | **Unclear.** |
+| 4a | Emergency to all | **Likely allowed** as an emergency purpose (clause 5(3)). | **Likely allowed** (clause 5(3)). | **Unclear.** |
+| 4b | Relays | **Not found.** | Not found. | Not found. |
+| 5 | Tests | **Not found.** | Not found. | Not found. |
