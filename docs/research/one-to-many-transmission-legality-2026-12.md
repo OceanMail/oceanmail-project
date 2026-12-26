@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found) **and the North Atlantic** (section 13: Iceland, the Faroe Islands and Greenland).
+Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found) **the North Atlantic** (section 13: Iceland, the Faroe Islands and Greenland) **and the North Sea** (section 14: Belgium, the Netherlands and Norway; no rules on use found).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -853,3 +853,34 @@ Read: [Kunngerð nr. 7 of 23 January 2015](https://logir.fo/Kunngerd/7-fra-23-01
 Read: the Telecommunications authority of Greenland's [page on maritime radio stations](https://www.aqutsisut.gl/en/radio/maritime-radio-stations) (undated). The authority "issues, upon application, a callsign and identification number" for maritime radio on registered ships, land stations and seamarks, and only that call sign or identification number may be used. A land station must also use its geographical name followed by "radio". The page cites no law, and the authority's laws page was not read.
 
 - **Points 1 to 3: not found.**
+
+## 14. North Sea
+
+Points 1 to 3 per country, as for the Pacific. This section takes the North Sea countries left out of section 12: Belgium, the Netherlands and Norway. Every country here has been searched once; "Not found" lists what was searched.
+
+### 14.1 Status by country
+
+| Country | Status | Sources searched |
+|---|---|---|
+| Belgium | Not found (14.2). | BIPT page on maritime radio for private use: the fetch failed with a server error. |
+| Netherlands | Mostly not found (14.3). | Regeling gebruik van frequentieruimte zonder vergunning en zonder meldingsplicht 2015 (BWBR0036378, version in force from 1 July 2025), wetten.overheid.nl, read in full; Regeling gebruik van frequentieruimte met meldingsplicht 2015 (BWBR0036375): the site returned a bot check instead of the text. |
+| Norway | Mostly not found (14.4). | Fribruksforskriften (FOR-2012-01-19-77) on Lovdata: the site refused the request (robots rule). Norwegian Maritime Authority pages on VHF for leisure boats and on radio licences for vessels read in full; the regulation on licences they cite was not read. |
+
+### 14.2 Belgium
+
+Searched: the BIPT (Belgian Institute for Postal Services and Telecommunications) page on maritime radio for private use; the fetch failed with a server error. No regulation was read.
+
+- **Points 1 to 3: not found.**
+
+### 14.3 Netherlands
+
+Read: the [Regeling gebruik van frequentieruimte zonder vergunning en zonder meldingsplicht 2015](https://wetten.overheid.nl/BWBR0036378/2025-07-01/0) (BWBR0036378, version in force from 1 July 2025), in full. On the maritime side it exempts only maritime radar, SART and radar target enhancers from the licence duty, "met inachtneming van de daarbij behorende gebruiksvoorschriften" (art. 2(2)(n) and annex 10), and mobile network base stations on board ships (art. 2(2)(k)), which must be switched off within 2 nautical miles of the coast (annex 7, part C). Its satellite-terminal exemption leaves out "maritiem mobiele communicatie en het nood-, spoed en veiligheidsverkeer" (art. 2(2)(b)). Ship VHF, DSC and AIS are not in it; the companion regulation with a notification duty (BWBR0036375), which it refers to, could not be read.
+
+- **Points 1 to 3: not found.** The only general condition is that no harmful interference is caused (art. 3(c)).
+
+### 14.4 Norway
+
+Read: two Norwegian Maritime Authority (Sjøfartsdirektoratet) pages, [VHF for leisure boats](https://www.sdir.no/fritidsbat/maritim-radio-for-fritidsbatbrukere/dette-trenger-du-vhf-pa-1-2-3/) and [radio licences for vessels](https://www.sdir.no/naringsfartoy/radiolisens-for-yrkesfartoy/) (undated). The regulation itself (fribruksforskriften on Lovdata) was refused, and the licence regulation the pages cite was not read.
+
+- **Licence.** The vessel page says a licence for maritime radio on board is required under the Electronic Communications Act and the licence regulation, and "Kravet gjelder for både fritidsfartøy og yrkesfartøy". Since 1 January 2026 the Maritime Authority issues maritime radio licences; Nkom still issues licences for use on land. The licence gives the vessel a call sign and a nine-digit MMSI, and the licence document must be kept on board. The leisure page lists the SRC certificate as the first step.
+- **Points 2 and 3: not found.** The leisure page notes only that on VHF everyone nearby hears what you say, and that the MMSI must be stored in a DSC radio for the distress button to work.
