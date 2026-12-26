@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **and coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found).
+Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found) **and the North Atlantic** (section 13: Iceland, the Faroe Islands and Greenland).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -796,5 +796,60 @@ Read: [Cabinet Regulation No. 30](https://likumi.lv/ta/id/279823) "Kuģu radio u
 ### 12.14 Lithuania
 
 Searched: RRT order 1V-893 on the list of frequencies usable without a separate licence, on e-tar.lt; the site refused the request (robots rule). The RRT [frequency-use page](https://rrt.lt/veiklos-sritys/elektroniniai-rysiai/radijo-spektras/radijo-dazniu-naudojimas) says only that the national frequency allocation table sets "kokios paskirties ir kurios radijo dažnių juostos gali būti naudojamos be atskiro RRT leidimo"; it has no maritime rules in the part read.
+
+- **Points 1 to 3: not found.**
+
+## 13. North Atlantic
+
+Points 1 to 3 per country, as for the Pacific. This section takes the North Atlantic islands left out of section 12: Iceland, the Faroe Islands and Greenland. Every country here has been searched once; "Not found" lists what was searched.
+
+### 13.1 Status by country
+
+| Country | Status | Sources searched |
+|---|---|---|
+| Iceland | Partly answered (13.2); amendments not read. | Regulation 53/2000 on radio equipment and radio communication of Icelandic ships (20 January 2000), reglugerd.is, read in full as shown; amendments 956/2008, 124/2009 and 529/2024 listed but not read, and the page does not say whether they are merged into the text. |
+| Faroe Islands | Partly answered (13.3); current status not confirmed. | Kunngerð nr. 7 of 23 January 2015 from Fjarskiftiseftirlitið on use of radio frequencies without an individual licence, as amended by nr. 109 of 26 October 2016, logir.fo, sections 1 to 22 and annex 1 (maritime) read; annexes 4 to 6 came back only as a summary and are not used; the amending order was not read and the page's status marker could not be read. |
+| Greenland | Mostly not found (13.4). | Telestyrelsen (Telecommunications authority of Greenland) page on maritime radio stations read in full; it cites no law; the authority's laws page was not read. |
+
+### 13.2 Iceland
+
+Read: [Regulation 53/2000](https://www.reglugerd.is/reglugerdir/eftir-raduneytum/samgonguraduneyti/nr/741) "Reglugerð um fjarskiptabúnað og fjarskipti íslenskra skipa" (Ministry of Transport, 20 January 2000), as shown on reglugerd.is. It applies to all ships on the Icelandic register (arts. 1 and 2). Three later amending regulations (956/2008, 124/2009, 529/2024) were not read, so any change they made is not covered.
+
+- **Licence.** The Post and Telecom Administration (now Fjarskiptastofa) "gefur út leyfisbréf fyrir notkun fjarskiptatækja" and supervises their use (art. 1(b)). No exemption for leisure craft was found. Operators must hold a certificate under the ITU Radio Regulations (art. 15).
+- **Conditions.** General radio traffic is defined as "Fjarskipti sem tengjast hvers kyns rekstri, önnur en neyðar-, háska- og öryggissendingar" (art. 2). The required functions include general traffic with coast stations and other land systems (art. 4(h)) and with other ships (art. 4(i)), and sending and receiving maritime safety information (art. 4(g)). Equipment must be clearly marked with the call sign, register number and other codes (art. 5(e)). A group call is defined only as a call to a predefined group of ships (art. 2). The DSC watch on channel 70 and 2187.5 kHz may be kept with a scanning receiver (art. 11(d)).
+- **Calls to all stations, broadcasts by a ship, AIS, relays:** not found. Article 11 covers only a continuous watch for safety broadcasts.
+- **Distress.** Nothing in the regulation prevents a ship, lifeboat or person in distress from using any means to attract attention (art. 1). Ships must be able to send distress calls to shore by at least two separate and independent means (art. 4(a)) and send and receive distress calls from ships (art. 4(c)). No priority rule was found. All distress and safety traffic is logged (art. 16(a)).
+- **Tests.** Not found; the equipment is inspected yearly (art. 1(c)).
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Not found**; only calls to a predefined group are defined (art. 2). | Not covered. | **Not found.** |
+| 2 | Automatic answers | **Not found.** | Not covered. | Not found. |
+| 3 | Grid status to all | **Not found**; safety information may be sent (art. 4(g)), but only as an equipment function. | Not covered. | **Not found.** |
+| 4a | Emergency to all | **Allowed** in distress by any means (art. 1). | Not covered. | **Unclear**; automatic beacons are defined (art. 2), not other automatic senders. |
+| 4b | Relays | **Not found.** | Not covered. | Not found. |
+| 5 | Tests | **Not found.** | Not covered. | Not found. |
+
+### 13.3 Faroe Islands
+
+Read: [Kunngerð nr. 7 of 23 January 2015](https://logir.fo/Kunngerd/7-fra-23-01-2015-fra-Fjarskiftiseftirlitinum-um-nytslu-av-radiofrekvensum-uttan-einstaklingaloyvi-umframt-ahugavarparaprogv-og) from Fjarskiftiseftirlitið on use of radio frequencies without an individual licence, as amended by kunngerð nr. 109 of 26 October 2016, sections 1 to 22 and annex 1 (maritime). The amending order was not read, and whether the order is still in force could not be confirmed from the page. It follows the same pattern as the Danish order in 12.8.
+
+- **Licence.** The maritime frequencies in annex 1 "kunnu nýtast umborð á skipum uttan einstaklingaloyvi" (s. 2(1)), but not by land stations, including navigation marks (s. 2(2)). Use requires a valid call sign and identification number from Fjarskiftiseftirlitið (annex 1, item 2), and most maritime frequencies may be used only by a certificate holder or under one's supervision (annex 1, item 2).
+- **Conditions.** Lowest power needed for safe communication (item 3.2). "Tað mugu ikki sendast følsk ella villleiðandi boð ella óneyðug boð" (item 3.3). The same item bars "Útvarpingar ella sendingar uttan samleika", which reads as barring broadcasts as well as unidentified transmissions; it may also be read as barring only unidentified ones. Ships may not stay in or off Faroese waters in order to run radio transmission services (item 3.1). In a Faroese harbour, ship radio may be used only for distress traffic, except VHF, shore-station equipment and internal ship communication (item 3.4).
+- **Calls to all stations, automatic operation, data, relays, tests:** not found.
+- **Distress.** 406 MHz distress equipment must not be used on land (annex 1, item 1.6.3); distress traffic is allowed even in harbour (item 3.4).
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear**; must be identified and not unnecessary (item 3.3). | **Not covered**; land stations are outside the exemption (s. 2(2)). | **Unclear.** |
+| 2 | Automatic answers | **Not found.** | Not covered. | Not found. |
+| 3 | Grid status to all | **Unclear**; may count as a broadcast (item 3.3). | Not covered. | **Unclear.** |
+| 4a | Emergency to all | **Allowed**; distress traffic is allowed even in harbour (item 3.4). | Not covered. | **Unclear.** |
+| 4b | Relays | **Not found.** | Not covered. | Not found. |
+| 5 | Tests | **Not found.** | Not covered. | Not found. |
+
+### 13.4 Greenland
+
+Read: the Telecommunications authority of Greenland's [page on maritime radio stations](https://www.aqutsisut.gl/en/radio/maritime-radio-stations) (undated). The authority "issues, upon application, a callsign and identification number" for maritime radio on registered ships, land stations and seamarks, and only that call sign or identification number may be used. A land station must also use its geographical name followed by "radio". The page cites no law, and the authority's laws page was not read.
 
 - **Points 1 to 3: not found.**
