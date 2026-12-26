@@ -896,13 +896,13 @@ Points 1 to 3 per country, as for the Pacific. This section takes every Mediterr
 | Italy | Mostly not found (15.2). | Ministry of Enterprises (MIMIT) page on the maritime radio service (last changed 14 December 2026) read; the Electronic Communications Code (D.Lgs. 259/2003) on the Parliament site: the fetch failed. |
 | Malta | Partly answered (15.3). | General Authorisations (Radiocommunications Apparatus) Regulations, S.L. 399.40 (Legal Notice 7 of 2008, amended to Legal Notice 150 of 2020), MCA consolidated PDF: regulations 1 to 11, the first schedule (VHF maritime apparatus) and the start of the annex read; the rest came back only as a summary and is not used. |
 | Croatia | Mostly not found (15.4). | HAKOM rulebook on conditions for assigning and using radio spectrum (NN 45/12 to 139/21, consolidated text), articles 1 to 59(1) read; the frequency allocation table it relies on was not read. |
-| Slovenia | Not yet searched. | |
+| Slovenia | Not found (15.5). | AKOS archive page on stations on vessels and aircraft: the site's robots file could not be read, so the page was not fetched. |
 | Bosnia and Herzegovina | Not yet searched. | |
 | Montenegro | Not yet searched. | |
 | Albania | Not yet searched. | |
-| Greece | Not yet searched. | |
+| Greece | Mostly not found (15.6). | National Registry of Administrative Public Services entry on the ship telecommunications station licence (last updated 1 December 2026) read in full; the decrees it cites were not read. |
 | Turkey | Not yet searched. | |
-| Cyprus | Not yet searched. | |
+| Cyprus | Not found (15.7). | Shipping Deputy Ministry page on LRIT and radio communications: the site refused the request. |
 | Syria | Not yet searched. | |
 | Lebanon | Not yet searched. | |
 | Israel | Not yet searched. | |
@@ -945,3 +945,21 @@ Read: HAKOM's [rulebook on conditions for assigning and using radio spectrum](ht
 - **Licence.** A licence for spectrum use on a vessel is one of the licence types (art. 11(2)); one licence covers all stations on the same vessel (art. 15(4)) and names its selective call numbers "(SSFC i MMSI/DSC)" and call sign (art. 15(3)). A ship call sign starts with "9A" (art. 49(3)), and the vessel's name is its second identifier (art. 50(3)).
 - **Conditions.** A station "se prigodom odašiljanja mora identificirati pomoću pozivne oznake ili drugog znaka identifikacije" (art. 48(1)); a station that automatically sends a distress signal needs no call sign (art. 48(4)). Calls to all stations, broadcasts and data: not found.
 - **Distress.** Distress traffic "imaju prednost u prijenosu putem svih radijskih postaja" (art. 53(1)), may use frequencies other than those assigned (art. 53(2)), and a licence holder who receives a distress call must stop work, answer and put the station at its disposal (art. 53(3)). Relays and tests: not found.
+
+### 15.5 Slovenia
+
+Searched: the AKOS (Agency for Communication Networks and Services) archive page on stations on vessels and aircraft; the page was not fetched because the site's robots file could not be read.
+
+- **Points 1 to 3: not found.**
+
+### 15.6 Greece
+
+Read: the National Registry of Administrative Public Services entry for the [ship telecommunications station installation and operation licence](https://en.mitos.gov.gr/index.php/%CE%94%CE%94:Ship_telecommunications_station_installation_and_operation_licence) (last updated 1 December 2026). The licence is issued by the Ship Inspection Directorate of the Ministry of Maritime Affairs and Insular Policy to shipping enterprises, under Presidential Decree 362/1984 ("Implementation of a telecommunications regulation for Greek merchant ships"), Ministerial Decision 1218.83/1995 and Circular 2333.3/35292/2021. Pleasure craft are not mentioned. The decrees themselves were not read.
+
+- **Points 1 to 3: not found.** The entry lists only the documents and fees, including an EPIRB programming certificate when a beacon is first installed or replaced.
+
+### 15.7 Cyprus
+
+Searched: the Shipping Deputy Ministry page on LRIT and radio communications; the site refused the request.
+
+- **Points 1 to 3: not found.**
