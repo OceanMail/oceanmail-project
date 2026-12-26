@@ -660,7 +660,9 @@ Points 1 to 3 per country, as for the Pacific. To cover each country once across
 | Denmark | Partly answered (12.8); current status of the order not confirmed. | Bekendtgørelse nr. 2234 of 1 December 2021 on use of radio frequencies without a licence (in force 1 January 2022), retsinformation PDF, sections 1 to 22 and annex 1 read; the rest came back only as a summary and is not used; whether a later order has replaced it was not checked. |
 | Sweden | Mostly not found (12.9). | PTSFS 2025:1 on exemptions from the licence duty (decided 20 February 2025), read to chapter 3, section 223; the entry-into-force provision was cut off. |
 | Poland | Mostly not found (12.10). | UKE page on maritime and inland-waterway permits (18 December 2026) read in full; the Minister of Digital Affairs' regulation of 12 November 2026 (Dz. U. 2026 poz. 1500) not read. |
-| Finland, Estonia, Latvia, Lithuania | Not yet searched. | |
+| Finland | Not found (12.11). | Traficom regulation 15 AV/2025 M on licence-exempt radio transmitters (in force 31 March 2025) read in full: it does not cover maritime VHF, DSC, AIS or beacons. |
+| Estonia | Not found (12.12). | Regulation on conditions for licence-exempt radio equipment on Riigi Teataja: the page needs JavaScript and returned no text. |
+| Latvia, Lithuania | Not yet searched. | |
 
 ### 12.2 United Kingdom
 
@@ -758,3 +760,15 @@ Read: UKE (Office of Electronic Communications) [page on maritime and inland-wat
 
 - **Licence.** A ship station needs a radio permit (form rm-s, valid up to 10 years); operating maritime transmitters "wymaga posiadania świadectwa operatora urządzeń radiowych". Since 17 November 2026, autonomous maritime radio devices (AMRD) may be used without a permit under a regulation of the Minister of Digital Affairs of 12 November 2026 (s. 3(1)(15) and annex 17; items 1 to 3 are man-overboard devices). No exemption for leisure craft was found.
 - **Points 1 to 3: not found.** Handheld radios are limited to the maritime and inland-waterway service in Polish waters.
+
+### 12.11 Finland
+
+Read: Traficom [regulation 15 AV/2025 M](https://www.traficom.fi/files/media/regulation/M%C3%A4%C3%A4r%C3%A4ys%2015AV2025M.pdf) on the common frequencies and use of licence-exempt radio transmitters (given 27 March 2025, in force 31 March 2025), in full. It covers ship-borne mobile network base stations and satellite terminals but not maritime VHF, DSC, AIS or distress beacons, so those appear to need a Traficom licence; the licence terms were not read.
+
+- **Points 1 to 3: not found.**
+
+### 12.12 Estonia
+
+Searched: the regulation on conditions of use and technical requirements for licence-exempt radio equipment on Riigi Teataja; the page needs JavaScript and returned no text.
+
+- **Points 1 to 3: not found.**
