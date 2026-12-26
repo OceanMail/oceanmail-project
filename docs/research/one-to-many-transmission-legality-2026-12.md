@@ -895,17 +895,17 @@ Points 1 to 3 per country, as for the Pacific. This section takes every Mediterr
 |---|---|---|
 | Italy | Mostly not found (15.2). | Ministry of Enterprises (MIMIT) page on the maritime radio service (last changed 14 December 2026) read; the Electronic Communications Code (D.Lgs. 259/2003) on the Parliament site: the fetch failed. |
 | Malta | Partly answered (15.3). | General Authorisations (Radiocommunications Apparatus) Regulations, S.L. 399.40 (Legal Notice 7 of 2008, amended to Legal Notice 150 of 2020), MCA consolidated PDF: regulations 1 to 11, the first schedule (VHF maritime apparatus) and the start of the annex read; the rest came back only as a summary and is not used. |
-| Croatia | Mostly not found (15.4). | HAKOM rulebook on conditions for assigning and using radio spectrum (NN 45/12 to 139/21, consolidated text), articles 1 to 59(1) read; the frequency allocation table it relies on was not read. |
+| Croatia | Mostly not found (15.4). | HAKOM rulebook on conditions for assigning and using radio spectrum (NN 45/12 to 139/21, consolidated text), articles 1 to 59(1) read; the frequency allocation table it relies on was not read; HAKOM's page on radio on vessels: the fetch failed. |
 | Slovenia | Not found (15.5). | AKOS archive page on stations on vessels and aircraft: the site's robots file could not be read, so the page was not fetched. |
 | Bosnia and Herzegovina | Not yet searched. | |
 | Montenegro | Not yet searched. | |
 | Albania | Not yet searched. | |
 | Greece | Mostly not found (15.6). | National Registry of Administrative Public Services entry on the ship telecommunications station licence (last updated 1 December 2026) read in full; the decrees it cites were not read. |
-| Turkey | Not yet searched. | |
+| Turkey | Not found (15.8). | A regulation on mevzuat.gov.tr (no. 15390) found by a search for ship radio licences: the site's robots file could not be read, so it was not fetched; its title was not confirmed. |
 | Cyprus | Not found (15.7). | Shipping Deputy Ministry page on LRIT and radio communications: the site refused the request. |
 | Syria | Not yet searched. | |
 | Lebanon | Not yet searched. | |
-| Israel | Not yet searched. | |
+| Israel | Mostly not found (15.9). | Ministry of Communications service page on the wireless station licence in the maritime field (last updated 16 August 2023) read in full; the Wireless Telegraphy Ordinance and the 1987 regulations it cites were not read. |
 | Palestine (Gaza) | Not yet searched. | |
 | Egypt | Not yet searched. | |
 | Libya | Not yet searched. | |
@@ -963,3 +963,15 @@ Read: the National Registry of Administrative Public Services entry for the [shi
 Searched: the Shipping Deputy Ministry page on LRIT and radio communications; the site refused the request.
 
 - **Points 1 to 3: not found.**
+
+### 15.8 Turkey
+
+Searched: a regulation on mevzuat.gov.tr (no. 15390) that a search for ship radio licences returned; the site's robots file could not be read, so it was not fetched, and its title was not confirmed. No other source was read.
+
+- **Points 1 to 3: not found.**
+
+### 15.9 Israel
+
+Read: the Ministry of Communications service page on the [wireless station licence in the maritime field](https://www.gov.il/he/service/license-operate-wireless-station-in-maritime-field) (last updated 16 August 2023). Wireless devices for use on a vessel "נדרשים ברישיון אלחוט שמתאים לתחום הימי" (need a wireless licence suited to the maritime field), issued under section 4C of the Wireless Telegraphy Ordinance [New Version], 1972 by the official in charge of radio frequency management. A vessel applies with its registration from the Shipping and Ports Authority, and the equipment needs a valid type approval. Pleasure craft are not named separately. The Ordinance and the Wireless Telegraphy (Licences, Certificates and Fees) Regulations, 1987 were not read.
+
+- **Points 2 and 3: not found.** The page covers licensing only.
