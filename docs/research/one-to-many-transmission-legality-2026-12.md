@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found) **the North Atlantic** (section 13: Iceland, the Faroe Islands and Greenland) **and the North Sea** (section 14: Belgium, the Netherlands and Norway; no rules on use found).
+Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found) **the North Atlantic** (section 13: Iceland, the Faroe Islands and Greenland) **the North Sea** (section 14: Belgium, the Netherlands and Norway; no rules on use found) **and the Mediterranean so far** (section 15).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -884,3 +884,64 @@ Read: two Norwegian Maritime Authority (Sjøfartsdirektoratet) pages, [VHF for l
 
 - **Licence.** The vessel page says a licence for maritime radio on board is required under the Electronic Communications Act and the licence regulation, and "Kravet gjelder for både fritidsfartøy og yrkesfartøy". Since 1 January 2026 the Maritime Authority issues maritime radio licences; Nkom still issues licences for use on land. The licence gives the vessel a call sign and a nine-digit MMSI, and the licence document must be kept on board. The leisure page lists the SRC certificate as the first step.
 - **Points 2 and 3: not found.** The leisure page notes only that on VHF everyone nearby hears what you say, and that the MMSI must be stored in a DSC radio for the distress button to work.
+
+## 15. Mediterranean (in progress)
+
+Points 1 to 3 per country, as for the Pacific. This section takes every Mediterranean coast not covered earlier; France and Spain are in section 12, and Gibraltar falls under the United Kingdom (12.2). Morocco is covered here for both its coasts. "Not found" lists what was searched; **Not yet searched** means no search has been made yet.
+
+### 15.1 Status by country
+
+| Country | Status | Sources searched |
+|---|---|---|
+| Italy | Mostly not found (15.2). | Ministry of Enterprises (MIMIT) page on the maritime radio service (last changed 14 December 2026) read; the Electronic Communications Code (D.Lgs. 259/2003) on the Parliament site: the fetch failed. |
+| Malta | Partly answered (15.3). | General Authorisations (Radiocommunications Apparatus) Regulations, S.L. 399.40 (Legal Notice 7 of 2008, amended to Legal Notice 150 of 2020), MCA consolidated PDF: regulations 1 to 11, the first schedule (VHF maritime apparatus) and the start of the annex read; the rest came back only as a summary and is not used. |
+| Croatia | Mostly not found (15.4). | HAKOM rulebook on conditions for assigning and using radio spectrum (NN 45/12 to 139/21, consolidated text), articles 1 to 59(1) read; the frequency allocation table it relies on was not read. |
+| Slovenia | Not yet searched. | |
+| Bosnia and Herzegovina | Not yet searched. | |
+| Montenegro | Not yet searched. | |
+| Albania | Not yet searched. | |
+| Greece | Not yet searched. | |
+| Turkey | Not yet searched. | |
+| Cyprus | Not yet searched. | |
+| Syria | Not yet searched. | |
+| Lebanon | Not yet searched. | |
+| Israel | Not yet searched. | |
+| Palestine (Gaza) | Not yet searched. | |
+| Egypt | Not yet searched. | |
+| Libya | Not yet searched. | |
+| Tunisia | Not yet searched. | |
+| Algeria | Not yet searched. | |
+| Morocco (both coasts) | Not yet searched. | |
+| Monaco | Not yet searched. | |
+
+### 15.2 Italy
+
+Read: the MIMIT [maritime radio service page](https://www.mimit.gov.it/it/comunicazioni/radio/autorizzazioni-e-licenze/servizio-radioelettrico-marittimo) (last changed 14 December 2026). It cites articles 164 and 165 of the Electronic Communications Code for the maritime mobile service; the Code itself could not be read.
+
+- **Licence.** Pleasure craft need a "Licenza di esercizio radioelettrico" for the installed radio and an operator certificate; for sets up to 50 W on craft under 150 GT a certificate without exam is available, provided DSC functions are not "attivate". On ships of any type, use of radio equipment requires an operator certificate (GOC, ROC, LRC or SRC). MMSIs follow article 19 of the ITU Radio Regulations; for pleasure craft their assignment "è delegata agli Ispettorati Territoriali".
+- **Points 2 and 3: not found.** The page describes only what an EPIRB does and how to report a false alert.
+
+### 15.3 Malta
+
+Read: the [General Authorisations (Radiocommunications Apparatus) Regulations](https://www.mca.org.mt/sites/default/files/pageattachments/sl%20399.40%20as%20on%2030%20July%202021%20consolidated.pdf) (S.L. 399.40; Legal Notice 7 of 2008, as amended up to Legal Notice 150 of 2020), regulations 1 to 11 and the first schedule. The first schedule is a general authorisation (no individual licence) for "any person installing or using VHF Maritime Apparatus" on a ship registered under the Merchant Shipping Act or the Fisheries Conservation and Management Act, except apparatus installed permanently on SOLAS ships. The rest of the schedules came back only as a summary and are not used.
+
+- **Licence and conditions.** The user must hold "as a minimum, an SRC" or a qualification recognised by Transport Malta, except for search and rescue and navigation-safety communications (first schedule, para. 4). The ship must have a call sign from the competent authority (para. 6(1)) and, if it has DSC, an MMSI (para. 7(1)); handheld DSC sets need built-in satellite positioning and their own identification number (para. 8). Apparatus "shall only be installed and, or used from on board a ship" (para. 3). Use must follow the ITU Radio Regulations (para. 9(1)), on VHF maritime channels only in territorial waters (para. 9(2)), at no more than 25 W (para. 9(6)). The call sign is used at the start of each transmission (para. 6(4)). Transmitting false or deceptive distress, urgency, safety or identification signals is an offence with a fine of up to €25,000 (reg. 6). Channel 70 is "to be used exclusively for digital selective calling for distress, safety and calling" (annex, note j).
+- **Calls to all stations, broadcasts, automatic operation, data, relays, tests:** not found in the part read. "Safety" is defined as "the transmission of an important navigational or meteorological warning" (para. 2).
+- **Distress.** "priority is at all times given to distress and safety related communications" (para. 10(1)); channel 16 use is kept to a minimum and under one minute (para. 10(2)); users listen first (para. 10(3)) and "shall accept, with absolute priority and in all instances, distress calls and messages" (para. 10(4)).
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear**; must follow the Radio Regulations and identify by call sign (paras. 9(1) and 6(4)). | **Not covered**; the apparatus may be used only on board a ship (para. 3). | **Not found.** |
+| 2 | Automatic answers | **Not found.** | Not covered. | Not found. |
+| 3 | Grid status to all | **Unclear**; only navigational or meteorological warnings count as "safety" (para. 2). | Not covered. | **Not found.** |
+| 4a | Emergency to all | **Allowed**; distress and safety traffic has priority (para. 10(1)), and no certificate is needed for search and rescue communications (para. 4(1)). | Not covered. | **Not found.** |
+| 4b | Relays | **Not found.** | Not covered. | Not found. |
+| 5 | Tests | **Not found.** | Not covered. | Not found. |
+
+### 15.4 Croatia
+
+Read: HAKOM's [rulebook on conditions for assigning and using radio spectrum](https://www.hakom.hr/UserDocsImages/2021/izvjesca_i_planovi/pro%C4%8Di%C5%A1%C4%87eni%20tekst-Pravilnik%20o%20uvjetima%20dodjele%20i%20uporabe%20rf%20spektra-20211208_clean.pdf?vel=1256218) (NN 45/12, 50/12, 97/14, 116/17, 129/19, 139/21, consolidated text), articles 1 to 59(1). Whether a ship station needs an individual licence or falls under a general licence depends on the frequency allocation table (art. 2), which was not read.
+
+- **Licence.** A licence for spectrum use on a vessel is one of the licence types (art. 11(2)); one licence covers all stations on the same vessel (art. 15(4)) and names its selective call numbers "(SSFC i MMSI/DSC)" and call sign (art. 15(3)). A ship call sign starts with "9A" (art. 49(3)), and the vessel's name is its second identifier (art. 50(3)).
+- **Conditions.** A station "se prigodom odašiljanja mora identificirati pomoću pozivne oznake ili drugog znaka identifikacije" (art. 48(1)); a station that automatically sends a distress signal needs no call sign (art. 48(4)). Calls to all stations, broadcasts and data: not found.
+- **Distress.** Distress traffic "imaju prednost u prijenosu putem svih radijskih postaja" (art. 53(1)), may use frequencies other than those assigned (art. 53(2)), and a licence holder who receives a distress call must stop work, answer and put the station at its disposal (art. 53(3)). Relays and tests: not found.
