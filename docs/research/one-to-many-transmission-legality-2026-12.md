@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **and coastal Europe so far** (section 12).
+Regions are added one pull request at a time, in the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **and coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -643,9 +643,9 @@ Searched: the Niue Radio Regulations 1972 (SR 1972/128). The Niue Trade Portal c
 
 - **Points 1 to 3: not found.**
 
-## 12. Coastal Europe (in progress)
+## 12. Coastal Europe
 
-Points 1 to 3 per country, as for the Pacific. To cover each country once across the remaining regions, this section takes the Atlantic and Baltic coasts of Europe. Belgium, the Netherlands and Norway are left to the North Sea, Iceland and the Faroe Islands to the North Atlantic, and the Mediterranean coasts to the Mediterranean. France is covered here, including its Pacific territories. "Not found" lists what was searched; **Not yet searched** means no search has been made yet. A draft rule is reported as a draft and never as law.
+Points 1 to 3 per country, as for the Pacific. To cover each country once across the remaining regions, this section takes the Atlantic and Baltic coasts of Europe. Belgium, the Netherlands and Norway are left to the North Sea, Iceland and the Faroe Islands to the North Atlantic, and the Mediterranean coasts to the Mediterranean. France is covered here, including its Pacific territories. Every country here has been searched once; "Not found" lists what was searched. A draft rule is reported as a draft and never as law.
 
 ### 12.1 Status by country
 
@@ -662,7 +662,8 @@ Points 1 to 3 per country, as for the Pacific. To cover each country once across
 | Poland | Mostly not found (12.10). | UKE page on maritime and inland-waterway permits (18 December 2026) read in full; the Minister of Digital Affairs' regulation of 12 November 2026 (Dz. U. 2026 poz. 1500) not read. |
 | Finland | Not found (12.11). | Traficom regulation 15 AV/2025 M on licence-exempt radio transmitters (in force 31 March 2025) read in full: it does not cover maritime VHF, DSC, AIS or beacons. |
 | Estonia | Not found (12.12). | Regulation on conditions for licence-exempt radio equipment on Riigi Teataja: the page needs JavaScript and returned no text. |
-| Latvia, Lithuania | Not yet searched. | |
+| Latvia | Mostly not found (12.13); current status not confirmed. | Cabinet Regulation No. 30 of 12 January 2016 on use and maintenance of ship radio and navigation equipment, as amended by No. 510 of 14 August 2018, likumi.lv, points 1 to 119 and annex 1 up to table 2.7 read; annexes 2 and 3 came back only as a summary and are not used; the in-force marker could not be read. The radio licence rules (likumi.lv 340434) not read. |
+| Lithuania | Not found (12.14). | RRT order 1V-893 on frequencies usable without a separate licence, on e-tar.lt: the site refused the request (robots rule). RRT frequency-use page read in part; it has no maritime content in the part read. RRT ship and aircraft stations page not read. |
 
 ### 12.2 United Kingdom
 
@@ -770,5 +771,30 @@ Read: Traficom [regulation 15 AV/2025 M](https://www.traficom.fi/files/media/reg
 ### 12.12 Estonia
 
 Searched: the regulation on conditions of use and technical requirements for licence-exempt radio equipment on Riigi Teataja; the page needs JavaScript and returned no text.
+
+- **Points 1 to 3: not found.**
+
+### 12.13 Latvia
+
+Read: [Cabinet Regulation No. 30](https://likumi.lv/ta/id/279823) "Kuģu radio un navigācijas aprīkojuma izmantošanas un apkalpošanas noteikumi" (Riga, 12 January 2016), as amended by Regulation No. 510 of 14 August 2018, points 1 to 119 and annex 1 up to table 2.7. It applies to ships on the Latvian Ship Register (point 1). The page's in-force marker could not be read, so whether this is the current text is not confirmed.
+
+- **Licence.** No point requires a ship station licence or names who issues it. The inspection certificate form in annex 1 asks whether a valid "kuģa radiostacijas atļauja" is on board, so a licence exists, but its rules were not read. Leisure craft (categories A to D, point 2.1) have equipment duties (points 23, 24 and 26); no licence exemption for them was found. The MMSI is assigned by VAS "Elektroniskie sakari" (point 55).
+- **Conditions.** The listed radio functions include receiving and sending maritime safety information (point 4.6), links to shore stations or networks (point 4.7) and two-way ship-to-ship links (point 4.8). Equipment must be marked with the call sign and ship station identity (point 6.5) and meet the ITU Radio Regulations (point 2.3). A ship with AIS keeps it running continuously, unless the master considers switching it off necessary for safety or security (point 79). Distress equipment gives continuous automatic position information (point 7).
+- **Calls to all stations, broadcasts, data, relays:** not found. Point 48 covers only receiving safety broadcasts.
+- **Distress.** A ship must be able to send a distress alert to shore by at least two independent means (point 4.1). No rule ranking urgency or safety traffic was found. An EPIRB set off by mistake must be stopped and the nearest MRCC told (point 67).
+- **Tests.** EPIRBs are self-tested monthly and logged (point 65), using the self-test so that no distress signal is sent (point 69.10), and tested yearly by a certified company (point 68); AIS is inspected yearly (point 80).
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Not found.** | Not covered. | **Not found.** |
+| 2 | Automatic answers | **Not found.** | Not covered. | Not found. |
+| 3 | Grid status to all | **Not found**; safety information may be sent (point 4.6), but only as an equipment function. | Not covered. | **Not found.** |
+| 4a | Emergency to all | **Unclear**; distress alerts go to shore and ship-to-ship (points 4.1 and 4.3). | Not covered. | **Unclear**; distress gear sends position automatically (point 7). |
+| 4b | Relays | **Not found.** | Not covered. | Not found. |
+| 5 | Tests | **Allowed** for EPIRB self-tests (points 65 and 69.10). | Not covered. | Not found. |
+
+### 12.14 Lithuania
+
+Searched: RRT order 1V-893 on the list of frequencies usable without a separate licence, on e-tar.lt; the site refused the request (robots rule). The RRT [frequency-use page](https://rrt.lt/veiklos-sritys/elektroniniai-rysiai/radijo-spektras/radijo-dazniu-naudojimas) says only that the national frequency allocation table sets "kokios paskirties ir kurios radijo dažnių juostos gali būti naudojamos be atskiro RRT leidimo"; it has no maritime rules in the part read.
 
 - **Points 1 to 3: not found.**
