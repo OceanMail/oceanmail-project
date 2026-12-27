@@ -897,20 +897,20 @@ Points 1 to 3 per country, as for the Pacific. This section takes every Mediterr
 | Malta | Partly answered (15.3). | General Authorisations (Radiocommunications Apparatus) Regulations, S.L. 399.40 (Legal Notice 7 of 2008, amended to Legal Notice 150 of 2020), MCA consolidated PDF: regulations 1 to 11, the first schedule (VHF maritime apparatus) and the start of the annex read; the rest came back only as a summary and is not used. |
 | Croatia | Mostly not found (15.4). | HAKOM rulebook on conditions for assigning and using radio spectrum (NN 45/12 to 139/21, consolidated text), articles 1 to 59(1) read; the frequency allocation table it relies on was not read; HAKOM's page on radio on vessels: the fetch failed. |
 | Slovenia | Not found (15.5). | AKOS archive page on stations on vessels and aircraft: the site's robots file could not be read, so the page was not fetched. |
-| Bosnia and Herzegovina | Not yet searched. | |
+| Bosnia and Herzegovina | Not found (15.17). | Communications Regulatory Agency (RAK) page on radio-frequency licences: the site's robots file could not be read, so the page was not fetched; the RAK frequency allocation plan was found in search but not read. |
 | Montenegro | Mostly not found (15.14). | EKIP maritime radiocommunications page (undated) read; EKIP frequency allocation plan for 156 to 162.05 MHz (26 October 2017) read, its channel table only as broken columns; the Law on Electronic Communications was not read. |
 | Albania | Mostly not found (15.13). | AKEP Regulation no. 7 of 23 December 2008 on the ship radio station licence, as amended by Decision 2256 of 23 January 2013, read in full; the ITU Radio Regulations it defers to were not read here. |
 | Greece | Mostly not found (15.6). | National Registry of Administrative Public Services entry on the ship telecommunications station licence (last updated 1 December 2026) read in full; the decrees it cites were not read. |
 | Turkey | Not found (15.8). | A regulation on mevzuat.gov.tr (no. 15390) found by a search for ship radio licences: the site's robots file could not be read, so it was not fetched; its title was not confirmed. |
 | Cyprus | Not found (15.7). | Shipping Deputy Ministry page on LRIT and radio communications: the site refused the request. |
 | Syria | Not yet searched. | |
-| Lebanon | Not yet searched. | |
+| Lebanon | Mostly not found (15.16). | TRA Spectrum Management and Licensing Regulations (27 April 2009), about the first 60% read; the rest, including Schedule A on the maritime radio licence, came back only as a summary and is not used; TRA ship radio licence application form read in full. |
 | Israel | Mostly not found (15.9). | Ministry of Communications service page on the wireless station licence in the maritime field (last updated 16 August 2023) read in full; the Wireless Telegraphy Ordinance and the 1987 regulations it cites were not read. |
 | Palestine (Gaza) | Not yet searched. | |
 | Egypt | Not found (15.15). | NTRA radio spectrum guidelines for maritime radio systems (May 2023): the link returned only an empty web page, not the PDF; the Maritime Transport Sector page on wireless device licensing was found but not fetched. |
 | Libya | Not yet searched. | |
 | Tunisia | Not found (15.10). | Agence Nationale des Fréquences notice on technical prescriptions for maritime mobile networks read; the prescriptions themselves are page images and were not read. |
-| Algeria | Not yet searched. | |
+| Algeria | Not found (15.18). | Agence Nationale des Fréquences page on ship station licences: the site's robots file could not be read, so the page was not fetched; Journal officiel issues on the ARPCE site were found in search but not read. |
 | Morocco (both coasts) | Not found (15.11). | ANRT page on authorisation of stations on board ships and aircraft: the site's robots file could not be read, so the page was not fetched. |
 | Monaco | Mostly not found (15.12). | Government procedure page on the ship radio station licence (last updated 4 March 2025) read; Sovereign Ordinance 887 of 1954 on ship radio stations: only its title page was readable, and the Journal de Monaco PDF refused the request; the 1972 Act and 1974 ordinance cited were not read. |
 
@@ -1012,5 +1012,25 @@ Read: EKIP's [maritime radiocommunications page](https://ekip.me/page/radio-freq
 ### 15.15 Egypt
 
 Searched: the NTRA (National Telecom Regulatory Authority) radio spectrum guidelines for maritime radio systems (May 2023, issue 1.1): the link returned only an empty web page with the authority's title, not the document. The Maritime Transport Sector page on wireless device licensing was found in search but not fetched.
+
+- **Points 1 to 3: not found.**
+
+### 15.16 Lebanon
+
+Read: the TRA (Telecommunications Regulatory Authority) [Spectrum Management and Licensing Regulations](https://www.tra.gov.lb/Library/Files/Uploaded%20files/SM%20and%20Licensing%20Regulation_English_30042009.pdf) (adopted 27 April 2009 under Law No. 431 of 2002; the decision number is blank in the copy), about the first 60%; the rest, including Schedule A on the maritime radio licence, came back only as a summary and is not used. Also read in full: the [application form for a ship's radio licence](https://www.tra.gov.lb/Library/Files/Uploaded%20files/Maritime_FORM_english_arabic.pdf).
+
+- **Licence.** No person may use radio frequencies or operate radio apparatus in Lebanon, "or on board of any ship" registered in Lebanon, without a frequency licence from the Authority (art. 14(1)); the Authority may exempt certain bands (art. 14(3)), and no maritime exemption was found in the part read. The form asks for the ship's main use, "e.g. pleasure, fishing, merchant etc.", and says "All Maritime Mobile Radio Stations must be in the charge of a suitably certificated radio operator."
+- **Conditions.** Use on ships registered in Lebanon or in its territorial sea must be "for the purpose and in compliance with the conditions specified by the Authority" (art. 10(8)); the Authority may attach conditions on equipment, periods and area of use (art. 18(1)).
+- **Points 2 and 3: not found** in the part read. Calls to all stations, broadcasts, automatic operation, data, distress, relays and tests are not addressed there.
+
+### 15.17 Bosnia and Herzegovina
+
+Searched: the Communications Regulatory Agency (RAK) page on radio-frequency licences; the page was not fetched because the site's robots file could not be read. The RAK frequency allocation plan was found in search but not read. Bosnia and Herzegovina has about 20 km of coast at Neum.
+
+- **Points 1 to 3: not found.**
+
+### 15.18 Algeria
+
+Searched: the Agence Nationale des Fréquences page on ship station licences ("licences des stations navires"); the page was not fetched because the site's robots file could not be read. Journal officiel issues published on the ARPCE site were found in search but not read.
 
 - **Points 1 to 3: not found.**
