@@ -909,10 +909,10 @@ Points 1 to 3 per country, as for the Pacific. This section takes every Mediterr
 | Palestine (Gaza) | Not yet searched. | |
 | Egypt | Not yet searched. | |
 | Libya | Not yet searched. | |
-| Tunisia | Not yet searched. | |
+| Tunisia | Not found (15.10). | Agence Nationale des Fréquences notice on technical prescriptions for maritime mobile networks read; the prescriptions themselves are page images and were not read. |
 | Algeria | Not yet searched. | |
-| Morocco (both coasts) | Not yet searched. | |
-| Monaco | Not yet searched. | |
+| Morocco (both coasts) | Not found (15.11). | ANRT page on authorisation of stations on board ships and aircraft: the site's robots file could not be read, so the page was not fetched. |
+| Monaco | Mostly not found (15.12). | Government procedure page on the ship radio station licence (last updated 4 March 2025) read; Sovereign Ordinance 887 of 1954 on ship radio stations: only its title page was readable, and the Journal de Monaco PDF refused the request; the 1972 Act and 1974 ordinance cited were not read. |
 
 ### 15.2 Italy
 
@@ -975,3 +975,21 @@ Searched: a regulation on mevzuat.gov.tr (no. 15390) that a search for ship radi
 Read: the Ministry of Communications service page on the [wireless station licence in the maritime field](https://www.gov.il/he/service/license-operate-wireless-station-in-maritime-field) (last updated 16 August 2023). Wireless devices for use on a vessel "נדרשים ברישיון אלחוט שמתאים לתחום הימי" (need a wireless licence suited to the maritime field), issued under section 4C of the Wireless Telegraphy Ordinance [New Version], 1972 by the official in charge of radio frequency management. A vessel applies with its registration from the Shipping and Ports Authority, and the equipment needs a valid type approval. Pleasure craft are not named separately. The Ordinance and the Wireless Telegraphy (Licences, Certificates and Fees) Regulations, 1987 were not read.
 
 - **Points 2 and 3: not found.** The page covers licensing only.
+
+### 15.10 Tunisia
+
+Read: the Agence Nationale des Fréquences notice on [technical prescriptions for maritime mobile networks](https://www.anf.tn/index.php/fr/actualites/prescriptions-techniques-des-reseaux-mobiles-maritimes), which says they follow the telecommunications code, the national frequency plan order and the ITU Radio Regulations. The prescriptions are published only as page images, which were not read.
+
+- **Points 1 to 3: not found.**
+
+### 15.11 Morocco
+
+Searched: the ANRT page on authorisation of stations on board ships and aircraft; the site's robots file could not be read, so the page was not fetched. Morocco is covered here for both its Mediterranean and Atlantic coasts.
+
+- **Points 1 to 3: not found.**
+
+### 15.12 Monaco
+
+Read: the government procedure page on [how to apply for a licence to operate a radio station on a ship under the Monegasque flag](https://monentreprise.gouv.mc/en/themes/transports/maritime-transport/registration/how-to-apply-for-a-licence-to-operate-a-radio-station-on-a-ship-registered-under-the-monegasque-flag) (last updated 4 March 2025). "A licence is required for the establishment and use of ship radio stations using the maritime mobile service. It must be renewed every year." It is issued for one year, on a revocable basis, by the Director of Digital Platforms and Resources on behalf of the Minister of State, under Act no. 928 of 8 December 1972 on private radio stations and Sovereign Ordinance no. 5.356 of 2 May 1974 as amended. Those texts, and Sovereign Ordinance no. 887 of 1954 on ship radio stations (of which only the title page could be read), were not read.
+
+- **Points 2 and 3: not found.**
