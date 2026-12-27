@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions follow the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. The United States came in its own pull request; the regions after it are combined in one. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found) **the North Atlantic** (section 13: Iceland, the Faroe Islands and Greenland) **the North Sea** (section 14: Belgium, the Netherlands and Norway; no rules on use found) **and the Mediterranean so far** (section 15).
+Regions follow the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. The United States came in its own pull request; the regions after it are combined in one. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found) **the North Atlantic** (section 13: Iceland, the Faroe Islands and Greenland) **the North Sea** (section 14: Belgium, the Netherlands and Norway; no rules on use found) **and the Mediterranean** (section 15; every country searched once; partly answered only for Malta, most answers partial or not found).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -885,9 +885,9 @@ Read: two Norwegian Maritime Authority (Sjøfartsdirektoratet) pages, [VHF for l
 - **Licence.** The vessel page says a licence for maritime radio on board is required under the Electronic Communications Act and the licence regulation, and "Kravet gjelder for både fritidsfartøy og yrkesfartøy". Since 1 January 2026 the Maritime Authority issues maritime radio licences; Nkom still issues licences for use on land. The licence gives the vessel a call sign and a nine-digit MMSI, and the licence document must be kept on board. The leisure page lists the SRC certificate as the first step.
 - **Points 2 and 3: not found.** The leisure page notes only that on VHF everyone nearby hears what you say, and that the MMSI must be stored in a DSC radio for the distress button to work.
 
-## 15. Mediterranean (in progress)
+## 15. Mediterranean
 
-Points 1 to 3 per country, as for the Pacific. This section takes every Mediterranean coast not covered earlier; France and Spain are in section 12, and Gibraltar falls under the United Kingdom (12.2). Morocco is covered here for both its coasts. "Not found" lists what was searched; **Not yet searched** means no search has been made yet.
+Points 1 to 3 per country, as for the Pacific. This section takes every Mediterranean coast not covered earlier; France and Spain are in section 12, and Gibraltar falls under the United Kingdom (12.2). Morocco is covered here for both its coasts. "Not found" lists what was searched.
 
 ### 15.1 Status by country
 
@@ -903,12 +903,12 @@ Points 1 to 3 per country, as for the Pacific. This section takes every Mediterr
 | Greece | Mostly not found (15.6). | National Registry of Administrative Public Services entry on the ship telecommunications station licence (last updated 1 December 2026) read in full; the decrees it cites were not read. |
 | Turkey | Not found (15.8). | A regulation on mevzuat.gov.tr (no. 15390) found by a search for ship radio licences: the site's robots file could not be read, so it was not fetched; its title was not confirmed. |
 | Cyprus | Not found (15.7). | Shipping Deputy Ministry page on LRIT and radio communications: the site refused the request. |
-| Syria | Not yet searched. | |
+| Syria | Not found (15.19). | Web search for the Syrian regulator's ship radio licence rules found only a type-approval regulation on sytpra.gov.sy, not read; no maritime licence text found. |
 | Lebanon | Mostly not found (15.16). | TRA Spectrum Management and Licensing Regulations (27 April 2009), about the first 60% read; the rest, including Schedule A on the maritime radio licence, came back only as a summary and is not used; TRA ship radio licence application form read in full. |
 | Israel | Mostly not found (15.9). | Ministry of Communications service page on the wireless station licence in the maritime field (last updated 16 August 2023) read in full; the Wireless Telegraphy Ordinance and the 1987 regulations it cites were not read. |
-| Palestine (Gaza) | Not yet searched. | |
+| Palestine (Gaza) | Not found (15.20). | Ministry of Telecommunications National Frequency Table of Allocations and Applications (version 2.0, December 2022), preface and definitions read; the table and national footnotes came back only as a summary and are not used. |
 | Egypt | Not found (15.15). | NTRA radio spectrum guidelines for maritime radio systems (May 2023): the link returned only an empty web page, not the PDF; the Maritime Transport Sector page on wireless device licensing was found but not fetched. |
-| Libya | Not yet searched. | |
+| Libya | Not found (15.21). | Web search for Libyan ship radio licensing rules returned no Libyan regulator source. |
 | Tunisia | Not found (15.10). | Agence Nationale des Fréquences notice on technical prescriptions for maritime mobile networks read; the prescriptions themselves are page images and were not read. |
 | Algeria | Not found (15.18). | Agence Nationale des Fréquences page on ship station licences: the site's robots file could not be read, so the page was not fetched; Journal officiel issues on the ARPCE site were found in search but not read. |
 | Morocco (both coasts) | Not found (15.11). | ANRT page on authorisation of stations on board ships and aircraft: the site's robots file could not be read, so the page was not fetched. |
@@ -1032,5 +1032,23 @@ Searched: the Communications Regulatory Agency (RAK) page on radio-frequency lic
 ### 15.18 Algeria
 
 Searched: the Agence Nationale des Fréquences page on ship station licences ("licences des stations navires"); the page was not fetched because the site's robots file could not be read. Journal officiel issues published on the ARPCE site were found in search but not read.
+
+- **Points 1 to 3: not found.**
+
+### 15.19 Syria
+
+Searched: the web for the Syrian regulator's rules on ship radio station licences. The only regulator document found was a type-approval regulation on sytpra.gov.sy, which was not read; no maritime licence text was found.
+
+- **Points 1 to 3: not found.**
+
+### 15.20 Palestine (Gaza)
+
+Read: the Ministry of Telecommunications and Information Technology [National Frequency Table of Allocations and Applications](https://www.mtde.gov.ps/uploads/files/20241211112216_NFTAA_FINAL.pdf) (version 2.0, December 2022), the preface and definitions. "Radio spectrum use in Palestine must be authorised by the Ministry" (section 1), and conditions of use are set out in its licences or regulations (section 4). A ship station is defined (section 6.4), but no ship licensing rule appears in the part read. The table itself and the national footnotes came back only as a summary and are not used.
+
+- **Points 1 to 3: not found.**
+
+### 15.21 Libya
+
+Searched: the web for Libyan rules on ship radio station licences; no Libyan regulator source was returned.
 
 - **Points 1 to 3: not found.**
