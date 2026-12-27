@@ -680,7 +680,7 @@ Read: Ofcom, [Ship Radio Licence and Ship Portable Radio Licence terms and condi
 | 1 | Calling anyone in range | **Unclear.** Messages "to other ship stations" are permitted (sched. 1, para 1(a)); messages to "any radio station" only for safety (para 1(c)). | **Not covered**; a shore station needs a different licence, not read. | **Not covered**; not read. |
 | 2 | Automatic answers | **Not found.** | Not covered. | Not covered. |
 | 3 | Grid status to all | **Likely not allowed** unless it is a safety or navigational message; it is not in the permitted list (sched. 1, para 1). | Not covered. | Not covered. |
-| 4a | Emergency to all | **Allowed**: safety messages to any station (para 1(c)) and use by anyone to summon help (clause 12). | Not covered. | Not covered. |
+| 4a | Emergency to all | **Allowed for safety of life or navigation under the licence**: the closed list allows a message "necessary for the safety" of life or for navigational safety to "any radio station" (sched. 1, para 1(c)), and anyone may use the radio to summon help where life is at risk (clause 12). This is the licence's own safety purpose, not distress, urgency and safety generally; other urgency messages sent as data: unclear. | Not covered. | Not covered. |
 | 4b | Relays | **Not found.** | Not covered. | Not covered. |
 | 5 | Tests | **Not found.** | Not covered. | Not covered. |
 
@@ -714,7 +714,7 @@ Read: Bundesnetzagentur [Vfg. 52/2023](https://www.bundesnetzagentur.de/DE/Facht
 | 1 | Calling anyone in range | **Unclear**; must be a purposeful signal with message content (I.2) under RR Article 52. | **Not covered**; needs an individual assignment. | **Not allowed as a broadcast**; AMRD rules cover only listed device types. |
 | 2 | Automatic answers | **Not found.** | Not covered. | **Not found** outside AMRD group A alarms. |
 | 3 | Grid status to all | **Not allowed** if broadcast-like ("rundfunkähnliche Aussendungen", I.2). | Not covered. | **Not allowed** (I.2; Vfg. 51/2023 I.7 for content-free transmissions). |
-| 4a | Emergency to all | **Allowed** through distress, urgency and safety calls under the Radio Regulations. | Not covered. | **Allowed only** for man-overboard devices: DSC alert to all ships after the own ship (Vfg. 51/2023, II.1.1). |
+| 4a | Emergency to all | **Unclear.** The only distress rule read limits aircraft use of channel 16 to distress, urgency and safety calls (II.4.1.4) and points to Appendix 15 for GMDSS; the Radio Regulations themselves were not read, and the assignment bans "rundfunkähnliche Aussendungen" (I.2). | Not covered. | **Allowed only** for man-overboard devices: DSC alert to all ships after the own ship (Vfg. 51/2023, II.1.1). |
 | 4b | Relays | **Not found.** | Not covered. | Not found. |
 | 5 | Tests | **Not found.** | Not covered. | Not found. |
 
@@ -744,7 +744,7 @@ Read: [Bekendtgørelse nr. 2234 om anvendelse af radiofrekvenser uden tilladelse
 | 1 | Calling anyone in range | **Unclear**; must be identified and not misleading (item 2(5)). | **Not covered**; land stations get call signs on application (s. 6 to 8), not read further. | **Unclear.** |
 | 2 | Automatic answers | **Not found.** | Not covered. | Not found. |
 | 3 | Grid status to all | **Unclear.** | Not covered. | **Unclear.** |
-| 4a | Emergency to all | **Allowed**; distress correspondence is allowed even in port (item 2(6)). | Not covered. | **Unclear.** |
+| 4a | Emergency to all | **Unclear.** Item 2(6) keeps distress traffic as the only ship radio use allowed in a Danish port; it is an exception to a port ban, not a grant of one-to-many data, and calls to all, broadcasts and data were not found in the part read. | Not covered. | **Unclear.** |
 | 4b | Relays | **Not found.** | Not covered. | Not found. |
 | 5 | Tests | **Not found.** | Not covered. | Not found. |
 
@@ -826,7 +826,7 @@ Read: [Regulation 53/2000](https://www.reglugerd.is/reglugerdir/eftir-raduneytum
 | 1 | Calling anyone in range | **Not found**; only calls to a predefined group are defined (art. 2). | Not covered. | **Not found.** |
 | 2 | Automatic answers | **Not found.** | Not covered. | Not found. |
 | 3 | Grid status to all | **Not found**; safety information may be sent (art. 4(g)), but only as an equipment function. | Not covered. | **Not found.** |
-| 4a | Emergency to all | **Allowed** in distress by any means (art. 1). | Not covered. | **Unclear**; automatic beacons are defined (art. 2), not other automatic senders. |
+| 4a | Emergency to all | **Distress: allowed** by any means (art. 1). **Urgency or safety (not distress) sent as data: unclear**; art. 1 covers distress only. | Not covered. | **Unclear**; automatic beacons are defined (art. 2), not other automatic senders. |
 | 4b | Relays | **Not found.** | Not covered. | Not found. |
 | 5 | Tests | **Not found.** | Not covered. | Not found. |
 
@@ -844,7 +844,7 @@ Read: [Kunngerð nr. 7 of 23 January 2015](https://logir.fo/Kunngerd/7-fra-23-01
 | 1 | Calling anyone in range | **Unclear**; must be identified and not unnecessary (item 3.3). | **Not covered**; land stations are outside the exemption (s. 2(2)). | **Unclear.** |
 | 2 | Automatic answers | **Not found.** | Not covered. | Not found. |
 | 3 | Grid status to all | **Unclear**; may count as a broadcast (item 3.3). | Not covered. | **Unclear.** |
-| 4a | Emergency to all | **Allowed**; distress traffic is allowed even in harbour (item 3.4). | Not covered. | **Unclear.** |
+| 4a | Emergency to all | **Unclear.** Item 3.4 keeps distress traffic as the only ship radio use allowed in a Faroese harbour, an exception to a harbour ban rather than a grant of one-to-many data, and item 3.3 may bar broadcasts outright. | Not covered. | **Unclear.** |
 | 4b | Relays | **Not found.** | Not covered. | Not found. |
 | 5 | Tests | **Not found.** | Not covered. | Not found. |
 
