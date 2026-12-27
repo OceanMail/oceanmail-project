@@ -898,8 +898,8 @@ Points 1 to 3 per country, as for the Pacific. This section takes every Mediterr
 | Croatia | Mostly not found (15.4). | HAKOM rulebook on conditions for assigning and using radio spectrum (NN 45/12 to 139/21, consolidated text), articles 1 to 59(1) read; the frequency allocation table it relies on was not read; HAKOM's page on radio on vessels: the fetch failed. |
 | Slovenia | Not found (15.5). | AKOS archive page on stations on vessels and aircraft: the site's robots file could not be read, so the page was not fetched. |
 | Bosnia and Herzegovina | Not yet searched. | |
-| Montenegro | Not yet searched. | |
-| Albania | Not yet searched. | |
+| Montenegro | Mostly not found (15.14). | EKIP maritime radiocommunications page (undated) read; EKIP frequency allocation plan for 156 to 162.05 MHz (26 October 2017) read, its channel table only as broken columns; the Law on Electronic Communications was not read. |
+| Albania | Mostly not found (15.13). | AKEP Regulation no. 7 of 23 December 2008 on the ship radio station licence, as amended by Decision 2256 of 23 January 2013, read in full; the ITU Radio Regulations it defers to were not read here. |
 | Greece | Mostly not found (15.6). | National Registry of Administrative Public Services entry on the ship telecommunications station licence (last updated 1 December 2026) read in full; the decrees it cites were not read. |
 | Turkey | Not found (15.8). | A regulation on mevzuat.gov.tr (no. 15390) found by a search for ship radio licences: the site's robots file could not be read, so it was not fetched; its title was not confirmed. |
 | Cyprus | Not found (15.7). | Shipping Deputy Ministry page on LRIT and radio communications: the site refused the request. |
@@ -907,7 +907,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes every Mediterr
 | Lebanon | Not yet searched. | |
 | Israel | Mostly not found (15.9). | Ministry of Communications service page on the wireless station licence in the maritime field (last updated 16 August 2023) read in full; the Wireless Telegraphy Ordinance and the 1987 regulations it cites were not read. |
 | Palestine (Gaza) | Not yet searched. | |
-| Egypt | Not yet searched. | |
+| Egypt | Not found (15.15). | NTRA radio spectrum guidelines for maritime radio systems (May 2023): the link returned only an empty web page, not the PDF; the Maritime Transport Sector page on wireless device licensing was found but not fetched. |
 | Libya | Not yet searched. | |
 | Tunisia | Not found (15.10). | Agence Nationale des Fréquences notice on technical prescriptions for maritime mobile networks read; the prescriptions themselves are page images and were not read. |
 | Algeria | Not yet searched. | |
@@ -993,3 +993,24 @@ Searched: the ANRT page on authorisation of stations on board ships and aircraft
 Read: the government procedure page on [how to apply for a licence to operate a radio station on a ship under the Monegasque flag](https://monentreprise.gouv.mc/en/themes/transports/maritime-transport/registration/how-to-apply-for-a-licence-to-operate-a-radio-station-on-a-ship-registered-under-the-monegasque-flag) (last updated 4 March 2025). "A licence is required for the establishment and use of ship radio stations using the maritime mobile service. It must be renewed every year." It is issued for one year, on a revocable basis, by the Director of Digital Platforms and Resources on behalf of the Minister of State, under Act no. 928 of 8 December 1972 on private radio stations and Sovereign Ordinance no. 5.356 of 2 May 1974 as amended. Those texts, and Sovereign Ordinance no. 887 of 1954 on ship radio stations (of which only the title page could be read), were not read.
 
 - **Points 2 and 3: not found.**
+
+### 15.13 Albania
+
+Read: AKEP's [regulation on the ship radio station licence](https://akep.al/wp-content/uploads/2021/07/STACIONET_RADIO_TE_ANIJES-280113.pdf) (Regulation no. 7 of 23 December 2008, approved by Steering Council Decision 522 and amended by Decision 2256 of 23 January 2013). Whether it is still in force in 2026 was not checked.
+
+- **Licence.** Vessels registered in Albania with radio equipment on board "duhet të pajisen me licencë për përdorimin e stacionit radio të anijes" (art. 4(1)); leisure craft are not named, but the article covers every registered vessel. Using a ship station without an AKEP licence is prohibited (art. 21(1)). AKEP issues the licence within 7 days of a complete online application (art. 6(1)), valid for 5 years (art. 20(1)). On international frequencies the person responsible must hold, or be supervised by someone holding, a maritime radio operator certificate (art. 17(2)).
+- **Points 2 and 3: not found.** "Rregullat e komunikimit janë të përcaktuara në Radio-Rregulloren përkatëse të ITU" (art. 15(2)); frequencies are those the ITU specifies (art. 14(2)) and stations must not cause interference (art. 14(3)). The owner or master must keep information received in the radio service confidential (art. 17(3)). Calls to all stations, broadcasts, data, distress, relays and tests are not addressed.
+
+### 15.14 Montenegro
+
+Read: EKIP's [maritime radiocommunications page](https://ekip.me/page/radio-frequencies/radio-frequency-spectrum/request-for-the-use-of-rf/maritime-radio-communications) (undated) and its [frequency allocation plan for 156 to 162.05 MHz](https://ekip.me/media/documents/general/1604060744_1601374264_Plan%20raspodjele%20radio-frekvencija%20iz%20opsega%20156-162,05%20MHz%20za%20pomorske%20komunikacije.pdf) (adopted 26 October 2017, no. 0505-7954/1). The plan's channel table came out as broken columns, so which note applies to which channel is uncertain; amendments since 2017 were not checked.
+
+- **Licence.** "Odobrenje za korišćenje radio-frekvencija na plovilu izdaje se direktno na zahtjev", valid for up to ten years. A ship applies with a ship-name decision from the ministry, a boat ("čamac") with proof of its marking from the harbour master's office; the Agency assigns the call sign and MMSI by decision.
+- **Channel rules (plan, Table 1 notes).** Channel 70 "je isključivo namijenjen za DSC u slučaju opasnosti, bezbjednosti i pozivanja" (note j); channel 16 is for distress, safety and calling. Channels 75 and 76 are limited to navigation traffic at 1 W (note n), and 15 and 17 to on-board communications at 1 W (note g). High-speed data, fax and direct-printing telegraphy on channels other than 06, 13, 15, 16, 17, 70, 75 and 76 need "prethodno postignuti dogovor" between the Agency and the administrations concerned (notes b and c); public correspondence likewise needs such an agreement (note a).
+- **Calls to all stations, broadcasts, automatic operation, relays, tests: not found.** No general ban on broadcasting by ship stations was found in either text.
+
+### 15.15 Egypt
+
+Searched: the NTRA (National Telecom Regulatory Authority) radio spectrum guidelines for maritime radio systems (May 2023, issue 1.1): the link returned only an empty web page with the authority's title, not the document. The Maritime Transport Sector page on wireless device licensing was found in search but not fetched.
+
+- **Points 1 to 3: not found.**
