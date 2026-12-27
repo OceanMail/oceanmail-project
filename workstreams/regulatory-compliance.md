@@ -209,6 +209,17 @@ individually assigned (MC Coastal Group, class FCL, 500 W above 5 MHz,
 2K80J2B); coast stations in Alaska are limited to 150 W on 1605–12000 kHz
 (80.215(b)(3)).
 
+## One-to-many transmission (oceanmail-project#171)
+
+Whether a Station may send one transmission to many Stations (discovery calls, automatic answers, grid status, Emergency messages and relays, and tests of these) is researched region by region in [`docs/research/one-to-many-transmission-legality-2026-12.md`](../docs/research/one-to-many-transmission-legality-2026-12.md). Research, not legal advice.
+
+United States findings (2026-12-23, eCFR current to 2026-12-21):
+
+- The two earlier readings hold: 80.109 is the only express one-to-many grant, and it names public coast stations; 80.507 lets private coast stations send weather and hydrographic information. Correction: 80.507(a) and 80.105 also allow safety communication, and the 80.507(a), 80.515 and 80.89(d) language is written for stations "using telephony", so it does not directly cover Mercury data.
+- For data, no express ban and no express grant of unaddressed traffic was found. Discovery calls and grid status are unclear; unattended versions have no basis in 80.179 on the present reading.
+- A genuine distress message may use any means on the master's authority (80.311, 80.312, RR 4.9), so an unaddressed Emergency message fits when it is real distress. Automatic relays and unattended sending do not.
+- ITU RR Articles 15, 18, 19, 23, 30 to 33 and 51 to 57 could not be opened from this environment and remain a gap.
+
 ## Ownership and boundaries
 
 This is organization-level regulatory work because its conclusions may constrain Station, Infrastructure, Server/gateway operation, supported transports, hardware, and field testing. Component-specific implementation changes belong in the owning repository after the regulatory constraint is settled.
