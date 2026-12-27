@@ -24,7 +24,7 @@ Ordinary OMail payload content is not automatically retrieved over a metered/Gri
 
 A recipient may first learn private, account-authorized `Available` metadata describing remote content. That metadata is not authorization to transfer the payload. The recipient selects/approves the ordinary OMail content they want retrieved; the Station may then persist that intent and execute it later when a suitable opportunity exists, including after the client disconnects.
 
-Message size may affect estimates, ordering, representations, and user choice, but does not create an automatic-download exception. Emergency OMail follows its separately accepted Emergency policy.
+Message size may affect estimates, ordering, representations, and user choice, but does not create an automatic-download exception. Emergency messages follow the [Emergency exception](#emergency-exception) below.
 
 Ordinary Internet-only synchronization may remain outside constrained/Grid accounting according to current service policy; inexpensive Internet availability does not change the distinction between remote Available metadata and already-local content.
 
@@ -36,9 +36,22 @@ For ordinary OMail carried over a metered/Grid/constrained path:
 - the **receiver pays the applicable receive quota** for ordinary content they selected/approved and successfully receive;
 - send and receive accounting remain distinct;
 - incomplete or unusable receive attempts are not treated as successful receipt for user accounting; and
-- Emergency OMail follows its separately accepted quota/exception policy.
+- Emergency messages follow the [Emergency exception](#emergency-exception) below.
 
 The exact accounting event mapping to lower-layer evidence is an implementation contract to be specified consistently with OceanMail's truthful delivery/evidence model. This specification fixes who owns the end-user side of the accounting relationship, not a transport-specific byte counter.
+
+## Emergency exception
+
+Owner decision, 2026-12-21 ([oceanmail-project#11](https://github.com/OceanMail/oceanmail-project/issues/11)), adjusted to [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) of 2026-12-23. ADR-030 moves Emergency out of the mail clients into the separate OceanMail Emergency app, makes Emergency messages "not mail" (decision 6), and applies misuse to the boat rather than to a person (decision 10). Where the 2026-12-21 answer and ADR-030 differ, ADR-030 wins.
+
+- **No budget gate.** Emergency (safety and distress) messages bypass the send and receive budgets. An empty budget, a user's or the Station's, never stops one (ADR-030 decision 10).
+- **Always metered and logged.** Every Emergency message is metered and logged in the evidence domains above, the same as any other work. The exception removes the budget gate and the charge, not the measurement.
+- **Never billed.** No Emergency message is billed to anyone.
+- **Hard cap.** One Emergency message carries at most 2 KiB, text only.
+- **Misuse.** Abuse is handled with strikes that OceanMail reviews in Harbormaster ([ADR-029](../decisions/ADR-029-internet-station-and-wharf-translator.md)). A strike applies to the boat and its Station, not to a person, because Emergency is no longer tied to a mail account. A boat on the misuse list can still send, but less often and from templates only, and those messages are counted against the Station's budget; an empty budget still never stops them. Only OceanMail takes a boat off the list, with a code entered at the Station, so this works offline (ADR-030 decision 10). How a boat gets on the list and its minimum time between messages are open items in ADR-030.
+- **Forwarding.** A Station that forwards another boat's Emergency message is doing relay work: it is metered as relay work and debits no local user's quota, as for other relay traffic below.
+- **Tunable defaults.** The cap, strike thresholds, the misuse-list rate and similar values are named, tunable defaults (see [Architecture versus mutable service policy](#architecture-versus-mutable-service-policy)).
+- **Separate questions.** This exception settles budgets and billing only. Band 0 precedence is set by ADR-008 and ADR-030 decision 15. Whether a given transmission is technically or legally permitted is a separate question (see [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171)).
 
 ## Relay and gateway traffic is not user-billable forwarding
 
@@ -121,7 +134,8 @@ The relationships above are architecture/product semantics. The following are de
 - reconciliation/refund thresholds and adjustment rules;
 - anti-gaming and abuse-detection thresholds;
 - relay/gateway RF-airtime, byte, storage, retry, chatter, peer-rate, power, and metered-Internet ceilings;
-- retention durations; and
+- retention durations;
+- Emergency message size cap, strike thresholds and misuse-list send rate; and
 - similar numeric/economic/operational values.
 
 Changing one of those values does not by itself require a new architecture decision, protocol generation, or client/Station release when the existing authenticated/versioned policy schema can express it. A conceptual change—such as changing who pays, making ordinary payload retrieval automatic, charging volunteer relays user quota, or ceasing to meter relay work—does require architectural reconciliation.
