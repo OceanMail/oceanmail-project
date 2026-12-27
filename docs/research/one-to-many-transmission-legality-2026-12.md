@@ -1025,7 +1025,7 @@ Read: the TRA (Telecommunications Regulatory Authority) [Spectrum Management and
 
 ### 15.17 Bosnia and Herzegovina
 
-Searched: the Communications Regulatory Agency (RAK) page on radio-frequency licences; the page was not fetched because the site's robots file could not be read. The RAK frequency allocation plan was found in search but not read. Bosnia and Herzegovina has about 20 km of coast at Neum.
+Searched: the Communications Regulatory Agency (RAK) page on radio-frequency licences; the page was not fetched because the site's robots file could not be read. The RAK frequency allocation plan was found in search but not read.
 
 - **Points 1 to 3: not found.**
 
