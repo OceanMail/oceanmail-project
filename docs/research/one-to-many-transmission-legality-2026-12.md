@@ -1086,7 +1086,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Bangladesh | Not yet searched. | |
 | Myanmar | Not yet searched. | |
 | Madagascar | Not yet searched. | |
-| Mauritius | Not yet searched. | |
+| Mauritius | Mostly not found (16.8). | ICTA [Ship Station Guidelines](https://www.icta.mu/documents/2021/12/ship_guide.pdf) (no date shown) and the [Radiocom Licensed Ship Station](https://www.icta.mu/radiocom-licensed-ship-station/) page, read in full; the ICT Act 2001 not read. |
 | Seychelles | Not yet searched. | |
 | Comoros | Not yet searched. | |
 | Jordan (Aqaba) | Not yet searched. | |
@@ -1138,3 +1138,12 @@ Read: the Telecommunications Regulatory Authority radio licensing page, which li
 Read: the TRCSL [Maritime Services page](http://www.trc.gov.lk/licensing/pages_e.php?id=69) (last updated 24 December 2026). "All these radio communication equipment on board or at stations must hold a valid licence to operate such equipment"; "vessels, boats, trawlers etc. must have appropriate licence"; a ship to be registered under the Sri Lankan flag "should obtain the call sign & Maritime Mobile Licence". No law is cited, and the linked forms and fee documents were not read.
 
 - **Points 2 and 3: not found.**
+
+### 16.8 Mauritius
+
+Read: ICTA, [Ship Station Guidelines](https://www.icta.mu/documents/2021/12/ship_guide.pdf) (no issue date shown), and the [Radiocom Licensed Ship Station](https://www.icta.mu/radiocom-licensed-ship-station/) page, both in full. The ICT Act 2001, under whose first schedule the licences are issued, was not read.
+
+- **Licence.** "All maritime radio equipment installed or operated on board any vessel registered in Mauritius" "must be authorised by a Ship Station Licence" (Guidelines, s. 1). The ICTA issues a Full licence (RA 10), for 1 year or 3 months, or a VHF Only licence (RA 11) (s. 2), and assigns the call sign and MMSI (page). "It is an offence to use or install maritime radio equipment other than in accordance with the terms" (s. 3.3). No exemption was found. The rule covers vessels registered in Mauritius; foreign vessels in Mauritian waters were not addressed.
+- **Use.** The Full licence covers "MF, HF, VHF equipment including Digital Selective Calling (DSC)" (s. 2.1). "Frequencies authorised for use, technical and general requirements for the operation of on-board maritime equipment are set out by the ITU Radio Regulations" (s. 2.1). Neither document sets its own emission classes or bandwidths, or says anything about calls to all stations, broadcasting, automatic operation or data beyond DSC and AIS.
+- **Distress.** The equipment is listed as GMDSS equipment (s. 2.1), and distress alerts go to the National Coast Guard (page). Relays and tests were not found.
+- **Points 2 and 3: not found** beyond the pointer to the ITU Radio Regulations.
