@@ -45,9 +45,10 @@ Every OMail object is one OCP item. The kind is fixed per object.
 
 | Kind | Carries | Band | Sealed? | Source |
 |---|---|---|---|---|
-| `mail` | one message: envelope, body and attachments | 2 (Ordinary) or 0 (Emergency) | Band 2: always. Band 0: no, because ADR-009 makes Bands 0, 1 and 3 public | ADR-009, ADR-016 §3 |
+| `mail` | one message: envelope, body and attachments | 2 (Ordinary) | always | ADR-009, ADR-016 §3, ADR-030 decision 6 |
 | `notice` | the **manifest** of D2: sender, size, attachment sizes, the `mail` object's fingerprint and `msg_id`, and the recipients it notifies on the addressed Station | same band as its `mail` | same rule as `mail` | ADR-016 §4, D2 |
-| `receipt` | evidence about one logical message (§6) | 2, or 0 for Emergency | yes in Band 2 (it is personal metadata) | delivery evidence spec, ADR-009, R1 |
+| `receipt` | evidence about one logical message (§6), or about one `emergency` object (§12.4) | 2, or 0 for Emergency | yes in Band 2 (it is personal metadata); never in Band 0 | delivery evidence spec, ADR-009, R1 |
+| `emergency` | one OceanMail Emergency message or follow-up (§12). Not mail | 0 | never: Band 0 is public | ADR-030 decisions 6, 11 and 12 |
 | `decline` | recipient's decline of a notice | 2 | yes | ADR-016 §4.3 |
 
 ADR-016 and this document call the manifest object a `notice`. It is a different thing from the relay's **reconciliation manifest** in §7, which is a local list of carried items and never an OMail object.
@@ -61,7 +62,7 @@ OPEN-1: is `decline` its own kind, or a `receipt` with a decline status? (ADR-01
 ```text
 OMail object (CBOR, deterministic, ADR-022 §5)
 ├── version      format MAJOR.MINOR (ADR-021 §3; first byte(s), ADR-022 §6)
-├── kind         mail | notice | receipt | decline
+├── kind         mail | notice | receipt | decline | emergency
 ├── outer        clear, non-personal fields only (§4)
 └── inner        Band 2: ADR-022 sealed structure (wraps, ciphertext, signature)
                    └── wharf_only   `mail` with Bcc only: `bcc`, sealed to the Wharf alone
@@ -225,3 +226,66 @@ The lab codec on `main` in oceanmail-station uses the suggestions for OPEN-2, 5,
 | OPEN-15 | recipient split: (a) **decided** (D4 (4)): `bcc` sealed to the Wharf only; open: copies the Wharf sends, mail with no `To`, roles from SMTP | one copy per Bcc recipient; rest owner decision |
 | OPEN-16 | direct body pull for a `Cc` recipient | yes, for any recipient named in a direct manifest |
 | OPEN-17 | encoding the Wharf-only `bcc` section (needs an ADR-022 amendment) | second content key and nonce wrapped to the Wharf, one signature over both; or a separate Wharf-only object |
+| Q86, Q87 (§12.6) | Emergency: the first radio forward, and a signer the Station does not know | helm confirms the first radio forward; no radio forward for an unknown signer, Wharf hand-off marked unverified |
+
+## 12. Emergency objects (ADR-030)
+
+Status: PROPOSED, from the design accepted on [station #823](https://github.com/OceanMail/oceanmail-station/issues/823). 1.0 Stations must receive, check and forward these, and 2.0 sends them from the OceanMail Emergency app (ADR-030, "What ships when"). Owner questions Q86 and Q87 are open (§12.6).
+
+### 12.1 What an `emergency` object is
+
+- **Not mail** (ADR-030 decision 6). It is never delivered to a mailbox, and it never becomes a `mail` object.
+- **Band 0, never sealed** (decision 11, ADR-009). Anyone in range can read it.
+- **Signed once per object** by the sending Station's signing key (ADR-022 §3), over `version`, `kind`, `outer` and `inner`, as §3 says for every unsealed object. One signature per object, not per radio frame, costs about one FEC shard (station `lab/s0-sim/grid/ONE2MANY.md` §6).
+- **Outer fields** (§4): `band` 0, `class` `emergency`, `dest` the Wharf (decision 12: addressed to the Wharf, useful to everyone who hears it).
+
+### 12.2 Inner fields
+
+| Field | Meaning | Source |
+|---|---|---|
+| `em_id` | the emergency this message belongs to: set by the first message, the same in every follow-up | decisions 8 and 13 |
+| `seq` | the message's number within `em_id`, from 0 | |
+| `type` | `alert` (the first message, with its kind of emergency), `position_update`, `pob_update`, `responding`, `authorities_contacted`, `false_alarm` or `cancel` | ADR-030 "What ships when" (1.0 list) |
+| `alert_kind` | the kind of emergency, in `alert` only (for example `person_overboard`) | decision 16 |
+| `created` | when the sending Station made it | |
+| `pos` | the boat's position when the Station has one. Optional, and a missing position never blocks a message | decision 7 |
+| `pob_pos` | the person's position, fixed when the button was pressed; in `alert` with `person_overboard` and in every `pob_update` | decision 8 |
+| `about` | in a follow-up: the `seq` it answers or replaces, when it answers one | |
+| `text` | short text, plain UTF-8 | grid accounting spec, "Emergency exception" |
+
+### 12.3 Size and forwarding unknown things
+
+- **2 KiB for the whole object**, signature and position included. A receiver checks the size before anything else. When the object does not fit, the sender shortens `text`. It never drops the position (Commodore on station #823, point 3).
+- **Forward the bytes received.** A Station forwards exactly the bytes it rebuilt, never a re-encoding, so the signature still verifies at the next Station.
+- **Unknown `type`, `alert_kind` or field.** A Station forwards the object unchanged and shows a general notice at the helm. It does not refuse it. This is the rule §9 gives for every other kind turned around: 1.0 Stations must carry what 2.0 Stations send.
+- **Unknown version.** An `emergency` object whose version a Station does not know is forwarded unchanged if its frame parses: `version`, `kind`, `outer` with `band` 0 and `dest`, the signer key id and the signature. That frame does not change between versions.
+
+### 12.4 Receipts in Band 0
+
+- **What cancels a radio forward.** A `receipt` (§6) with status `wharf_stored`, **not sealed**, with `mail_fp` set to the `emergency` object's fingerprint and `msg_id` to its `em_id`, signed by the Wharf receipt key (OPEN-10).
+  - It is the same object and status as §6 flow 1. The only difference is that it is unsealed, because every relay must read it.
+  - Stations repeat it on the air as they repeat the `emergency` object.
+  - Hearing another Station forward the object is **not** a receipt. A Station that hears one holds its own copy, and tries again if no receipt follows (decision 14).
+- **Forwarding vs. handled.**
+  - A receipt stops the forwarding of **that object**.
+  - The emergency as a whole (`em_id`) is handled only on `authorities_contacted`, `false_alarm` or `cancel` (decision 13). Until then a new follow-up is forwarded again.
+- **The combined count** for the boat in distress (decision 14) is the number of distinct valid receipts and `responding` messages heard for its `em_id`.
+
+### 12.5 On the air
+
+The radio carriage is in the station issues, not in this format: a `CQFRAME`, then the object as OCP broadcast FEC (ocp-draft §10), passes repeated until a receipt comes. The radio is used only after the voice-busy check (decision 15). The rebuilt object's signature makes it authentic, which ocp-draft §10.5 leaves to the broadcast design (AUTH-7).
+
+### 12.6 Open, for the owner
+
+- **Q86, the first radio forward.** ADR-030 decision 13 makes forwarding automatic. The US legality record (`docs/research/one-to-many-transmission-legality-2026-12.md` §4 row 4b) reads automatic relay by an unattended Station as not allowed on the present read. The proposal is a Station setting, `confirm_first_forward`, on by default:
+  - a person at the helm confirms a Station's first **radio** forward of an `emergency` object;
+  - handing it to the Wharf over the Internet never waits for a person;
+  - the simulator shows no lost deliveries with this gate (`ONE2MANY.md`, Anders 3).
+- **Q87, a signer the Station does not know.** The proposed default:
+  - an object whose signer key the Station doesn't hold is **not forwarded by radio**;
+  - a Station with Internet hands it to the Wharf marked unverified;
+  - an object whose signature fails is dropped.
+  - **Cost:** a real distress from a boat whose key this Station doesn't hold is not passed on by radio. So the helm must show "unverified emergency heard" at once.
+- Alarm limits by kind and distance, repeat rates and how far each kind travels stay open in ADR-030.
+
+Test vectors for this section are station #838 (Q106).
