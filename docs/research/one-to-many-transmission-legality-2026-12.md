@@ -1087,7 +1087,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Myanmar | Not yet searched. | |
 | Madagascar | Not yet searched. | |
 | Mauritius | Mostly not found (16.8). | ICTA [Ship Station Guidelines](https://www.icta.mu/documents/2021/12/ship_guide.pdf) (no date shown) and the [Radiocom Licensed Ship Station](https://www.icta.mu/radiocom-licensed-ship-station/) page, read in full; the ICT Act 2001 not read. |
-| Seychelles | Not yet searched. | |
+| Seychelles | Mostly not found (16.10). | [Communications (Licensing) Regulations, 2026](https://scra.sc/wp-content/uploads/2026/03/S.I.-No-1-2026-Communications-Licensing-Regulations-2026.pdf) (S.I. 1 of 2026, signed 30 December 2025) and the SCRA [licensing page](https://scra.sc/licensing/), read in full; the Communications Act, 2023 and the licence conditions themselves were not read. |
 | Comoros | Not yet searched. | |
 | Jordan (Aqaba) | Not yet searched. | |
 
@@ -1156,3 +1156,12 @@ Read: Communications Authority of Maldives (CAM), [Technical Standard for VHF Ma
 - **Use.** VHF only: "156.025 to 157.425 MHz (TX)", "25 kHz channel spacing", "16K0G3E, 16K0G2B (DSC)" and "25 W (Fixed Mobile)" (s. 2.2), on the "ITU Radio Regulations Appendix 18 International channels" (s. 2.2). These are equipment requirements, not rules on what may be sent. Nothing on HF or MF, calls to all stations, broadcasting, call signs, or data beyond DSC.
 - **Distress.** The standard rests on SOLAS and the GMDSS (s. 1.1), but sets no rule for distress, urgency or safety traffic.
 - **Points 1 to 3: not found.**
+
+### 16.10 Seychelles
+
+Read: the [Communications (Licensing) Regulations, 2026](https://scra.sc/wp-content/uploads/2026/03/S.I.-No-1-2026-Communications-Licensing-Regulations-2026.pdf), S.I. 1 of 2026, made under the Communications Act, 2023 and signed on 30 December 2025 (each page is headed 12 January 2026; there is no commencement clause), in full; and the Seychelles Communications Regulatory Authority (SCRA) [licensing page](https://scra.sc/licensing/), in full. The Act and the conditions written into each licence were not read.
+
+- **Licence.** A licence is needed for the activities in section 16 of the Act (reg. 3(1)), and "Ship Station" is a radio frequency spectrum licence category (Schedule II, Part C, item 3; Schedule I, Part 3(x)). The fee is set "for all radio communication equipment on ocean going vessel less than 500 gross tonnage", with a higher fee above 500 gross tonnage, for 5 years (Schedule I, 3(x)). "Ocean going" is not defined. The SCRA issues the licence (regs. 2 and 3(2)). No exemption for small craft was found. Foreign vessels are not mentioned. An operator of "maritime radiotelephone radio communication equipment" must hold a certificate under Article 47 of the ITU Radio Regulations (reg. 9(4)).
+- **Use.** The holder must "operate on the radio frequency specified in the licence" (reg. 8(a)) and meet "any further condition stated in the licence" (reg. 8(f)). The application form asks for bandwidth, class of emission and power (Schedule II, Part E), but the regulations set no values. Nothing on calls to all stations, broadcasting from a ship, automatic operation or data. The real limits would be in each licence, which was not read.
+- **Distress.** Not found.
+- **Points 2 and 3: not found** beyond the licence's own frequency and conditions.
