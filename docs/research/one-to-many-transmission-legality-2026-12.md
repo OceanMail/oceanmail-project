@@ -1082,7 +1082,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Pakistan | Not yet searched. | |
 | India | Not found (16.3). | Department of Telecommunications e-services page on the Maritime Mobile Station Licence: the fetch failed (client error). |
 | Sri Lanka | Mostly not found (16.7). | TRCSL Maritime Services page (last updated 24 December 2026) read; its linked application forms and fee documents were not read; no law cited. |
-| Maldives | Not yet searched. | |
+| Maldives | Mostly not found (16.9). | Communications Authority of Maldives [Technical Standard for VHF Marine Radio](https://www.cam.gov.mv/docs/tech_standards/MarineVHF.pdf) (CAM TS 101/2012, Issue 1, November 2012), read in full: an equipment standard only; the Communications Authority Act and any licensing rules were not read. |
 | Bangladesh | Not yet searched. | |
 | Myanmar | Not yet searched. | |
 | Madagascar | Not yet searched. | |
@@ -1147,3 +1147,12 @@ Read: ICTA, [Ship Station Guidelines](https://www.icta.mu/documents/2021/12/ship
 - **Use.** The Full licence covers "MF, HF, VHF equipment including Digital Selective Calling (DSC)" (s. 2.1). "Frequencies authorised for use, technical and general requirements for the operation of on-board maritime equipment are set out by the ITU Radio Regulations" (s. 2.1). Neither document sets its own emission classes or bandwidths, or says anything about calls to all stations, broadcasting, automatic operation or data beyond DSC and AIS.
 - **Distress.** The equipment is listed as GMDSS equipment (s. 2.1), and distress alerts go to the National Coast Guard (page). Relays and tests were not found.
 - **Points 2 and 3: not found** beyond the pointer to the ITU Radio Regulations.
+
+### 16.9 Maldives
+
+Read: Communications Authority of Maldives (CAM), [Technical Standard for VHF Marine Radio with Class D, DSC](https://www.cam.gov.mv/docs/tech_standards/MarineVHF.pdf), CAM TS 101/2012, Issue 1, November 2012, in full. It does not cite a Maldivian Act, and it does not say whether it is still current. No licensing rule or law was read.
+
+- **Licence.** Not found. The standard covers only equipment type approval: "Type approval of the equipment will be granted on the basis of satisfactory document evaluation" (s. 5.1). It does not say whether a ship station needs a licence, or who issues one.
+- **Use.** VHF only: "156.025 to 157.425 MHz (TX)", "25 kHz channel spacing", "16K0G3E, 16K0G2B (DSC)" and "25 W (Fixed Mobile)" (s. 2.2), on the "ITU Radio Regulations Appendix 18 International channels" (s. 2.2). These are equipment requirements, not rules on what may be sent. Nothing on HF or MF, calls to all stations, broadcasting, call signs, or data beyond DSC.
+- **Distress.** The standard rests on SOLAS and the GMDSS (s. 1.1), but sets no rule for distress, urgency or safety traffic.
+- **Points 1 to 3: not found.**
