@@ -1072,8 +1072,8 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Sudan | Not yet searched. | |
 | Saudi Arabia | Not yet searched. | |
 | Yemen | Not yet searched. | |
-| Oman | Not yet searched. | |
-| United Arab Emirates | Not yet searched. | |
+| Oman | Not found (16.6). | TRA radio licensing page read (lists ship, coast and port stations as licensed services); its laws and annexes page and another services page returned no readable content. |
+| United Arab Emirates | Partly answered (16.5). | TRA Regulations for Maritime Radio Systems, version 3.0 (19 September 2019), read in full; the other TRA instruments it refers to were not read. |
 | Qatar | Not yet searched. | |
 | Bahrain | Not yet searched. | |
 | Kuwait | Not yet searched. | |
@@ -1081,7 +1081,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Iran | Not yet searched. | |
 | Pakistan | Not yet searched. | |
 | India | Not found (16.3). | Department of Telecommunications e-services page on the Maritime Mobile Station Licence: the fetch failed (client error). |
-| Sri Lanka | Not yet searched. | |
+| Sri Lanka | Mostly not found (16.7). | TRCSL Maritime Services page (last updated 24 December 2026) read; its linked application forms and fee documents were not read; no law cited. |
 | Maldives | Not yet searched. | |
 | Bangladesh | Not yet searched. | |
 | Myanmar | Not yet searched. | |
@@ -1109,3 +1109,32 @@ Searched: the Department of Telecommunications e-services page on the Maritime M
 Searched: the Merchant Shipping (Radiocommunications) Regulations (L.N. 117 of 2012) on Kenya Law, which returned a page with no text. The Communications Authority's licensing procedure and its ship radio station licence application form were found in search but not read.
 
 - **Points 1 to 3: not found.**
+
+### 16.5 United Arab Emirates
+
+Read: the [TRA Regulations for Maritime Radio Systems](https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/Maritime-Radio-Systems-Regulations-3-0-pdf.ashx), version 3.0 (19 September 2019), in full. It is to be read with other TRA instruments (1.2), which were not read.
+
+- **Licence.** "The usage of any maritime radio system in the UAE shall require a valid Authorization" (4.6); "All authorized vessels shall carry the TRA Authorization" (6.1). Fishing boats and pleasure boats are described as craft that "do not travel outside UAE territorial waters and carry VHF marine radio" (3.2.1, 3.2.2); other vessels are "ships" (3.2.3). No exemption is stated.
+- **Conditions.** "No broadcasting station shall be allowed on board vessels (RR 51.5 A)" (3.8). "All transmissions from the Ship Stations shall be identified by the Call Sign" (5.1). The channel plan (4.2) gives channel 16 "(Emergency and distress calling only)", channel 70 for DSC only, channels 15 and 17 at 1 W for on-board use, channels 21 to 23 and 80 to 83 for data and email (ITU-R M.1842), channels 24 to 26 and 84 to 86 for VDES, and 27, 28, 2027 and 2028 "Reserved for Special events and testing". DSC calls may be made to individual stations, groups or "all stations" (definition 2.1.11).
+- **Not found:** a distress priority or any-means rule, relays, and unattended or automatic operation (automatic beacons appear only as equipment and identities, 4.1 and 5.12).
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear.** DSC "all stations" calls are defined (2.1.11) and every transmission carries the call sign (5.1); no rule on data calls to all. | **Unclear.** Coast station channels are listed (4.2); no rule on calls to all. | **Not found.** |
+| 2 | Automatic answers | **Not found.** | Not found. | Not found. |
+| 3 | Grid status to all | **Not allowed as a broadcast** (3.8); otherwise unclear. | **Unclear.** | **Not found.** |
+| 4a | Emergency to all | **Unclear.** Channel 16 is for emergency and distress calling and channel 70 for DSC (4.2); no any-means or priority rule and nothing on data was found. | **Unclear.** | **Not found.** |
+| 4b | Relays | **Not found.** | Not found. | Not found. |
+| 5 | Tests | **Unclear.** Channels 27, 28, 2027 and 2028 are reserved for special events and testing (4.2); data tests are not addressed. | Unclear. | Not found. |
+
+### 16.6 Oman
+
+Read: the Telecommunications Regulatory Authority radio licensing page, which lists the ship, the coast or port station and radio navigation under maritime licensed services. Its laws and annexes page and another services page returned no readable content, so no regulation was read.
+
+- **Points 1 to 3: not found.**
+
+### 16.7 Sri Lanka
+
+Read: the TRCSL [Maritime Services page](http://www.trc.gov.lk/licensing/pages_e.php?id=69) (last updated 24 December 2026). "All these radio communication equipment on board or at stations must hold a valid licence to operate such equipment"; "vessels, boats, trawlers etc. must have appropriate licence"; a ship to be registered under the Sri Lankan flag "should obtain the call sign & Maritime Mobile Licence". No law is cited, and the linked forms and fee documents were not read.
+
+- **Points 2 and 3: not found.**
