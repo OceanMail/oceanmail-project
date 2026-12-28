@@ -79,7 +79,7 @@ The **Mercury broadcast port** (`datalink_broadcast/`, KISS over TCP, default po
 
 ### 5. Supply chain checks
 
-`cargo-deny` runs as a **required CI check** on every PR and on the default branch in **Station**, **Server** and **Desktop**, with four checks:
+`cargo-deny` runs as a **required CI check** on every PR and on the default branch in **Station** and **Server**, and in **Desktop** once it has Rust code, with four checks:
 
 - **licenses:** the allowed set of rule 1, plus owner exceptions by crate;
 - **advisories:** the RustSec advisory database; known vulnerabilities and yanked crates fail the check; an ignored advisory needs a reason and an approver in the config;
