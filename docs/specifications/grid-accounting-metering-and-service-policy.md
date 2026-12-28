@@ -4,7 +4,7 @@ Status: CURRENT
 
 This specification defines the durable cross-component accounting and metering relationships for constrained/Grid operation. It deliberately does **not** freeze quota sizes, prices, credit formulas, abuse thresholds, or other operational tuning values.
 
-Current mail scheduling authority also applies: user-originated OMail transport classes are **Emergency** and **Ordinary** only. `Important` is message metadata and must not change RF/Station/relay precedence, gateway/path selection, quota treatment, credit treatment, or automatic Available ordering.
+Current mail scheduling authority also applies: user-originated OMail is **Ordinary** only. Emergency messages are not mail: they are separate Band 0 traffic from the OceanMail Emergency app ([ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) decision 6), and only they get the [Emergency exception](#emergency-exception) below; marking mail does not make it Emergency. `Important` is message metadata and must not change RF/Station/relay precedence, gateway/path selection, quota treatment, credit treatment, or automatic Available ordering.
 
 ## Capacity units and lease policy
 
@@ -156,7 +156,7 @@ These tuning values should not be recorded as unresolved architecture merely bec
 The following earlier interpretations are not current:
 
 - **Small ordinary OMail auto-download over constrained links:** rejected. Recipient selection/approval is required for ordinary payload retrieval regardless of size.
-- **Ordinary sender-selectable Priority affecting quota/credits or transport precedence:** superseded by the Emergency/Ordinary decision. `Important` remains metadata only.
+- **Ordinary sender-selectable Priority affecting quota/credits or transport precedence:** superseded. OMail is Ordinary only, and Emergency is separate Band 0 traffic under ADR-030, not a mail class. `Important` remains metadata only.
 - **Relay Off / old combined gateway-willingness mode lists:** superseded by current Eager/Reluctant relay semantics and separate Full/Minimal/Off gateway policy.
 - **`Relay traffic is free` meaning unmeasured/unbounded:** rejected. It means no local end-user Grid-quota debit; the work remains metered and resource-controlled.
 
