@@ -72,6 +72,7 @@ OMail object (CBOR, deterministic, ADR-022 §5)
 - **Fingerprint input.** The OCP fingerprint covers the whole encoded object, exactly as sent: version, kind, outer and inner (ocp-draft §2). Any change to any byte is a new item.
 - **Immutability.** The object never changes after it is sealed (ADR-016 §3, ADR-022). Hop count, route, attempt or epoch, and local queue IDs therefore live **outside** the object, in Station transfer records, never inside it. `dest` (§4) is inside, so a copy headed somewhere else is a different object (§5 "Identity across routes").
 - **Signature coverage.** The sender signature covers `version`, `kind` and `outer` as well as `inner`, for sealed and unsealed objects alike (ADR-022 decision 3 signs "the object header and ciphertext"). A relay can't change `dest` or `band` without breaking the signature.
+- **Key commitment (Band 2, proposed).** The sealed map also carries `kc`, 32 bytes: SHA-256 over a fixed label and the content key. The sender signature covers it. A recipient compares `kc` with the content key from its own wrap before it decrypts, and refuses the object if they differ. ChaCha20-Poly1305 doesn't commit to its key, so without `kc` a dishonest sender could wrap a different key for each recipient and make one signed object that opens as one message at the Wharf and another at the destination Station. The cost is 35 bytes per object. ADR-022's suite is unchanged. Found in the crypto review of the lab code ([station #803](https://github.com/OceanMail/oceanmail-station/issues/803)).
 - **Encoding.** ADR-022 fixes deterministic CBOR for everything signed. OPEN-2: use CBOR for unsealed objects too (suggested, so there is one parser), or allow a lighter encoding for Band 0/1/3.
 
 ## 4. Outer (clear) fields
@@ -202,6 +203,8 @@ R2 keeps every carried object until the Wharf confirms it. For relay copies head
 OCP wire changes, Station code, Wharf ingest and the public SMTP interface (#112), key records and revocation format, the read-receipt feature (delivery evidence spec: optional, separate), and relay responsibility leases (delivery evidence spec, evidence-gated).
 
 ## 11. Open questions for the owner (summary)
+
+The lab codec on `main` in oceanmail-station uses the suggestions for OPEN-2, 5, 7, 8 and 13, and leaves Bcc to a separate Wharf-only object that is not built yet (OPEN-17) ([project #163](https://github.com/OceanMail/oceanmail-project/issues/163), rulings R3 and R4). Its size limits are 32 MiB for a decompressed message, 4 KiB for a `notice` and 1 KiB for a `receipt`. These are lab choices that can change without migration (R8). They don't answer the questions for the owner.
 
 | ID | Question | Suggested |
 |---|---|---|
