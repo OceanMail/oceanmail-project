@@ -1,7 +1,7 @@
 # OceanMail Patent-Risk and Design-Around Register
 
 Status: **ACTIVE RESEARCH / ENGINEERING REVIEW GATE**  
-Reviewed: **2026-09-22**; RaptorQ review trigger added **2026-12-09** (project #97)  
+Reviewed: **2026-09-22**; RaptorQ review trigger added **2026-12-09** (project #97); SPAKE2 check added **2026-12-28** (station #782)  
 Scope: OceanMail Station HF rendezvous, channel selection, routing/relay, link establishment, and related lower-layer boundaries.
 
 ## Purpose
@@ -428,6 +428,25 @@ Source: https://datatracker.ietf.org/ipr/2554/ (submitted 2015-03-19; updates #1
 
 Known engineering issues with the same broadcast format are recorded separately in [`hermes-broadcast-interop-drift.md`](hermes-broadcast-interop-drift.md). They do not affect the patent question.
 
+## Cryptography checks (ADR-028 rule 3)
+
+Each entry is a written patent check under ADR-028 rule 3: the algorithm as it ships, the known patents and IPR declarations, and the outcome. Not a legal conclusion.
+
+#### SPAKE2 (RFC 9382) for Station device pairing — IETF IPR disclosure #4018 (Nokia)
+
+Outcome: **expired.** Checked 2026-12-28 for station [#782](https://github.com/OceanMail/oceanmail-station/issues/782) (ADR-013 owner amendments, section A, criterion 5); method approved under ADR-028 rule 7 by Primary on that issue.
+
+**What ships.** SPAKE2 as RFC 9382 specifies it, on edwards25519 with the RFC's `M` and `N` for that group, SHA-256 as the transcript hash, HKDF-SHA256 for the confirmation keys and HMAC-SHA256 for the confirmations. The Station implements it in `src/pairing_pake.rs` on `curve25519-dalek` (already in the Station's tree through `ed25519-dalek`), with HMAC and HKDF written over `sha2`; no new crate. The Desktop implements the same exchange (desktop #357) against the shared vectors in the Station's `tests/vectors/pairing/spake2.json`. The one-time pairing code is the password; the transcript binds the device's Ed25519 key and the SHA-256 of the Station CA.
+
+**Known patents and declarations**
+
+- IETF IPR disclosure [#4018](https://datatracker.ietf.org/ipr/4018/), Nokia, against the SPAKE2 drafts that became RFC 9382, names [US7047408B1](https://patents.google.com/patent/US7047408B1/en) ("Secure mutual network authentication and key exchange protocol"). Google Patents gives its status as **expired**, adjusted expiration **2023-03-10**. The disclosure is the only one recorded against RFC 9382 that this check found.
+- The curve, hash, HKDF and HMAC are the primitives ADR-022 already decided (Ed25519's curve, SHA-256, HKDF-SHA256); they add nothing to check here.
+
+**Reasoning.** The only declared patent has expired, so nothing declared can be asserted against the exchange as it ships. Google Patents' status is an assumption, not a legal conclusion; revalidate it in the target jurisdictions before release (see "Jurisdiction and release gate").
+
+**Not adopted: CPace.** CPace (the CFRG draft) was the alternative. Its IPR position could not be settled in this check, so its outcome is **unclear** and it stays out (Primary on station #782).
+
 ## Recommended baseline for future HF implementation
 
 The following is the conservative OceanMail baseline to carry into the Station implementation unless later evidence or legal review justifies something different:
@@ -468,6 +487,7 @@ A new patent review is required before implementation if a proposal introduces a
 - simultaneous aggregation of several HF working channels;
 - custom 4G-ALE TLC/SNR or sub-channel-vector collision-avoidance mechanisms;
 - RaptorQ (RFC 6330) or any variant of it, or another fountain/rateless code, implemented in OceanMail code (see [Coding and FEC](#coding-and-fec-review-triggers)).
+- a password-authenticated key exchange other than SPAKE2 as recorded in [Cryptography checks](#cryptography-checks-adr-028-rule-3), or SPAKE2 in another variant (another group, hash or key schedule).
 
 ## Upstream/vendor due diligence
 
