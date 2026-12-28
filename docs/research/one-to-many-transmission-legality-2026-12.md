@@ -1082,7 +1082,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Pakistan | Not yet searched. | |
 | India | Not found (16.3). | Department of Telecommunications e-services page on the Maritime Mobile Station Licence: the fetch failed (client error). |
 | Sri Lanka | Mostly not found (16.7). | TRCSL Maritime Services page (last updated 24 December 2026) read; its linked application forms and fee documents were not read; no law cited. |
-| Maldives | Mostly not found (16.9). | Communications Authority of Maldives [Technical Standard for VHF Marine Radio](https://www.cam.gov.mv/docs/tech_standards/MarineVHF.pdf) (CAM TS 101/2012, Issue 1, November 2012), read in full: an equipment standard only; the Communications Authority Act and any licensing rules were not read. |
+| Maldives | Not found (16.9). | Communications Authority of Maldives [Technical Standard for VHF Marine Radio](https://www.cam.gov.mv/docs/tech_standards/MarineVHF.pdf) (CAM TS 101/2012, Issue 1, November 2012), read in full: an equipment standard only; the Communications Authority Act and any licensing rules were not read. |
 | Bangladesh | Not yet searched. | |
 | Myanmar | Not yet searched. | |
 | Madagascar | Not yet searched. | |
