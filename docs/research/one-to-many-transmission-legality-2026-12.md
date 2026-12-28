@@ -2,7 +2,7 @@
 
 Status: RESEARCH RECORD for [oceanmail-project#171](https://github.com/OceanMail/oceanmail-project/issues/171). **This is research, not legal advice.** It is not an FCC determination, a licence or an authorization, and nobody outside the project was contacted to write it. The project guardrails in [`workstreams/regulatory-compliance.md`](../../workstreams/regulatory-compliance.md) still apply.
 
-Regions follow the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. The United States came in its own pull request; the regions after it are combined in one. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found) **the North Atlantic** (section 13: Iceland, the Faroe Islands and Greenland) **the North Sea** (section 14: Belgium, the Netherlands and Norway; no rules on use found) **and the Mediterranean** (section 15; every country searched once; partly answered only for Malta, most answers partial or not found).
+Regions follow the owner's order (2026-12-23): United States, Alaska, Canada, Pacific, coastal Europe, North Atlantic, North Sea, Mediterranean, Indian Ocean. The United States came in its own pull request; the regions after it are combined in one. **This version covers the United States** (read with the ITU Radio Regulations as far as they could be opened) **the Alaska rules** (section 9), **Canada** (section 10) **and the Pacific countries** (section 11; every country searched once, most answers partial or not found), **coastal Europe** (section 12; every Atlantic and Baltic country searched once, most answers partial or not found) **the North Atlantic** (section 13: Iceland, the Faroe Islands and Greenland) **the North Sea** (section 14: Belgium, the Netherlands and Norway; no rules on use found) **the Mediterranean** (section 15; every country searched once; partly answered only for Malta, most answers partial or not found) **and the Indian Ocean so far** (section 16).
 
 Related: [ADR-030](../decisions/ADR-030-oceanmail-emergency-separate-app.md) (Emergency messages go out unaddressed), station#765 (Helios: which one-to-many methods work technically over Mercury), station#764 (Athena: can Mercury carry the grid, including an addressed-only comparison).
 
@@ -1050,5 +1050,61 @@ Read: the Ministry of Telecommunications and Information Technology [National Fr
 ### 15.21 Libya
 
 Searched: the web for Libyan rules on ship radio station licences; no Libyan regulator source was returned.
+
+- **Points 1 to 3: not found.**
+
+## 16. Indian Ocean (in progress)
+
+Points 1 to 3 per country, as for the Pacific. This section takes the Indian Ocean coasts, with the Red Sea and the Gulf, not covered earlier. Australia, Indonesia, Thailand, Malaysia and Singapore are in section 11, France and the United Kingdom in section 12, Egypt in 15.15 and Israel in 15.9; their Indian Ocean or Red Sea coasts are not repeated here. "Not found" lists what was searched; **Not yet searched** means no search has been made yet.
+
+### 16.1 Status by country
+
+| Country | Status | Sources searched |
+|---|---|---|
+| South Africa | Mostly not found (16.2). | ICASA ship station application page and its application form read; SAMSA Marine Notice 58 of 2020 on the ICASA ship station licence application: the fetch failed; ICASA's Radio Frequency Spectrum Regulations were not read. |
+| Mozambique | Not yet searched. | |
+| Tanzania | Not yet searched. | |
+| Kenya | Not found (16.4). | Merchant Shipping (Radiocommunications) Regulations (L.N. 117 of 2012) on Kenya Law: the page returned no text; Communications Authority licensing procedure and ship radio licence form found in search but not read. |
+| Somalia | Not yet searched. | |
+| Djibouti | Not yet searched. | |
+| Eritrea | Not yet searched. | |
+| Sudan | Not yet searched. | |
+| Saudi Arabia | Not yet searched. | |
+| Yemen | Not yet searched. | |
+| Oman | Not yet searched. | |
+| United Arab Emirates | Not yet searched. | |
+| Qatar | Not yet searched. | |
+| Bahrain | Not yet searched. | |
+| Kuwait | Not yet searched. | |
+| Iraq | Not yet searched. | |
+| Iran | Not yet searched. | |
+| Pakistan | Not yet searched. | |
+| India | Not found (16.3). | Department of Telecommunications e-services page on the Maritime Mobile Station Licence: the fetch failed (client error). |
+| Sri Lanka | Not yet searched. | |
+| Maldives | Not yet searched. | |
+| Bangladesh | Not yet searched. | |
+| Myanmar | Not yet searched. | |
+| Madagascar | Not yet searched. | |
+| Mauritius | Not yet searched. | |
+| Seychelles | Not yet searched. | |
+| Comoros | Not yet searched. | |
+| Jordan (Aqaba) | Not yet searched. | |
+
+### 16.2 South Africa
+
+Read: ICASA's [ship station application page](https://www.icasa.org.za/ship-station-application) (undated) and the [application form](https://www.icasa.org.za/uploads/files/Ship-Station-Application.pdf) it links to, headed "DETAILS OF SHIP/MARITIME FIXED STATION LICENCE". The applicant accepts that the licence will be subject to "the Electronic Communications Act, 2005 (Act No. 36 of 2005), and the Regulations made thereunder". The form does not say which vessels must hold a licence or name any exemption. SAMSA Marine Notice 58 of 2020 on the application could not be fetched, and the Radio Frequency Spectrum Regulations were not read.
+
+- **Licence.** Issued by ICASA on application under the Electronic Communications Act, 2005; which vessels need one: not found.
+- **Points 2 and 3: not found.**
+
+### 16.3 India
+
+Searched: the Department of Telecommunications e-services page on the Maritime Mobile Station Licence; the fetch failed (client error).
+
+- **Points 1 to 3: not found.**
+
+### 16.4 Kenya
+
+Searched: the Merchant Shipping (Radiocommunications) Regulations (L.N. 117 of 2012) on Kenya Law, which returned a page with no text. The Communications Authority's licensing procedure and its ship radio station licence application form were found in search but not read.
 
 - **Points 1 to 3: not found.**
