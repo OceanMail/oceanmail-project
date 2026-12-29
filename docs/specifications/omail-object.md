@@ -251,7 +251,7 @@ Map keys are text, encoded as §3 says (deterministic CBOR, ADR-022 §5). "Req."
 | `alert_kind` | text, at most 32 bytes | req. in `alert`, absent otherwise | the kind of emergency, for example `person_overboard` | decision 16 |
 | `created` | unsigned integer, Unix seconds UTC | req. | when the sending Station made it | |
 | `pos` | position (below) | opt. | the boat's position when the Station has one. A missing position never blocks a message | decision 7 |
-| `pob_pos` | position (below) | req. in `alert` with `alert_kind` `person_overboard` and in every `pob_update`, absent otherwise | the person's position, fixed when the button was pressed | decision 8 |
+| `pob_pos` | position (below) | opt.: only in `alert` with `alert_kind` `person_overboard` and in `pob_update`, and there whenever the Station had a fix when the button was pressed | the person's position, fixed when the button was pressed. Like `pos`, a missing fix never blocks the message: the alert goes out without it | decisions 7 and 8 |
 | `about` | unsigned integer, < 2^32 | opt. | in a follow-up: the `seq` it answers or replaces, when it answers one | |
 | `text` | text, valid UTF-8, at most 1,536 bytes | opt. | short text | grid accounting spec, "Emergency exception" |
 
