@@ -1067,7 +1067,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Tanzania | Not yet searched. | |
 | Kenya | Not found (16.4). | Merchant Shipping (Radiocommunications) Regulations (L.N. 117 of 2012) on Kenya Law: the page returned no text; Communications Authority licensing procedure and ship radio licence form found in search but not read. |
 | Somalia | Not yet searched. | |
-| Djibouti | Not yet searched. | |
+| Djibouti | Not found (16.14). | [Arrêté n° 374](https://www.journalofficiel.dj/texte-juridique/arrete-n-374-reglementant-les-arraisonnements-des-navires-par-radio/) (Journal Officiel, published 24 March 1953) read in full: health clearance by radio only; the ARMD website: the fetch failed (client error); no licensing rule or law was read. |
 | Eritrea | Not yet searched. | |
 | Sudan | Not yet searched. | |
 | Saudi Arabia | Not yet searched. | |
@@ -1184,5 +1184,11 @@ Read: three pages of the regulator ARTEC, in full: [Délivrance de licence](http
 ### 16.13 Comoros
 
 Read: the [forms page](https://anrtic.km/regulation/formulaires) of the Autorité Nationale de Régulation des TIC (ANRTIC), in full (no date shown). It lists eight forms: seven applications for an "attestation d'utilisation des fréquences radioélectriques" (aeronautical, fixed, FM, television, cellular, amateur and experimental, and satellite services) and one for equipment approval. None is for ship stations or maritime radio. The page names no law. The form PDFs and the ANRTIC laws and decrees pages were not read.
+
+- **Points 1 to 3: not found.**
+
+### 16.14 Djibouti
+
+Read: [Arrêté n° 374 réglementant les arraisonnements des navires par radio](https://www.journalofficiel.dj/texte-juridique/arrete-n-374-reglementant-les-arraisonnements-des-navires-par-radio/), published 24 March 1953 in the Journal Officiel (edition 6 of 1 May 1953), in full. The page does not say whether it is still in force. It sets up a health clearance service by radio for ships calling at Djibouti, "assuré par la station Djibouti Radio TXZ (500 kilocycles)" (art. 1). Ships send their quarantine message "en clair ou en code international" 12 to 4 hours before arrival (art. 3). It cites no radio law and says nothing on ship station licences or on what a ship may transmit otherwise. The ARMD website could not be read (client error). No licensing rule or radio law was read.
 
 - **Points 1 to 3: not found.**
