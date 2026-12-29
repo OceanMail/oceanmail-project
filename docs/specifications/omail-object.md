@@ -314,6 +314,6 @@ The radio carriage is in the station issues, not in this format: a `CQFRAME`, th
   - a Station with Internet hands it to the Wharf marked unverified;
   - an object whose signature fails is dropped.
   - **Cost:** a real distress from a boat whose key this Station doesn't hold is not passed on by radio. So the helm must show "unverified emergency heard" at once.
-- Alarm limits by kind and distance, repeat rates and how far each kind travels stay open in ADR-030.
+- Repeat rates and how far each kind travels stay open in ADR-030. The alarm limits by kind are its decision 16 (owner Q91, 2026-12-29), at the helm and outside this format.
 
 Test vectors for this section are station #838 (Q106).
