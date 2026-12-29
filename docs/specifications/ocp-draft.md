@@ -16,7 +16,7 @@ Per ADR-014 (versioning) and ADR-020 (decision 4: OCP stays a 0.x prototype unti
 |---|---|---|---|
 | 0.1 | Prototype | One-way caller-to-responder exchange (§3, §4) | Rust ([wire.rs:331-361][wire-versions]); Python S0 prototype, 0.1 only ([ocp.py:36][py-versions]) |
 | 0.2 | Prototype | Two-way exchange in one session, PROGRESS (§7) | Rust only ([wire.rs:331-361][wire-versions]) |
-| 0.3 | Prototype | Peer Station authentication: KK handshake in the HELLOs, a tag after every later message (§9, ADR-026) | Rust (station #310 and the later ADR-026 slices; session vectors `ocp/tests/vectors/ocp-0.3-*.hex`) |
+| 0.3 | Prototype | Peer Station authentication: KK handshake in the HELLOs, a tag after every later message except ERROR (§9.4, ADR-026) | Rust (station #310 and the later ADR-026 slices; session vectors `ocp/tests/vectors/ocp-0.3-*.hex`) |
 | 1.0 | Reserved | First version the owner declares finished | None |
 
 - A session runs at the highest version both HELLOs list; a 0.2 side meeting a 0.1-only peer runs a 0.1 session ([wire.rs:331-361][wire-versions], [session.rs:714-728][sess-hello]).
@@ -343,7 +343,9 @@ All integers are big-endian (network order), fixed width. The frame is 18 bytes 
    - If it holds all K original shards, no decode is needed. Otherwise it decodes with a `LowRateDecoder` whose recovery count is the highest repair index it holds plus 1.
    - It joins original shards 0 to K − 1, cuts the result to `size` bytes and computes the fingerprint `fp` (§2).
    - **The item is used only if the first 8 bytes of `fp` equal `tag`.** It then goes on with its full 16-byte `fp`, the same fingerprint an addressed session would give it.
-8. If the fingerprint doesn't match, the rebuilt bytes are thrown away and never used. A receiver that holds more than K shards for the key may rebuild again from a different set of K. Otherwise it keeps the shards and waits for more. A bad shard can't be found by the decoder, only by this check, so a receiver should bound its retries.
+8. If the fingerprint doesn't match, the rebuilt bytes are thrown away and never used. A bad shard can't be found by the decoder, only by this check, so a receiver bounds its retries.
+   - **Reference behaviour (Station, `ocp/src/fec.rs`).** The receiver drops the shards of the failed set, but their indices stay marked as held, so a later copy of any of them is a duplicate (rule 6) and is ignored. It waits for K new distinct indices and rebuilds from those alone. The sets never share a shard, so a bad shard spoils only the set it is in. After 8 failed sets (`MAX_REBUILDS`) it gives the key up. It frees the key's shards and does not remember the key, so a later pass of the item starts over.
+   - Another receiver may instead keep the failed set's shards and rebuild from a different set of K that mixes old and new shards. Both are safe, because an item is used only when its fingerprint matches (rule 7). They differ in airtime. Under the reference behaviour, each failed set means the receiver needs K more shards with indices it has not taken yet, so a sender that plans its repeats should count on that.
 9. An item the receiver already holds complete (same `fp`) needs no more shards. Its later shards are ignored.
 10. **Memory bound (station #459).** A receiver bounds the memory one item can cost by its item cap, before it stores anything:
     - A frame whose T is larger than the cap is dropped, because one shard would hold more than an item.
