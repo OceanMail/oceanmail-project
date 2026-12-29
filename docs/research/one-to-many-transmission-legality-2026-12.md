@@ -1088,7 +1088,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Madagascar | Mostly not found (16.12). | ARTEC [Délivrance de licence](https://www.artec.mg/delivrance-de-licence/), [Octroi d'autorisation](https://www.artec.mg/octroi-dautorisation/) and [Attribution de fréquences](https://www.artec.mg/attribution-de-frequences/) pages read in full; the [Plan National de Fréquence](https://www.artec.mg/wp-content/uploads/2024/11/PNF.pdf) (no date shown) read only up to about 1.6 MHz; decree 99-228 and decree 2014-1650 not read. |
 | Mauritius | Mostly not found (16.8). | ICTA [Ship Station Guidelines](https://www.icta.mu/documents/2021/12/ship_guide.pdf) (no date shown) and the [Radiocom Licensed Ship Station](https://www.icta.mu/radiocom-licensed-ship-station/) page, read in full; the ICT Act 2001 not read. |
 | Seychelles | Mostly not found (16.10). | [Communications (Licensing) Regulations, 2026](https://scra.sc/wp-content/uploads/2026/03/S.I.-No-1-2026-Communications-Licensing-Regulations-2026.pdf) (S.I. 1 of 2026, signed 30 December 2025) and the SCRA [licensing page](https://scra.sc/licensing/), read in full; the Communications Act, 2023 and the licence conditions themselves were not read. |
-| Comoros | Not yet searched. | |
+| Comoros | Not found (16.13). | ANRTIC [forms page](https://anrtic.km/regulation/formulaires) read in full (8 frequency and type approval forms, none for ship stations or maritime radio); the form PDFs and the laws and decrees pages were not read. |
 | Jordan (Aqaba) | Not yet searched. | |
 
 ### 16.2 South Africa
@@ -1180,3 +1180,9 @@ Read: three pages of the regulator ARTEC, in full: [Délivrance de licence](http
 - **Use.** The Plan "a été établi sur la base du Règlement des Radiocommunications" (introduction). In the part read, the port operations and ship movement services exclude "les messages qui ont le caractère de correspondance publique" (1.12, 1.13). The rules on emission classes in that part (for example 5.64, 110–160 kHz) are for low frequencies and are not relevant to HF. The HF maritime bands and any national footnote on them were not read. Nothing was found on calls to all stations, broadcasting from a ship, automatic operation or data.
 - **Distress.** Definitions only. A ship emergency transmitter is for use "exclusivement sur une fréquence de détresse" (2.41). No rule for distress, urgency or safety traffic was found.
 - **Points 2 and 3: not found** in the part read.
+
+### 16.13 Comoros
+
+Read: the [forms page](https://anrtic.km/regulation/formulaires) of the Autorité Nationale de Régulation des TIC (ANRTIC), in full (no date shown). It lists eight forms: seven applications for an "attestation d'utilisation des fréquences radioélectriques" (aeronautical, fixed, FM, television, cellular, amateur and experimental, and satellite services) and one for equipment approval. None is for ship stations or maritime radio. The page names no law. The form PDFs and the ANRTIC laws and decrees pages were not read.
+
+- **Points 1 to 3: not found.**
