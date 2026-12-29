@@ -1,5 +1,22 @@
 # OceanMail Decisions
 
+## 2026-12-29 — Station drive unlock, helm alarm limits and same-boat mail (owner Q90, Q91, Q76)
+
+**Decision:** Owner (2026-12-29 17:06Z):
+
+- **Drive unlock after a power cut (Q90)** is a setting for the Station admin: the Station unlocks its encrypted drive by itself, or waits for a passphrase.
+- **Helm alarm limits (Q91):** the starting values in [ADR-030](docs/decisions/ADR-030-oceanmail-emergency-separate-app.md), decision 16, are accepted. They can be tuned.
+- **Same-boat mail (Q76)** is free when everyone it is addressed to is aboard. If any `To`, `Cc` or `Bcc` recipient is elsewhere, it uses the sender's budget as usual. A copy still goes ashore, even from a boat that never has Internet again. By radio it has the lowest priority of all: the Station sends it only when it is at most two hops (one relay) from a gateway and has nothing else to send. See decision D5 in the [OMail object specification](docs/specifications/omail-object.md).
+
+**Meaning:**
+
+- Unlocking by itself is the proposed default, because Stations are meant to run unattended. The passphrase choice means a Station stays down after a power cut until someone types it.
+- In both cases each person's stored mail has its own key and opens only when they sign in (proposed; the key design is still to be written and reviewed).
+
+**Affected components:** Station (storage, submission, scheduler, helm notice), Wharf (accepts the late copy), Desktop and phone clients (cost shown while composing).
+
+**Status:** ACCEPTED for the owner's words. Points marked proposed take effect when the owner merges this change.
+
 ## 2026-12-22 — Crew leave date: mail held 7 days, no new mail aboard (owner Q75, amends ADR-015)
 
 **Decision:** Owner (2026-12-22 18:04Z): after an account's leave date the Station holds the mail it already has for 7 days and takes no new mail aboard for that account, so the leave can be reversed. Then it purges.
