@@ -252,7 +252,7 @@ Map keys are text, encoded as §3 says (deterministic CBOR, ADR-022 §5). "Req."
 | `created` | unsigned integer, Unix seconds UTC | req. | when the sending Station made it | |
 | `pos` | position (below) | opt. | the boat's position when the Station has one. A missing position never blocks a message | decision 7 |
 | `pob_pos` | position (below) | opt.: only in `alert` with `alert_kind` `person_overboard` and in `pob_update`, and there whenever the Station had a fix when the button was pressed | the person's position, fixed when the button was pressed. Like `pos`, a missing fix never blocks the message: the alert goes out without it | decisions 7 and 8 |
-| `about` | unsigned integer, < 2^32 | opt. | in a follow-up: the `seq` it answers or replaces, when it answers one | |
+| `about` | unsigned integer, < 2^32 | opt. | in a follow-up: the `seq` of the message it answers or replaces. That `seq` is always in the numbering of the Station that signed the `alert`: its own follow-ups replace its own messages, and a `responding` answers one of them | |
 | `text` | text, valid UTF-8, at most 1,536 bytes | opt. | short text | grid accounting spec, "Emergency exception" |
 
 A **position** is a map of three unsigned or negative integers: `lat` and `lon` in units of 10^-5 degree (about 1.1 m at the equator; `lat` from -9,000,000 to 9,000,000, `lon` from -18,000,000 to 18,000,000, east and north positive), and `fix`, the Unix time in seconds UTC of the fix the position came from. A sender rounds to the nearest unit; it never sends more precision than its fix has.
