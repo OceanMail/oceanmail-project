@@ -161,6 +161,7 @@ This replaces owner answer 2 of 2026-12-05 ("none until an admin grants them"). 
 2. Mail and other sending rights beyond personal mail belong to the **person's account on this Station**, not to the device. Emergency is the exception: it is set per device (point 5). The Station checks them at submission, whichever device is used *(reading: submission authenticates the account, not the device)*.
 3. A new kind of traffic is refused until the admin grants it: the Station denies any kind it has no grant for *(reading)*.
 4. The admin still cannot read anyone's mail or sign in for them (section 4, ADR-015 section 6).
+   - **Admin sign-in from another device** (owner, 2026-12-29, Q73): a paired device that holds `station_admin` signs in with its device key, "yes, with a pin". The Station asks for the PIN before risky actions, such as removing a person, changing a pairing's permissions or changing the drive unlock setting. *(reading)* The PIN is set on the Station, wrong entries are limited, and it can be reset only from the Station console.
 5. **Emergency follows [ADR-030](ADR-030-oceanmail-emergency-separate-app.md)** (owner, 2026-12-23), which replaces the owner's 2026-12-22 words above on approving each person. Emergency is a separate app in version 2.0. The admin enables it per device, through its own pairing or a checkbox on an existing pairing, and there is no "person overboard" exception for other devices.
 
 ### E. Guest mode (tabled for version 2.0, not to be built before then)

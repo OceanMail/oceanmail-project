@@ -3,13 +3,13 @@
 Status: ACCEPTED (owner, 2026-12-07 20:08 AKST). Hardware root requirement (TPM or secure element) stays open until the ARM Station hardware is chosen.
 Date: 2026-12-08
 Authority: owner.
-Builds on: ADR-013 (Station LAN CA), ADR-017 (`oceanmail.fyi` Station names), ADR-023 (Server-issued Station certificate, operator-approved registration).
+Builds on: ADR-013 (Station LAN CA), ADR-017 (`oceangrid.fyi` Station names), ADR-023 (Server-issued Station certificate, operator-approved registration).
 
 Related: Station issue #53 (Station CA name constraints, answered option C on 2026-12-07 18:45 AKST).
 
 ## Context
 
-The owner chose per-Station name constraints for the Station CA (#53, option C). The CA may sign only LAN addresses, `.local`, `home.arpa`, and its own `<station>.oceanmail.fyi`. That choice is safe only if a Station's name rarely changes, because a rename needs a new Station CA and every paired device must pair again. The owner's rule (2026-12-07 20:01 AKST): a Station name is locked. Unlocking it needs a code from OceanMail, which is issued only after the owner proves who they are. The Station must accept the code without Internet access. The Station has a UID that never changes with its name, like the MMSI of a DSC radio. The UID is bound to hardware and cannot be changed. The owner gave Sophos tamper protection as a model.
+The owner chose per-Station name constraints for the Station CA (#53, option C). The CA may sign only LAN addresses, `.local`, `home.arpa`, and its own `<station>.oceangrid.fyi` (`oceanmail.fyi` until the owner's 2026-12-29 change). That choice is safe only if a Station's name rarely changes, because a rename needs a new Station CA and every paired device must pair again. The owner's rule (2026-12-07 20:01 AKST): a Station name is locked. Unlocking it needs a code from OceanMail, which is issued only after the owner proves who they are. The Station must accept the code without Internet access. The Station has a UID that never changes with its name, like the MMSI of a DSC radio. The UID is bound to hardware and cannot be changed. The owner gave Sophos tamper protection as a model.
 
 ## Decision
 
