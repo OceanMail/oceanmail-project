@@ -97,6 +97,8 @@ ADR-005 requires compact delivery evidence to suppress redundant forwarding, but
 
 ### Other open security work
 
+*Owner, 2026-12-29 (Q90): whether a Station unlocks its encrypted drive by itself after a power cut, or waits for a passphrase, is a Station admin setting. See `DECISIONS.md`.*
+
 Implement the ADR-016 trust boundary. Choose the cryptographic suite, sealed-object encoding and operational details for key distribution, rotation, revocation, recovery and storage. Distinguish hostile relays, compromised Station hosts and ordinary Station administrators. Existing at-rest and per-user authorization requirements remain unchanged.
 
 Restricting customer OS root/shell access is tabled by the owner, particularly because standalone Stations on owner-controlled laptops make a universal prohibition impractical (ADR-010). This does not relax existing application authentication, authorization or storage-security requirements.

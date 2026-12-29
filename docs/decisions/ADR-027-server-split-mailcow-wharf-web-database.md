@@ -1,6 +1,6 @@
 # ADR-027 — Server split: mailcow, the Wharf, web server and database
 
-Status: **PROPOSED** 2026-12-09. Ten items below are owner decisions (1 to 6 on 2026-12-09, 7 to 10 on 2026-12-20). Nothing here is accepted as a whole until the owner accepts this ADR.
+Status: **ACCEPTED** 2026-12-29 (owner, Q92). Ten items below are owner decisions (1 to 6 on 2026-12-09, 7 to 10 on 2026-12-20). Proposed 2026-12-09.
 Date: 2026-12-09
 Related: project issue [#112](https://github.com/OceanMail/oceanmail-project/issues/112) (owner direction and answers 2026-12-09, Q26c findings), owner question Q25 (Server keys on disk), project issue [#35](https://github.com/OceanMail/oceanmail-project/issues/35) (Station–Server contract, decided in ADR-023), oceanmail-server issues #20 to #28.
 Owner record: decisions 1 to 4 are recorded on project #112. Decisions 5 and 6 and the per-user auth note were given to the coordinator after #112 and were first posted on the squad-ops owner log (squad-ops #2, a private operations repository, now retired). Their text is kept in [`docs/history/squad-ops-record.md`](../history/squad-ops-record.md): decision 5 (R1), decision 6 (R2), per-user auth note (R3).
@@ -25,7 +25,7 @@ This ADR records that split and the owner decisions made with it, including wher
 
 ## Decided (owner, 2026-12-09)
 
-1. **mailcow is the Internet mailbox for `oceanmail.fyi`.** (Owner 05:56Z.) `oceanmail.fyi` is the mail-address domain "for now": current and revisitable (owner 05:59Z; consistent with ADR-011's working domain).
+1. **mailcow is the Internet mailbox for `oceanmail.fyi`.** (Owner 05:56Z.) `oceanmail.fyi` is the mail-address domain "for now": current and revisitable (owner 05:59Z; consistent with ADR-011's working domain). **Changed 2026-12-29 (owner, Q93):** the mail-address domain is `omail.fyi`; `oceanmail.fyi` is for the website and servers.
 2. **The Wharf talks to the gateway Stations.** The Wharf is the Station-facing service and sits between mailcow and the Grid (owner 05:56Z). Station-to-Server in ADR-023 and gateway-to-Server in ADR-025 now mean Station-to-Wharf. The Wharf never speaks OCP (ADR-025 unchanged).
 3. **Server keys on disk are lab only (Q25).** The existing Station CA key, the key directory signing key and any at-rest mail key may sit on Server disk only as an interim: owner-only `0600` files checked at start (the same rule ADR-013 set for the Station's own LAN CA key; the Server's Station CA here is the one from ADR-023 §1), lab and development only. No production Server until the HSM custody decision (owner 05:59Z, project #112).
 4. **Strict mailcow filtering happens before the Wharf.** mailcow does very strict spam filtering, virus scanning and content scrubbing before any mail reaches the Wharf (owner 06:04Z, REQUIRED). This replaces the earlier wording that spam filtering is Server-only by placing it in mailcow. The scrubbing scope is open (see "Other open points").
@@ -60,7 +60,7 @@ Each amendment takes effect when this ADR is accepted. ADR-019, ADR-009/ADR-015,
 - **ADR-009 / ADR-015** (Server copy and at-rest encryption): the Server copy is the user's mailcow mailbox (decision 5). How that copy is protected at rest, in the Wharf or moved to mailcow, is still to be settled under oceanmail-server #22.
 - **ADR-023 / ADR-025** (Station↔Server, ADR-023 deciding project #35): read as Station↔Wharf.
 - **ADR-016** (Server-signed key directory): the Wharf serves it to Stations; its signing key falls under Q25.
-- **ADR-011 / ADR-017**: `oceanmail.fyi` is now also the mail-address domain for now, not only the web and Station certificate domain.
+- **ADR-011 / ADR-017**: superseded 2026-12-29 by the owner's domain decision (Q93): `omail.fyi` addresses, `oceanmail.fyi` website and servers, `oceangrid.fyi` Stations.
 
 ## Effect on oceanmail-server issues
 

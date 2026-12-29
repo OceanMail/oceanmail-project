@@ -6,6 +6,42 @@
 
 **Status:** ACCEPTED by the owner, except the points marked proposed. See [ADR-031](docs/decisions/ADR-031-unattended-relaying-and-the-relay-lock.md).
 
+## 2026-12-29 — Domains, Mac on hold, admin PIN, releases and other owner answers (Q73, Q92, Q93, Q95 to Q99)
+
+**Decision:** Owner (2026-12-29 19:09Z):
+
+- **Domains (Q93):** `omail.fyi` is for people's and vessels' addresses, `oceanmail.fyi` is for the website and servers, and `oceangrid.fyi` is for Stations. So `bob@omail.fyi`, `updates.oceanmail.fyi` and `wkrp.oceangrid.fyi`.
+- **Mac (Q96):** development for the Mac stops now. It resumes only after the product is adopted and in use, and users ask for a Mac version. This replaces bringing the macOS checks back at 0.9 (2026-12-23). Native iPhone, iPad and Android apps are a separate, later decision; phones and tablets keep using the Station web app (ADR-017).
+- **Windows Station (Q95):** built after the Linux Station has run on a real boat.
+- **Station admin sign-in (Q73):** a paired device with the admin permission signs in with its device key, plus a PIN. See [ADR-013](docs/decisions/ADR-013-station-lan-api-authentication.md), section D.
+- **Server split (Q92):** [ADR-027](docs/decisions/ADR-027-server-split-mailcow-wharf-web-database.md) is accepted as a whole.
+- **Releases (Q97):** a release is one the owner declares: a version tag in each repository, the compatibility table and checksums.
+- **New repositories (Q98)** are private until the owner approves publishing them. No separate Code of Conduct for now; the conduct rules in `CONTRIBUTING.md` stand.
+- **Station web 1.0 (Q99)** has an address book and no calendar.
+
+**Replaces:** `oceanmail.fyi` as the domain for mail addresses (ADR-011, ADR-027) and for Station names (ADR-017, ADR-024).
+
+**Affected components:** Station (default domain, admin sign-in), Server (mail domain), Desktop (Mac work stops), Project (release definition).
+
+**Status:** ACCEPTED.
+
+## 2026-12-29 — Station drive unlock, helm alarm limits and same-boat mail (owner Q90, Q91, Q76)
+
+**Decision:** Owner (2026-12-29 17:06Z):
+
+- **Drive unlock after a power cut (Q90)** is a setting for the Station admin: the Station unlocks its encrypted drive by itself, or waits for a passphrase.
+- **Helm alarm limits (Q91):** the starting values in [ADR-030](docs/decisions/ADR-030-oceanmail-emergency-separate-app.md), decision 16, are accepted. They can be tuned.
+- **Same-boat mail (Q76)** is free when everyone it is addressed to is aboard. If any `To`, `Cc` or `Bcc` recipient is elsewhere, it uses the sender's budget as usual. A copy still goes ashore, even from a boat that never has Internet again. By radio it has the lowest priority of all: the Station sends it only when it is at most two hops (one relay) from a gateway and has nothing else to send. See decision D5 in the [OMail object specification](docs/specifications/omail-object.md).
+
+**Meaning:**
+
+- Unlocking by itself is the proposed default, because Stations are meant to run unattended. The passphrase choice means a Station stays down after a power cut until someone types it.
+- In both cases each person's stored mail has its own key and opens only when they sign in (proposed; the key design is still to be written and reviewed).
+
+**Affected components:** Station (storage, submission, scheduler, helm notice), Wharf (accepts the late copy), Desktop and phone clients (cost shown while composing).
+
+**Status:** ACCEPTED for the owner's words. Points marked proposed take effect when the owner merges this change.
+
 ## 2026-12-22 — Crew leave date: mail held 7 days, no new mail aboard (owner Q75, amends ADR-015)
 
 **Decision:** Owner (2026-12-22 18:04Z): after an account's leave date the Station holds the mail it already has for 7 days and takes no new mail aboard for that account, so the leave can be reversed. Then it purges.

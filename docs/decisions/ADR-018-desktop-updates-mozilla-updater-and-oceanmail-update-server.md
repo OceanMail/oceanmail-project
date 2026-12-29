@@ -48,7 +48,7 @@ Owner decision (2026-12-07): keep Mozilla's updater and leave the update button 
 
 ## Owner answers (2026-12-07 15:44 AKST)
 
-1. **Host:** static files on the Hetzner Server VPS at `updates.oceanmail.fyi` (oceanmail.fyi is the decided Station/certificate domain; movable later).
+1. **Host:** static files on the Hetzner Server VPS at `updates.oceanmail.fyi` (`oceanmail.fyi` is the website and server domain, owner 2026-12-29; movable later).
 2. **Release gate:** offer a new Mozilla ESR build once the extension test suite passes on it; security releases the same day when tests pass; the owner approves each release by merging its release PR.
 3. **Extension signing:** HTTPS plus a SHA-256 hash in the update manifest for now; add an OceanMail release-key signature once key custody is decided.
 4. **Linux:** install into a user-owned folder so Mozilla's partial updates work, as on Windows and macOS. No apt repository at the start.
