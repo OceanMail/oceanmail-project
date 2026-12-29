@@ -111,7 +111,7 @@ Interval, window length, guard time and the channel rotation remain tuning value
 ## Owner decisions recorded here (2026-12-04)
 
 1. **Multi-hop is a required capability.** The Grid must be able to reach the right Station over as many hops as needed (with a single gateway in the world, that could be tens of hops). The shortest usable route is always preferred. This amends `PROJECT.md` principle 9: multi-hop *capability* is no longer evidence-gated; implementation is still proven stepwise (direct first, then relayed).
-2. **The Station transport cannot stay Linux-only.** Laptop Stations on Windows and macOS need a native path, so native cross-platform support becomes a requirement for the transport decision rather than only a scored input (amends ADR-010 Consequences). Today's Postfix + Taylor UUCP + HERMES glue path stays the working baseline until a replacement is measured and accepted.
+2. **The Station transport cannot stay Linux-only.** Laptop Stations on Windows and macOS need a native path, so native cross-platform support becomes a requirement for the transport decision rather than only a scored input (amends ADR-010 Consequences). Today's Postfix + Taylor UUCP + HERMES glue path stays the working baseline until a replacement is measured and accepted. *Timing (owner, 2026-12-29, Q95 and Q96): Windows comes after the Linux Station has run on a real boat. Mac work is stopped until the product is in use and users ask for it.*
 
 ## Open items
 
