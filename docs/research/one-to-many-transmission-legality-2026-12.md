@@ -1072,8 +1072,8 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Sudan | Not yet searched. | |
 | Saudi Arabia | Not yet searched. | |
 | Yemen | Not yet searched. | |
-| Oman | Not yet searched. | |
-| United Arab Emirates | Not yet searched. | |
+| Oman | Not found (16.6). | TRA radio licensing page read (lists ship, coast and port stations as licensed services); its laws and annexes page and another services page returned no readable content. |
+| United Arab Emirates | Partly answered (16.5). | TRA Regulations for Maritime Radio Systems, version 3.0 (19 September 2019), read in full; the other TRA instruments it refers to were not read. |
 | Qatar | Not yet searched. | |
 | Bahrain | Not yet searched. | |
 | Kuwait | Not yet searched. | |
@@ -1081,13 +1081,13 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Iran | Not yet searched. | |
 | Pakistan | Not yet searched. | |
 | India | Not found (16.3). | Department of Telecommunications e-services page on the Maritime Mobile Station Licence: the fetch failed (client error). |
-| Sri Lanka | Not yet searched. | |
-| Maldives | Not yet searched. | |
+| Sri Lanka | Mostly not found (16.7). | TRCSL Maritime Services page (last updated 24 December 2026) read; its linked application forms and fee documents were not read; no law cited. |
+| Maldives | Not found (16.9). | Communications Authority of Maldives [Technical Standard for VHF Marine Radio](https://www.cam.gov.mv/docs/tech_standards/MarineVHF.pdf) (CAM TS 101/2012, Issue 1, November 2012), read in full: an equipment standard only; the Communications Authority Act and any licensing rules were not read. |
 | Bangladesh | Not yet searched. | |
 | Myanmar | Not yet searched. | |
 | Madagascar | Not yet searched. | |
-| Mauritius | Not yet searched. | |
-| Seychelles | Not yet searched. | |
+| Mauritius | Mostly not found (16.8). | ICTA [Ship Station Guidelines](https://www.icta.mu/documents/2021/12/ship_guide.pdf) (no date shown) and the [Radiocom Licensed Ship Station](https://www.icta.mu/radiocom-licensed-ship-station/) page, read in full; the ICT Act 2001 not read. |
+| Seychelles | Mostly not found (16.10). | [Communications (Licensing) Regulations, 2026](https://scra.sc/wp-content/uploads/2026/03/S.I.-No-1-2026-Communications-Licensing-Regulations-2026.pdf) (S.I. 1 of 2026, signed 30 December 2025) and the SCRA [licensing page](https://scra.sc/licensing/), read in full; the Communications Act, 2023 and the licence conditions themselves were not read. |
 | Comoros | Not yet searched. | |
 | Jordan (Aqaba) | Not yet searched. | |
 
@@ -1109,3 +1109,59 @@ Searched: the Department of Telecommunications e-services page on the Maritime M
 Searched: the Merchant Shipping (Radiocommunications) Regulations (L.N. 117 of 2012) on Kenya Law, which returned a page with no text. The Communications Authority's licensing procedure and its ship radio station licence application form were found in search but not read.
 
 - **Points 1 to 3: not found.**
+
+### 16.5 United Arab Emirates
+
+Read: the [TRA Regulations for Maritime Radio Systems](https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/Maritime-Radio-Systems-Regulations-3-0-pdf.ashx), version 3.0 (19 September 2019), in full. It is to be read with other TRA instruments (1.2), which were not read.
+
+- **Licence.** "The usage of any maritime radio system in the UAE shall require a valid Authorization" (4.6); "All authorized vessels shall carry the TRA Authorization" (6.1). Fishing boats and pleasure boats are described as craft that "do not travel outside UAE territorial waters and carry VHF marine radio" (3.2.1, 3.2.2); other vessels are "ships" (3.2.3). No exemption is stated.
+- **Conditions.** "No broadcasting station shall be allowed on board vessels (RR 51.5 A)" (3.8). "All transmissions from the Ship Stations shall be identified by the Call Sign" (5.1). The channel plan (4.2) gives channel 16 "(Emergency and distress calling only)", channel 70 for DSC only, channels 15 and 17 at 1 W for on-board use, channels 21 to 23 and 80 to 83 for data and email (ITU-R M.1842), channels 24 to 26 and 84 to 86 for VDES, and 27, 28, 2027 and 2028 "Reserved for Special events and testing". DSC calls may be made to individual stations, groups or "all stations" (definition 2.1.11).
+- **Not found:** a distress priority or any-means rule, relays, and unattended or automatic operation (automatic beacons appear only as equipment and identities, 4.1 and 5.12).
+
+| # | Transmission | Boat Station | Shore gateway | Unattended Station |
+|---|---|---|---|---|
+| 1 | Calling anyone in range | **Unclear.** DSC "all stations" calls are defined (2.1.11) and every transmission carries the call sign (5.1); no rule on data calls to all. | **Unclear.** Coast station channels are listed (4.2); no rule on calls to all. | **Not found.** |
+| 2 | Automatic answers | **Not found.** | Not found. | Not found. |
+| 3 | Grid status to all | **Not allowed as a broadcast** (3.8); otherwise unclear. | **Unclear.** | **Not found.** |
+| 4a | Emergency to all | **Unclear.** Channel 16 is for emergency and distress calling and channel 70 for DSC (4.2); no any-means or priority rule and nothing on data was found. | **Unclear.** | **Not found.** |
+| 4b | Relays | **Not found.** | Not found. | Not found. |
+| 5 | Tests | **Unclear.** Channels 27, 28, 2027 and 2028 are reserved for special events and testing (4.2); data tests are not addressed. | Unclear. | Not found. |
+
+### 16.6 Oman
+
+Read: the Telecommunications Regulatory Authority radio licensing page, which lists the ship, the coast or port station and radio navigation under maritime licensed services. Its laws and annexes page and another services page returned no readable content, so no regulation was read.
+
+- **Points 1 to 3: not found.**
+
+### 16.7 Sri Lanka
+
+Read: the TRCSL [Maritime Services page](http://www.trc.gov.lk/licensing/pages_e.php?id=69) (last updated 24 December 2026). "All these radio communication equipment on board or at stations must hold a valid licence to operate such equipment"; "vessels, boats, trawlers etc. must have appropriate licence"; a ship to be registered under the Sri Lankan flag "should obtain the call sign & Maritime Mobile Licence". No law is cited, and the linked forms and fee documents were not read.
+
+- **Points 2 and 3: not found.**
+
+### 16.8 Mauritius
+
+Read: ICTA, [Ship Station Guidelines](https://www.icta.mu/documents/2021/12/ship_guide.pdf) (no issue date shown), and the [Radiocom Licensed Ship Station](https://www.icta.mu/radiocom-licensed-ship-station/) page, both in full. The ICT Act 2001, under whose first schedule the licences are issued, was not read.
+
+- **Licence.** "All maritime radio equipment installed or operated on board any vessel registered in Mauritius" "must be authorised by a Ship Station Licence" (Guidelines, s. 1). The ICTA issues a Full licence (RA 10), for 1 year or 3 months, or a VHF Only licence (RA 11) (s. 2), and assigns the call sign and MMSI (page). "It is an offence to use or install maritime radio equipment other than in accordance with the terms" (s. 3.3). No exemption was found. The rule covers vessels registered in Mauritius; foreign vessels in Mauritian waters were not addressed.
+- **Use.** The Full licence covers "MF, HF, VHF equipment including Digital Selective Calling (DSC)" (s. 2.1). "Frequencies authorised for use, technical and general requirements for the operation of on-board maritime equipment are set out by the ITU Radio Regulations" (s. 2.1). Neither document sets its own emission classes or bandwidths, or says anything about calls to all stations, broadcasting, automatic operation or data beyond DSC and AIS.
+- **Distress.** The equipment is listed as GMDSS equipment (s. 2.1), and distress alerts go to the National Coast Guard (page). Relays and tests were not found.
+- **Points 2 and 3: not found** beyond the pointer to the ITU Radio Regulations.
+
+### 16.9 Maldives
+
+Read: Communications Authority of Maldives (CAM), [Technical Standard for VHF Marine Radio with Class D, DSC](https://www.cam.gov.mv/docs/tech_standards/MarineVHF.pdf), CAM TS 101/2012, Issue 1, November 2012, in full. It does not cite a Maldivian Act, and it does not say whether it is still current. No licensing rule or law was read.
+
+- **Licence.** Not found. The standard covers only equipment type approval: "Type approval of the equipment will be granted on the basis of satisfactory document evaluation" (s. 5.1). It does not say whether a ship station needs a licence, or who issues one.
+- **Use.** VHF only: "156.025 to 157.425 MHz (TX)", "25 kHz channel spacing", "16K0G3E, 16K0G2B (DSC)" and "25 W (Fixed Mobile)" (s. 2.2), on the "ITU Radio Regulations Appendix 18 International channels" (s. 2.2). These are equipment requirements, not rules on what may be sent. Nothing on HF or MF, calls to all stations, broadcasting, call signs, or data beyond DSC.
+- **Distress.** The standard rests on SOLAS and the GMDSS (s. 1.1), but sets no rule for distress, urgency or safety traffic.
+- **Points 1 to 3: not found.**
+
+### 16.10 Seychelles
+
+Read: the [Communications (Licensing) Regulations, 2026](https://scra.sc/wp-content/uploads/2026/03/S.I.-No-1-2026-Communications-Licensing-Regulations-2026.pdf), S.I. 1 of 2026, made under the Communications Act, 2023 and signed on 30 December 2025 (each page is headed 12 January 2026; there is no commencement clause), in full; and the Seychelles Communications Regulatory Authority (SCRA) [licensing page](https://scra.sc/licensing/), in full. The Act and the conditions written into each licence were not read.
+
+- **Licence.** A licence is needed for the activities in section 16 of the Act (reg. 3(1)), and "Ship Station" is a radio frequency spectrum licence category (Schedule II, Part C, item 3; Schedule I, Part 3(x)). The fee is set "for all radio communication equipment on ocean going vessel less than 500 gross tonnage", with a higher fee above 500 gross tonnage, for 5 years (Schedule I, 3(x)). "Ocean going" is not defined. The SCRA issues the licence (regs. 2 and 3(2)). No exemption for small craft was found. Foreign vessels are not mentioned. An operator of "maritime radiotelephone radio communication equipment" must hold a certificate under Article 47 of the ITU Radio Regulations (reg. 9(4)).
+- **Use.** The holder must "operate on the radio frequency specified in the licence" (reg. 8(a)) and meet "any further condition stated in the licence" (reg. 8(f)). The application form asks for bandwidth, class of emission and power (Schedule II, Part E), but the regulations set no values. Nothing on calls to all stations, broadcasting from a ship, automatic operation or data. The real limits would be in each licence, which was not read.
+- **Distress.** Not found.
+- **Points 2 and 3: not found** beyond the licence's own frequency and conditions.
