@@ -200,7 +200,7 @@ The directive asks for a feature-complete Station, but several capabilities are 
 
 - **D1. Scope of "complete".** Does the gate pass with Deferred and Blocked rows listed as exclusions (this draft's reading), or must each be decided first? Rows: SCH-9, AUTH-4, AUTH-7, TRN-1, TRN-4, GRID-5, GRID-6, INT-3, CMP-3. Out-of-scope rows (TRN-5) are excluded outright and need no decision.
 - ~~**D2. Band 2 sealing (AUTH-4).**~~ Answered by Q17 (2026-12-09): sealing uses the Server key directory. Remaining work is in AUTH-4.
-- **D3. Grid routing (GRID-2, GRID-3).** No accepted routing design exists. It needs an ADR before rows can be met, and it must fit the owner's Wharf model (GRID-7). Draft a routing ADR.
+- **D3. Grid routing (GRID-2, GRID-3).** No accepted routing design exists. It needs an ADR before rows can be met, and it must fit the owner's Wharf model (GRID-7). Draft a routing ADR. Drafted 2026-12-29 as [ADR-032](../decisions/ADR-032-grid-routing-wharf-hints-and-channel-scanning.md) (PROPOSED).
 - **D4. Identity/storage slice (AUTH-5, INT-3).** Needed before encryption at rest and Available can be built.
 - ~~**D5. Server freeze vs contracts.**~~ Answered by Q17 (2026-12-09): the Server is unfrozen and Server implementation follows the project priority order. G-10 needs no owner decision.
 - Decided: Q17 (AUTH-4, CMP-3, D2, D5), Q23 (AUTH-3), Q24 (AUTH-7, TRN-4), Q25 (AUTH-4, lab only), Q22 (OMail object spec merges as PROPOSED; GRID-6, GRID-7, STO-7, OCP-13), and the Wharf decisions (STO-4, GRID-6, GRID-7).
