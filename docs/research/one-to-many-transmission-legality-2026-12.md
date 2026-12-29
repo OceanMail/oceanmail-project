@@ -1083,7 +1083,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | India | Not found (16.3). | Department of Telecommunications e-services page on the Maritime Mobile Station Licence: the fetch failed (client error). |
 | Sri Lanka | Mostly not found (16.7). | TRCSL Maritime Services page (last updated 24 December 2026) read; its linked application forms and fee documents were not read; no law cited. |
 | Maldives | Not found (16.9). | Communications Authority of Maldives [Technical Standard for VHF Marine Radio](https://www.cam.gov.mv/docs/tech_standards/MarineVHF.pdf) (CAM TS 101/2012, Issue 1, November 2012), read in full: an equipment standard only; the Communications Authority Act and any licensing rules were not read. |
-| Bangladesh | Not yet searched. | |
+| Bangladesh | Not found (16.11). | BTRC [guidelines list](https://lims.btrc.gov.bd/guidelines) read in full (18 guidelines, none for ship stations or maritime radio); no guideline PDF, licence form or law was read. |
 | Myanmar | Not yet searched. | |
 | Madagascar | Not yet searched. | |
 | Mauritius | Mostly not found (16.8). | ICTA [Ship Station Guidelines](https://www.icta.mu/documents/2021/12/ship_guide.pdf) (no date shown) and the [Radiocom Licensed Ship Station](https://www.icta.mu/radiocom-licensed-ship-station/) page, read in full; the ICT Act 2001 not read. |
@@ -1165,3 +1165,9 @@ Read: the [Communications (Licensing) Regulations, 2026](https://scra.sc/wp-cont
 - **Use.** The holder must "operate on the radio frequency specified in the licence" (reg. 8(a)) and meet "any further condition stated in the licence" (reg. 8(f)). The application form asks for bandwidth, class of emission and power (Schedule II, Part E), but the regulations set no values. Nothing on calls to all stations, broadcasting from a ship, automatic operation or data. The real limits would be in each licence, which was not read.
 - **Distress.** Not found.
 - **Points 2 and 3: not found** beyond the licence's own frequency and conditions.
+
+### 16.11 Bangladesh
+
+Read: the Bangladesh Telecommunication Regulatory Commission (BTRC) [guidelines list](https://lims.btrc.gov.bd/guidelines), in full. It lists 18 licensing guidelines (internet, mobile, VSAT, satellite, broadband wireless access and others). None is for ship stations or maritime mobile radio. None of the guideline PDFs, no licence form and no law was read.
+
+- **Points 1 to 3: not found.**
