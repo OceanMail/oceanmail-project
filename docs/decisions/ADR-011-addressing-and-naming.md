@@ -56,6 +56,7 @@ Offshore, a Station may have no Server to ask where `bob@<maildomain>` currently
 
 ### 7. Domains
 
+- **Decided (owner, 2026-12-29, Q93):** `omail.fyi` for mail addresses, `oceanmail.fyi` for the website and servers, `oceangrid.fyi` for Stations. In this ADR `<maildomain>` now reads as `omail.fyi`. The domains stay settings, never hard-coded. The next two points are the earlier position, kept as history.
 - Working domain (owner decision 2026-12-04): **`oceanmail.fyi`** for the website and, provisionally, mail. Examples in this ADR using `<maildomain>` read as `oceanmail.fyi` for now. Code and config must take the domain as a setting, never hard-code it, so other domains can be added later.
 - Recommended before public mail launch: move mail to a separate domain so a spam-complaint hit to mail reputation does not take the website down with it. `omail.fyi` is the leading candidate (short, easy to spell over voice radio). Not decided.
 - `bempic.org` stays with the protocol research.
@@ -71,7 +72,7 @@ Offshore, a Station may have no Server to ask where `bob@<maildomain>` currently
 
 ## Open items
 
-- Owner: whether and when to move mail to a separate domain before public launch; trademark/collision clearance of "OceanMail"/"OMail".
+- Owner: trademark/collision clearance of "OceanMail"/"OMail".
 - Vessels without a call sign (for example Canadian vessels that are licence-exempt when operating solely in Canadian waters): permanent assignment scheme to replace the interim boat-name-plus-4 rule.
 - Exact internal Postfix/UUCP form of Grid addresses (bare `user@node` vs a non-public internal suffix); must not invent a public TLD.
 - Directory format, signing, size and refresh policy (GRID/CONTROL).
