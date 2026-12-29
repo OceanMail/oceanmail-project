@@ -80,6 +80,14 @@ The response did **not** answer the substantive questions about emission classif
 
 Treat this response as useful procedural direction but **not** as approval, rejection, or an FCC legal interpretation of the proposed OceanMail HF service.
 
+## FCC staff response received 2026-12-29
+
+The owner sent a second, narrower inquiry with six questions, each tied to a specific rule: unattended operation, attended operation with a modem that has no ITU-R M.625 mode, calls to find nearby ships, one-to-many status from shore, distress messages and their relay, and the right authorization for an on-air trial.
+
+The same office replied the same day. The reply did **not** answer any of the six questions. It referred OceanMail to its own legal counsel, said staff cannot give legal advice, and repeated the general direction of 2026-09-04 on equipment authorization, the Table of Frequency Allocations, special temporary authority and Part 5 experimental licensing.
+
+Treat this response as neither permission nor refusal. The guardrails below are unchanged, and unattended radio relaying remains unauthorized as far as this project knows. Two inquiries have now produced the same direction, so another staff letter of the same kind is unlikely to settle these questions.
+
 ## SailMail precedent and follow-up
 
 SailMail is the closest established U.S. operating precedent identified so far:
