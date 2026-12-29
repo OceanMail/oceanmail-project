@@ -2,7 +2,7 @@
 
 ## 2026-12-29 — Unattended relaying is the goal, with a lock until it is cleared (ADR-031)
 
-**Decision:** Stations are designed to operate completely unattended. Until permission is given, a relay lock is on: a Station set to Attended relays by radio automatically, and one set to Unattended asks for one tap per message. This covers normal mail and Emergency. Internet hand-offs never wait.
+**Decision:** Stations are designed to operate completely unattended. Until permission is given, a relay lock is on: a Station set to Attended relays by radio automatically, and one set to Unattended asks for a tap, which unlocks the radio for a few hours. This covers normal mail, Emergency, and the Station's own calls and answers. An Emergency from a boat whose key is unknown always needs its own tap. Internet hand-offs never wait.
 
 **Status:** ACCEPTED by the owner, except the points marked proposed. See [ADR-031](docs/decisions/ADR-031-unattended-relaying-and-the-relay-lock.md).
 

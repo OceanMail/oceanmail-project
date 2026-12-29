@@ -21,27 +21,25 @@ Analogy: build the car to drive itself, and fit a switch that makes the driver k
    | Setting | Lock on | Lock off |
    | --- | --- | --- |
    | **Attended** | Relays automatically | Relays automatically |
-   | **Unattended** | Holds each incoming message and asks: one tap on the screen relays it | Relays automatically |
+   | **Unattended** | Holds incoming messages and asks: one tap on the screen unlocks the radio for a few hours (decision 6) | Relays automatically |
 
 4. **It covers normal mail and Emergency alike.** An Emergency alarm sounds at once in every case; only the radio relay waits.
 5. **Internet hand-offs never wait.** The setting and the lock are about radio only.
+6. **A tap stays active for a few hours.** It covers everything the lock holds during that time, so nobody is asked again for each message. When it runs out, the Station is locked again. The default is 4 hours, a tuning value *(the number is proposed)*.
+7. **The lock also covers the Station's own radio calls:** sending its own mail and answering another Station. Pressing Send counts as the tap for that message. While locked and with no tap active, the Station does not answer calls, so it receives no mail by radio.
+8. **An Emergency from a boat whose key is unknown is never relayed by radio automatically.** The helm shows it at once, marked unverified, and a person may relay it with a tap for that message. An active tap, the Attended setting or a lifted lock does not cover it. The Internet hand-off to the Wharf goes at once, marked unverified. A message whose signature is wrong for a known key is dropped and logged, as in the accepted Station design (station #823), not by owner ruling.
 
 ## Details *(proposed)*
 
-- One tap covers that message, including its retries. It is not asked for again.
 - The lock is on by default, and is set by region, because the rules differ by country.
 - OceanMail lifts the lock through signed policy. A boat cannot lift it itself.
-- Attended ends by itself after a set time without anyone touching the Station, with a notice first, so that a forgotten setting does not leave an empty boat marked Attended.
+- Attended ends by itself after a set time without anyone touching the Station, like the tap in decision 6, with a notice first, so that a forgotten setting does not leave an empty boat marked Attended.
 - The Station records who set Attended or tapped, and when.
-
-## Not decided
-
-- Whether the lock also covers a Station's other automatic transmissions: answering a call, and calling with its own mail. The same US rule appears to apply to them.
 
 ## Consequences
 
 - The relay decision takes the lock and the setting as inputs. Lifting the lock changes a policy value, not code.
-- In Station issue #842, `confirm_first_forward` becomes this setting and lock, shared with normal mail.
+- In Station issue #842, `confirm_first_forward` becomes this setting and lock, shared with normal mail. `unknown_signer` becomes "ask for a tap" in place of "no radio forward".
 - While the lock is on, an Unattended Station without Internet and with nobody to tap relays nothing.
 - The lab and simulator run with the lock off.
 - This ADR does not authorize on-air operation, and it does not claim that Attended relaying is cleared: the legality record rates an attended Emergency relay "unclear".
