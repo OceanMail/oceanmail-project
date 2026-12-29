@@ -246,8 +246,8 @@ Map keys are text, encoded as §3 says (deterministic CBOR, ADR-022 §5). "Req."
 | Field | CBOR type and limits | Req. | Meaning | Source |
 |---|---|---|---|---|
 | `em_id` | byte string, exactly 16 bytes, chosen at random (CSPRNG) by the Station that sends the `alert` | req. | the emergency this message belongs to: set by the first message, the same in every follow-up | decisions 8 and 13 |
-| `seq` | unsigned integer, < 2^32 | req. | the sending Station's number for this message within `em_id`: 0 for the `alert`, then +1 per message it sends for that `em_id`. Another Station's messages for the same `em_id` (`responding`) number their own from 0 | |
-| `type` | text, one of the values in "Meaning", at most 32 bytes | req. | `alert` (the first message, with its kind of emergency), `position_update`, `pob_update`, `responding`, `authorities_contacted`, `false_alarm` or `cancel` | ADR-030 "What ships when" (1.0 list) |
+| `seq` | unsigned integer, < 2^32 | req. | the sending Station's number for this message within `em_id`: 0 for the `alert`, then +1 per message it sends for that `em_id`. Another Station's messages for the same `em_id` (`responding`, `responding_withdrawn`, `authorities_contacted`) number their own from 0 | |
+| `type` | text, one of the values in "Meaning", at most 32 bytes | req. | `alert` (the first message, with its kind of emergency), `position_update`, `pob_update`, `responding`, `responding_withdrawn`, `authorities_contacted`, `false_alarm` or `cancel` | ADR-030 "What ships when" (1.0 list) |
 | `alert_kind` | text, at most 32 bytes | req. in `alert`, absent otherwise | the kind of emergency, for example `person_overboard` | decision 16 |
 | `created` | unsigned integer, Unix seconds UTC | req. | when the sending Station made it | |
 | `pos` | position (below) | opt. | the boat's position when the Station has one. A missing position never blocks a message | decision 7 |
@@ -291,10 +291,11 @@ A **position** is a map of three unsigned or negative integers: `lat` and `lon` 
 - **Who may end an emergency.** A message ends an `em_id` only when it verifies and comes from a signer allowed to end it:
   - `false_alarm` and `cancel`: signed by the **same key** as that `em_id`'s `alert`. A Station that hasn't heard the `alert` can't check this, so for it nothing ends the `em_id` until it has.
   - `authorities_contacted`: signed by **any key the Station holds**. That covers the `alert`'s key, a helper Station whose helm pressed "I have contacted the Coast Guard" (decision 17), and the Wharf receipt key. Decision 13 makes a person's confirmed contact the end, whoever's helm it came from. An `authorities_contacted` signed by a key the Station doesn't hold is unverified: Q87 applies, and it ends nothing.
-  - A `false_alarm` or `cancel` from any other signer is forwarded like any follow-up but **ends nothing**. Whether a rescue authority's or a coast station's key may end one is open in ADR-030.
+  - A `false_alarm` or `cancel` from any other signer is forwarded like any follow-up but **ends nothing**. A helper takes back its own response with `responding_withdrawn` (below), not with `cancel`. Whether a rescue authority's or a coast station's key may end one is open in ADR-030.
   - **What this leaves open.** A Station whose key the receiver holds can still end an `em_id` with a false `authorities_contacted`. That is decision 13 as written: a person's confirmation counts. The helm shows who confirmed (the signer's Station name), and the boat in distress sees it with the count below.
 - **What the boat in distress is shown** (decision 14), for its `em_id`:
-  - the number of **distinct signers** of verified `responding` messages: the helpers who heard it;
+  - the number of **helpers responding**: distinct signers, other than the `alert`'s, whose latest verified `responding` or `responding_withdrawn` for the `em_id` (highest `seq`) is a `responding`;
+  - **Withdrawing a response** (decision 17: responding "can be withdrawn"). A helper sends `responding_withdrawn`, signed by the same key as its `responding`, numbered in its own `seq` like that `responding`. It takes that signer out of the count, and a later `responding` from it puts it back. It ends nothing and is forwarded like any follow-up. One from a signer with no earlier `responding` changes nothing;
   - separately, yes or no: **the Wharf has it** (at least one verified `wharf_stored` receipt). Every receipt is signed by the Wharf, so receipts are never added to the helper count.
 
 ### 12.5 On the air
