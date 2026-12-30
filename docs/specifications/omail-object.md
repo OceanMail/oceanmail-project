@@ -249,12 +249,23 @@ Map keys are text, encoded as §3 says (deterministic CBOR, ADR-022 §5). "Req."
 | `em_id` | byte string, exactly 16 bytes, chosen at random (CSPRNG) by the Station that sends the `alert` | req. | the emergency this message belongs to: set by the first message, the same in every follow-up | decisions 8 and 13 |
 | `seq` | unsigned integer, < 2^32 | req. | the sending Station's number for this message within `em_id`: 0 for the `alert`, then +1 per message it sends for that `em_id`. Another Station's messages for the same `em_id` (`responding`, `responding_withdrawn`, `authorities_contacted`) number their own from 0 | |
 | `type` | text, one of the values in "Meaning", at most 32 bytes | req. | `alert` (the first message, with its kind of emergency), `position_update`, `pob_update`, `responding`, `responding_withdrawn`, `authorities_contacted`, `false_alarm` or `cancel` | ADR-030 "What ships when" (1.0 list) |
-| `alert_kind` | text, at most 32 bytes | req. in `alert`, absent otherwise | the kind of emergency, for example `person_overboard` | decision 16 |
+| `alert_kind` | text, at most 32 bytes | req. in `alert`, absent otherwise | the kind of emergency: one of the values listed below the table | decision 16 |
 | `created` | unsigned integer, Unix seconds UTC | req. | when the sending Station made it | |
 | `pos` | position (below) | opt. | the boat's position when the Station has one. A missing position never blocks a message | decision 7 |
 | `pob_pos` | position (below) | opt.: only in `alert` with `alert_kind` `person_overboard` and in `pob_update`, and there whenever the Station had a fix when the button was pressed | the person's position, fixed when the button was pressed. Like `pos`, a missing fix never blocks the message: the alert goes out without it | decisions 7 and 8 |
 | `about` | unsigned integer, < 2^32 | opt. | in a follow-up: the `seq` of the message it answers or replaces. That `seq` is always in the numbering of the Station that signed the `alert`: its own follow-ups replace its own messages, and a `responding` answers one of them | |
 | `text` | text, valid UTF-8, at most 1,536 bytes | opt. | short text | grid accounting spec, "Emergency exception" |
+
+
+**`alert_kind` values** (ADR-030 decision 16). The known values are these, in lowercase ASCII as written, and a receiver compares them byte for byte. Each falls in one row of decision 16's alarm table. The table's limits stay in the ADR, at the helm, outside this format.
+
+| `alert_kind` | Row of decision 16's table |
+|---|---|
+| `medical`, `fire`, `flooding`, `collision`, `person_overboard`, `abandoning_vessel` | Medical, fire, flooding, collision, person overboard, abandoning vessel |
+| `grounding`, `disabled`, `security` | Grounding, disabled, security |
+| `severe_weather`, `other` | Severe weather, other |
+
+A sender uses only these values, and `other` for anything that fits no other row. Any other value is an unknown `alert_kind` (§12.3): forwarded unchanged, with a general notice. A later version may add values to this list. It never renames a value or moves it to another row, because a 1.0 Station keeps the meaning it shipped with.
 
 A **position** is a map of three unsigned or negative integers: `lat` and `lon` in units of 10^-5 degree (about 1.1 m at the equator; `lat` from -9,000,000 to 9,000,000, `lon` from -18,000,000 to 18,000,000, east and north positive), and `fix`, the Unix time in seconds UTC of the fix the position came from. A sender rounds to the nearest unit; it never sends more precision than its fix has.
 
@@ -314,6 +325,6 @@ The radio carriage is in the station issues, not in this format: a `CQFRAME`, th
   - a Station with Internet hands it to the Wharf marked unverified;
   - an object whose signature fails is dropped.
   - **Cost:** a real distress from a boat whose key this Station doesn't hold is not passed on by radio. So the helm must show "unverified emergency heard" at once.
-- Repeat rates and how far each kind travels stay open in ADR-030. The alarm limits by kind are its decision 16 (owner Q91, 2026-12-29), at the helm and outside this format.
+- Repeat rates and how far each kind travels stay open in ADR-030. The alarm limits by kind are its decision 16 (owner Q91, 2026-12-29), at the helm and outside this format. The `alert_kind` values that name those kinds are in §12.2.
 
 Test vectors for this section are station #838 (Q106).
