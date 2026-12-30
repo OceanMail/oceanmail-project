@@ -1067,7 +1067,7 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | Tanzania | Not yet searched. | |
 | Kenya | Not found (16.4). | Merchant Shipping (Radiocommunications) Regulations (L.N. 117 of 2012) on Kenya Law: the page returned no text; Communications Authority licensing procedure and ship radio licence form found in search but not read. |
 | Somalia | Not yet searched. | |
-| Djibouti | Not yet searched. | |
+| Djibouti | Not found (16.14). | [Arrêté n° 374](https://www.journalofficiel.dj/texte-juridique/arrete-n-374-reglementant-les-arraisonnements-des-navires-par-radio/) (Journal Officiel, published 24 March 1953) read in full: health clearance by radio only; the ARMD website: the fetch failed (client error); no licensing rule or law was read. |
 | Eritrea | Not yet searched. | |
 | Sudan | Not yet searched. | |
 | Saudi Arabia | Not yet searched. | |
@@ -1083,12 +1083,12 @@ Points 1 to 3 per country, as for the Pacific. This section takes the Indian Oce
 | India | Not found (16.3). | Department of Telecommunications e-services page on the Maritime Mobile Station Licence: the fetch failed (client error). |
 | Sri Lanka | Mostly not found (16.7). | TRCSL Maritime Services page (last updated 24 December 2026) read; its linked application forms and fee documents were not read; no law cited. |
 | Maldives | Not found (16.9). | Communications Authority of Maldives [Technical Standard for VHF Marine Radio](https://www.cam.gov.mv/docs/tech_standards/MarineVHF.pdf) (CAM TS 101/2012, Issue 1, November 2012), read in full: an equipment standard only; the Communications Authority Act and any licensing rules were not read. |
-| Bangladesh | Not yet searched. | |
+| Bangladesh | Not found (16.11). | BTRC [guidelines list](https://lims.btrc.gov.bd/guidelines) read in full (18 guidelines, none for ship stations or maritime radio); no guideline PDF, licence form or law was read. |
 | Myanmar | Not yet searched. | |
-| Madagascar | Not yet searched. | |
+| Madagascar | Mostly not found (16.12). | ARTEC [Délivrance de licence](https://www.artec.mg/delivrance-de-licence/), [Octroi d'autorisation](https://www.artec.mg/octroi-dautorisation/) and [Attribution de fréquences](https://www.artec.mg/attribution-de-frequences/) pages read in full; the [Plan National de Fréquence](https://www.artec.mg/wp-content/uploads/2024/11/PNF.pdf) (no date shown) read only up to about 1.6 MHz; decree 99-228 and decree 2014-1650 not read. |
 | Mauritius | Mostly not found (16.8). | ICTA [Ship Station Guidelines](https://www.icta.mu/documents/2021/12/ship_guide.pdf) (no date shown) and the [Radiocom Licensed Ship Station](https://www.icta.mu/radiocom-licensed-ship-station/) page, read in full; the ICT Act 2001 not read. |
 | Seychelles | Mostly not found (16.10). | [Communications (Licensing) Regulations, 2026](https://scra.sc/wp-content/uploads/2026/03/S.I.-No-1-2026-Communications-Licensing-Regulations-2026.pdf) (S.I. 1 of 2026, signed 30 December 2025) and the SCRA [licensing page](https://scra.sc/licensing/), read in full; the Communications Act, 2023 and the licence conditions themselves were not read. |
-| Comoros | Not yet searched. | |
+| Comoros | Not found (16.13). | ANRTIC [forms page](https://anrtic.km/regulation/formulaires) read in full (8 frequency and type approval forms, none for ship stations or maritime radio); the form PDFs and the laws and decrees pages were not read. |
 | Jordan (Aqaba) | Not yet searched. | |
 
 ### 16.2 South Africa
@@ -1161,7 +1161,34 @@ Read: Communications Authority of Maldives (CAM), [Technical Standard for VHF Ma
 
 Read: the [Communications (Licensing) Regulations, 2026](https://scra.sc/wp-content/uploads/2026/03/S.I.-No-1-2026-Communications-Licensing-Regulations-2026.pdf), S.I. 1 of 2026, made under the Communications Act, 2023 and signed on 30 December 2025 (each page is headed 12 January 2026; there is no commencement clause), in full; and the Seychelles Communications Regulatory Authority (SCRA) [licensing page](https://scra.sc/licensing/), in full. The Act and the conditions written into each licence were not read.
 
-- **Licence.** A licence is needed for the activities in section 16 of the Act (reg. 3(1)), and "Ship Station" is a radio frequency spectrum licence category (Schedule II, Part C, item 3; Schedule I, Part 3(x)). The fee is set "for all radio communication equipment on ocean going vessel less than 500 gross tonnage", with a higher fee above 500 gross tonnage, for 5 years (Schedule I, 3(x)). "Ocean going" is not defined. The SCRA issues the licence (regs. 2 and 3(2)). No exemption for small craft was found. Foreign vessels are not mentioned. An operator of "maritime radiotelephone radio communication equipment" must hold a certificate under Article 47 of the ITU Radio Regulations (reg. 9(4)).
+- **Licence.** A licence is needed for the activities in section 16 of the Act (cited by reg. 3(1), which provides for the application; the Act itself was not read), and "Ship Station" is a radio frequency spectrum licence category (Schedule II, Part C, item 3; Schedule I, Part 3(x)). The fee is set "for all radio communication equipment on ocean going vessel less than 500 gross tonnage", with a higher fee above 500 gross tonnage, for 5 years (Schedule I, 3(x)). "Ocean going" is not defined. The SCRA issues the licence (regs. 2 and 3(2)). No exemption for small craft was found. Foreign vessels are not mentioned. Before a licence to operate "maritime radiotelephone radio communication equipment including land-based equipment" is issued, the person must show a radio operator's certificate under Article 47 of the ITU Radio Regulations (reg. 9(4)).
 - **Use.** The holder must "operate on the radio frequency specified in the licence" (reg. 8(a)) and meet "any further condition stated in the licence" (reg. 8(f)). The application form asks for bandwidth, class of emission and power (Schedule II, Part E), but the regulations set no values. Nothing on calls to all stations, broadcasting from a ship, automatic operation or data. The real limits would be in each licence, which was not read.
 - **Distress.** Not found.
 - **Points 2 and 3: not found** beyond the licence's own frequency and conditions.
+
+### 16.11 Bangladesh
+
+Read: the Bangladesh Telecommunication Regulatory Commission (BTRC) [guidelines list](https://lims.btrc.gov.bd/guidelines), in full. It lists 18 licensing guidelines (internet, mobile, VSAT, satellite, broadband wireless access and others). None is for ship stations or maritime mobile radio. None of the guideline PDFs, no licence form and no law was read.
+
+- **Points 1 to 3: not found.**
+
+### 16.12 Madagascar
+
+Read: three pages of the regulator ARTEC, in full: [Délivrance de licence](https://www.artec.mg/delivrance-de-licence/) (modified 21 August 2025), [Octroi d'autorisation](https://www.artec.mg/octroi-dautorisation/) (modified 26 August 2025) and [Attribution de fréquences](https://www.artec.mg/attribution-de-frequences/) (modified 20 August 2025). Also the [Plan National de Fréquence de la République de Madagascar](https://www.artec.mg/wp-content/uploads/2024/11/PNF.pdf) (no date shown), but only the first third came back as text: the definitions and the allocation table up to about 1.6 MHz. The HF maritime bands, decree 99-228 of 23 May 1999 and decree 2014-1650 were not read.
+
+- **Licence.** A ship station needs a "LICENCE DE STATION DE NAVIRE – LSN", with a "Droit de licence (54.000 Ariary)" (Délivrance page). The application goes to the "Directeur de la Gestion des Fréquences et de la Numérotation", an ARTEC directorate, and needs the vessel's APMF navigation permit; after installation, an approval letter "délivré par l'ACM et l'APMF" (Délivrance page; neither body is spelled out). The Octroi page gives a parallel route for "stations à bord d'un bateau": after a favourable ARTEC opinion, the operator signs "le contrat d'exploitation établi par l'ARTEC". Neither page names the law behind the ship licence. The Plan says any use of frequencies must "être préalablement autorisée" and ties private radio to decree 99-228. No exemption for small craft was found. Foreign vessels are not mentioned.
+- **Use.** The Plan "a été établi sur la base du Règlement des Radiocommunications" (introduction). In the part read, the port operations and ship movement services exclude "les messages qui ont le caractère de correspondance publique" (1.12, 1.13). The rules on emission classes in that part (for example 5.64, 110–160 kHz) are for low frequencies and are not relevant to HF. The HF maritime bands and any national footnote on them were not read. Nothing was found on calls to all stations, broadcasting from a ship, automatic operation or data.
+- **Distress.** Definitions only. A ship emergency transmitter is for use "exclusivement sur une fréquence de détresse" (2.41). No rule for distress, urgency or safety traffic was found.
+- **Points 2 and 3: not found** in the part read.
+
+### 16.13 Comoros
+
+Read: the [forms page](https://anrtic.km/regulation/formulaires) of the Autorité Nationale de Régulation des TIC (ANRTIC), in full (no date shown). It lists eight forms: seven applications for an "attestation d'utilisation des fréquences radioélectriques" (aeronautical, fixed, FM, television, cellular, amateur and experimental, and satellite services) and one for equipment approval. None is for ship stations or maritime radio. The page names no law. The form PDFs and the ANRTIC laws and decrees pages were not read.
+
+- **Points 1 to 3: not found.**
+
+### 16.14 Djibouti
+
+Read: [Arrêté n° 374 réglementant les arraisonnements des navires par radio](https://www.journalofficiel.dj/texte-juridique/arrete-n-374-reglementant-les-arraisonnements-des-navires-par-radio/), published 24 March 1953 in the Journal Officiel (edition 6 of 1 May 1953), in full. The page does not say whether it is still in force. It sets up a health clearance service by radio for ships calling at Djibouti, "assuré par la station Djibouti Radio TXZ (500 kilocycles)" (art. 1). Ships send their quarantine message "en clair ou en code international" 12 to 4 hours before arrival (art. 3). It cites no radio law and says nothing on ship station licences or on what a ship may transmit otherwise. The ARMD website could not be read (client error). No licensing rule or radio law was read.
+
+- **Points 1 to 3: not found.**
