@@ -100,7 +100,7 @@ Both implementations (Python prototype, Rust Station) follow these rules (projec
 
 OCP has no routing and no per-hop wrapper. A relay that took custody becomes the caller toward its next hop (GRID/CONTROL chooses which); the item and its fingerprint are unchanged end to end. A relay that hands an item on keeps its own copy: handing on is never deletion ([oceanmail-ocp.rs:397-399][bin-relay]).
 
-- **Future (owner 2026-12-08):** a relay deletes its copy 7 days after onward custody, and an undeliverable item expires after 30 days with a failure notice to the sender's Station. Not built: station `main` has no retention or expiry step in the OCP path. The ADR record of this answer is pending in project PR #87.
+- **Relay retention (built, station #117).** For relay copies headed to the Wharf, the OMail object spec's D3 ([omail-object.md §7](omail-object.md#7-retention)) replaced the owner's 7-day and 30-day defaults of 2026-12-08 (ADR-015, Q16). A hand-off to the next hop keeps the copy and logs `handed_off`. Without Wharf confirmation the relay retries every 12 hours and deletes the copy 3 days after receipt (`deleted_unconfirmed`, the log entry stays). Wharf confirmation deletes it at once. Local mail (this Station is the destination or the origin) is never tracked or deleted by these rules and has no expiry ([relay_retention.rs:12-28][relay-retention]). `oceanmail-ocp station` applies them to the relay copies in its spool ([oceanmail-ocp.rs:4289][bin-retention-policy], [oceanmail-ocp.rs:4464][bin-retention-sweep]). What is still missing is in §8.
 - **Future:** end-to-end delivery evidence is an ordinary OMail receipt object travelling back the same way (ADR-005), not an OCP message. Receipt objects are not built; today the Station logs only custody and the hand-off to Postfix ([oceanmail-ocp.rs:47-103][bin-mailpath]).
 
 ## 6. What runs today
@@ -170,7 +170,7 @@ Implementations should write ITEM bytes to durable storage as they arrive rather
 | Band 2 sealing | **Future**, pending owner discussion | The sealing flag is negotiated and enforced ([session.rs:714-728][sess-hello], [session.rs:860-864][sess-unsealed]), but the mail path queues every item unsealed ([oceanmail-ocp.rs:608-614][bin-queue-unsealed]) and nothing produces sealed items. |
 | Destination receipts | **Future** (ADR-005) | Not built; custody and the Postfix hand-off are the only records ([oceanmail-ocp.rs:47-103][bin-mailpath]). |
 | Per-item band, band windows | **Future**, deferred by the owner 2026-12-08 | One band per Station ([oceanmail-ocp.rs:2250-2262][bin-station-band]). |
-| Relay retention 7 d, expiry 30 d | **Future**, decided by the owner 2026-12-08 | Relays keep items; no deletion or expiry step ([oceanmail-ocp.rs:397-399][bin-relay]). |
+| Relay retention: Wharf confirmation, reconciliation, full buffer | **Future** (D3, [omail-object.md §7](omail-object.md#7-retention)) | The retry and 3-day rules run (§5). Wharf confirmation has only a test double, because its wire format is GRID-6, still open. Reconciliation on the next Wharf contact and the full-buffer rule (station #211) are not built ([relay_retention.rs:24-28][relay-retention]). Whether a relay that deletes an unconfirmed copy sends a failure notice is OPEN-12 (a) in the object spec, not a built feature. |
 | Approve before transit | **Future**, station #118 | Selection hook exists; the mail path wants every item within its receiver limits (§7.2). |
 | Station OMail object store | **Future** (project #38) | Mail-shaped items handed to Postfix (§1 rule 3). |
 | OCP on RF bearers other than HF | **Future** (ADR-025) | Mercury TNC only. |
@@ -449,6 +449,9 @@ Station #372 (PR #447) added them: `ocp/tests/vectors/ocp-0.3-broadcast-fec.hex`
 [lib-off]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/ocp/src/lib.rs#L45-L54
 [bin-mailpath]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L47-L103
 [bin-relay]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L397-L399
+[relay-retention]: https://github.com/OceanMail/oceanmail-station/blob/60b254aef6d71e8e115388278332d8687246eee6/ocp/src/relay_retention.rs#L12-L28
+[bin-retention-policy]: https://github.com/OceanMail/oceanmail-station/blob/60b254aef6d71e8e115388278332d8687246eee6/src/bin/oceanmail-ocp.rs#L4289
+[bin-retention-sweep]: https://github.com/OceanMail/oceanmail-station/blob/60b254aef6d71e8e115388278332d8687246eee6/src/bin/oceanmail-ocp.rs#L4464
 [bin-queue]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L577-L578
 [bin-queue-unsealed]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L608-L614
 [bin-inbox-recv]: https://github.com/OceanMail/oceanmail-station/blob/06a0096b63f28fde3ea072c9b144df23ca47ba7a/src/bin/oceanmail-ocp.rs#L689
