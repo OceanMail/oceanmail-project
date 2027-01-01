@@ -89,7 +89,7 @@ Analogy: the Station is the boat's post office. Today it only serves people stan
   - the file is owner-only (mode 0600), and the Station checks this on every start and refuses a loosened file;
   - the server certificate and key are regenerated in memory at each start and never written to disk;
   - host-volume encryption remains a separate deployment requirement (Station `PHASE4_STORAGE_SECURITY.md`).
-  No other reusable secret is covered by this exception.
+  No other reusable secret is covered by this exception. It ends when [ADR-033](ADR-033-station-storage-and-keys.md) is built, because the key then moves onto the encrypted drive.
 - **Webmail during Station development.** This amends answer 3 for the development period. A Station webmail interface may exist while the Station is being developed; the owner (2026-12-05 22:41 AKST): "webmail needs to exist at least during development of the station". Once the native clients are good, webmail is removed or turned off by default. Native apps and OceanMail Desktop remain the product direction. Any webmail is served only through the authenticated TLS listener of this ADR, never in plain HTTP on the vessel network.
 
 ## Not decided here
