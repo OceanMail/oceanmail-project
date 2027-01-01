@@ -89,7 +89,7 @@ Questions, in priority order:
 
 Free routes (the project has no money for a lawyer):
 
-- **FCC staff inquiry.** The workstream records a free reply from the Wireless Telecommunications Bureau, Mobility Division, on 2026-09-04. It gave procedural direction only, so ask narrow, one-rule questions like those above.
+- **FCC staff inquiry.** The workstream records a free reply from the Wireless Telecommunications Bureau, Mobility Division, on 2026-09-04. It gave procedural direction only. A second inquiry with six narrow questions was answered on 2026-12-29, again with procedural direction only and a referral to counsel. This route has not settled any question above.
 - **Petition for declaratory ruling** under [47 CFR 1.2](https://www.ecfr.gov/current/title-47/section-1.2), "terminating a controversy or removing uncertainty". No fee appears in 1.2 or in the wireless fee table in 1.1102; the other fee sections were not read. It is public and goes out for comment.
 - **Communications or technology law clinics**, pro bono (workstream outreach item 4). None were identified or contacted.
 - **Not free:** a waiver under 1.925 ($35 or $425, see section 5); a Part 5 licence or STA (fee not located in the sections read).
