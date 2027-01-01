@@ -36,7 +36,7 @@
 **Meaning:**
 
 - Unlocking by itself is the proposed default, because Stations are meant to run unattended. The passphrase choice means a Station stays down after a power cut until someone types it.
-- In both cases each person's stored mail has its own key and opens only when they sign in (proposed; the key design is still to be written and reviewed).
+- In both cases each person's stored mail has its own key and opens only when they sign in (proposed; the design is [ADR-033](docs/decisions/ADR-033-station-storage-and-keys.md), waiting for the owner's acceptance).
 
 **Affected components:** Station (storage, submission, scheduler, helm notice), Wharf (accepts the late copy), Desktop and phone clients (cost shown while composing).
 
