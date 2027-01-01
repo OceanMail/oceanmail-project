@@ -148,16 +148,25 @@ def deliver(user, n):
             return getattr(e, "smtp_code", 0) or list(e.recipients.values())[0][0]
 
 
-def read(user, box="INBOX"):
-    """Bodies the person gets over IMAP, or None when Dovecot can't decrypt."""
+def login(user):
+    """A selected IMAP session. A refused login stops the probe."""
     m = imaplib.IMAP4("127.0.0.1", 1143)
+    m.login(user, "pw")
+    m.select("INBOX")
+    return m
+
+
+def fetch(m, uids="1:*"):
+    """The messages, or None when the login worked but Dovecot can't decrypt."""
     try:
-        m.login(user, "pw")
-        m.select(box)
-        ok, data = m.fetch("1:*", "(BODY.PEEK[])")
-        return b"".join(d[1] for d in data if isinstance(d, tuple)) if ok == "OK" else None
+        ok, data = m.uid("FETCH", uids, "(BODY.PEEK[])")
     except imaplib.IMAP4.error:
         return None
+    return b"".join(d[1] for d in data if isinstance(d, tuple)) if ok == "OK" else None
+
+
+def read(user, uids="1:*"):
+    return fetch(login(user), uids)
 
 
 def adm(*args):
@@ -186,8 +195,14 @@ def main():
             check("6 signed in with the key: both messages open",
                   b"BODYMARK b1" in got and b"BODYMARK b2" in got)
             check("7 one person's key doesn't open another's mail", read("alice") is None)
-            check("8 other processes stay locked while bob is signed in",
-                  "BODYMARK" not in adm("fetch", "-u", "bob", "text", "all"))
+            session = login("bob")
+            before = fetch(session) or b""
+            locked = adm("fetch", "-u", "bob", "text", "all")
+            after = fetch(session) or b""
+            session.logout()
+            check("8 administrator tool stays locked while bob's session is open",
+                  b"BODYMARK b1" in before and b"BODYMARK b1" in after
+                  and "BODYMARK" not in locked and "no private key" in locked)
             check("9 no key or a bad public key: refused for now, not stored",
                   400 <= deliver("carol", "c1") < 500 and 400 <= deliver("dave", "d1") < 500
                   and lab.on_disk() == [])
@@ -201,7 +216,8 @@ def main():
             check("11 after a key change, old and new mail both open",
                   b"BODYMARK b2" in got and b"BODYMARK b3" in got)
             lab.private(bob=["bob1"])
-            check("12 the old key alone doesn't open new mail", read("bob") is None)
+            check("12 the old key alone opens old mail but not new mail",
+                  b"BODYMARK b2" in (read("bob", "2") or b"") and read("bob", "3") is None)
             check("13 still nothing readable on disk", lab.on_disk() == [])
             lab.start(index_in_memory=False)
             lab.private(bob=["bob2", "bob1"])

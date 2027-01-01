@@ -9,11 +9,11 @@ Date: 2027-01-01. Evidence class: INTEGRATION, local container only. Supports [A
 | Checks | Shown |
 |---|---|
 | 1, 2, 13 | Mail was filed with nobody signed in, and no sender, subject or text was readable in the mail directory. |
-| 3, 4, 7, 8 | Without the person's key nothing opened: not with the correct mail password alone, not with Dovecot's administrator tool (even while the person was signed in elsewhere), and not with another person's key. |
+| 3, 4, 7, 8 | Without the person's key nothing opened: not with the correct mail password alone, not with Dovecot's administrator tool (even while the person's own mail session was open), and not with another person's key. |
 | 6 | With the key, both messages opened over IMAP. |
 | 9 | With no key, or a damaged public key, Dovecot refused the message with a temporary error. It did not store it in plaintext. |
 | 5, 10 | While locked, messages could still be listed by number and deleted. |
-| 11, 12 | After a key change, the old and new keys together opened everything, and the old key alone did not open new mail. |
+| 11, 12 | After a key change, the old and new keys together opened everything, and the old key alone opened old mail but not new mail. |
 | 14 | With Dovecot's default settings, its index cache **leaks** sender and subject in plaintext. `mail_index_path = MEMORY` stops that. |
 
 ## Also seen by hand, not in the script
