@@ -1,5 +1,13 @@
 # OceanMail Decisions
 
+## 2027-01-01 — Station storage and keys (ADR-033)
+
+**Decision:** Everything a Station stores goes on one encrypted drive, which unlocks by itself (default) or with a passphrase, as the Station admin chooses. Each person's filed mail also has its own key, which opens only when that person signs in. Mail still arrives and leaves with nobody signed in. A Station with no security chip may unlock by itself, with a plain warning. There is no master key: someone who loses every device and the recovery code loses mail held only on that Station. The admin's queue view does not show who the crew write to.
+
+**Affected components:** Station (packaging, key service, mail filing, database), Desktop and the web app (device secret, recovery code, unlock screen).
+
+**Status:** ACCEPTED by the owner. Not built. See [ADR-033](docs/decisions/ADR-033-station-storage-and-keys.md).
+
 ## 2026-12-29 — Unattended relaying is the goal, with a lock until it is cleared (ADR-031)
 
 **Decision:** Stations are designed to operate completely unattended. Until permission is given, a relay lock is on: a Station set to Attended relays by radio automatically, and one set to Unattended asks for a tap, which unlocks the radio for a few hours. This covers normal mail, Emergency, and the Station's own calls and answers. An Emergency from a boat whose key is unknown always needs its own tap. Internet hand-offs never wait.
@@ -36,7 +44,7 @@
 **Meaning:**
 
 - Unlocking by itself is the proposed default, because Stations are meant to run unattended. The passphrase choice means a Station stays down after a power cut until someone types it.
-- In both cases each person's stored mail has its own key and opens only when they sign in (proposed; the design is [ADR-033](docs/decisions/ADR-033-station-storage-and-keys.md), waiting for the owner's acceptance).
+- In both cases each person's stored mail has its own key and opens only when they sign in (accepted 2027-01-01 with [ADR-033](docs/decisions/ADR-033-station-storage-and-keys.md)).
 
 **Affected components:** Station (storage, submission, scheduler, helm notice), Wharf (accepts the late copy), Desktop and phone clients (cost shown while composing).
 

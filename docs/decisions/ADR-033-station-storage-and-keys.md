@@ -1,8 +1,8 @@
 # ADR-033 — Station storage and keys
 
-Status: PROPOSED. The owner's answer Q90 (2026-12-29) is accepted; everything else here needs the owner's acceptance. No code before that. Nothing here is implemented.
+Status: ACCEPTED (owner, 2027-01-01 08:52Z), with the three answers at the end. Nothing here is implemented.
 Date: 2027-01-01
-Authority requested: owner.
+Authority: owner.
 Builds on: ADR-009 (the own Station may process plaintext), ADR-013 (pairing, device keys, admin PIN), ADR-015 (leave, purge), ADR-016 and ADR-022 (sealed objects), ADR-017 (Station web app), ADR-024 (security chip), ADR-029 (sign-in through the Wharf).
 Related: [station #12](https://github.com/OceanMail/oceanmail-station/issues/12) (this gate), [station #6](https://github.com/OceanMail/oceanmail-station/issues/6) and [desktop #231](https://github.com/OceanMail/oceanmail-desktop/issues/231) (Available, blocked by it), Station `docs/PHASE4_STORAGE_SECURITY.md` (the requirements), [Dovecot probe](../research/station-mail-encryption-probe-2026-12/README.md).
 
@@ -17,7 +17,7 @@ Owner, Q90: after a power cut the Station unlocks its encrypted drive by itself,
 
 Analogy: the boat's post office has a front door and a wall of private letterboxes. The front door is the encrypted drive. Q90 decides whether it opens by itself in the morning or waits for the postmaster. Each letterbox has a slot and its own lock. The post office can drop letters through the slot all day, but only the box holder's key opens it. Letters still on the sorting table are in neither.
 
-## Proposed decision
+## Decision
 
 ### 1. Two locks
 
@@ -42,7 +42,7 @@ The data volume holds everything that changes: mailboxes, mail queue, OCP spool,
 3. **Changing the mode** needs an admin device and the PIN (ADR-013 section D). Going to automatic also needs the current passphrase. The Station adds the new way in, tests it, and only then removes the old one, so a power cut in the middle never locks the owner out. Mail is not re-encrypted.
 4. **Typing the passphrase:** at the Station's screen or keyboard, or from a paired admin device over the boat network. The network way uses a separate unlock certificate that admin devices learn at pairing, because the Station's normal certificate key is on the locked drive. Wrong entries make the Station wait longer each time.
 5. **The chip's approval must survive updates.** It is tied to signed software, not to one exact version, so an ordinary update does not lock the drive. An update that would change the approval is refused until the new approval is stored.
-6. **A Station with no chip** (self-built, or a laptop) can use passphrase mode at full strength. In automatic mode its key has to sit in an ordinary file outside the data volume, so a thief with the whole Station can read the drive. The setup page and the storage status say so. Whether to allow it is question 1 below. The Internet Station (ADR-029) is a rented server, so how its drive unlocks is decided with Server key custody.
+6. **A Station with no chip** (self-built, or a laptop) can use passphrase mode at full strength. In automatic mode its key has to sit in an ordinary file outside the data volume, so a thief with the whole Station can read the drive. The setup page and the storage status say so. The owner allows it (answer 1 below). The Internet Station (ADR-029) is a rented server, so how its drive unlocks is decided with Server key custody.
 7. **The passphrase has to be strong**, because someone who copies the drive can guess without limit. Setup offers a random one made of six words, and LUKS2 makes each guess slow (Argon2id).
 
 ### 3. Each person has one key pair, and the Station keeps only the open half
@@ -92,7 +92,7 @@ Until sealing is in the packaged Station, outgoing mail in the OCP spool is read
 
 1. **Adding a device:** the person approves it on a device that is signed in, or types their recovery code. Signing in through the Wharf proves who they are, but does not open old mail.
 2. **Personal recovery code:** shown once at the first sign-in, 26 characters, to be written down. It works like a device secret. The person may skip it.
-3. **All devices and the code lost:** the person signs in through the Wharf and starts with a new key. Recent mail is filled in again from the Server, which has the permanent copy. Mail that was only on this Station and has not reached the Server is lost to them. There is no master key, and the admin can't help. See question 2.
+3. **All devices and the code lost:** the person signs in through the Wharf and starts with a new key. Recent mail is filled in again from the Server, which has the permanent copy. Mail that was only on this Station and has not reached the Server is lost to them. There is no master key, and the admin can't help. See answer 2.
 4. **Removing or losing a device:** its locked copy is deleted at once. If it was lost or stolen, the personal secret is also changed at the next sign-in. New mail then uses the new key. The old one is kept under the new one until the old mail is gone.
 5. **Leaving the boat** (ADR-015): at the leave date the person's locked copies are disabled, not deleted, so that a return within the grace period works at once. Sealed outgoing mail keeps going. At purge the Station deletes the locked copies first and the mail after that, so any leftover mail files can't be opened.
 6. **Replacing a Station:** the new one gets its own keys and fills from the Server. The old one is revoked. Station keys and personal secrets are never in a settings backup. A full copy of the data volume stays encrypted and opens only with the recovery key or the passphrase.
@@ -132,7 +132,7 @@ Product text must not claim more than this. In particular it must not say that O
 | A copy of each personal secret at the Server | It would make recovery easier, but gives the Server a key to every Station's mail. |
 | Relaying while the drive is locked | It needs the radio, the link keys and a spool outside the lock. It may be looked at again after 1.0. |
 
-## Changes to accepted documents, once this is accepted
+## Changes to accepted documents
 
 - **ADR-015 section 6** says each account's content key is "wrapped so the Station can do unattended transport work". Under this design the Station needs only the public half for that, and can't unwrap the private half at all.
 - **ADR-013's** exception for the certificate key (`ca.key`) ends: the key moves onto the encrypted drive.
@@ -142,7 +142,7 @@ Product text must not claim more than this. In particular it must not say that O
 
 A security chip (already on ADR-024's list), and a board whose start-up software checks signatures and reports to the chip what it started. Without the second part, the chip also releases the drive key to an attacker's own system started on the same board. Support on ARM boards varies, so the board choice has to include a test of it.
 
-## Build order, after acceptance
+## Build order
 
 1. Data volume, both unlock modes, recovery key, locked screen (packaging).
 2. Key service, personal and device secrets, sign-in and locking.
@@ -166,8 +166,10 @@ Each maps to `PHASE4_STORAGE_SECURITY.md`, "Acceptance requirement".
 7. Passphrase mode: nothing is sent or answered before unlock, and the helm says why.
 8. A Station with no chip reports its weaker protection, and the storage flags stay false until tests 1 to 7 pass (7).
 
-## Questions for the owner
+## Owner answers (2027-01-01 08:52Z)
 
-1. **Automatic unlock on a Station with no security chip: allow it, with a plain warning?** Recommended: yes. Otherwise self-built Stations can't run unattended. Filed mail stays under the personal lock even then. Mounted OceanMail hardware has the chip.
-2. **If a person loses every device and the recovery code, is it acceptable that mail held only on that Station is lost to them?** Recommended: yes. Anything that reached the Server comes back. The alternative is a key at the Server that opens Station mail.
-3. **Should the admin's queue view hide who the crew write to?** Recommended: yes. The admin still sees whose mail it is, its size and its state.
+The owner accepted the recommended answer to each.
+
+1. **Automatic unlock on a Station with no security chip: allow it, with a plain warning?** Yes. Otherwise self-built Stations can't run unattended. Filed mail stays under the personal lock even then. Mounted OceanMail hardware has the chip.
+2. **If a person loses every device and the recovery code, is it acceptable that mail held only on that Station is lost to them?** Yes. There is no master key. Anything that reached the Server comes back. The alternative was a key at the Server that opens Station mail.
+3. **Should the admin's queue view hide who the crew write to?** Yes. The admin still sees whose mail it is, its size and its state.
