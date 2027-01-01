@@ -58,7 +58,7 @@ Largest fleet with nothing run out: 16,000.
 | 50,000 | 0.58 | 0.85 | 19 | 11 | 38 | 577 | 281 | 17,648 |
 | 100,000 | 0.58 | 0.85 | 39 | 22 | 77 | 2308 | 561 | 69,921 |
 
-Largest fleet with nothing run out: 1,200.
+Largest fleet with nothing run out: 1,300.
 
 ### All ratios, high case (worst area)
 
@@ -78,37 +78,37 @@ Largest fleet with nothing run out: none (runs out at any size).
 
 | Fix | largest fleet | channels needed at 10,000 | at 50,000 | first to run out at 50,000 | ratio |
 |---|---|---|---|---|---|
-| none (mid case) | 1,200 | 759 | 17,648 | directory updates (North Atlantic and Europe coast) | 577 |
+| none (mid case) | 1,300 | 759 | 17,648 | directory updates (North Atlantic and Europe coast) | 577 |
 | more gateways (3 to 9 per area) | 2,000 | 759 | 17,648 | directory updates (North Atlantic and Europe coast) | 577 |
 | Internet boats as gateways (2 % of them) | 2,000 | 759 | 17,648 | directory updates (North Atlantic and Europe coast) | 577 |
 | smaller messages (4 to 2 KiB) | 1,700 | 743 | 17,565 | directory updates (North Atlantic and Europe coast) | 577 |
 | better signal (each session one level up) | 1,700 | 407 | 9,188 | directory updates (North Atlantic and Europe coast) | 298 |
-| more channels (30 to 64) | 1,200 | 759 | 17,648 | directory updates (North Atlantic and Europe coast) | 271 |
+| more channels (30 to 64) | 1,300 | 759 | 17,648 | directory updates (North Atlantic and Europe coast) | 271 |
 | fewer copies (2 to 1) | 1,600 | 740 | 17,552 | directory updates (North Atlantic and Europe coast) | 577 |
-| directory entries only where needed (50 per Station) | 1,200 | 117 | 581 | gateways (Caribbean and West Atlantic) | 38 |
+| directory entries only where needed (50 per Station) | 1,300 | 117 | 581 | gateways (Caribbean and West Atlantic) | 38 |
 | all of these together | 5,400 | 117 | 581 | calling channels (North Atlantic and Europe coast) | 9.08 |
-| needed-only directory and Internet-boat gateways | 2,400 | 117 | 581 | calling channels (North Atlantic and Europe coast) | 19 |
+| needed-only directory and Internet-boat gateways | 2,500 | 117 | 581 | calling channels (North Atlantic and Europe coast) | 19 |
 
 ## Sensitivity: mid case with the needed-only directory (50 entries), one input at a time to its low and high value
 
 | Input | largest fleet at low value | at high value | spread | channels needed at 10,000, low / high value |
 |---|---|---|---|---|
-| `msgs_per_day` | 2,400 | 300 | x8.1 | 117 / 137 |
+| `msgs_per_day` | 2,500 | 150 | x16.7 | 117 / 137 |
+| `presence_period_s` | 1,300 | 140 | x9.3 | 117 / 117 |
 | `gateways_per_area` | 2,100 | 430 | x5.0 | 117 / 117 |
-| `presence_period_s` | 1,200 | 280 | x4.6 | 117 / 117 |
-| `offline_share` | 2,500 | 740 | x3.5 | 59 / 204 |
+| `offline_share` | 2,600 | 740 | x3.5 | 59 / 204 |
 | `msg_kib` | 1,700 | 490 | x3.5 | 117 / 120 |
-| `channels` | 1,200 | 710 | x1.8 | 117 / 117 |
+| `channels` | 1,300 | 710 | x1.8 | 117 / 117 |
 | `utilisation` | 1,600 | 970 | x1.7 | 117 / 117 |
 | `usable_hours` | 1,600 | 970 | x1.7 | 117 / 117 |
-| `msgs_per_session` | 1,200 | 850 | x1.5 | 117 / 117 |
+| `msgs_per_session` | 1,300 | 860 | x1.5 | 117 / 117 |
 | `copies` | 1,600 | 1,000 | x1.5 | 117 / 117 |
 | `overhead_scale` | 1,500 | 1,000 | x1.5 | 117 / 117 |
 | `per_kib_scale` | 1,500 | 1,000 | x1.5 | 117 / 117 |
 | `signal_mix` | 1,400 | 1,000 | x1.4 | 117 / 117 |
 | `relayed_share` | 1,400 | 1,000 | x1.4 | 117 / 117 |
-| `reuse_km` | 1,200 | 1,200 | x1.0 | 60 / 149 |
-| `relay_hops` | 1,200 | 1,200 | x1.0 | 117 / 117 |
-| `moves_per_day` | 1,200 | 1,200 | x1.0 | 117 / 117 |
-| `dir_entry_bytes` | 1,200 | 1,200 | x1.0 | 117 / 117 |
-| `dir_churn` | 1,200 | 1,200 | x1.0 | 117 / 117 |
+| `reuse_km` | 1,300 | 1,300 | x1.0 | 60 / 149 |
+| `relay_hops` | 1,300 | 1,300 | x1.0 | 117 / 117 |
+| `moves_per_day` | 1,300 | 1,300 | x1.0 | 117 / 117 |
+| `dir_entry_bytes` | 1,300 | 1,300 | x1.0 | 117 / 117 |
+| `dir_churn` | 1,300 | 1,300 | x1.0 | 117 / 117 |

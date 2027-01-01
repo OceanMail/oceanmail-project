@@ -7,12 +7,12 @@
 
 ## The short answer
 
-With the mid inputs, nothing runs out up to about **1,200 boats**. Past that, in this order:
+With the mid inputs, nothing runs out up to about **1,300 boats**. Past that, in this order:
 
 1. **Directory updates, if every change goes to every Station.** That load grows with the square of the fleet: each Station gets every boat's changes, and there are more Stations. At 5,000 boats it needs 5.8 times the channels there are; at 50,000 it needs 577 times. Sending each Station only the entries it needs (50 assumed) cuts the channels needed at 50,000 boats from 17,648 to 581. ADR-032 open question 5 already asks for this; the model says it is not optional.
-2. **Gateways.** One shore gateway transceiver carries the mail of about 50 boats without Internet (mid case: 5 messages a day, 68 s of channel time each, 16 usable hours at 40 % busy). With 3 gateways per ocean area the Caribbean runs out at about 1,200 boats. 50,000 boats (20,000 without Internet) need about 410 gateway transceivers worldwide, about 115 of them in the Caribbean.
+2. **Gateways.** One shore gateway transceiver carries the mail of about 50 boats without Internet (mid case: 5 messages a day, 68 s of channel time each, 16 usable hours at 40 % busy). With 3 gateways per ocean area the Caribbean runs out at about 1,300 boats. 50,000 boats (20,000 without Internet) need about 410 gateway transceivers worldwide, about 115 of them in the Caribbean.
 3. **Calling channels.** ADR-032 decision 17 gives each group of about 20 Stations its own window channel, and two groups in range of each other must use different channels. HF reaches across an ocean area, so with 30 legal channels one region of about 6,000 km holds 600 Stations without Internet (1,280 with 64 channels). With every fix below applied, this is what stops growth, at about 5,400 boats.
-4. **Control airtime** does not grow with the fleet: the cap in decision 14 holds it per group. It fits at 20 Stations per group only if a presence every 740 s or slower is fast enough for discovery. At 900 s it uses 85 % of the cap; at 600 s it breaks the cap at any fleet size.
+4. **Control airtime** does not grow with the fleet: the cap in decision 14 holds it per group. It fits at 20 Stations per group only if a presence every 763 s or slower is fast enough for discovery (740 s for presence alone, plus the mid joins). At 900 s it uses 85 % of the cap; at 600 s it breaks the cap as soon as the first group reaches about 16 Stations (140 boats).
 5. **Mail airtime on one group's channel** is not the limit in the low and mid cases (6 % and 58 % of one channel per group of 20). In the high case (10 messages of 10 KiB a day, mostly weak signal, 3 copies over 3 hops) mail needs 16 channels per group, and nothing fits at any size.
 
 "Runs out" means the need is larger than what is there; the tables give it as a ratio, where above 1 runs out.
@@ -77,6 +77,7 @@ For each ocean area and fleet size:
 - One channel gives `usable_hours` × `utilisation` × (1 − control cap) of mail time a day.
 - **Mail airtime:** one group's mail against its one channel.
 - **Control airtime:** presence (group × 3.7 s ÷ period) and joins (joins a day × 6.4 s × group) against the cap.
+- **Largest fleet:** the script scans upward (10 boats at a time to 10,000, then 0.5 % at a time) and stops at the first fleet where something runs out. Need does not only rise with the fleet: each new group makes the groups smaller, so control airtime drops a little each time one opens.
 - **Calling channels:** groups in the interference region against the channel catalog.
 - **Legal channels:** mail channel-equivalents in the region against the catalog.
 - **Gateways:** gateway session time in the area against its gateways. A gateway is one transceiver and serves one session at a time.
@@ -97,7 +98,7 @@ Worst area, ratio of need to what is there. From `RESULTS.md`:
 | 50,000 | directory updates 9.1 | directory updates 577 | directory updates 31,372 |
 | 100,000 | directory updates 37 | directory updates 2,308 | directory updates 125,489 |
 
-Largest fleet with nothing run out: low 16,000, mid 1,200, high none. Every ratio for every case and fleet size is in `RESULTS.md`.
+Largest fleet with nothing run out: low 16,000, mid 1,300, high none. Every ratio for every case and fleet size is in `RESULTS.md`.
 
 ## Interference and channel reuse
 
@@ -107,22 +108,22 @@ HF crosses oceans, so a channel in use in the Caribbean may not be free in the M
 
 | Fix | largest fleet | channels needed at 10,000 | at 50,000 | first to run out at 50,000 |
 |---|---|---|---|---|
-| none | 1,200 | 759 | 17,648 | directory updates (577) |
+| none | 1,300 | 759 | 17,648 | directory updates (577) |
 | more gateways (3 to 9 per area) | 2,000 | 759 | 17,648 | directory updates (577) |
 | boats with Internet as gateways (2 % of them) | 2,000 | 759 | 17,648 | directory updates (577) |
 | smaller messages (4 to 2 KiB) | 1,700 | 743 | 17,565 | directory updates (577) |
 | better signal (each session one level up) | 1,700 | 407 | 9,188 | directory updates (298) |
-| more channels (30 to 64) | 1,200 | 759 | 17,648 | directory updates (271) |
+| more channels (30 to 64) | 1,300 | 759 | 17,648 | directory updates (271) |
 | fewer copies (2 to 1) | 1,600 | 740 | 17,552 | directory updates (577) |
-| directory entries only where needed (50 per Station) | 1,200 | 117 | 581 | gateways (38) |
+| directory entries only where needed (50 per Station) | 1,300 | 117 | 581 | gateways (38) |
 | all of these together | 5,400 | 117 | 581 | calling channels (9.1) |
 
 How much each gains:
 
-- **Needed-only directory** is the largest gain by far: 30 times fewer channels at 50,000 boats. It does not raise the largest fleet on its own, because gateways run out first at 1,200.
-- **Gateways** (more shore gateways, or 2 % of boats with Internet acting as gateways) raise the largest fleet by two thirds, to 2,000, where control airtime and calling channels come next. Each further gateway transceiver takes about 50 boats without Internet. Whether a boat may serve others as a gateway is an open regulatory question (HF network research, owner answer 2).
+- **Needed-only directory** is the largest gain by far: 30 times fewer channels at 50,000 boats. It does not raise the largest fleet on its own, because gateways run out first at 1,300.
+- **Gateways** (more shore gateways, or 2 % of boats with Internet acting as gateways) raise the largest fleet by about half, to 2,000, where control airtime and calling channels come next. Each further gateway transceiver takes about 50 boats without Internet. Whether a boat may serve others as a gateway is an open regulatory question (HF network research, owner answer 2).
 - **Better signal** cuts the channel time per message by a quarter (a mid message from 68 s to 51 s) and the per-KiB time of directory traffic by half. It matters most where mail airtime or gateways bind.
-- **Smaller messages** and **fewer copies** gain 42 % and 33 % in the largest fleet, through gateway and mail time.
+- **Smaller messages** and **fewer copies** gain 31 % and 23 % in the largest fleet, through gateway and mail time.
 - **More channels** (30 to 64) do not move the largest fleet in the mid case, because gateways bind first; they double how many groups a region can hold.
 - **All together** reach about 5,400 boats. Then the calling channels run out: one channel per group of 20 cannot reach tens of thousands of boats in one interference region with any legal catalog considered here. Getting past that needs a change to how groups share channels, which this issue leaves out (ADR-032 decision 17, and the patent register check for any new channel method).
 
@@ -132,13 +133,13 @@ One input at a time from its low to its high value, starting from the mid case w
 
 | Input | largest fleet at low / high value | channels needed at 10,000, low / high |
 |---|---|---|
-| `msgs_per_day` | 2,400 / 300 | 117 / 137 |
+| `msgs_per_day` | 2,500 / 150 | 117 / 137 |
 | `gateways_per_area` | 2,100 / 430 | 117 / 117 |
-| `presence_period_s` | 1,200 / 280 | 117 / 117 |
-| `offline_share` | 2,500 / 740 | 59 / 204 |
+| `presence_period_s` | 1,300 / 140 | 117 / 117 |
+| `offline_share` | 2,600 / 740 | 59 / 204 |
 | `msg_kib` | 1,700 / 490 | 117 / 120 |
-| `channels` | 1,200 / 710 | 117 / 117 |
-| `reuse_km` | 1,200 / 1,200 | 60 / 149 |
+| `channels` | 1,300 / 710 | 117 / 117 |
+| `reuse_km` | 1,300 / 1,300 | 60 / 149 |
 
 The rest are in `RESULTS.md`. In order:
 
@@ -154,5 +155,6 @@ The rest are in `RESULTS.md`. In order:
 - Peak hours. Every load is a daily mean; if boats call mostly at one time of day, the peak needs more (2 to 3 times is a guess).
 - Each area is one HF region: every Station in it is assumed to hear every other on some band.
 - Emergency, broadcasts, and the cost of finding a Station: an unanswered call cost about 65 s and 215 s in two simulator tests (ADR-032), and the scan test (station #873) found an addressed `CALL` heard within its limit only 70 to 90 % of the time.
-- Groups are always full, and gateways join groups over the Internet (decision 17), so they are not counted in them.
+- Gateways join groups over the Internet (decision 17), so they are not counted in them. Groups are as even as they can be: the Stations of an area split into the fewest groups of at most 20.
+- Each Station gets its own copy of each directory change, in its own sessions. If a change were sent once per group on the group's channel, the directory load would be about 20 times smaller, but it would still grow with the square of the fleet.
 - Session times come from the simulator at four fixed signal levels. `overhead_scale` and `per_kib_scale` show what a 0.7 to 1.5 times error does: each moves the largest fleet by about 1.5 times.

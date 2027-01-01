@@ -181,17 +181,19 @@ def first_out(res):
 
 
 def max_fleet(p, hi=2_000_000):
-    """Largest fleet (to 2 significant figures) at which nothing runs out."""
-    if max(worst(evaluate(p, 10)).values())[0] > 1:
-        return 0
-    lo = 10
-    while hi - lo > max(1, lo // 100):
-        mid = (lo + hi) // 2
-        if max(worst(evaluate(p, mid)).values())[0] <= 1:
-            lo = mid
-        else:
-            hi = mid
-    return lo if lo < 2_000_000 - 1 else None
+    """Largest fleet, below the smallest fleet at which something runs out.
+
+    Need does not only rise with the fleet: each new group makes the groups
+    smaller, so control airtime drops a little. So this scans upward (steps of
+    10 boats to 10,000, then 0.5 %) and stops at the first fleet that runs out,
+    rather than searching for one boundary."""
+    n, last = 10, 0
+    while n <= hi:
+        if max(worst(evaluate(p, n)).values())[0] > 1:
+            return last
+        last = n
+        n = n + 10 if n < 10000 else int(n * 1.005)
+    return None
 
 
 def fmt_n(n):
