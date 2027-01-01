@@ -35,13 +35,22 @@ Analogy: the fire alarm is a red box on the wall, not a feature of the telephone
 
 11. **Not encrypted.** Emergency messages travel in Band 0 in the clear, as ADR-009 already sets.
 12. **Addressed to the Wharf, useful to everyone who hears it.** An Emergency message is directed to the Wharf. Any Station that overhears it decides for itself whether to forward it, as in normal Grid participation, and whether to show a notice at its helm. This works as a pseudo-broadcast.
-13. **Forwarding is automatic.** It does not depend on anyone pressing a button. It stops when the Grid determines that the emergency has been handled. *(agreed, may change)* Only a person confirming contact with the authorities counts as handled. Evidence that a message was passed on does not.
+13. **Forwarding is automatic.** It does not depend on anyone pressing a button. It stops when the Grid determines that the emergency has been handled. *(agreed, may change)* Only a person confirming contact with the authorities counts as handled. Evidence that a message was passed on does not. *Amended 2026-12-29 by [ADR-031](ADR-031-unattended-relaying-and-the-relay-lock.md): while the relay lock is on, an Unattended Station asks for a tap before it forwards by radio.*
 14. **No forwarding storms.** Stations coordinate so that many one-hop recipients do not transmit at once. *(agreed, may change)* Each waits a short random time, shorter for Stations with Internet or the best reach. A relay that hears another forward holds its own copy. It tries itself if no receipt follows, and cancels only on a receipt (owner, 2026-12-23, from the simulator evidence below). The boat in distress gets one combined count of receipts.
 15. **Emergency overrides everything except voice use of the radio.** It may use the radio during quiet-calendar times without asking anyone, for sending and forwarding. The voice-busy check still applies. Details are to be worked out.
 
 ### Receiving
 
 16. **Audible and visual alarm at the helm,** when it is appropriate for the kind of emergency and the distance. *(agreed, may change)* The Station compares its estimated arrival time with a limit for that kind. If nobody responds, the limit widens. Straight-line distance ignores land, so arrival times are shown as estimates. The alarm appears on the Station itself, on a helm tablet, or on an NMEA device the Station is connected to. OceanMail Desktop shows no notice of it (owner, 2026-12-24).
+
+    Starting values (owner, 2026-12-29, Q91), all tunable:
+
+    | Kind | The alarm sounds when the estimated arrival time is within |
+    | --- | --- |
+    | Medical, fire, flooding, collision, person overboard, abandoning vessel | 6 hours, doubling every 30 minutes while nobody responds, up to 24 hours. It also sounds when the arrival time is unknown. |
+    | Grounding, disabled, security | 2 hours |
+    | Severe weather, other | Never. A silent notice is shown. |
+
 17. **Responses (2.0).** The helm offers "I am responding to your location" and a way to silence the alarm. *(agreed, may change)* Responding sends position, speed and arrival time and can be withdrawn. A third button, "I have contacted the Coast Guard", records a call by VHF, DSC or phone, because the Coast Guard does not take distress reports by email.
 18. **Ashore, the Wharf phones and texts the boat's emergency contacts** as soon as the message arrives, with a recorded message telling them to call the Coast Guard. They also get follow-up notices, such as a false alarm or confirmed contact.
 
@@ -92,9 +101,9 @@ The last row covers relays that do and do not hear each other, at good and weak 
 - **Overhearing works for broadcasts, not for addressed sessions.** See [Simulator evidence](#simulator-evidence). Decision 12 therefore needs the Emergency message sent as a one-to-many Mercury frame that names the Wharf as its destination. Whether that one-to-many transmission is allowed on the chosen frequencies is not confirmed.
 - **One band per Station.** The Station mail path runs every session in one configured band today, so Band 0 sessions need the deferred per-item band work.
 - **Listening.** A Station on another channel, or not listening, hears nothing. See `oceanmail-station` issue #20.
-- **Forged emergencies.** Messages are readable by anyone, but should still be signed by the sending Station *(agreed, may change)*. What a receiver does with one it cannot verify is undecided.
+- **Forged emergencies.** Messages are readable by anyone, but should still be signed by the sending Station *(agreed, may change)*. What a receiver does with one from an unknown key is decided in [ADR-031](ADR-031-unattended-relaying-and-the-relay-lock.md) decision 8.
 - How the alarm reaches an NMEA device (NMEA 0183 or 2000, and which alert messages), and whether that is in 1.0.
-- Alarm limits by kind, forwarding wait times, repeat rates and how far each kind travels.
+- Forwarding wait times, repeat rates and how far each kind travels. (Alarm limits by kind: decided 2026-12-29, decision 16.)
 - How a boat gets on the misuse list, and its minimum time between messages.
 - Details of the voice rule in decision 15, and how a crew stops the radio during an emergency.
 - Whether chartplotter makers require a partner agreement.
