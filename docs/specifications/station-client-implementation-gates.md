@@ -57,7 +57,8 @@ There is no authoritative account ledger from which to infer spend eligibility.
    RFC Message-ID alone must never stand in for this boundary.
 3. **Persistence/unlock:** protected metadata/intent/credential storage and the
    key availability needed for unattended work without giving Captain/Admin
-   personal-content access. API auth alone does not settle encryption.
+   personal-content access. API auth alone does not settle encryption. Decided
+   2027-01-01 in [ADR-033](../decisions/ADR-033-station-storage-and-keys.md); not built.
 4. **Execution/accounting:** reservation/release and safe in-flight treatment on
    hold/revoke/expiry, including known policy freshness. Keep unknown allowance
    unavailable and new spending blocked; do not block protective hold/defer.
