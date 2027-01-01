@@ -97,6 +97,7 @@ Simulator only, before any of this is called working:
 2. What a contact report contains, who may read it, and how long the Wharf keeps it. It shows where boats are. ADR-029 keeps contact logs for one year and positions for 90 days.
 3. Whether a Station with nobody aboard may send its own presence messages and calls. The relay-lock record (ADR-031, in review) leaves that undecided.
 4. How a boat changes group on passage.
+5. **Scale.** The owner's goal is tens of thousands of boats worldwide *(owner, 2027-01-01)*. Nothing here is tested beyond 40 Stations on one channel. HF carries across oceans, so groups far apart can still interfere, and the number of legal channels limits how many groups can exist. Needed: a capacity model (boats without Internet, messages per day, channels, gateways per ocean area), and a rule that a Station gets only the directory entries it needs by radio, not every change worldwide.
 
 ## Consequences
 
