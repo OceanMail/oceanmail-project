@@ -254,6 +254,8 @@ Map keys are text, encoded as §3 says (deterministic CBOR, ADR-022 §5). "Req."
 | `pos` | position (below) | opt. | the boat's position when the Station has one. A missing position never blocks a message | decision 7 |
 | `pob_pos` | position (below) | opt.: only in `alert` with `alert_kind` `person_overboard` and in `pob_update`, and there whenever the Station had a fix when the button was pressed | the person's position, fixed when the button was pressed. Like `pos`, a missing fix never blocks the message: the alert goes out without it | decisions 7 and 8 |
 | `about` | unsigned integer, < 2^32 | opt. | in a follow-up: the `seq` of the message it answers or replaces. That `seq` is always in the numbering of the Station that signed the `alert`: its own follow-ups replace its own messages, and a `responding` answers one of them | |
+| `speed` | unsigned integer, < 1,000 | opt.: only in `responding`, and there whenever the helper's Station has it | the helper's speed over ground, in 0.1 knot (so at most 99.9 kn). A missing speed never blocks the message | decision 17 |
+| `eta` | unsigned integer, Unix seconds UTC | opt.: only in `responding`, and there whenever the helper's Station can estimate it | when the helper expects to reach the position it is responding to: the latest `pob_pos` it holds for the `em_id`, else the latest `pos`. Straight-line distance ignores land (decision 16), so the helm shows it as an estimate. A missing estimate never blocks the message | decision 17 |
 | `text` | text, valid UTF-8, at most 1,536 bytes | opt. | short text | grid accounting spec, "Emergency exception" |
 
 
@@ -275,11 +277,11 @@ A **position** is a map of three unsigned or negative integers: `lat` and `lon` 
 |---|---|
 | `version`, `kind` and their keys | 20 B |
 | `outer` (`band`, `class`, `dest`) | 64 B |
-| `inner` without `text`: `em_id` 23, `seq` 9, `type` 38, `alert_kind` 44, `created` 17, `pos` 36, `pob_pos` 40, `about` 11, map header 1 | 219 B |
+| `inner` without `text`: `em_id` 23, `seq` 9, `type` 38, `alert_kind` 44, `created` 17, `pos` 36, `pob_pos` 40, `about` 11, `speed` 9, `eta` 13, map header 1 | 241 B |
 | signer key id, signature and their framing | 100 B |
-| **everything but `text`** | **403 B** |
+| **everything but `text`** | **425 B** |
 | `text` with its key and header | 1,544 B |
-| **whole object** | **1,947 B**, under 2,048 |
+| **whole object** | **1,969 B**, under 2,048 |
 
 ### 12.3 Size and forwarding unknown things
 
