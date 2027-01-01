@@ -46,7 +46,7 @@ This changes nothing in D2: boat-to-boat exchange is direct contact only, and th
 
 ### Copies
 
-12. **Ordinary mail has few active copies:** the origin gives an item to at most 2 relays (tunable, never more than 3). A relay passes its copy to one next hop at a time and never adds copies. The stored copy a relay keeps under D3 is passive.
+12. **Ordinary mail has few active copies:** the origin gives an item to at most 2 relays (tunable, never more than 3). A relay passes its copy to one next hop at a time and never adds copies by choice. The stored copy it keeps is passive for 12 hours after the hand-off. If no Wharf confirmation has come by then, it becomes active again and the relay looks for a new route, every 12 hours for three days, as D3 requires. D3 is not changed. The limit is therefore on the routes the origin starts, not on every copy alive: after a retry a route can briefly have more than one. A Station that already holds the item refuses it, and the simulator test must measure what retries cost.
 13. **Only Wharf confirmation ends a copy early**, as D3 says; otherwise it expires after three days. The signed list of confirmed items (object spec OPEN-11) lets a relay learn this from a neighbour. Emergency keeps its own rules (ADR-030).
 
 ### Keeping control traffic small
@@ -54,7 +54,7 @@ This changes nothing in D2: boat-to-boat exchange is direct contact only, and th
 14. **A cap on control airtime** *(owner agreed to a cap)*. Presence and route messages use at most 10% of a channel (tunable). They carry no position. A Station counts the Stations it hears and stretches its interval to match: interval = Stations × message time ÷ cap. At 3.7 s per message, 10 Stations send about every 6 minutes and 40 about every 25.
 15. **Sessions first.** Status travels inside sessions already open. Unaddressed announcements are used only where the law allows them: the [legality record](../research/one-to-many-transmission-legality-2026-12.md) rates them unclear or not allowed in the US today, depending on the Station.
 16. **Versions, not full copies.** The Wharf alone writes the directory, so one version number is enough to ask for changes. Status has many writers, so each Station numbers its own.
-17. **Groups** *(owner agreed to splitting)*. About 20 Stations per calling channel, by gateway area. Gateways join the groups over the Internet. The [simulator report](https://github.com/OceanMail/oceanmail-station/blob/main/lab/s0-sim/grid/REPORT.md) met its discovery and answer limits at 5 to 20 Stations with active queries, and failed them at 40, partly from a model. Airtime was measured only at 40, where presence every 1500 s used 9.9% plus 4 to 5% per join. Three Stations hidden from each other narrowly missed the delivery limit at any size.
+17. **Groups** *(owner agreed to splitting)*. About 20 Stations per calling channel, by gateway area. Each group has its own window channel: the ADR-012 schedule gives all groups the same times, and the group picks the channel from the catalog, so two groups in range of each other stay apart. This amends ADR-012 section 5, where one channel served every Station. Gateways join the groups over the Internet. The [simulator report](https://github.com/OceanMail/oceanmail-station/blob/main/lab/s0-sim/grid/REPORT.md) met its discovery and answer limits at 5 to 20 Stations with active queries, and failed them at 40, partly from a model. Airtime was measured only at 40, where presence every 1500 s used 9.9% plus 4 to 5% per join. Three Stations hidden from each other narrowly missed the delivery limit at any size.
 
 ### Listening and channel choice
 
@@ -68,7 +68,7 @@ This changes nothing in D2: boat-to-boat exchange is direct contact only, and th
    | Several receivers | Listens to its channels at once |
    | Shared with the crew (R1) | Attends the windows. Scans between them only if the owner allows it, because the main receiver then hears no voice |
 
-   ADR-012's rules for a shared radio still apply: crew override wins, the quiet calendar is kept, and the radio returns to the crew's channel. During a window every Station is on the window's channel.
+   ADR-012's rules for a shared radio still apply: crew override wins, the quiet calendar is kept, and the radio returns to the crew's channel. During a window every Station is on its own group's window channel.
 21. **Slow or fast scan is not chosen yet.** A simulator test decides it (see Evidence needed).
 
 ## Patent check
@@ -96,7 +96,7 @@ Simulator only, before any of this is called working:
 1. How a relay ties returning mail to a boat (decision 8). The signer key ID is visible on the object (D4 (2)); whether that is enough is unchecked.
 2. Who may read a contact report, and how long the Wharf keeps it. It shows where boats are. ADR-029 keeps contact logs for one year and positions for 90 days.
 3. Whether the [ADR-031](ADR-031-unattended-relaying-and-the-relay-lock.md) relay lock also holds presence messages. It covers relaying, a Station's own mail and answering calls. Proposed: it does, and a locked Station does not offer itself as a next hop, because it would not answer. Scanning only listens, so the lock does not affect it.
-4. How a boat changes group on passage.
+4. How a boat changes group on passage, and how it learns the new group's channel.
 5. **Scale.** The owner's goal is tens of thousands of boats worldwide *(owner, 2027-01-01)*. Nothing here is tested beyond 40 Stations on one channel. HF carries across oceans, so groups far apart can still interfere, and the number of legal channels limits how many groups can exist. Needed: a capacity model (boats without Internet, messages per day, channels, gateways per ocean area), and a rule that a Station gets only the directory entries it needs by radio, not every change worldwide.
 
 ## Consequences
